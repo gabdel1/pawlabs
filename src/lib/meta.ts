@@ -445,12 +445,55 @@ export function comparisonMetaDescription(comparison: Comparison, breeds: Breed[
  */
 const COMPARISON_SEO_OVERRIDES: Record<string, { title?: string; description?: string }> = {
   'best-dog-breeds-for-families-with-toddlers': {
-    title: 'Best Dog Breeds for Families with Toddlers (6 Ranked) | PawLabs',
+    title: 'Best Dog Breeds for Toddlers: 6 Ranked | PawLabs',
     description:
       'Golden Retriever, Labrador and Collie rank top three on kid tolerance, ' +
       'low startle response and reliable recall. Six breeds ranked, with the drawbacks.',
   },
 };
+
+/**
+ * Hand-written SERP copy for breeds that earn impressions but no clicks.
+ *
+ * The generated title and description are built for coverage: they fit a
+ * pattern across 201 pages and lead with numbers. That works for discovery and
+ * badly for persuasion — these six pages were being shown and ignored. The
+ * rewrites lead with what the searcher is deciding, not with what we measured.
+ *
+ * Everything else keeps the generated version.
+ */
+const BREED_SEO_OVERRIDES: Record<string, { title?: string; description?: string }> = {
+  rottweiler: {
+    title: 'Rottweiler: Temperament, Training & Family Fit | PawLabs',
+    description:
+      'What a Rottweiler is really like at home: confident, watchful, a lot of dog. Trainability, shedding and child-friendliness scored, and who should skip one.',
+  },
+  'jack-russell-terrier': {
+    title: 'Jack Russell Terrier: Energy, Barking & Care | PawLabs',
+    description:
+      'Jack Russells need far more exercise than most owners expect. Energy, barking and trainability scored 1-10, and an honest read on the homes they suit.',
+  },
+  'german-shorthaired-pointer': {
+    title: 'German Shorthaired Pointer: Exercise & Care | PawLabs',
+    description:
+      'A GSP needs two hours a day, every day. Exercise, shedding and trainability scored, plus whether this gundog works in a family home or only a working one.',
+  },
+  'belgian-sheepdog': {
+    title: 'Belgian Sheepdog: Temperament, Energy & Care | PawLabs',
+    description:
+      'The Belgian Sheepdog is a working herder first. Energy, trainability and grooming scored 1-10, plus a straight answer on who should not take one on.',
+  },
+};
+
+/** Title for a breed page, hand-written where one has been supplied. */
+export function breedTitle(breed: Breed): string {
+  return BREED_SEO_OVERRIDES[breed.slug]?.title ?? breedMetaTitle(breed);
+}
+
+/** Description for a breed page, hand-written where one has been supplied. */
+export function breedDescription(breed: Breed): string {
+  return BREED_SEO_OVERRIDES[breed.slug]?.description ?? breedMetaDescription(breed);
+}
 
 /** The <title> for a comparison. Falls back to the article H1 plus the brand. */
 export function comparisonMetaTitle(comparison: Comparison): string {

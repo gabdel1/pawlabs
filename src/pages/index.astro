@@ -26,6 +26,16 @@ const featuredBreeds = breeds.filter(b => b.featured);
  * list means the two sections complement each other instead of repeating.
  */
 const FEATURED_COMPARISON_COUNT = 6;
+/** Published date, for the dated lines on both comparison blocks. */
+const publishedOn = (c: { publishedDate?: string; createdAt?: string }) => {
+  const raw = c.publishedDate || c.createdAt;
+  if (!raw) return null;
+  const d = new Date(raw);
+  return Number.isNaN(d.getTime())
+    ? null
+    : { iso: d.toISOString().slice(0, 10), label: d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }) };
+};
+
 const featuredComparisons = comparisons.slice(0, FEATURED_COMPARISON_COUNT);
 const moreComparisons = comparisons.slice(
   FEATURED_COMPARISON_COUNT,
@@ -418,7 +428,15 @@ const methodology = [
                   )}
                 </div>
                 <div class="p-5 flex flex-col flex-1">
-                  {count > 0 && <p class="text-[11px] font-bold uppercase tracking-wide text-brand-700 mb-2">{count} breeds compared</p>}
+                  <p class="text-[11px] font-bold uppercase tracking-wide text-brand-700 mb-2">
+                    {count > 0 && <span>{count} breeds compared</span>}
+                    {count > 0 && publishedOn(comparison) && <span class="text-ink-muted/70"> · </span>}
+                    {publishedOn(comparison) && (
+                      <time datetime={publishedOn(comparison)!.iso} class="font-semibold normal-case tracking-normal text-ink-muted">
+                        {publishedOn(comparison)!.label}
+                      </time>
+                    )}
+                  </p>
                   <h3 class="font-display font-bold text-ink text-base group-hover:text-brand-700 transition-colors mb-2 leading-snug">{comparison.title}</h3>
                   {comparison.summary && <p class="text-sm text-ink-muted line-clamp-3">{comparison.summary}</p>}
                 </div>
@@ -472,9 +490,9 @@ const methodology = [
       <div class="max-w-5xl mx-auto px-4 sm:px-6">
         <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-7 reveal">
           <div>
-            <h2 class="display-heading text-2xl sm:text-3xl text-ink mb-1.5">More comparisons</h2>
+            <h2 class="display-heading text-2xl sm:text-3xl text-ink mb-1.5">Latest comparisons</h2>
             <p class="text-ink-muted text-sm sm:text-base font-medium">
-              More head-to-heads and breed roundups from the archive.
+              Everything published recently, newest first.
             </p>
           </div>
           <a href="/compare" class="inline-flex items-center gap-2 text-brand-700 font-bold text-sm hover:text-brand-900 transition-colors group shrink-0">
@@ -494,11 +512,13 @@ const methodology = [
                   <span class="block font-display font-bold text-ink text-[0.98rem] leading-snug group-hover:text-brand-700 transition-colors">
                     {comparison.title}
                   </span>
-                  {(comparison.breeds?.length ?? 0) > 0 && (
-                    <span class="block text-xs text-ink-muted mt-0.5">
-                      {comparison.breeds!.length} breeds compared
-                    </span>
-                  )}
+                  <span class="block text-xs text-ink-muted mt-0.5">
+                    {publishedOn(comparison) && (
+                      <time datetime={publishedOn(comparison)!.iso}>{publishedOn(comparison)!.label}</time>
+                    )}
+                    {publishedOn(comparison) && (comparison.breeds?.length ?? 0) > 0 && ' · '}
+                    {(comparison.breeds?.length ?? 0) > 0 && `${comparison.breeds!.length} breeds compared`}
+                  </span>
                 </span>
                 <ArrowUpRight class="w-4 h-4 shrink-0 text-ink-muted/40 group-hover:text-brand-600 transition-colors" />
               </a>

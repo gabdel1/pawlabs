@@ -45,7 +45,7 @@ export const TOOLS: ToolDef[] = [
     slug: 'puppy-weight-calculator',
     ogImage: '/og/puppy-weight-calculator.png',
     shortName: 'Puppy weight predictor',
-    title: 'Puppy Weight Calculator: How Big Will My Puppy Get?',
+    title: 'How Big Will My Puppy Get? Weight Calculator',
     h1: 'How big will your puppy get?',
     lede: 'Puppies reach a predictable share of their adult weight at each age — and that share depends on how big they will end up. Enter what yours weighs now.',
     cardBlurb: 'Predict adult weight from your puppy’s weight today, with an honest margin of error.',

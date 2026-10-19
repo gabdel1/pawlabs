@@ -11,7 +11,7 @@ import AuthorByline from '../../components/AuthorByline.astro';
 import Footer from '../../components/Footer.astro';
 import { getBreeds, getBreedBySlug, getComparisons, getMediaUrl, comparisonBreedIds, comparisonDate, BREED_GROUP_LABELS, SIZE_LABELS, PET_TYPE_LABELS, TRAIT_LABELS } from '../../lib/payload';
 import { breedJsonLd, breedFaqJsonLd } from '../../lib/seo';
-import { breedMetaTitle, breedMetaDescription, familyRoundupFor } from '../../lib/meta';
+import { breedTitle, breedDescription, familyRoundupFor } from '../../lib/meta';
 import { findSimilarBreeds } from '../../lib/similar-breeds';
 import { isNoindexed } from '../../lib/noindex';
 import { withoutRetired } from '../../lib/retired';
@@ -25,9 +25,13 @@ export async function getStaticPaths() {
   const [breeds, allComparisons] = await Promise.all([getBreeds(), getComparisons()]);
   const comparisons = withoutRetired(allComparisons);
 
+  // Only worth a species level in the breadcrumb if there is more than one.
+  const speciesCount = new Set(breeds.map((b) => b.petType).filter(Boolean)).size;
+
   return breeds.map((breed) => ({
     params: { slug: breed.slug },
     props: {
+      speciesCount,
       breed,
       featuredIn: comparisons
         .filter((c) => !isNoindexed(c.slug))
@@ -37,7 +41,11 @@ export async function getStaticPaths() {
   }));
 }
 
-const { breed, featuredIn = [] } = Astro.props as { breed: Breed; featuredIn?: Comparison[] };
+const { breed, featuredIn = [], speciesCount = 1 } = Astro.props as {
+  breed: Breed;
+  featuredIn?: Comparison[];
+  speciesCount?: number;
+};
 // Ranked by actual similarity — same group and size band, closest trait
 // scores. These five are the main breed-to-breed links on the site.
 const similarBreeds = findSimilarBreeds(breed, await getBreeds(), 5);
@@ -61,7 +69,19 @@ const petLabel = breed.petType === 'dog' ? 'Dog' : 'Cat';
 const breadcrumbs = [
   { label: 'Home', href: '/' },
   { label: 'Breeds', href: '/breeds' },
-  ...(breed.petType ? [{ label: breed.petType === 'dog' ? 'Dogs' : 'Cats', href: `/breeds?type=${breed.petType}` }] : []),
+  /*
+    The species level linked to /breeds?type=dog from all 201 breed pages — in
+    the visible breadcrumb and in the BreadcrumbList markup. That is 201
+    crawlable parameter URLs which canonicalise straight back to /breeds, so
+    Google files them under "alternate page with proper canonical tag" and
+    spends crawl budget re-confirming a page it already has.
+
+    With one species on the site the level says nothing anyway: Home > Breeds >
+    Dogs > Rottweiler. It returns automatically if cat breeds are ever added.
+  */
+  ...(speciesCount > 1 && breed.petType
+    ? [{ label: breed.petType === 'dog' ? 'Dogs' : 'Cats', href: `/breeds?type=${breed.petType}` }]
+    : []),
   { label: breed.name },
 ];
 
@@ -143,8 +163,8 @@ const pageSchemas = faqJsonLd ? [jsonLd, faqJsonLd] : [jsonLd];
 ---
 
 <Layout
-  title={breedMetaTitle(breed)}
-  description={breedMetaDescription(breed)}
+  title={breedTitle(breed)}
+  description={breedDescription(breed)}
   ogTitle={`${breed.name} — Breed Profile & Traits`}
   ogImage={shareImage}
   canonicalUrl={`/breeds/${breed.slug}`}
