@@ -9,6 +9,22 @@ import fs from 'node:fs';
  * page itself emits — submitting a noindexed URL is a contradiction Google
  * reports as an error.
  */
+/**
+ * Real last-modified dates, written by scripts/compute-lastmod.ts in prebuild.
+ *
+ * Without this the sitemap integration stamps every URL with the build time,
+ * so a twice-weekly rebuild claimed all 261 pages changed twice a week —
+ * including breed profiles untouched for months. A lastmod that is always
+ * "now" tells Google nothing and gets discounted.
+ */
+const lastmodByUrl = (() => {
+  try {
+    return JSON.parse(fs.readFileSync('data/lastmod.json', 'utf-8')).urls ?? {};
+  } catch {
+    return {};
+  }
+})();
+
 const noindexedComparisons = new Set(
   (() => {
     try {
@@ -54,6 +70,12 @@ export default defineConfig({
        */
       serialize(item) {
         const url = new URL(item.url);
+        // Prefer the real content date; drop the field entirely rather than
+        // publish the build timestamp, which is worse than no answer.
+        const key = url.pathname === '/' ? '/' : url.pathname.replace(/\/$/, '');
+        const known = lastmodByUrl[key];
+        if (known) item.lastmod = known;
+        else delete item.lastmod;
         if (url.pathname !== '/') {
           url.pathname = url.pathname.replace(/\/+$/, '');
         }
