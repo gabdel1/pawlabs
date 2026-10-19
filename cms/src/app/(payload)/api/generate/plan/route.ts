@@ -4,7 +4,7 @@ import configPromise from '@payload-config'
 import { extractApiKey, verifyApiKey } from '../../../../../lib/api-key'
 import { buildPlan } from '../../../../../lib/content-planner'
 import { pairKey, type PairBreed } from '../../../../../lib/comparison-pairs'
-import { ANGLES, STYLES } from '../../../../../lib/content-styles'
+import { ANGLES, STYLES, anglesUsedBySlugs } from '../../../../../lib/content-styles'
 
 /**
  * Builds the content plan — a year of article ideas across the style pools.
@@ -115,8 +115,13 @@ export async function POST(req: NextRequest) {
         for (let j = i + 1; j < ids.length; j++) comparedPairs.add(pairKey(ids[i], ids[j]))
     }
 
-    // Anything already planned counts as used, so a top-up never duplicates.
-    const usedAngles = new Set<string>()
+    // Anything already planned counts as used, so a top-up never duplicates —
+    // and so does anything already published, which is the part that was
+    // missing: five articles predate the content-plan collection, so their
+    // angles were invisible here and got drawn a second time.
+    const publishedSlugs = (comparisons.docs as Record<string, any>[]).map((d) => String(d.slug ?? ''))
+    const publishedTitles = (comparisons.docs as Record<string, any>[]).map((d) => String(d.title ?? ''))
+    const usedAngles = anglesUsedBySlugs(publishedSlugs, publishedTitles)
     const usedGroups = new Set<string>()
     const existingPlan = await payload.find({ collection: 'content-plan', limit: 2000, depth: 0 })
     let lastScheduled: Date | null = null

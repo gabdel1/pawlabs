@@ -277,3 +277,48 @@ export function scoreForAngle(
   }
   return Math.round(Math.max(0, Math.min(1, fit)) * 100)
 }
+
+/**
+ * Which angles are already covered by articles that exist.
+ *
+ * The planner used to learn this only from content-plan rows. Five articles
+ * were published before the plan collection existed, so their angles looked
+ * unused and were drawn again — producing "Best Dogs for Runners and Hikers:
+ * Endurance Test" alongside the existing "Best Dogs for Serious Runners and
+ * Hikers", and an agility roundup whose title matched its predecessor exactly.
+ *
+ * Matching is by token overlap between the angle and the published slug,
+ * because comparisons do not store the angle they came from. It is deliberately
+ * eager: wrongly skipping an angle costs one article, wrongly repeating one
+ * costs a near-duplicate page and the indexing problem that comes with it.
+ */
+const ANGLE_STOPWORDS = new Set([
+  'best', 'dogs', 'dog', 'breeds', 'breed', 'for', 'with', 'and', 'the', 'who',
+  'a', 'of', 'in', 'to', 'your', 'are', 'that', 'this', 'ranked', 'living', 'life',
+]);
+
+function tokenise(value: string): string[] {
+  return value
+    .toLowerCase()
+    .split(/[^a-z]+/)
+    .filter((t) => t.length > 2 && !ANGLE_STOPWORDS.has(t));
+}
+
+export function anglesUsedBySlugs(slugs: string[], titles: string[] = []): Set<string> {
+  const used = new Set<string>();
+  const haystacks = [...slugs, ...titles].map((h) => new Set(tokenise(h)));
+
+  for (const angle of ANGLES) {
+    const tokens = new Set([...tokenise(angle.key), ...tokenise(angle.label)]);
+    if (!tokens.size) continue;
+    for (const hay of haystacks) {
+      const shared = [...tokens].filter((t) => hay.has(t));
+      // Two shared tokens, or one that is distinctive enough on its own.
+      if (shared.length >= 2 || (shared.length === 1 && shared[0].length >= 7)) {
+        used.add(angle.key);
+        break;
+      }
+    }
+  }
+  return used;
+}
