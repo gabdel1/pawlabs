@@ -1,6 +1,6 @@
 {
   "updated": "2026-09-23",
-  "note": "Curated retirement list. Pages redirect to a topically related roundup where one exists, otherwise stay reachable with noindex. Nothing is deleted from the CMS.",
+  "note": "Curated retirement list. Pages redirect to a topically related roundup where one exists, otherwise stay reachable with noindex. Nothing is deleted from the CMS. Also carries duplicate-angle articles produced by the planner bug fixed in 605f321; each redirects to the original it duplicated.",
   "monitorOnly": [
     "anatolian-shepherd-dog-vs-bernese-mountain-dog-comparison"
   ],
@@ -73,7 +73,7 @@
     },
     {
       "slug": "lowchen-vs-shiba-inu-vs-american-eskimo-dog-comparison",
-      "title": "L\u00f6wchen vs Shiba Inu vs American Eskimo Dog: Which Is Right for You?",
+      "title": "Löwchen vs Shiba Inu vs American Eskimo Dog: Which Is Right for You?",
       "redirectTo": "/compare/best-non-sporting-breeds-family-life",
       "why": "hand-picked: closest ranking for these breeds",
       "breeds": [
@@ -288,6 +288,27 @@
         "cavalier-king-charles-spaniel",
         "english-toy-spaniel"
       ]
+    },
+    {
+      "slug": "best-dogs-for-runners-and-hikers-2",
+      "title": "best-dogs-for-runners-and-hikers-2",
+      "redirectTo": "/compare/best-dogs-for-runners-and-hikers",
+      "why": "near-duplicate of the original: same angle, 4 of 6 breeds shared",
+      "breeds": []
+    },
+    {
+      "slug": "best-dogs-for-agility-obedience-scent-work-2",
+      "title": "best-dogs-for-agility-obedience-scent-work-2",
+      "redirectTo": "/compare/best-dogs-for-agility-obedience-scent-work",
+      "why": "duplicate angle, title identical to the original",
+      "breeds": []
+    },
+    {
+      "slug": "best-dogs-active-families-older-kids-2",
+      "title": "best-dogs-active-families-older-kids-2",
+      "redirectTo": "/compare/best-dogs-active-families-older-kids",
+      "why": "duplicate angle, title reworded only",
+      "breeds": []
     }
   ]
 }
