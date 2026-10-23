@@ -50,8 +50,10 @@ sitemap, 27 thin comparisons retired with 301s.
   indexable and canonical, canonicals self-reference, no internal link points
   at a retired page.
 - `scripts/compute-lastmod.ts` — real modification dates, run in prebuild.
-- `deploy/nginx-canonical-host.conf` — **not applied.** Documents the www and
-  trailing-slash redirects; both variants currently return 200.
+- `deploy/nginx-canonical-host.conf` — **applied 23 Oct.** www and
+  trailing-slash variants now each 301 to the canonical URL in a single hop,
+  removing three duplicate URLs per page. `deploy/nginx-pawlabs.org.conf` is a
+  copy of the live server config.
 
 ### Counts
 
@@ -66,9 +68,6 @@ sitemap, 27 thin comparisons retired with 301s.
 
 ### Still open
 
-- The www and trailing-slash duplicates need the nginx change applied; the
-  certificate already covers both names. Likely the bulk of the 78 "alternate
-  page with proper canonical tag".
 - `/guides` has no index page and returns 404 to anyone trimming the URL.
 - `/guides/golden-retriever-essentials` is requested but has never existed in
   this repo; source unknown.
