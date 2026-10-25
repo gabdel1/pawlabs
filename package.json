@@ -13,6 +13,7 @@
     "check:tools": "tsx scripts/check-tools.ts",
     "check:first-person": "tsx scripts/scan-first-person.ts --check",
     "check:structured-data": "tsx scripts/check-structured-data.ts",
+    "check:trait-csv": "tsx scripts/check-trait-csv.ts",
     "indexnow": "tsx scripts/indexnow-submit.ts",
     "og:images": "tsx scripts/generate-og-images.ts --force && tsx scripts/generate-breed-og-cards.ts --force",
     "build": "astro build",

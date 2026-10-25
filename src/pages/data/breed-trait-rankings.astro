@@ -1,0 +1,195 @@
+---
+/**
+ * /data/breed-trait-rankings — the highest and lowest ten breeds on each of
+ * the 14 traits, the method behind the scores, and the full dataset as CSV.
+ *
+ * Built from the same breed records as the profile pages. The "last updated"
+ * date is the sitemap's lastmod for this URL (scripts/compute-lastmod.ts), so
+ * the page and the sitemap give the same answer.
+ */
+import fs from 'node:fs';
+import ContentPage from '../../layouts/ContentPage.astro';
+import { getBreeds } from '../../lib/payload';
+import { SITE_URL } from '../../lib/seo';
+import { assertFullDataset, rankTraits, SHOWN_TRAITS, type RankedEntry } from '../../lib/trait-rankings';
+
+const breeds = await getBreeds();
+assertFullDataset(breeds);
+const rankings = rankTraits(breeds);
+
+const PATH = '/data/breed-trait-rankings';
+const CSV = '/data/breed-trait-scores.csv';
+
+const updated: string | undefined = (() => {
+  try {
+    return JSON.parse(fs.readFileSync('data/lastmod.json', 'utf-8')).urls?.[PATH];
+  } catch {
+    return undefined;
+  }
+})();
+
+const rankLabel = (e: RankedEntry) => (e.tied ? `=${e.rank}` : String(e.rank));
+
+const toc = [
+  ...rankings.map((r) => ({ id: r.key, label: r.label })),
+  { id: 'method', label: 'How the scores are made' },
+  { id: 'download', label: 'Download the data' },
+];
+
+const datasetLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'Dataset',
+  name: 'PawLabs dog breed trait scores',
+  description: `Scores from 1 to 10 on 14 traits — ${SHOWN_TRAITS.map((t) => t.label).join(', ')} — for ${breeds.length} dog breeds, with the highest and lowest ten breeds on each trait.`,
+  url: `${SITE_URL}${PATH}`,
+  creator: { '@type': 'Organization', name: 'PawLabs', url: SITE_URL },
+  ...(updated ? { dateModified: updated } : {}),
+  variableMeasured: SHOWN_TRAITS.map((t) => t.label),
+  distribution: {
+    '@type': 'DataDownload',
+    encodingFormat: 'text/csv',
+    contentUrl: `${SITE_URL}${CSV}`,
+  },
+});
+---
+
+<ContentPage
+  title="Dog breed trait rankings"
+  metaTitle={`Dog Breed Trait Rankings: 14 Traits, ${breeds.length} Breeds | PawLabs`}
+  description={`The highest and lowest ten dog breeds on 14 traits, from trainability to shedding, across ${breeds.length} breeds. How the scores are made, and the full dataset as CSV.`}
+  canonicalUrl={PATH}
+  lede={`Every breed we profile is scored from 1 to 10 on the same 14 traits. Here are the ten highest and ten lowest on each, across all ${breeds.length} breeds — with how the scores are made, and every score as a download.`}
+  updated={updated}
+  jsonLd={[datasetLd]}
+  toc={toc}
+>
+  <p class="rank-download">
+    <a href={CSV} download="pawlabs-breed-trait-scores.csv">Download all {breeds.length} breeds' scores (CSV)</a>
+  </p>
+
+  <p>
+    A high score is not always the one you want. Ten for energy means a dog that needs a lot of
+    exercise, and ten for barking means a vocal one. Each trait says which way it runs. Grooming and
+    shedding are shown the way the breed profiles show them — as Easy Grooming and Low Shedding, so
+    ten means least work. Ties are common on a ten-point scale: tied breeds share a rank (shown as
+    =3) and are listed alphabetically.
+  </p>
+
+  {rankings.map((r) => (
+    <section class="rank-trait" aria-labelledby={r.key}>
+      <h2 id={r.key}>{r.label}</h2>
+      <p>{r.meaning}</p>
+      <div class="rank-grid">
+        {[
+          { title: 'Highest', list: r.highest, beyond: r.highestTiesBeyond },
+          { title: 'Lowest', list: r.lowest, beyond: r.lowestTiesBeyond },
+        ].map((side) => (
+          <div class="rank-col">
+            <h3>{side.title}</h3>
+            <table>
+              <thead>
+                <tr><th scope="col">Rank</th><th scope="col">Breed</th><th scope="col">Score</th></tr>
+              </thead>
+              <tbody>
+                {side.list.map((e) => (
+                  <tr>
+                    <td class="rank-n">{rankLabel(e)}</td>
+                    <td><a href={`/breeds/${e.slug}`}>{e.name}</a></td>
+                    <td class="rank-score">{e.score}/10</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            {side.beyond > 0 && (
+              <p class="rank-more">
+                {side.beyond} more {side.beyond === 1 ? 'breed also scores' : 'breeds also score'} {side.list.at(-1)?.score}/10.
+              </p>
+            )}
+          </div>
+        ))}
+      </div>
+    </section>
+  ))}
+
+  <h2 id="method">How the scores are made</h2>
+  <p>
+    Each breed is scored from 1 to 10 on the 14 traits above. The scores are assigned against the
+    same sources as the breed profiles:
+  </p>
+  <ul>
+    <li>
+      <strong>Kennel club breed standards</strong> — what a breed is meant to be: size, coat,
+      original working purpose and described temperament.
+    </li>
+    <li>
+      <strong>Veterinary and breed-health references</strong> — for health robustness, the
+      conditions a breed is known to be predisposed to.
+    </li>
+    <li>
+      <strong>The breed's working history</strong> — what it was bred to do, which explains most of
+      its energy, independence and drive.
+    </li>
+  </ul>
+  <p>
+    The scores were drafted with AI assistance — a large language model working from that material —
+    and reviewed by a person before the profile was published. They are deliberately spread across
+    the range: if every breed scored 8, the scores would tell you nothing.
+  </p>
+  <p>
+    What the scores are not: a measurement of any individual dog, or veterinary advice. They describe
+    breed tendencies, and dogs vary within a breed. Many are judgement calls on a coarse scale, which
+    is why the ties are shown rather than hidden. If you think a score is wrong,
+    <a href="/contact#corrections">tell us</a>; corrections change the profile, these rankings and
+    the download together.
+  </p>
+
+  <h2 id="download">Download the data</h2>
+  <p>
+    <a href={CSV} download="pawlabs-breed-trait-scores.csv">pawlabs-breed-trait-scores.csv</a> has
+    one row per breed: name, profile URL, breed group, size and all 14 scores. It is generated from
+    the same records as the breed profiles each time the site is built, so it always matches them.
+    If you use it, please link to this page.
+  </p>
+</ContentPage>
+
+<style is:global>
+  .rank-download a {
+    display: inline-block;
+    padding: 0.7rem 1.2rem;
+    border-radius: 999px;
+    background: var(--color-brand-600);
+    color: #fff !important;
+    font-weight: 700;
+    text-decoration: none !important;
+  }
+  .rank-download a:hover { background: var(--color-brand-700); }
+  .rank-trait { margin-top: 2.5rem; }
+  .rank-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    margin-top: 1rem;
+  }
+  @media (min-width: 640px) {
+    .rank-grid { grid-template-columns: 1fr 1fr; }
+  }
+  .rank-col h3 { margin-top: 0; }
+  .rank-col table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  .rank-col th {
+    text-align: left;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-ink-muted);
+    padding: 0 0.4rem 0.4rem;
+    border-bottom: 1px solid color-mix(in srgb, var(--color-ink) 12%, transparent);
+  }
+  .rank-col td {
+    padding: 0.4rem;
+    border-bottom: 1px solid color-mix(in srgb, var(--color-ink) 6%, transparent);
+  }
+  .rank-n, .rank-score { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .rank-n { color: var(--color-ink-muted); width: 3.5rem; }
+  .rank-score { text-align: right; font-weight: 700; }
+  .rank-more { font-size: 0.8rem; color: var(--color-ink-muted); margin-top: 0.5rem; }
+</style>
