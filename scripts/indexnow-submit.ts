@@ -19,6 +19,7 @@
  * pointless and a bad signal.
  */
 
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -92,12 +93,45 @@ function isIndexable(url: string): boolean {
   return !robots || !/noindex/i.test(robots[1]);
 }
 
+/**
+ * Strip what differs between two builds of the same content, so the hash only
+ * moves when the page does. Every build rewrites every file, which is why the
+ * old size:mtime fingerprint resubmitted the whole site on every run.
+ *
+ *  - /_astro/ bundle URLs: content-hashed, and which bundle a page's CSS or JS
+ *    lands in shifts with unrelated component changes.
+ *  - data-nl-id on the newsletter form: NewsletterSignup.astro suffixes it with
+ *    Math.random(), so it differs on every build.
+ *
+ * Two back-to-back builds of an unchanged tree differ in nothing else. If a new
+ * per-build value appears, a --dry straight after a no-op build will list
+ * every page that carries it.
+ */
+function normalise(html: string): string {
+  return html
+    .replace(/\/_astro\/[^"'\s)]+/g, '/_astro/')
+    .replace(/(data-nl-id="nl-[a-z]+)-[a-z0-9]*"/g, '$1"');
+}
+
 /** Content hash per URL, so a re-run only submits what actually changed. */
 function fingerprint(url: string): string | null {
   const file = builtFileFor(url);
   if (!file) return null;
-  const stat = fs.statSync(file);
-  return `${stat.size}:${Math.floor(stat.mtimeMs)}`;
+  const html = fs.readFileSync(file, 'utf-8');
+  return createHash('sha256').update(normalise(html)).digest('hex').slice(0, 16);
+}
+
+/**
+ * State written before the switch to content hashes holds size:mtime. The
+ * mtime is useless, but an unchanged size is good evidence of an unchanged
+ * page — far better than resubmitting everything once. Can go once the state
+ * file has been rewritten in the new format.
+ */
+function unchangedSinceLegacy(url: string, previous: string | undefined): boolean {
+  const legacy = previous?.match(/^(\d+):\d+$/);
+  if (!legacy) return false;
+  const file = builtFileFor(url);
+  return !!file && fs.statSync(file).size === Number(legacy[1]);
 }
 
 async function main() {
@@ -127,14 +161,21 @@ async function main() {
 
   let toSubmit = indexable;
   if (!all && !explicit.length && Object.keys(previous).length) {
-    toSubmit = indexable.filter((url) => previous[url] !== current[url]);
+    toSubmit = indexable.filter(
+      (url) => previous[url] !== current[url] && !unchangedSinceLegacy(url, previous[url]),
+    );
   }
+
+  // A --url run only fingerprints the URLs it was given; keep everyone else's.
+  const nextState = explicit.length ? { ...previous, ...current } : current;
 
   console.log(
     `[indexnow] ${indexable.length} indexable URLs, ${toSubmit.length} new or changed since the last run`,
   );
 
   if (!toSubmit.length) {
+    // Still save: it drops URLs that left the sitemap and rewrites legacy entries.
+    if (!dry) fs.writeFileSync(STATE_FILE, JSON.stringify(nextState, null, 2));
     console.log('[indexnow] nothing to submit');
     return;
   }
@@ -176,7 +217,7 @@ async function main() {
     }
   }
 
-  fs.writeFileSync(STATE_FILE, JSON.stringify(current, null, 2));
+  fs.writeFileSync(STATE_FILE, JSON.stringify(nextState, null, 2));
   console.log(`[indexnow] submitted ${submitted} URL(s); state saved to ${path.basename(STATE_FILE)}`);
 }
 
