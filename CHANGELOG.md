@@ -2,9 +2,9 @@
 
 ## 2026-10-25 — Content quality
 
-Branch `content/quality-fixes`. Code changes are committed; the CMS changes
-(profile rewrites, two comparison merges) are prepared and rehearsed on a copy
-of the database but not applied.
+Branch `content/quality-fixes`, deployed 25 Oct. The CMS changes (profile
+rewrites, three comparison merges) were rehearsed on a copy of the database
+before being applied; backup in /var/backups/pawlabs/.
 
 ### Invented first-person experience removed
 All 201 breed profiles were written as an owner's memoir — "I've watched a
@@ -20,8 +20,10 @@ any first-person experience claim; the breed, comparison and roundup
 generators reject such drafts, and the FAQ generator forbids them.
 
 ### Duplicate comparisons
-Three duplicates now 301 to the page they repeat (33 redirects in total), and
-are gone from the sitemap and every listing. The generator refuses a draft
+Four duplicates now 301 to the page they repeat (34 redirects in total), and
+are gone from the sitemap and every listing. Their unique breed sections
+(Husky, Chinook, Giant Schnauzer, Portuguese Water Dog; Plott and Pharaoh
+Hounds; Bichon Frise) were moved into the pages they redirect to. The generator refuses a draft
 whose lineup overlaps a published page by 60% or more, or whose topic matches
 one; rejections are logged on the plan item. Nine further overlapping pairs are
 reported, not changed.
@@ -36,7 +38,8 @@ not the build time.
 - One BreadcrumbList per page; a structured-data check over the build.
 - "Powered by PawLabs" inside the embed widget; /embed pitched to bloggers,
   rescues and breed clubs.
-- New: /data/breed-trait-rankings and /data/breed-trait-scores.csv.
+- New: /data/breed-trait-rankings and /data/breed-trait-scores.csv, the data
+  under CC BY 4.0.
 - New checks: `check:structured-data`, `check:trait-csv`, `check:links`.
 
 ## 2026-10-19 — Indexing recovery
