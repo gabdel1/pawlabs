@@ -249,10 +249,11 @@ const UTM = '?utm_source=embed&utm_medium=widget';
         <div class="loading">Loading breeds…</div>
       </div>
 
-      <!-- Rendered server-side so the attribution exists even if JS never runs -->
+      <!-- Rendered server-side so the attribution exists even if JS never runs.
+           A plain followed link to the homepage, no UTM: it is the credit, not a campaign. -->
       <div class="credit">
         <span>
-          Data: <a href={`${ORIGIN}/${UTM}`} target="_blank" rel="noopener">PawLabs</a> — the dog breed encyclopedia
+          Powered by <a href="https://pawlabs.org/" target="_blank" rel="noopener">PawLabs</a> — the dog breed encyclopedia
         </span>
         <a class="credit-cta" href={`${ORIGIN}/quiz${UTM}`} target="_blank" rel="noopener">
           Find your breed →

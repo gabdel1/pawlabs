@@ -16,8 +16,7 @@ import Nav from '../../components/Nav.astro';
 import Footer from '../../components/Footer.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { getBreeds } from '../../lib/payload';
-import { breadcrumbJsonLd } from '../../lib/seo';
-import { Code2, Check, Info } from 'lucide-astro';
+import { Code2, Check, Info, PenLine, HeartHandshake, Award } from 'lucide-astro';
 
 const breeds = await getBreeds();
 
@@ -36,10 +35,6 @@ const optionsJson = JSON.stringify(options).replace(/</g, '\\u003c');
   description="Add a free dog breed comparison widget to your site. Pick two breeds, copy one line of HTML, and give your readers side-by-side trait ratings for 201 breeds."
   canonicalUrl="/embed"
   ogType="website"
-  jsonLd={[breadcrumbJsonLd([
-    { name: 'Home', url: '/' },
-    { name: 'Embed the compare tool', url: '/embed' },
-  ])]}
 >
   <Nav />
 
@@ -65,6 +60,34 @@ const optionsJson = JSON.stringify(options).replace(/</g, '\\u003c');
           that actually decide things. Free, no signup, no tracking scripts.
         </p>
       </header>
+
+      <!-- Who it is for -->
+      <section class="grid sm:grid-cols-3 gap-4 mb-10 reveal reveal-delay-1" aria-label="Who uses the widget">
+        <div class="glass-card rounded-2xl p-5">
+          <PenLine class="w-5 h-5 text-brand-700 mb-3" />
+          <h2 class="font-display font-bold text-ink text-base mb-1.5">Pet bloggers</h2>
+          <p class="text-sm text-ink-muted leading-relaxed">
+            Readers of a "Lab or Golden?" post want the side-by-side, not two more paragraphs.
+            Drop the widget under your take and let them check energy, grooming and trainability themselves.
+          </p>
+        </div>
+        <div class="glass-card rounded-2xl p-5">
+          <HeartHandshake class="w-5 h-5 text-brand-700 mb-3" />
+          <h2 class="font-display font-bold text-ink text-base mb-1.5">Rescues and shelters</h2>
+          <p class="text-sm text-ink-muted leading-relaxed">
+            Set the defaults to the breeds in a dog's likely mix, so adopters see exercise, grooming
+            and training needs before they visit — and arrive with the right expectations.
+          </p>
+        </div>
+        <div class="glass-card rounded-2xl p-5">
+          <Award class="w-5 h-5 text-brand-700 mb-3" />
+          <h2 class="font-display font-bold text-ink text-base mb-1.5">Breed clubs</h2>
+          <p class="text-sm text-ink-muted leading-relaxed">
+            Prospective owners are usually weighing your breed against one other. Show them that
+            comparison trait by trait, including the demanding parts, on your own site.
+          </p>
+        </div>
+      </section>
 
       <!-- Breed pickers -->
       <section class="glass-card rounded-2xl p-6 sm:p-8 mb-6 reveal reveal-delay-1">
@@ -112,9 +135,15 @@ const optionsJson = JSON.stringify(options).replace(/</g, '\\u003c');
       <!-- Snippet -->
       <section class="glass-card rounded-2xl p-6 sm:p-8 mb-6 reveal reveal-delay-3">
         <h2 class="font-display font-bold text-ink text-lg mb-1.5">3. Copy the code</h2>
-        <p class="text-sm text-ink-muted font-medium mb-5">
-          Paste both blocks where you want the comparison to appear.
-        </p>
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <p class="text-sm text-ink-muted font-medium">
+            Paste both blocks where you want the comparison to appear.
+          </p>
+          <button type="button" data-copy="embed-iframe embed-credit" class="copy-btn inline-flex items-center gap-1.5 rounded-full bg-brand-600 px-4 py-2 text-xs font-bold text-white transition-all hover:bg-brand-700">
+            <Check class="w-3.5 h-3.5 copy-done hidden" />
+            <span class="copy-label">Copy both</span>
+          </button>
+        </div>
 
         <div class="mb-5">
           <div class="flex items-center justify-between mb-2">
@@ -153,6 +182,7 @@ const optionsJson = JSON.stringify(options).replace(/</g, '\\u003c');
       <section class="glass-card rounded-2xl p-6 sm:p-8 reveal reveal-delay-3">
         <h2 class="font-display font-bold text-ink text-lg mb-4">Good to know</h2>
         <ul class="space-y-3 text-sm text-ink-light leading-relaxed">
+          <li class="flex gap-2.5"><span class="text-brand-600 font-bold">·</span><span><strong class="text-ink">Credited inside the widget.</strong> Every embed shows a small "Powered by PawLabs" line linking to pawlabs.org, so readers know where the ratings come from.</span></li>
           <li class="flex gap-2.5"><span class="text-brand-600 font-bold">·</span><span><strong class="text-ink">No tracking.</strong> The widget sets no cookies and loads no analytics or third-party scripts. Safe to drop on any page, including in the EU.</span></li>
           <li class="flex gap-2.5"><span class="text-brand-600 font-bold">·</span><span><strong class="text-ink">Responsive.</strong> Works from 300px wide up. Set <code>width="100%"</code> and it fills its container. If your layout is narrow, raise the height a little.</span></li>
           <li class="flex gap-2.5"><span class="text-brand-600 font-bold">·</span><span><strong class="text-ink">Always current.</strong> Ratings update when we update them — nothing to re-paste.</span></li>
@@ -210,9 +240,12 @@ const optionsJson = JSON.stringify(options).replace(/</g, '\\u003c');
     update();
 
     document.querySelectorAll('.copy-btn').forEach(function (btn) {
+      var initial = btn.querySelector('.copy-label');
+      if (initial) initial.setAttribute('data-label', initial.textContent);
       btn.addEventListener('click', async function () {
-        var target = document.getElementById(btn.getAttribute('data-copy'));
-        var text = target.textContent;
+        var text = btn.getAttribute('data-copy').split(' ')
+          .map(function (id) { return document.getElementById(id).textContent; })
+          .join('\n');
         var label = btn.querySelector('.copy-label');
         var done = btn.querySelector('.copy-done');
 
@@ -230,7 +263,7 @@ const optionsJson = JSON.stringify(options).replace(/</g, '\\u003c');
         if (label) label.textContent = 'Copied!';
         if (done) done.classList.remove('hidden');
         window.setTimeout(function () {
-          if (label) label.textContent = 'Copy';
+          if (label) label.textContent = label.getAttribute('data-label') || 'Copy';
           if (done) done.classList.add('hidden');
         }, 2000);
       });
