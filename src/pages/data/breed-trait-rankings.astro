@@ -22,7 +22,8 @@ const CSV = '/data/breed-trait-scores.csv';
 
 const updated: string | undefined = (() => {
   try {
-    return JSON.parse(fs.readFileSync('data/lastmod.json', 'utf-8')).urls?.[PATH];
+    // ContentPage wants a bare date; lastmod.json holds a full timestamp.
+    return JSON.parse(fs.readFileSync('data/lastmod.json', 'utf-8')).urls?.[PATH]?.slice(0, 10);
   } catch {
     return undefined;
   }

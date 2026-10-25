@@ -72,6 +72,9 @@ for (const [url, html] of pages) {
     }
   }
 
+  // A date that failed to parse renders as visible text.
+  if (/Invalid Date/i.test(html.replace(/<script[\s\S]*?<\/script>/gi, ''))) fail.push(`${url}: shows "Invalid Date"`);
+
   // Internal links must not point at retired articles.
   for (const href of html.matchAll(/href="\/compare\/([a-z0-9-]+)"/g)) {
     if (retired.has(href[1])) fail.push(`${url}: links to retired /compare/${href[1]}`);
