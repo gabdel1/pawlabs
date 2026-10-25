@@ -1,5 +1,5 @@
 {
-  "updated": "2026-09-23",
+  "updated": "2026-10-25",
   "note": "Curated retirement list. Pages redirect to a topically related roundup where one exists, otherwise stay reachable with noindex. Nothing is deleted from the CMS. Also carries duplicate-angle articles produced by the planner bug fixed in 605f321; each redirects to the original it duplicated.",
   "monitorOnly": [
     "anatolian-shepherd-dog-vs-bernese-mountain-dog-comparison"
@@ -308,6 +308,27 @@
       "title": "best-dogs-active-families-older-kids-2",
       "redirectTo": "/compare/best-dogs-active-families-older-kids",
       "why": "duplicate angle, title reworded only",
+      "breeds": []
+    },
+    {
+      "slug": "lowest-shedding-dogs-allergy-sufferers",
+      "title": "Dogs With the Least Shedding for Allergy Sufferers",
+      "redirectTo": "/compare/lowest-shedding-dogs-for-allergy-sufferers",
+      "why": "duplicate topic of the 2 Aug page under a reworded slug; its lineup (six sighthounds) does not fit the allergy brief",
+      "breeds": []
+    },
+    {
+      "slug": "best-dogs-for-cold-climates-2",
+      "title": "Best Dogs for Long, Brutal Winters",
+      "redirectTo": "/compare/best-dogs-for-cold-climates",
+      "why": "duplicate topic (planner crossed cold-climates with the working group); its cold-hardy breed sections are proposed for merging into the original",
+      "breeds": []
+    },
+    {
+      "slug": "best-hounds-for-runners-hikers",
+      "title": "Best Hounds for Runners Who Log Real Miles",
+      "redirectTo": "/compare/best-dogs-for-runners-and-hikers",
+      "why": "duplicate topic (planner crossed runners with the hound group)",
       "breeds": []
     }
   ]
