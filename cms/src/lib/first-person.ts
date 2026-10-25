@@ -56,7 +56,11 @@ const ALLOWED = [
   /what breed is my dog/gi,
   /identify my dog/gi,
   // Roman numeral, not a pronoun: "World War I" appears in 17 breed histories.
-  /\b(?:World )?War I\b/g,
+  /\b(?:World )?Wars? I\b/g,
+  // The dog's imagined reply, not the narrator: "as if to say, 'Why should I?'",
+  // "a look that says, 'Make me.'" Only short quotes after these lead-ins.
+  /\b(?:as if to say|(?:a )?look that says|look at you like)[,:]?\s*['‘“"][^'’”"]{1,40}['’”"]/gi,
+  /['‘“"]why should I\?['’”"]/gi,
   /\b(?:Type|Class|Grade|Phase|Part|Group) I\b/g,
 ];
 
