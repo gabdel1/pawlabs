@@ -9,6 +9,7 @@ import { generateRoundupWithGrok, type RoundupBreed } from '../../../../../../li
 import { clientIp, extractApiKey, rateLimit, verifyApiKey } from '../../../../../../lib/api-key'
 import { pairKey, rankPairs, type PairBreed } from '../../../../../../lib/comparison-pairs'
 import { ANGLES, scoreForAngle } from '../../../../../../lib/content-styles'
+import { findDuplicate, type DuplicateMatch } from '../../../../../../lib/comparison-overlap'
 
 /**
  * The daily article.
@@ -94,6 +95,20 @@ function toPairBreed(d: Record<string, any>): PairBreed {
     weightMin: d.weightMin,
     weightMax: d.weightMax,
     traits: d.traits ?? undefined,
+  }
+}
+
+/**
+ * A candidate that would repeat a published page. Thrown before the Grok call
+ * when the planned breeds or angle already match one, and again after it when
+ * the generated title does.
+ */
+class DuplicateComparisonError extends Error {
+  constructor(public match: DuplicateMatch, stage: 'planned' | 'generated') {
+    super(
+      `Rejected as a near-duplicate of /compare/${match.slug} (${stage}: breed overlap ${Math.round(match.overlap * 100)}%, ` +
+        `topic match ${Math.round(match.topic * 100)}%)`,
+    )
   }
 }
 
@@ -225,6 +240,31 @@ export async function POST(req: NextRequest) {
       throw new Error(`Style ${style} needs ${minimum} breeds, resolved ${breeds.length}`)
     }
 
+    // ── Refuse near-duplicates of what is already published ──────────
+    // Retired pages are included on purpose: a topic retired as a duplicate
+    // should not come back under a new slug.
+    const published = await payload.find({
+      collection: 'comparisons',
+      where: { status: { equals: 'published' } },
+      limit: 2000, depth: 0,
+    })
+    const existingPages = (published.docs as Record<string, any>[]).map((d) => ({
+      slug: d.slug as string,
+      title: d.title as string,
+      breeds: (d.breeds ?? []).map((b: any) => String(typeof b === 'object' && b ? b.id : b)),
+    }))
+    const plannedTopic =
+      style === 'best-for' && angle
+        ? `best ${angleGroup ?? breedGroup ?? ''} dogs for ${angle.label}`
+        : style === 'group-roundup'
+          ? `${breedGroup} breeds ranked`
+          : breeds.map((b) => b.name).join(' vs ')
+    const plannedDuplicate = findDuplicate(
+      { slug: plannedTopic, title: plannedTopic, breeds: breeds.map((b) => b.id) },
+      existingPages,
+    )
+    if (plannedDuplicate) throw new DuplicateComparisonError(plannedDuplicate, 'planned')
+
     const criteria = pickCriteria(breeds)
 
     const picked = {
@@ -262,6 +302,12 @@ export async function POST(req: NextRequest) {
       }))
       article = await generateBreedComparisonWithGrok(forGrok, criteria)
     }
+
+    const generatedDuplicate = findDuplicate(
+      { slug: article.slug || article.title, title: article.title, breeds: breeds.map((b) => b.id) },
+      existingPages,
+    )
+    if (generatedDuplicate) throw new DuplicateComparisonError(generatedDuplicate, 'generated')
 
     const slug = await uniqueSlug(payload, article.slug || article.title)
     const saved = await payload.create({
@@ -313,6 +359,26 @@ export async function POST(req: NextRequest) {
       { headers: CORS_HEADERS },
     )
   } catch (error: any) {
+    if (error instanceof DuplicateComparisonError) {
+      // Not a failure: the plan item was a repeat. Skip it so the next run
+      // moves on, and say why — this is the rejection log.
+      console.warn(`[generate/daily] ${error.message}`)
+      if (planItemId && payload) {
+        try {
+          await payload.update({
+            collection: 'content-plan',
+            id: planItemId,
+            data: { status: 'skipped', lastError: error.message.slice(0, 500) } as any,
+          })
+        } catch {
+          /* the response below still reports it */
+        }
+      }
+      return NextResponse.json(
+        { error: error.message, duplicate: true, duplicateOf: error.match.slug, planItemId },
+        { status: 409, headers: CORS_HEADERS },
+      )
+    }
     console.error('[generate/daily] Failed:', error)
     // Mark the plan row so a poisonous item does not block the queue forever.
     if (planItemId && payload) {

@@ -121,7 +121,7 @@ export const ContentPlan: CollectionConfig = {
       name: 'lastError',
       type: 'text',
       label: 'Last Error',
-      admin: { readOnly: true, condition: (data) => data?.status === 'failed' },
+      admin: { readOnly: true, condition: (data) => data?.status === 'failed' || data?.status === 'skipped' },
     },
   ],
 }
