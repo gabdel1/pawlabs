@@ -25,6 +25,13 @@ const lastmodByUrl = (() => {
   }
 })();
 
+/**
+ * The sitemap index's own lastmod: the newest real content date. The option
+ * defaulted to the build time, so the index claimed a change on every rebuild
+ * whether or not anything had changed.
+ */
+const newestLastmod = Object.values(lastmodByUrl).sort().at(-1);
+
 const noindexedComparisons = new Set(
   (() => {
     try {
@@ -44,7 +51,8 @@ export default defineConfig({
     sitemap({
       changefreq: 'weekly',
       priority: 0.7,
-      lastmod: new Date(),
+      // Used for the sitemap index only; serialize() sets each URL's own date.
+      lastmod: newestLastmod ? new Date(newestLastmod) : undefined,
       filter: (page) =>
         !page.includes('/admin') &&
         !page.includes('/api') &&

@@ -3,7 +3,13 @@
 # One comparison article a day.
 #
 #   1. Ask the CMS to pick the highest-value uncompared breed pair and write it.
-#   2. Rebuild the static site so the article is actually visible.
+#      If the CMS rejects the plan item as a near-duplicate of a published
+#      page, it marks the item skipped and we ask again, up to three times.
+#   2. Rebuild the static site so the article is actually visible — with the
+#      full prebuild (lastmod, noindex list, share images, first-person check),
+#      not a bare `astro build`. Skipping prebuild is why articles published by
+#      this job had no sitemap lastmod.
+#   3. Verify the build (scripts/seo-verify.ts) before it replaces the live site.
 #
 # Driven by the pawlabs-daily-comparison systemd timer. Safe to run by hand.
 #
@@ -41,16 +47,31 @@ if ! systemctl is-active --quiet pawlabs-cms; then
 fi
 
 # ── 1. Generate ──────────────────────────────────────────────────────────
-log "requesting today's comparison (status=$STATUS)"
+for ATTEMPT in 1 2 3; do
+  log "requesting today's comparison (status=$STATUS, attempt $ATTEMPT)"
 
-RESPONSE=$(curl -sS -X POST "$API" \
-  -H 'Content-Type: application/json' \
-  -H "X-Api-Key: $KEY" \
-  --max-time 180 \
-  -d "{\"status\":\"$STATUS\"}" 2>&1)
+  RESPONSE=$(curl -sS -X POST "$API" \
+    -H 'Content-Type: application/json' \
+    -H "X-Api-Key: $KEY" \
+    --max-time 180 \
+    -d "{\"status\":\"$STATUS\"}" 2>&1)
 
-if ! echo "$RESPONSE" | python3 -c 'import sys,json; json.load(sys.stdin)' 2>/dev/null; then
-  log "FAILED: non-JSON response: ${RESPONSE:0:300}"; exit 1
+  if ! echo "$RESPONSE" | python3 -c 'import sys,json; json.load(sys.stdin)' 2>/dev/null; then
+    log "FAILED: non-JSON response: ${RESPONSE:0:300}"; exit 1
+  fi
+
+  # A near-duplicate is refused before anything is written; the CMS has
+  # already marked that plan item skipped, so the next request gets the next one.
+  if echo "$RESPONSE" | python3 -c 'import sys,json; sys.exit(0 if json.load(sys.stdin).get("duplicate") else 1)'; then
+    log "REJECTED: $(echo "$RESPONSE" | python3 -c 'import sys,json; print(json.load(sys.stdin)["error"])')"
+    continue
+  fi
+  break
+done
+
+if echo "$RESPONSE" | python3 -c 'import sys,json; sys.exit(0 if json.load(sys.stdin).get("duplicate") else 1)'; then
+  log "three plan items in a row were duplicates — nothing published today"
+  exit 0
 fi
 
 if echo "$RESPONSE" | python3 -c 'import sys,json; sys.exit(0 if json.load(sys.stdin).get("ok") else 1)'; then
@@ -85,8 +106,13 @@ else
 fi
 
 # ── 2. Rebuild the static site (staged, then swapped) ────────────────────
-log "syncing media"
-npm run media:sync --silent >>"$LOG" 2>&1 || log "WARN: media sync reported a problem, continuing"
+# prebuild includes the media sync. A failure here — including published copy
+# that claims first-person experience — stops the deploy; the live site stays.
+log "running prebuild"
+if ! npm run prebuild --silent >>"$LOG" 2>&1; then
+  log "FAILED: prebuild errored — live site left untouched"
+  exit 2
+fi
 
 STAGING="$ROOT/dist-next"
 PREVIOUS="$ROOT/dist-prev"
@@ -101,6 +127,13 @@ fi
 
 if [[ ! -f "$STAGING/index.html" ]] || [[ ! -f "$STAGING/sitemap-index.xml" ]]; then
   log "FAILED: build output looks incomplete — live site left untouched"
+  rm -rf "$STAGING"
+  exit 2
+fi
+
+log "verifying the build"
+if ! npx tsx scripts/seo-verify.ts --dist="$STAGING" >>"$LOG" 2>&1; then
+  log "FAILED: SEO verification failed (see log above) — live site left untouched"
   rm -rf "$STAGING"
   exit 2
 fi

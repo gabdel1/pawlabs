@@ -9,6 +9,8 @@
  *   - every indexable page has a self-referencing canonical
  *   - no page in the sitemap is one we redirect away from
  *   - no internal link points at a retired or missing page
+ *   - every sitemap URL carries a real lastmod, and the sitemap index's
+ *     lastmod is the newest of them rather than the build time
  *
  * Exits non-zero on any failure, so it can gate a deploy.
  */
@@ -32,11 +34,22 @@ const retired = new Set<string>(
 
 const sitemapFiles = fs.readdirSync(DIST).filter((f) => /^sitemap-\d+\.xml$/.test(f));
 const sitemapUrls = new Set<string>();
+const missingLastmod: string[] = [];
+let newestLastmod = '';
 for (const f of sitemapFiles) {
-  for (const m of fs.readFileSync(path.join(DIST, f), 'utf-8').matchAll(/<loc>([^<]+)<\/loc>/g)) {
-    sitemapUrls.add(new URL(m[1]).pathname.replace(/\/$/, '') || '/');
+  for (const entry of fs.readFileSync(path.join(DIST, f), 'utf-8').matchAll(/<url>([\s\S]*?)<\/url>/g)) {
+    const loc = entry[1].match(/<loc>([^<]+)<\/loc>/)?.[1];
+    if (!loc) continue;
+    const url = new URL(loc).pathname.replace(/\/$/, '') || '/';
+    sitemapUrls.add(url);
+    const lastmod = entry[1].match(/<lastmod>([^<]+)<\/lastmod>/)?.[1];
+    if (!lastmod) missingLastmod.push(url);
+    else if (lastmod > newestLastmod) newestLastmod = lastmod;
   }
 }
+const indexLastmod = fs.existsSync(path.join(DIST, 'sitemap-index.xml'))
+  ? fs.readFileSync(path.join(DIST, 'sitemap-index.xml'), 'utf-8').match(/<lastmod>([^<]+)<\/lastmod>/)?.[1] ?? ''
+  : '';
 
 const robotsOf = (html: string) => (html.match(/<meta name="robots" content="([^"]*)"/) ?? [])[1] ?? '';
 const canonicalOf = (html: string) => (html.match(/<link rel="canonical" href="([^"]*)"/) ?? [])[1] ?? '';
@@ -71,6 +84,12 @@ for (const url of sitemapUrls) {
   if (/noindex/i.test(robotsOf(html))) fail.push(`sitemap lists ${url} which is noindex`);
   const slug = url.startsWith('/compare/') ? url.slice('/compare/'.length) : null;
   if (slug && retired.has(slug)) fail.push(`sitemap lists retired ${url}`);
+}
+
+for (const url of missingLastmod) fail.push(`sitemap lists ${url} without a lastmod`);
+// Compare dates, not strings: the index may carry a time where the URLs carry a day.
+if (newestLastmod && indexLastmod.slice(0, 10) !== newestLastmod.slice(0, 10)) {
+  fail.push(`sitemap-index lastmod is ${indexLastmod || 'missing'}, newest URL lastmod is ${newestLastmod}`);
 }
 
 for (const [url, html] of pages) {
