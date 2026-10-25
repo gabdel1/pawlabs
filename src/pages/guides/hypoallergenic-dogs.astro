@@ -15,7 +15,7 @@ import Nav from '../../components/Nav.astro';
 import Footer from '../../components/Footer.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { getBreeds } from '../../lib/payload';
-import { breadcrumbJsonLd, SITE_URL } from '../../lib/seo';
+import { SITE_URL } from '../../lib/seo';
 import { AlertTriangle } from 'lucide-astro';
 
 const breeds = await getBreeds();
@@ -81,11 +81,7 @@ const jsonLd = JSON.stringify({
   ogTitle="Hypoallergenic dogs: what the label actually means"
   canonicalUrl="/guides/hypoallergenic-dogs"
   ogType="article"
-  jsonLd={[jsonLd, breadcrumbJsonLd([
-    { name: 'Home', url: '/' },
-    { name: 'Guides', url: '/guides/hypoallergenic-dogs' },
-    { name: 'Hypoallergenic dogs', url: '/guides/hypoallergenic-dogs' },
-  ])]}
+  jsonLd={[jsonLd]}
 >
   <Nav />
 

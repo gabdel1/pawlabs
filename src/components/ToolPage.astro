@@ -16,7 +16,7 @@ import Nav from './Nav.astro';
 import Footer from './Footer.astro';
 import Breadcrumbs from './Breadcrumbs.astro';
 import { TOOLS, type ToolDef } from '../lib/tools/registry';
-import { breadcrumbJsonLd, toolJsonLd } from '../lib/seo';
+import { toolJsonLd } from '../lib/seo';
 import '../styles/tools.css';
 import { ArrowRight, Stethoscope } from 'lucide-astro';
 
@@ -45,14 +45,7 @@ const breadcrumbs = [
   ogTitle={tool.title}
   ogImage={tool.ogImage}
   canonicalUrl={`/tools/${tool.slug}`}
-  jsonLd={[
-    toolJsonLd(tool, description, faqs),
-    breadcrumbJsonLd([
-      { name: 'Home', url: '/' },
-      { name: 'Tools', url: '/tools' },
-      { name: tool.shortName, url: `/tools/${tool.slug}` },
-    ]),
-  ]}
+  jsonLd={[toolJsonLd(tool, description, faqs)]}
 >
   <Nav activePage="tools" />
 

@@ -12,7 +12,7 @@ import Footer from '../../components/Footer.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import QuizPromo from '../../components/QuizPromo.astro';
 import { TOOLS } from '../../lib/tools/registry';
-import { breadcrumbJsonLd, SITE_URL } from '../../lib/seo';
+import { SITE_URL } from '../../lib/seo';
 import '../../styles/tools.css';
 import { ArrowRight, Wrench, ShieldCheck, Zap } from 'lucide-astro';
 
@@ -46,7 +46,7 @@ const itemList = JSON.stringify({
   ogTitle="Free dog calculators — age, weight, food, toxicity, pregnancy"
   canonicalUrl="/tools"
   ogImage="/og/tools.png"
-  jsonLd={[itemList, breadcrumbJsonLd([{ name: 'Home', url: '/' }, { name: 'Tools', url: '/tools' }])]}
+  jsonLd={[itemList]}
 >
   <Nav activePage="tools" />
 
