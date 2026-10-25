@@ -330,6 +330,13 @@
       "redirectTo": "/compare/best-dogs-for-runners-and-hikers",
       "why": "duplicate topic (planner crossed runners with the hound group)",
       "breeds": []
+    },
+    {
+      "slug": "best-dogs-for-families-with-allergies",
+      "title": "Best Low-Shedding Dogs for Families With Allergies",
+      "redirectTo": "/compare/lowest-shedding-dogs-for-allergy-sufferers",
+      "why": "five of its six breeds are on the allergy page it redirects to; its Bichon Frise section is merged there",
+      "breeds": []
     }
   ]
 }

@@ -45,6 +45,7 @@ const datasetLd = JSON.stringify({
   creator: { '@type': 'Organization', name: 'PawLabs', url: SITE_URL },
   ...(updated ? { dateModified: updated } : {}),
   variableMeasured: SHOWN_TRAITS.map((t) => t.label),
+  license: 'https://creativecommons.org/licenses/by/4.0/',
   distribution: {
     '@type': 'DataDownload',
     encodingFormat: 'text/csv',
@@ -148,7 +149,11 @@ const datasetLd = JSON.stringify({
     <a href={CSV} download="pawlabs-breed-trait-scores.csv">pawlabs-breed-trait-scores.csv</a> has
     one row per breed: name, profile URL, breed group, size and all 14 scores. It is generated from
     the same records as the breed profiles each time the site is built, so it always matches them.
-    If you use it, please link to this page.
+  </p>
+  <p>
+    The data is free to use, including commercially, under the
+    <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">Creative Commons Attribution 4.0</a>
+    licence. The one condition is credit: name PawLabs and link to this page.
   </p>
 </ContentPage>
 

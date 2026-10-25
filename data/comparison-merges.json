@@ -1,16 +1,24 @@
 {
-  "note": "Breed sections moved from a redirected duplicate into the page that replaces it. Proposed, not applied: scripts/merge-comparisons.ts --apply writes them after approval. Moved sections go under an unnumbered 'Also worth considering' heading so they do not re-rank the page they join.",
+  "note": "Breed sections moved from a redirected duplicate into the page that replaces it, written to the CMS by scripts/merge-comparisons.ts --apply (approved 2026-10-25). Moved sections go under an unnumbered 'Also worth considering' heading so they do not re-rank the page they join.",
   "merges": [
     {
       "keep": "best-dogs-for-cold-climates",
       "from": "best-dogs-for-cold-climates-2",
-      "sections": ["Siberian Husky", "Chinook", "Giant Schnauzer", "Portuguese Water Dog"],
+      "sections": [
+        "Siberian Husky",
+        "Chinook",
+        "Giant Schnauzer",
+        "Portuguese Water Dog"
+      ],
       "why": "The duplicate's cold-hardy picks. German Pinscher left out: its own section says its short single coat offers almost no insulation. Standard Schnauzer is on both pages already."
     },
     {
       "keep": "best-dogs-for-runners-and-hikers",
       "from": "best-hounds-for-runners-hikers",
-      "sections": ["Plott Hound", "Pharaoh Hound"],
+      "sections": [
+        "Plott Hound",
+        "Pharaoh Hound"
+      ],
       "why": "The two hounds the duplicate presents as workable trail partners. Redbone Coonhound is on both pages already; the foxhounds and American English Coonhound are described there as poor fits for solo trail work."
     },
     {
@@ -18,6 +26,14 @@
       "from": "lowest-shedding-dogs-allergy-sufferers",
       "sections": [],
       "why": "Nothing moved: the duplicate's six sighthounds are short-coated shedders, not breeds usually suggested for allergy sufferers."
+    },
+    {
+      "keep": "lowest-shedding-dogs-for-allergy-sufferers",
+      "from": "best-dogs-for-families-with-allergies",
+      "sections": [
+        "Bichon Frise"
+      ],
+      "why": "Bichon Frise is the only breed on the families page not already on the allergy page."
     }
   ]
 }
