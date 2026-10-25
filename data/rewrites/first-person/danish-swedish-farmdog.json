@@ -1,0 +1,167 @@
+{
+  "slug": "danish-swedish-farmdog",
+  "breed": "Danish-Swedish Farmdog",
+  "id": 178,
+  "generated": "2026-10-25T02:19:48.522Z",
+  "model": "grok-4.20-0309-reasoning",
+  "reviewModel": "grok-4.20-0309-reasoning",
+  "status": "proposed",
+  "fields": {
+    "article": {
+      "original": "<h2>A Small Dog with a Giant Work Ethic</h2><p>I’ve spent years around Danish-Swedish Farmdogs, and let me tell you, these pint-sized powerhouses are not your average lap dogs. They’re a bundle of energy wrapped in a scrappy, no-nonsense package, bred for farm life and ready to tackle any task you throw at them. I’ve watched them chase rodents out of barns with the focus of a seasoned hunter, then turn around and charm a toddler with a gentle nudge. But don’t be fooled by their small stature—living with one means keeping up with a dog that’s always on the move, always thinking, and occasionally too clever for its own good.</p><h3>Temperament & Personality</h3><p>These dogs are the embodiment of spunk. They’re alert, curious, and brimming with personality, often acting like they’re twice their size. I’ve seen a Farmdog stand its ground against a much larger dog, barking with a confidence that’s almost comical. They’re friendly with their family, often forming tight bonds, but they’ve got a streak of independence that comes from centuries of working solo on farms. Don’t expect a velcro dog—they’ll check in with you, then go investigate a rustle in the bushes without a second thought. They’re great with kids if socialized early, but their high energy can lead to accidental bumps during play. And that alertness? It means they’ll let you know about every squirrel, mail carrier, or gust of wind outside your window.</p><h3>Exercise & Activity Needs</h3><p>If you’re not ready for an active lifestyle, this isn’t the breed for you. Danish-Swedish Farmdogs need at least an hour of solid exercise daily, but honestly, they thrive on more. I’ve taken them on long hikes through muddy fields, and they’re still raring to go when I’m ready to collapse. They were bred to work all day, so a quick walk around the block won’t cut it. Agility courses, fetch sessions, or even just letting them roam a fenced yard to ‘patrol’ will keep them happy. Without enough outlets, that energy turns destructive—I’ve come home to shredded pillows and dug-up flower beds when I’ve slacked on their exercise. Mental stimulation is just as crucial; puzzle toys or teaching new tricks will tire their busy brains.</p><h3>Training & Intelligence</h3><p>These dogs are sharp as a tack, but training them is a mixed bag. They’ve got the smarts to learn quickly— I’ve taught one to open a gate latch in under a week—but their independent streak means they’ll question why they should listen to you. Consistency is key. If you waver, they’ll sense it and test boundaries. Positive reinforcement works best; they respond to treats and praise, but harsh methods will just make them shut down or get stubborn. I’ve had one outright ignore me during a recall because a rabbit was more interesting. Early socialization is non-negotiable—they need exposure to different people, pets, and environments to curb their natural wariness of strangers.</p><h3>Health & Lifespan</h3><p>Generally, Danish-Swedish Farmdogs are a hardy bunch, often living 12 to 15 years with proper care. They’re not plagued by the extensive health issues of some purebreds, thanks to their working-dog roots, but they’re not immune to problems. Hip dysplasia can crop up, especially if they’re over-exercised as puppies while their joints are still developing. I’ve known a few with patellar luxation, a knee issue that might need surgery if severe. Eye conditions like cataracts are something to watch for as they age—regular vet checkups can catch these early. Dental health is another concern; their small mouths can lead to crowding and tartar buildup, so brushing their teeth isn’t optional. Expect routine vet costs, but nothing exorbitant unless a genetic issue emerges.</p><h3>Grooming & Maintenance</h3><p>Grooming a Danish-Swedish Farmdog is a breeze, which is a relief given how much time their exercise needs demand. Their short, smooth coat sheds moderately, mostly during seasonal changes, but a weekly brush with a rubber mitt keeps loose hair under control. I’ve found they don’t need frequent baths—once every couple of months or after a particularly muddy adventure is plenty—unless they’ve rolled in something vile on the farm. Their ears can trap dirt, so a quick wipe weekly prevents infections. Nails grow fast with all that running around; I trim mine every two weeks to avoid clicks on the hardwood or, worse, splits from rough terrain. It’s low-effort upkeep for a high-effort dog.</p><h3>Diet & Nutrition</h3><p>Feeding these dogs isn’t complicated, but their energy levels mean they burn through calories fast. A high-quality, protein-rich kibble suited for small, active breeds works well—about 1 to 1.5 cups daily, split into two meals, depending on their weight and activity. I’ve supplemented with bits of lean meat or veggies like carrots for variety, and they gobble it up. Watch their portions, though; they’re food-motivated and can pack on pounds if overfed, which strains their joints. Fresh water is a must, especially after a long play session—they’ll pant hard and need to hydrate. If you’re into raw or homemade diets, consult a vet to balance nutrients; I’ve seen poorly planned diets lead to deficiencies in active breeds like this.</p><h3>Living Conditions</h3><p>While they’re small, Danish-Swedish Farmdogs aren’t built for cramped apartments unless you’re committed to daily outdoor adventures. They do best in homes with a fenced yard where they can sniff and explore to their heart’s content. I’ve kept one in a suburban setting with a decent yard, and they adapted fine as long as I provided extra walks. Rural environments are their sweet spot—they’ll thrive with space to roam. Climate-wise, their short coat handles moderate weather, but they’ll need a doggy sweater in harsh winters and shade in scorching summers. They’re not couch potatoes; without room to move, they’ll get restless and vocal.</p><h3>Who Should Get This Breed</h3><p>If you’re an active person or family with a love for the outdoors, this breed could be your perfect match. They’re ideal for hikers, runners, or anyone with a rural lifestyle who wants a dog that can keep up on long treks or help with small tasks around a property. I’ve seen them shine with owners who enjoy training for dog sports like agility or flyball—their quick minds and nimble bodies eat up the challenge. They’re also a great fit if you want a companion that’s affectionate but not overly clingy, giving you a balance of bonding and independence.</p><h3>Who Should NOT Get This Breed</h3><p>If you’re looking for a low-maintenance pet to curl up with while you binge-watch shows, look elsewhere. These dogs will drive you up the wall with their need for action—I’ve had friends adopt one thinking ‘small dog, small needs,’ only to return it when they couldn’t handle the 5am zoomies. They’re not suited for sedentary folks or those in tiny spaces without time for multiple daily outings. If you’re away from home for long hours, their boredom can turn destructive or vocal, annoying neighbors. And if you’re not prepared to outsmart a dog that occasionally thinks it knows best, their stubbornness will test your patience to the limit.</p>",
+      "proposed": "<h2>A Small Dog with a Giant Work Ethic</h2><p>Danish-Swedish Farmdogs are pint-sized powerhouses that are not your average lap dogs. They’re a bundle of energy wrapped in a scrappy, no-nonsense package, bred for farm life and ready to tackle any task you throw at them. But don’t be fooled by their small stature—living with one means keeping up with a dog that’s always on the move, always thinking, and occasionally too clever for its own good.</p><h3>Temperament & Personality</h3><p>These dogs are the embodiment of spunk. They’re alert, curious, and brimming with personality, often acting like they’re twice their size. They’re friendly with their family, often forming tight bonds, but they’ve got a streak of independence that comes from centuries of working solo on farms. Don’t expect a velcro dog—they’ll check in with you, then go investigate a rustle in the bushes without a second thought. They’re great with kids if socialized early, but their high energy can lead to accidental bumps during play. And that alertness? It means they’ll let you know about every squirrel, mail carrier, or gust of wind outside your window.</p><h3>Exercise & Activity Needs</h3><p>If you’re not ready for an active lifestyle, this isn’t the breed for you. Danish-Swedish Farmdogs need at least an hour of solid exercise daily, but honestly, they thrive on more. They were bred to work all day, so a quick walk around the block won’t cut it. Agility courses, fetch sessions, or even just letting them roam a fenced yard to ‘patrol’ will keep them happy. Without enough outlets, that energy turns destructive. Mental stimulation is just as crucial; puzzle toys or teaching new tricks will tire their busy brains.</p><h3>Training & Intelligence</h3><p>These dogs are sharp as a tack, but training them is a mixed bag. They’ve got the smarts to learn quickly, but their independent streak means they’ll question why they should listen to you. Consistency is key. If you waver, they’ll sense it and test boundaries. Positive reinforcement works best; they respond to treats and praise, but harsh methods will just make them shut down or get stubborn. Early socialization is non-negotiable—they need exposure to different people, pets, and environments to curb their natural wariness of strangers.</p><h3>Health & Lifespan</h3><p>Generally, Danish-Swedish Farmdogs are a hardy bunch, often living 12 to 15 years with proper care. They’re not plagued by the extensive health issues of some purebreds, thanks to their working-dog roots, but they’re not immune to problems. Hip dysplasia can crop up, especially if they’re over-exercised as puppies while their joints are still developing. Some have patellar luxation, a knee issue that might need surgery if severe. Eye conditions like cataracts are something to watch for as they age—regular vet checkups can catch these early. Dental health is another concern; their small mouths can lead to crowding and tartar buildup, so brushing their teeth isn’t optional. Expect routine vet costs, but nothing exorbitant unless a genetic issue emerges.</p><h3>Grooming & Maintenance</h3><p>Grooming a Danish-Swedish Farmdog is a breeze, which is a relief given how much time their exercise needs demand. Their short, smooth coat sheds moderately, mostly during seasonal changes, but a weekly brush with a rubber mitt keeps loose hair under control. They don’t need frequent baths—once every couple of months or after a particularly muddy adventure is plenty—unless they’ve rolled in something vile on the farm. Their ears can trap dirt, so a quick wipe weekly prevents infections. Nails grow fast with all that running around; trim them every two weeks to avoid clicks on the hardwood or, worse, splits from rough terrain. It’s low-effort upkeep for a high-effort dog.</p><h3>Diet & Nutrition</h3><p>Feeding these dogs isn’t complicated, but their energy levels mean they burn through calories fast. A high-quality, protein-rich kibble suited for small, active breeds works well—about 1 to 1.5 cups daily, split into two meals, depending on their weight and activity. Watch their portions, though; they’re food-motivated and can pack on pounds if overfed, which strains their joints. Fresh water is a must, especially after a long play session—they’ll pant hard and need to hydrate. If you’re into raw or homemade diets, consult a vet to balance nutrients.</p><h3>Living Conditions</h3><p>While they’re small, Danish-Swedish Farmdogs aren’t built for cramped apartments unless you’re committed to daily outdoor adventures. They do best in homes with a fenced yard where they can sniff and explore to their heart’s content. Rural environments are their sweet spot—they’ll thrive with space to roam. Climate-wise, their short coat handles moderate weather, but they’ll need a doggy sweater in harsh winters and shade in scorching summers. They’re not couch potatoes; without room to move, they’ll get restless and vocal.</p><h3>Who Should Get This Breed</h3><p>If you’re an active person or family with a love for the outdoors, this breed could be your perfect match. They’re ideal for hikers, runners, or anyone with a rural lifestyle who wants a dog that can keep up on long treks or help with small tasks around a property. They’re also a great fit if you want a companion that’s affectionate but not overly clingy, giving you a balance of bonding and independence.</p><h3>Who Should NOT Get This Breed</h3><p>If you’re looking for a low-maintenance pet to curl up with while you binge-watch shows, look elsewhere. These dogs will drive you up the wall with their need for action. They’re not suited for sedentary folks or those in tiny spaces without time for multiple daily outings. If you’re away from home for long hours, their boredom can turn destructive or vocal, annoying neighbors. And if you’re not prepared to outsmart a dog that occasionally thinks it knows best, their stubbornness will test your patience to the limit.</p>",
+      "paragraphsAffected": 10,
+      "paragraphsRewritten": 10,
+      "paragraphsHeldBack": 0,
+      "hitsBefore": 21,
+      "hitsAfter": 0,
+      "numbersDropped": [
+        "5"
+      ],
+      "checks": [
+        {
+          "id": 1,
+          "before": "I’ve spent years around Danish-Swedish Farmdogs, and let me tell you, these pint-sized powerhouses are not your average lap dogs. They’re a bundle of energy wrapped in a scrappy, no-nonsense package, bred for farm life and ready to tackle any task you throw at them. I’ve watched them chase rodents out of barns with the focus of a seasoned hunter, then turn around and charm a toddler with a gentle nudge. But don’t be fooled by their small stature—living with one means keeping up with a dog that’s always on the move, always thinking, and occasionally too clever for its own good.",
+          "after": "Danish-Swedish Farmdogs are pint-sized powerhouses that are not your average lap dogs. They’re a bundle of energy wrapped in a scrappy, no-nonsense package, bred for farm life and ready to tackle any task you throw at them. But don’t be fooled by their small stature—living with one means keeping up with a dog that’s always on the move, always thinking, and occasionally too clever for its own good.",
+          "firstPersonLeft": [],
+          "healthLost": [],
+          "numbersAdded": [],
+          "numbersDropped": [],
+          "missingEdits": [],
+          "duplicated": [],
+          "grew": false,
+          "review": [],
+          "ok": true
+        },
+        {
+          "id": 3,
+          "before": "These dogs are the embodiment of spunk. They’re alert, curious, and brimming with personality, often acting like they’re twice their size. I’ve seen a Farmdog stand its ground against a much larger dog, barking with a confidence that’s almost comical. They’re friendly with their family, often forming tight bonds, but they’ve got a streak of independence that comes from centuries of working solo on farms. Don’t expect a velcro dog—they’ll check in with you, then go investigate a rustle in the bushes without a second thought. They’re great with kids if socialized early, but their high energy can lead to accidental bumps during play. And that alertness? It means they’ll let you know about every squirrel, mail carrier, or gust of wind outside your window.",
+          "after": "These dogs are the embodiment of spunk. They’re alert, curious, and brimming with personality, often acting like they’re twice their size. They’re friendly with their family, often forming tight bonds, but they’ve got a streak of independence that comes from centuries of working solo on farms. Don’t expect a velcro dog—they’ll check in with you, then go investigate a rustle in the bushes without a second thought. They’re great with kids if socialized early, but their high energy can lead to accidental bumps during play. And that alertness? It means they’ll let you know about every squirrel, mail carrier, or gust of wind outside your window.",
+          "firstPersonLeft": [],
+          "healthLost": [],
+          "numbersAdded": [],
+          "numbersDropped": [],
+          "missingEdits": [],
+          "duplicated": [],
+          "grew": false,
+          "review": [],
+          "ok": true
+        },
+        {
+          "id": 5,
+          "before": "If you’re not ready for an active lifestyle, this isn’t the breed for you. Danish-Swedish Farmdogs need at least an hour of solid exercise daily, but honestly, they thrive on more. I’ve taken them on long hikes through muddy fields, and they’re still raring to go when I’m ready to collapse. They were bred to work all day, so a quick walk around the block won’t cut it. Agility courses, fetch sessions, or even just letting them roam a fenced yard to ‘patrol’ will keep them happy. Without enough outlets, that energy turns destructive—I’ve come home to shredded pillows and dug-up flower beds when I’ve slacked on their exercise. Mental stimulation is just as crucial; puzzle toys or teaching new tricks will tire their busy brains.",
+          "after": "If you’re not ready for an active lifestyle, this isn’t the breed for you. Danish-Swedish Farmdogs need at least an hour of solid exercise daily, but honestly, they thrive on more. They were bred to work all day, so a quick walk around the block won’t cut it. Agility courses, fetch sessions, or even just letting them roam a fenced yard to ‘patrol’ will keep them happy. Without enough outlets, that energy turns destructive. Mental stimulation is just as crucial; puzzle toys or teaching new tricks will tire their busy brains.",
+          "firstPersonLeft": [],
+          "healthLost": [],
+          "numbersAdded": [],
+          "numbersDropped": [],
+          "missingEdits": [],
+          "duplicated": [],
+          "grew": false,
+          "review": [],
+          "ok": true
+        },
+        {
+          "id": 7,
+          "before": "These dogs are sharp as a tack, but training them is a mixed bag. They’ve got the smarts to learn quickly— I’ve taught one to open a gate latch in under a week—but their independent streak means they’ll question why they should listen to you. Consistency is key. If you waver, they’ll sense it and test boundaries. Positive reinforcement works best; they respond to treats and praise, but harsh methods will just make them shut down or get stubborn. I’ve had one outright ignore me during a recall because a rabbit was more interesting. Early socialization is non-negotiable—they need exposure to different people, pets, and environments to curb their natural wariness of strangers.",
+          "after": "These dogs are sharp as a tack, but training them is a mixed bag. They’ve got the smarts to learn quickly, but their independent streak means they’ll question why they should listen to you. Consistency is key. If you waver, they’ll sense it and test boundaries. Positive reinforcement works best; they respond to treats and praise, but harsh methods will just make them shut down or get stubborn. Early socialization is non-negotiable—they need exposure to different people, pets, and environments to curb their natural wariness of strangers.",
+          "firstPersonLeft": [],
+          "healthLost": [],
+          "numbersAdded": [],
+          "numbersDropped": [],
+          "missingEdits": [],
+          "duplicated": [],
+          "grew": false,
+          "review": [],
+          "ok": true
+        },
+        {
+          "id": 9,
+          "before": "Generally, Danish-Swedish Farmdogs are a hardy bunch, often living 12 to 15 years with proper care. They’re not plagued by the extensive health issues of some purebreds, thanks to their working-dog roots, but they’re not immune to problems. Hip dysplasia can crop up, especially if they’re over-exercised as puppies while their joints are still developing. I’ve known a few with patellar luxation, a knee issue that might need surgery if severe. Eye conditions like cataracts are something to watch for as they age—regular vet checkups can catch these early. Dental health is another concern; their small mouths can lead to crowding and tartar buildup, so brushing their teeth isn’t optional. Expect routine vet costs, but nothing exorbitant unless a genetic issue emerges.",
+          "after": "Generally, Danish-Swedish Farmdogs are a hardy bunch, often living 12 to 15 years with proper care. They’re not plagued by the extensive health issues of some purebreds, thanks to their working-dog roots, but they’re not immune to problems. Hip dysplasia can crop up, especially if they’re over-exercised as puppies while their joints are still developing. Some have patellar luxation, a knee issue that might need surgery if severe. Eye conditions like cataracts are something to watch for as they age—regular vet checkups can catch these early. Dental health is another concern; their small mouths can lead to crowding and tartar buildup, so brushing their teeth isn’t optional. Expect routine vet costs, but nothing exorbitant unless a genetic issue emerges.",
+          "firstPersonLeft": [],
+          "healthLost": [],
+          "numbersAdded": [],
+          "numbersDropped": [],
+          "missingEdits": [],
+          "duplicated": [],
+          "grew": false,
+          "review": [],
+          "ok": true
+        },
+        {
+          "id": 11,
+          "before": "Grooming a Danish-Swedish Farmdog is a breeze, which is a relief given how much time their exercise needs demand. Their short, smooth coat sheds moderately, mostly during seasonal changes, but a weekly brush with a rubber mitt keeps loose hair under control. I’ve found they don’t need frequent baths—once every couple of months or after a particularly muddy adventure is plenty—unless they’ve rolled in something vile on the farm. Their ears can trap dirt, so a quick wipe weekly prevents infections. Nails grow fast with all that running around; I trim mine every two weeks to avoid clicks on the hardwood or, worse, splits from rough terrain. It’s low-effort upkeep for a high-effort dog.",
+          "after": "Grooming a Danish-Swedish Farmdog is a breeze, which is a relief given how much time their exercise needs demand. Their short, smooth coat sheds moderately, mostly during seasonal changes, but a weekly brush with a rubber mitt keeps loose hair under control. They don’t need frequent baths—once every couple of months or after a particularly muddy adventure is plenty—unless they’ve rolled in something vile on the farm. Their ears can trap dirt, so a quick wipe weekly prevents infections. Nails grow fast with all that running around; trim them every two weeks to avoid clicks on the hardwood or, worse, splits from rough terrain. It’s low-effort upkeep for a high-effort dog.",
+          "firstPersonLeft": [],
+          "healthLost": [],
+          "numbersAdded": [],
+          "numbersDropped": [],
+          "missingEdits": [],
+          "duplicated": [],
+          "grew": false,
+          "review": [],
+          "ok": true
+        },
+        {
+          "id": 13,
+          "before": "Feeding these dogs isn’t complicated, but their energy levels mean they burn through calories fast. A high-quality, protein-rich kibble suited for small, active breeds works well—about 1 to 1.5 cups daily, split into two meals, depending on their weight and activity. I’ve supplemented with bits of lean meat or veggies like carrots for variety, and they gobble it up. Watch their portions, though; they’re food-motivated and can pack on pounds if overfed, which strains their joints. Fresh water is a must, especially after a long play session—they’ll pant hard and need to hydrate. If you’re into raw or homemade diets, consult a vet to balance nutrients; I’ve seen poorly planned diets lead to deficiencies in active breeds like this.",
+          "after": "Feeding these dogs isn’t complicated, but their energy levels mean they burn through calories fast. A high-quality, protein-rich kibble suited for small, active breeds works well—about 1 to 1.5 cups daily, split into two meals, depending on their weight and activity. Watch their portions, though; they’re food-motivated and can pack on pounds if overfed, which strains their joints. Fresh water is a must, especially after a long play session—they’ll pant hard and need to hydrate. If you’re into raw or homemade diets, consult a vet to balance nutrients.",
+          "firstPersonLeft": [],
+          "healthLost": [],
+          "numbersAdded": [],
+          "numbersDropped": [],
+          "missingEdits": [],
+          "duplicated": [],
+          "grew": false,
+          "review": [],
+          "ok": true
+        },
+        {
+          "id": 15,
+          "before": "While they’re small, Danish-Swedish Farmdogs aren’t built for cramped apartments unless you’re committed to daily outdoor adventures. They do best in homes with a fenced yard where they can sniff and explore to their heart’s content. I’ve kept one in a suburban setting with a decent yard, and they adapted fine as long as I provided extra walks. Rural environments are their sweet spot—they’ll thrive with space to roam. Climate-wise, their short coat handles moderate weather, but they’ll need a doggy sweater in harsh winters and shade in scorching summers. They’re not couch potatoes; without room to move, they’ll get restless and vocal.",
+          "after": "While they’re small, Danish-Swedish Farmdogs aren’t built for cramped apartments unless you’re committed to daily outdoor adventures. They do best in homes with a fenced yard where they can sniff and explore to their heart’s content. Rural environments are their sweet spot—they’ll thrive with space to roam. Climate-wise, their short coat handles moderate weather, but they’ll need a doggy sweater in harsh winters and shade in scorching summers. They’re not couch potatoes; without room to move, they’ll get restless and vocal.",
+          "firstPersonLeft": [],
+          "healthLost": [],
+          "numbersAdded": [],
+          "numbersDropped": [],
+          "missingEdits": [],
+          "duplicated": [],
+          "grew": false,
+          "review": [],
+          "ok": true
+        },
+        {
+          "id": 17,
+          "before": "If you’re an active person or family with a love for the outdoors, this breed could be your perfect match. They’re ideal for hikers, runners, or anyone with a rural lifestyle who wants a dog that can keep up on long treks or help with small tasks around a property. I’ve seen them shine with owners who enjoy training for dog sports like agility or flyball—their quick minds and nimble bodies eat up the challenge. They’re also a great fit if you want a companion that’s affectionate but not overly clingy, giving you a balance of bonding and independence.",
+          "after": "If you’re an active person or family with a love for the outdoors, this breed could be your perfect match. They’re ideal for hikers, runners, or anyone with a rural lifestyle who wants a dog that can keep up on long treks or help with small tasks around a property. They’re also a great fit if you want a companion that’s affectionate but not overly clingy, giving you a balance of bonding and independence.",
+          "firstPersonLeft": [],
+          "healthLost": [],
+          "numbersAdded": [],
+          "numbersDropped": [],
+          "missingEdits": [],
+          "duplicated": [],
+          "grew": false,
+          "review": [],
+          "ok": true
+        },
+        {
+          "id": 19,
+          "before": "If you’re looking for a low-maintenance pet to curl up with while you binge-watch shows, look elsewhere. These dogs will drive you up the wall with their need for action—I’ve had friends adopt one thinking ‘small dog, small needs,’ only to return it when they couldn’t handle the 5am zoomies. They’re not suited for sedentary folks or those in tiny spaces without time for multiple daily outings. If you’re away from home for long hours, their boredom can turn destructive or vocal, annoying neighbors. And if you’re not prepared to outsmart a dog that occasionally thinks it knows best, their stubbornness will test your patience to the limit.",
+          "after": "If you’re looking for a low-maintenance pet to curl up with while you binge-watch shows, look elsewhere. These dogs will drive you up the wall with their need for action. They’re not suited for sedentary folks or those in tiny spaces without time for multiple daily outings. If you’re away from home for long hours, their boredom can turn destructive or vocal, annoying neighbors. And if you’re not prepared to outsmart a dog that occasionally thinks it knows best, their stubbornness will test your patience to the limit.",
+          "firstPersonLeft": [],
+          "healthLost": [],
+          "numbersAdded": [],
+          "numbersDropped": [
+            "5"
+          ],
+          "missingEdits": [],
+          "duplicated": [],
+          "grew": false,
+          "review": [],
+          "ok": true
+        }
+      ]
+    }
+  }
+}

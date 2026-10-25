@@ -1,0 +1,193 @@
+{
+  "slug": "beauceron",
+  "breed": "Beauceron",
+  "id": 110,
+  "generated": "2026-10-25T02:16:04.721Z",
+  "model": "grok-4.20-0309-reasoning",
+  "reviewModel": "grok-4.20-0309-reasoning",
+  "status": "proposed",
+  "fields": {
+    "article": {
+      "original": "<h2>The Beauceron: A French Powerhouse of Loyalty and Drive</h2><p>I’ve spent years around Beaucerons, and let me tell you, this is not a dog for the faint of heart. They’re a rare French herding breed with the build of a tank and the mind of a chess master. I’ve watched a Beauceron stare down a charging ram without flinching, then turn around and gently nudge a toddler away from a busy road. They’re protective to their core, but that intensity comes with a need for purpose. If you don’t give them a job, they’ll find one—usually involving your favorite shoes or a freshly dug hole in the yard. This is a breed that demands respect, engagement, and space to thrive.</p><h3>Temperament & Personality</h3><p>Living with a Beauceron feels like having a silent bodyguard who’s always two steps ahead of you. They’re deeply loyal, often bonding intensely with one or two people in the household. I’ve seen them follow their owner from room to room, not out of clinginess, but because they feel it’s their duty to keep watch. With family, they can be affectionate in a reserved way—a quiet lean against your leg rather than a slobbery lap dog. But with strangers? Good luck. They’re naturally suspicious, and I’ve had friends freeze when my Beauceron gave them that piercing, unblinking stare. Early socialization is non-negotiable unless you want a dog that barks at every passerby. They’re not aggressive by default, but they’ll step up if they sense a threat, real or perceived.</p><h3>Exercise & Activity Needs</h3><p>Beaucerons are not couch potatoes. They were bred to patrol vast French plains for hours, herding sheep and fending off wolves. I’ve taken mine on 5-mile runs at dawn, only to come home and find them pacing the yard, ready for more. You’re looking at a minimum of 90 minutes of vigorous exercise daily—think long hikes, fetch sessions, or agility courses. Mental stimulation is just as critical. I’ve hidden toys around the house to keep mine occupied, because a bored Beauceron will redesign your furniture. Without enough activity, their pent-up energy turns destructive or manifests as stubbornness. They need space to roam, not just a quick walk around the block.</p><h3>Training & Intelligence</h3><p>Training a Beauceron is both a joy and a test of patience. Their intelligence is off the charts—I’ve taught mine complex commands like 'find the keys' in under a week. They pick up on patterns fast, sometimes faster than you intend. But here’s the catch: they’re not eager-to-please like a Labrador. They’ll look at you as if to say, 'Why should I?' if they don’t respect your authority. I’ve had to be firm but fair, using positive reinforcement and never letting them win a battle of wills. Start training early, because a 100-pound dog with an independent streak is a handful. They excel in obedience, protection sports, and herding trials, but only if you establish yourself as the leader from day one.</p><h3>Health & Lifespan</h3><p>Beaucerons are generally hardy, with a lifespan of 10 to 12 years, but they’re not without health concerns. Hip dysplasia is a big one—I’ve known several owners who faced pricey surgeries because their dog’s hips gave out by age 8. Elbow dysplasia and bloat are also risks, especially given their deep chest and active lifestyle. I always keep an eye on their eating pace to prevent bloat, feeding smaller meals twice a day. Heart conditions like dilated cardiomyopathy can crop up too, so regular vet checkups with cardiac screenings are a must. They’re not a breed with endless issues, but when problems hit, they can be serious and expensive. Budget for potential joint supplements or emergency care if you’re considering one.</p><h3>Grooming & Maintenance</h3><p>Grooming a Beauceron is thankfully low-key compared to their exercise needs. Their short, double coat sheds moderately, with heavier shedding in spring and fall. I brush mine once a week with a slicker brush to keep loose hair under control, though I’ll ramp it up to twice weekly during shedding season. Baths are rare—only when they’ve rolled in something foul after a muddy hike. Their ears need checking for debris since they’re prone to infections if dirt builds up. I’ve also learned to keep their nails trimmed short; those big paws can do damage if they’re not maintained. It’s not a high-maintenance routine, but you’ll still find black and tan fur on your couch if you slack off.</p><h3>Diet & Nutrition</h3><p>Feeding a Beauceron takes some thought. They’re large, active dogs, so they burn through calories—mine needs about 3 to 4 cups of high-quality kibble daily, split into two meals to reduce bloat risk. I’ve always opted for a diet rich in protein and healthy fats to support their muscle mass and energy levels. Some owners I know add raw food or supplements like fish oil for joint health, especially as they age. Be careful not to overfeed; I’ve seen Beaucerons pack on weight if portions aren’t controlled, and extra pounds stress their joints. Fresh water is non-negotiable, especially after exercise. They’re not picky eaters, but they’ll let you know if they’re hungry by staring holes through you at dinnertime.</p><h3>Living Conditions</h3><p>Don’t even think about a Beauceron if you live in a small apartment. They need space—a house with a fenced yard is ideal. I’ve tried keeping one in a smaller home with frequent outings, and it was a disaster; they paced endlessly and started chewing baseboards out of frustration. They’re built for rural or suburban life where they can patrol a territory. Climate-wise, their double coat handles cold well, but they overheat in extreme humidity. I always cut back on intense exercise during hot summers, sticking to early morning or evening walks. They’re not a breed that adapts easily to cramped or urban settings without serious effort on your part.</p><h3>Who Should Get This Breed</h3><p>If you’re an experienced dog owner with an active lifestyle, the Beauceron could be your perfect match. They thrive with people who have time to train, exercise, and engage them mentally—think farmers, runners, or folks into dog sports like Schutzhund. I’ve seen them do wonders for owners who live on acreage and want a protective companion for their property. If you’re looking for a dog that’s both a working partner and a loyal family member, and you’re willing to put in the effort to channel their drive, you’ll find few breeds as rewarding. They’re incredible for someone who values intelligence and strength over cuddly affection.</p><h3>Who Should NOT Get This Breed</h3><p>If you’re a first-time dog owner, live in a tiny space, or just want a low-energy pet to chill with, steer clear. Beaucerons aren’t for people who can’t commit to hours of daily activity or firm, consistent training. I’ve seen them overwhelm owners who underestimated their intensity—one friend had to rehome theirs after it became too protective and wouldn’t let guests near the house. They’re not ideal for families with very young kids unless you’re vigilant; their size and herding instincts can lead to accidental knocks. And if you’re away from home all day, forget it. They need interaction, not isolation, or they’ll turn destructive out of sheer boredom.</p>",
+      "proposed": "<h2>The Beauceron: A French Powerhouse of Loyalty and Drive</h2><p>This is not a dog for the faint of heart. They’re a rare French herding breed with the build of a tank and the mind of a chess master. They’re protective to their core, but that intensity comes with a need for purpose. If you don’t give them a job, they’ll find one—usually involving your favorite shoes or a freshly dug hole in the yard. This is a breed that demands respect, engagement, and space to thrive.</p><h3>Temperament & Personality</h3><p>Living with a Beauceron feels like having a silent bodyguard who’s always two steps ahead of you. They’re deeply loyal, often bonding intensely with one or two people in the household. They often follow their owners from room to room, not out of clinginess, but because they feel it is their duty to keep watch. With family, they can be affectionate in a reserved way—a quiet lean against your leg rather than a slobbery lap dog. But with strangers? Good luck. They are naturally suspicious, and their piercing, unblinking stare can make strangers freeze. Early socialization is non-negotiable unless you want a dog that barks at every passerby. They’re not aggressive by default, but they’ll step up if they sense a threat, real or perceived.</p><h3>Exercise & Activity Needs</h3><p>Beaucerons are not couch potatoes. They were bred to patrol vast French plains for hours, herding sheep and fending off wolves. You’re looking at a minimum of 90 minutes of vigorous exercise daily—think long hikes, fetch sessions, or agility courses. Mental stimulation is just as critical. Hiding toys around the house keeps them occupied, because a bored Beauceron will redesign your furniture. Without enough activity, their pent-up energy turns destructive or manifests as stubbornness. They need space to roam, not just a quick walk around the block.</p><h3>Training & Intelligence</h3><p>Training a Beauceron is both a joy and a test of patience. Their intelligence is off the charts. They pick up on patterns fast, sometimes faster than you intend. But here’s the catch: they’re not eager-to-please like a Labrador. They’ll look at you as if to say, 'Why should I?' if they don’t respect your authority. Be firm but fair, using positive reinforcement and never letting them win a battle of wills. Start training early, because a 100-pound dog with an independent streak is a handful. They excel in obedience, protection sports, and herding trials, but only if you establish yourself as the leader from day one.</p><h3>Health & Lifespan</h3><p>Beaucerons are generally hardy, with a lifespan of 10 to 12 years, but they’re not without health concerns. Hip dysplasia is a big one—it can require pricey surgeries because a dog’s hips can give out by age 8. Elbow dysplasia and bloat are also risks, especially given their deep chest and active lifestyle. Keep an eye on their eating pace to prevent bloat, feeding smaller meals twice a day. Heart conditions like dilated cardiomyopathy can crop up too, so regular vet checkups with cardiac screenings are a must. They’re not a breed with endless issues, but when problems hit, they can be serious and expensive. Budget for potential joint supplements or emergency care if you’re considering one.</p><h3>Grooming & Maintenance</h3><p>Grooming a Beauceron is thankfully low-key compared to their exercise needs. Their short, double coat sheds moderately, with heavier shedding in spring and fall. Brush them once a week with a slicker brush to keep loose hair under control, though you should ramp it up to twice weekly during shedding season. Baths are rare—only when they’ve rolled in something foul after a muddy hike. Their ears need checking for debris since they’re prone to infections if dirt builds up. Keep their nails trimmed short; those big paws can do damage if they’re not maintained. It’s not a high-maintenance routine, but you’ll still find black and tan fur on your couch if you slack off.</p><h3>Diet & Nutrition</h3><p>Feeding a Beauceron takes some thought. They’re large, active dogs, so they burn through calories—they need about 3 to 4 cups of high-quality kibble daily, split into two meals to reduce bloat risk. Opt for a diet rich in protein and healthy fats to support their muscle mass and energy levels. Some owners add raw food or supplements like fish oil for joint health, especially as they age. Be careful not to overfeed; Beaucerons can pack on weight if portions aren’t controlled, and extra pounds stress their joints. Fresh water is non-negotiable, especially after exercise. They’re not picky eaters, but they’ll let you know if they’re hungry by staring holes through you at dinnertime.</p><h3>Living Conditions</h3><p>Don’t even think about a Beauceron if you live in a small apartment. They need space—a house with a fenced yard is ideal. They’re built for rural or suburban life where they can patrol a territory. Climate-wise, their double coat handles cold well, but they overheat in extreme humidity. Cut back on intense exercise during hot summers, sticking to early morning or evening walks. They’re not a breed that adapts easily to cramped or urban settings without serious effort on your part.</p><h3>Who Should Get This Breed</h3><p>If you’re an experienced dog owner with an active lifestyle, the Beauceron could be your perfect match. They thrive with people who have time to train, exercise, and engage them mentally—think farmers, runners, or folks into dog sports like Schutzhund. They can do wonders for owners who live on acreage and want a protective companion for their property. If you’re looking for a dog that’s both a working partner and a loyal family member, and you’re willing to put in the effort to channel their drive, you’ll find few breeds as rewarding. They’re incredible for someone who values intelligence and strength over cuddly affection.</p><h3>Who Should NOT Get This Breed</h3><p>If you’re a first-time dog owner, live in a tiny space, or just want a low-energy pet to chill with, steer clear. Beaucerons aren’t for people who can’t commit to hours of daily activity or firm, consistent training. They’re not ideal for families with very young kids unless you’re vigilant; their size and herding instincts can lead to accidental knocks. And if you’re away from home all day, forget it. They need interaction, not isolation, or they’ll turn destructive out of sheer boredom.</p>",
+      "paragraphsAffected": 10,
+      "paragraphsRewritten": 10,
+      "paragraphsHeldBack": 0,
+      "hitsBefore": 27,
+      "hitsAfter": 0,
+      "numbersDropped": [
+        "5"
+      ],
+      "checks": [
+        {
+          "id": 1,
+          "before": "I’ve spent years around Beaucerons, and let me tell you, this is not a dog for the faint of heart. They’re a rare French herding breed with the build of a tank and the mind of a chess master. I’ve watched a Beauceron stare down a charging ram without flinching, then turn around and gently nudge a toddler away from a busy road. They’re protective to their core, but that intensity comes with a need for purpose. If you don’t give them a job, they’ll find one—usually involving your favorite shoes or a freshly dug hole in the yard. This is a breed that demands respect, engagement, and space to thrive.",
+          "after": "This is not a dog for the faint of heart. They’re a rare French herding breed with the build of a tank and the mind of a chess master. They’re protective to their core, but that intensity comes with a need for purpose. If you don’t give them a job, they’ll find one—usually involving your favorite shoes or a freshly dug hole in the yard. This is a breed that demands respect, engagement, and space to thrive.",
+          "firstPersonLeft": [],
+          "healthLost": [],
+          "numbersAdded": [],
+          "numbersDropped": [],
+          "missingEdits": [],
+          "duplicated": [],
+          "grew": false,
+          "review": [],
+          "ok": true
+        },
+        {
+          "id": 3,
+          "before": "Living with a Beauceron feels like having a silent bodyguard who’s always two steps ahead of you. They’re deeply loyal, often bonding intensely with one or two people in the household. I’ve seen them follow their owner from room to room, not out of clinginess, but because they feel it’s their duty to keep watch. With family, they can be affectionate in a reserved way—a quiet lean against your leg rather than a slobbery lap dog. But with strangers? Good luck. They’re naturally suspicious, and I’ve had friends freeze when my Beauceron gave them that piercing, unblinking stare. Early socialization is non-negotiable unless you want a dog that barks at every passerby. They’re not aggressive by default, but they’ll step up if they sense a threat, real or perceived.",
+          "after": "Living with a Beauceron feels like having a silent bodyguard who’s always two steps ahead of you. They’re deeply loyal, often bonding intensely with one or two people in the household. They often follow their owners from room to room, not out of clinginess, but because they feel it is their duty to keep watch. With family, they can be affectionate in a reserved way—a quiet lean against your leg rather than a slobbery lap dog. But with strangers? Good luck. They are naturally suspicious, and their piercing, unblinking stare can make strangers freeze. Early socialization is non-negotiable unless you want a dog that barks at every passerby. They’re not aggressive by default, but they’ll step up if they sense a threat, real or perceived.",
+          "firstPersonLeft": [],
+          "healthLost": [],
+          "numbersAdded": [],
+          "numbersDropped": [],
+          "missingEdits": [],
+          "duplicated": [],
+          "grew": false,
+          "review": [],
+          "ok": true
+        },
+        {
+          "id": 5,
+          "before": "Beaucerons are not couch potatoes. They were bred to patrol vast French plains for hours, herding sheep and fending off wolves. I’ve taken mine on 5-mile runs at dawn, only to come home and find them pacing the yard, ready for more. You’re looking at a minimum of 90 minutes of vigorous exercise daily—think long hikes, fetch sessions, or agility courses. Mental stimulation is just as critical. I’ve hidden toys around the house to keep mine occupied, because a bored Beauceron will redesign your furniture. Without enough activity, their pent-up energy turns destructive or manifests as stubbornness. They need space to roam, not just a quick walk around the block.",
+          "after": "Beaucerons are not couch potatoes. They were bred to patrol vast French plains for hours, herding sheep and fending off wolves. You’re looking at a minimum of 90 minutes of vigorous exercise daily—think long hikes, fetch sessions, or agility courses. Mental stimulation is just as critical. Hiding toys around the house keeps them occupied, because a bored Beauceron will redesign your furniture. Without enough activity, their pent-up energy turns destructive or manifests as stubbornness. They need space to roam, not just a quick walk around the block.",
+          "firstPersonLeft": [],
+          "healthLost": [],
+          "numbersAdded": [],
+          "numbersDropped": [
+            "5"
+          ],
+          "missingEdits": [],
+          "duplicated": [],
+          "grew": false,
+          "review": [],
+          "ok": true
+        },
+        {
+          "id": 7,
+          "before": "Training a Beauceron is both a joy and a test of patience. Their intelligence is off the charts—I’ve taught mine complex commands like 'find the keys' in under a week. They pick up on patterns fast, sometimes faster than you intend. But here’s the catch: they’re not eager-to-please like a Labrador. They’ll look at you as if to say, 'Why should I?' if they don’t respect your authority. I’ve had to be firm but fair, using positive reinforcement and never letting them win a battle of wills. Start training early, because a 100-pound dog with an independent streak is a handful. They excel in obedience, protection sports, and herding trials, but only if you establish yourself as the leader from day one.",
+          "after": "Training a Beauceron is both a joy and a test of patience. Their intelligence is off the charts. They pick up on patterns fast, sometimes faster than you intend. But here’s the catch: they’re not eager-to-please like a Labrador. They’ll look at you as if to say, 'Why should I?' if they don’t respect your authority. Be firm but fair, using positive reinforcement and never letting them win a battle of wills. Start training early, because a 100-pound dog with an independent streak is a handful. They excel in obedience, protection sports, and herding trials, but only if you establish yourself as the leader from day one.",
+          "firstPersonLeft": [],
+          "healthLost": [],
+          "numbersAdded": [],
+          "numbersDropped": [],
+          "missingEdits": [],
+          "duplicated": [],
+          "grew": false,
+          "review": [],
+          "ok": true
+        },
+        {
+          "id": 9,
+          "before": "Beaucerons are generally hardy, with a lifespan of 10 to 12 years, but they’re not without health concerns. Hip dysplasia is a big one—I’ve known several owners who faced pricey surgeries because their dog’s hips gave out by age 8. Elbow dysplasia and bloat are also risks, especially given their deep chest and active lifestyle. I always keep an eye on their eating pace to prevent bloat, feeding smaller meals twice a day. Heart conditions like dilated cardiomyopathy can crop up too, so regular vet checkups with cardiac screenings are a must. They’re not a breed with endless issues, but when problems hit, they can be serious and expensive. Budget for potential joint supplements or emergency care if you’re considering one.",
+          "after": "Beaucerons are generally hardy, with a lifespan of 10 to 12 years, but they’re not without health concerns. Hip dysplasia is a big one—it can require pricey surgeries because a dog’s hips can give out by age 8. Elbow dysplasia and bloat are also risks, especially given their deep chest and active lifestyle. Keep an eye on their eating pace to prevent bloat, feeding smaller meals twice a day. Heart conditions like dilated cardiomyopathy can crop up too, so regular vet checkups with cardiac screenings are a must. They’re not a breed with endless issues, but when problems hit, they can be serious and expensive. Budget for potential joint supplements or emergency care if you’re considering one.",
+          "firstPersonLeft": [],
+          "healthLost": [],
+          "numbersAdded": [],
+          "numbersDropped": [],
+          "missingEdits": [],
+          "duplicated": [],
+          "grew": false,
+          "review": [],
+          "ok": true
+        },
+        {
+          "id": 11,
+          "before": "Grooming a Beauceron is thankfully low-key compared to their exercise needs. Their short, double coat sheds moderately, with heavier shedding in spring and fall. I brush mine once a week with a slicker brush to keep loose hair under control, though I’ll ramp it up to twice weekly during shedding season. Baths are rare—only when they’ve rolled in something foul after a muddy hike. Their ears need checking for debris since they’re prone to infections if dirt builds up. I’ve also learned to keep their nails trimmed short; those big paws can do damage if they’re not maintained. It’s not a high-maintenance routine, but you’ll still find black and tan fur on your couch if you slack off.",
+          "after": "Grooming a Beauceron is thankfully low-key compared to their exercise needs. Their short, double coat sheds moderately, with heavier shedding in spring and fall. Brush them once a week with a slicker brush to keep loose hair under control, though you should ramp it up to twice weekly during shedding season. Baths are rare—only when they’ve rolled in something foul after a muddy hike. Their ears need checking for debris since they’re prone to infections if dirt builds up. Keep their nails trimmed short; those big paws can do damage if they’re not maintained. It’s not a high-maintenance routine, but you’ll still find black and tan fur on your couch if you slack off.",
+          "firstPersonLeft": [],
+          "healthLost": [],
+          "numbersAdded": [],
+          "numbersDropped": [],
+          "missingEdits": [],
+          "duplicated": [],
+          "grew": false,
+          "review": [],
+          "ok": true
+        },
+        {
+          "id": 13,
+          "before": "Feeding a Beauceron takes some thought. They’re large, active dogs, so they burn through calories—mine needs about 3 to 4 cups of high-quality kibble daily, split into two meals to reduce bloat risk. I’ve always opted for a diet rich in protein and healthy fats to support their muscle mass and energy levels. Some owners I know add raw food or supplements like fish oil for joint health, especially as they age. Be careful not to overfeed; I’ve seen Beaucerons pack on weight if portions aren’t controlled, and extra pounds stress their joints. Fresh water is non-negotiable, especially after exercise. They’re not picky eaters, but they’ll let you know if they’re hungry by staring holes through you at dinnertime.",
+          "after": "Feeding a Beauceron takes some thought. They’re large, active dogs, so they burn through calories—they need about 3 to 4 cups of high-quality kibble daily, split into two meals to reduce bloat risk. Opt for a diet rich in protein and healthy fats to support their muscle mass and energy levels. Some owners add raw food or supplements like fish oil for joint health, especially as they age. Be careful not to overfeed; Beaucerons can pack on weight if portions aren’t controlled, and extra pounds stress their joints. Fresh water is non-negotiable, especially after exercise. They’re not picky eaters, but they’ll let you know if they’re hungry by staring holes through you at dinnertime.",
+          "firstPersonLeft": [],
+          "healthLost": [],
+          "numbersAdded": [],
+          "numbersDropped": [],
+          "missingEdits": [],
+          "duplicated": [],
+          "grew": false,
+          "review": [],
+          "ok": true
+        },
+        {
+          "id": 15,
+          "before": "Don’t even think about a Beauceron if you live in a small apartment. They need space—a house with a fenced yard is ideal. I’ve tried keeping one in a smaller home with frequent outings, and it was a disaster; they paced endlessly and started chewing baseboards out of frustration. They’re built for rural or suburban life where they can patrol a territory. Climate-wise, their double coat handles cold well, but they overheat in extreme humidity. I always cut back on intense exercise during hot summers, sticking to early morning or evening walks. They’re not a breed that adapts easily to cramped or urban settings without serious effort on your part.",
+          "after": "Don’t even think about a Beauceron if you live in a small apartment. They need space—a house with a fenced yard is ideal. They’re built for rural or suburban life where they can patrol a territory. Climate-wise, their double coat handles cold well, but they overheat in extreme humidity. Cut back on intense exercise during hot summers, sticking to early morning or evening walks. They’re not a breed that adapts easily to cramped or urban settings without serious effort on your part.",
+          "firstPersonLeft": [],
+          "healthLost": [],
+          "numbersAdded": [],
+          "numbersDropped": [],
+          "missingEdits": [],
+          "duplicated": [],
+          "grew": false,
+          "review": [],
+          "ok": true
+        },
+        {
+          "id": 17,
+          "before": "If you’re an experienced dog owner with an active lifestyle, the Beauceron could be your perfect match. They thrive with people who have time to train, exercise, and engage them mentally—think farmers, runners, or folks into dog sports like Schutzhund. I’ve seen them do wonders for owners who live on acreage and want a protective companion for their property. If you’re looking for a dog that’s both a working partner and a loyal family member, and you’re willing to put in the effort to channel their drive, you’ll find few breeds as rewarding. They’re incredible for someone who values intelligence and strength over cuddly affection.",
+          "after": "If you’re an experienced dog owner with an active lifestyle, the Beauceron could be your perfect match. They thrive with people who have time to train, exercise, and engage them mentally—think farmers, runners, or folks into dog sports like Schutzhund. They can do wonders for owners who live on acreage and want a protective companion for their property. If you’re looking for a dog that’s both a working partner and a loyal family member, and you’re willing to put in the effort to channel their drive, you’ll find few breeds as rewarding. They’re incredible for someone who values intelligence and strength over cuddly affection.",
+          "firstPersonLeft": [],
+          "healthLost": [],
+          "numbersAdded": [],
+          "numbersDropped": [],
+          "missingEdits": [],
+          "duplicated": [],
+          "grew": false,
+          "review": [],
+          "ok": true
+        },
+        {
+          "id": 19,
+          "before": "If you’re a first-time dog owner, live in a tiny space, or just want a low-energy pet to chill with, steer clear. Beaucerons aren’t for people who can’t commit to hours of daily activity or firm, consistent training. I’ve seen them overwhelm owners who underestimated their intensity—one friend had to rehome theirs after it became too protective and wouldn’t let guests near the house. They’re not ideal for families with very young kids unless you’re vigilant; their size and herding instincts can lead to accidental knocks. And if you’re away from home all day, forget it. They need interaction, not isolation, or they’ll turn destructive out of sheer boredom.",
+          "after": "If you’re a first-time dog owner, live in a tiny space, or just want a low-energy pet to chill with, steer clear. Beaucerons aren’t for people who can’t commit to hours of daily activity or firm, consistent training. They’re not ideal for families with very young kids unless you’re vigilant; their size and herding instincts can lead to accidental knocks. And if you’re away from home all day, forget it. They need interaction, not isolation, or they’ll turn destructive out of sheer boredom.",
+          "firstPersonLeft": [],
+          "healthLost": [],
+          "numbersAdded": [],
+          "numbersDropped": [],
+          "missingEdits": [],
+          "duplicated": [],
+          "grew": false,
+          "review": [],
+          "ok": true
+        }
+      ]
+    },
+    "breedHistory": {
+      "original": "<p>The Beauceron hails from the plains of central France, where it emerged as a versatile herding and guarding dog as early as the 16th century. Known as the 'Bas-Rouge' or 'red stockings' due to the tan markings on its legs, this breed was developed by French shepherds who needed a dog capable of both managing large flocks and protecting them from predators like wolves. Unlike many herding breeds that simply control livestock, the Beauceron was bred for dual-purpose grit—herding by day, guarding by night. Its imposing size and fearless demeanor made it a natural deterrent to threats, both animal and human.</p><p>By the late 19th century, the breed was standardized, with the first Beauceron club formed in 1897. It nearly split into two breeds—one for herding, one for guarding—but breeders united under a single standard, emphasizing its versatility. During World Wars I and II, Beaucerons served as messenger dogs and sentinels in the French army, showcasing their intelligence and bravery. Though still rare outside France, the breed was recognized by the American Kennel Club in 2007. Today, while some still work livestock, most Beaucerons are family protectors or competitors in dog sports, carrying forward their legacy of strength and loyalty.</p>",
+      "proposed": "<p>The Beauceron hails from the plains of central France, where it emerged as a versatile herding and guarding dog as early as the 16th century. Known as the 'Bas-Rouge' or 'red stockings' due to the tan markings on its legs, this breed was developed by French shepherds who needed a dog capable of both managing large flocks and protecting them from predators like wolves. Unlike many herding breeds that simply control livestock, the Beauceron was bred for dual-purpose grit—herding by day, guarding by night. Its imposing size and fearless demeanor made it a natural deterrent to threats, both animal and human.</p><p>By the late 19th century, the breed was standardized, with the first Beauceron club formed in 1897. It nearly split into two breeds—one for herding, one for guarding—but breeders united under a single standard, emphasizing its versatility. During the First and Second World Wars, Beaucerons served as messenger dogs and sentinels in the French army, showcasing their intelligence and bravery. Though still rare outside France, the breed was recognized by the American Kennel Club in 2007. Today, while some still work livestock, most Beaucerons are family protectors or competitors in dog sports, carrying forward their legacy of strength and loyalty.</p>",
+      "paragraphsAffected": 1,
+      "paragraphsRewritten": 1,
+      "paragraphsHeldBack": 0,
+      "hitsBefore": 0,
+      "hitsAfter": 0,
+      "numbersDropped": [],
+      "checks": [
+        {
+          "id": 1,
+          "before": "By the late 19th century, the breed was standardized, with the first Beauceron club formed in 1897. It nearly split into two breeds—one for herding, one for guarding—but breeders united under a single standard, emphasizing its versatility. During World Wars I and II, Beaucerons served as messenger dogs and sentinels in the French army, showcasing their intelligence and bravery. Though still rare outside France, the breed was recognized by the American Kennel Club in 2007. Today, while some still work livestock, most Beaucerons are family protectors or competitors in dog sports, carrying forward their legacy of strength and loyalty.",
+          "after": "By the late 19th century, the breed was standardized, with the first Beauceron club formed in 1897. It nearly split into two breeds—one for herding, one for guarding—but breeders united under a single standard, emphasizing its versatility. During the First and Second World Wars, Beaucerons served as messenger dogs and sentinels in the French army, showcasing their intelligence and bravery. Though still rare outside France, the breed was recognized by the American Kennel Club in 2007. Today, while some still work livestock, most Beaucerons are family protectors or competitors in dog sports, carrying forward their legacy of strength and loyalty.",
+          "firstPersonLeft": [],
+          "healthLost": [],
+          "numbersAdded": [],
+          "numbersDropped": [],
+          "missingEdits": [],
+          "duplicated": [],
+          "grew": false,
+          "review": [],
+          "ok": true
+        }
+      ]
+    }
+  }
+}

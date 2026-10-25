@@ -22,12 +22,12 @@
  *   - edited sentences are not longer than the originals
  *   - a second model call, reviewing before/after, finds no broken grammar,
  *     added claim, dropped fact, or anecdote inflated into a breed-wide claim.
- *     Health terms that vanished are put to the reviewer explicitly: losing a
- *     real warning fails, losing an invented case ("a Pumi I cared for
- *     developed itchy skin") is the point.
- * Numbers that disappear are allowed — anecdotes carry invented specifics like
- * "in under an hour" — but they are listed for review. Paragraphs that still
- * fail after two corrective passes keep their original text and are listed.
+ *     Health terms and figures that vanished are put to the reviewer
+ *     explicitly: losing a real warning or a feeding amount fails, losing an
+ *     invented case ("a Pumi I cared for developed itchy skin", "after three
+ *     hours on the trail") is the point.
+ * Paragraphs that still fail after two corrective passes keep their original
+ * text and are listed.
  */
 
 import fs from 'node:fs';
@@ -53,6 +53,8 @@ const args = process.argv.slice(2);
 const slugArg = args.find((a) => a.startsWith('--slugs='))?.split('=')[1]?.split(',').filter(Boolean);
 const doAll = args.includes('--all');
 const force = args.includes('--force');
+// Re-run only the held-back paragraphs of existing proposals.
+const retryHeld = args.includes('--retry-held');
 
 /** Conditions and body systems a rewrite must never lose. */
 const HEALTH_TERMS = [
@@ -191,6 +193,10 @@ For each pair, report problems in the AFTER text only:
 
 Some pairs list "healthTermsGone": health words present in BEFORE but absent in AFTER. Decide whether a real general health fact or warning was lost (report it as "dropped") or whether the words only belonged to a deleted invented case (fine, report nothing).
 
+Some pairs list "numbersGone": figures present in BEFORE but absent in AFTER. Guidance figures — feeding amounts, protein percentages, exercise minutes, lifespans, ages, weights — are facts and must survive even when the narrator stated them ("I've fed several on 25-30% protein" → keep the 25-30% protein guidance); report a lost one as "dropped". Figures that only described an invented incident ("in under an hour", "after three hours on the trail") may go.
+
+Also check that every remaining sentence still makes sense without the deleted ones: "Puppies need even more" after the sentence it compared with was removed is "ungrammatical".
+
 Report a problem only if you can say concretely what is wrong in the "reason". A complete imperative ("Wipe the ears weekly.") is grammatical. Plain, slightly repetitive or less vivid wording is NOT a problem. Do not report style preferences. Return ONLY JSON:
 { "reviews": [ { "id": <number>, "problems": [ { "type": "ungrammatical"|"added"|"dropped"|"overstated", "quote": "...", "reason": "..." } ] } ] }
 with one entry per pair; an empty problems array means the edit is fine.`;
@@ -225,7 +231,10 @@ async function editSentences(breedName: string, paragraphs: Paragraph[], fixes?:
 }
 
 /** Second opinion on what string checks can't see: grammar, invented claims, lost facts. */
-async function reviewParagraphs(breedName: string, pairs: { id: number; before: string; after: string; healthTermsGone?: string[] }[]) {
+async function reviewParagraphs(
+  breedName: string,
+  pairs: { id: number; before: string; after: string; healthTermsGone?: string[]; numbersGone?: string[] }[],
+) {
   const parsed = await grok(REVIEW_PROMPT, `Breed: ${breedName}\n\n${JSON.stringify({ pairs }, null, 2)}`, 0, REVIEW_MODEL);
   const out = new Map<number, string[]>();
   for (const r of parsed.reviews ?? []) {
@@ -287,16 +296,21 @@ const problemsOf = (checks: Check[]) =>
     ...c.review.map((r) => `paragraph ${c.id}: reviewer found ${r} — fix it`),
   ]);
 
-async function processField(breedName: string, html: string) {
+/**
+ * `passed` carries paragraphs that already passed in an earlier run
+ * (--retry-held): they are kept as they are and only the rest is edited,
+ * starting from the problems recorded last time.
+ */
+async function processField(breedName: string, html: string, passed = new Map<number, Check>(), priorProblems: string[] = []) {
   const { parts, blocks } = splitBlocks(html);
   const paragraphs: Paragraph[] = blocks
-    .filter((b) => findFirstPerson(b.inner).length > 0)
+    .filter((b) => !passed.has(b.index) && findFirstPerson(b.inner).length > 0)
     .map((b) => {
       const sentences = splitSentences(b.inner);
       const marked = sentences.map((s, n) => (findFirstPerson(s.text).length ? n : -1)).filter((n) => n >= 0);
       return { id: b.index, original: b.inner, sentences, marked };
     });
-  if (!paragraphs.length) return null;
+  if (!paragraphs.length && !passed.size) return null;
 
   const evaluate = async (subset: Paragraph[], edits: Map<number, Map<number, string>>) => {
     const checks = subset.map((p) => check(p, edits.get(p.id) ?? new Map()));
@@ -307,6 +321,7 @@ async function processField(breedName: string, html: string) {
         before: plain(c.before),
         after: plain(c.after),
         ...(c.healthLost.length ? { healthTermsGone: c.healthLost } : {}),
+        ...(c.numbersDropped.length ? { numbersGone: c.numbersDropped } : {}),
       })));
       for (const c of clean) {
         c.review = reviews.get(c.id) ?? ['missing review'];
@@ -316,8 +331,10 @@ async function processField(breedName: string, html: string) {
     return checks;
   };
 
-  const results = new Map<number, Check>();
-  for (const c of await evaluate(paragraphs, await editSentences(breedName, paragraphs))) results.set(c.id, c);
+  const results = new Map<number, Check>(passed);
+  if (paragraphs.length) {
+    for (const c of await evaluate(paragraphs, await editSentences(breedName, paragraphs, priorProblems))) results.set(c.id, c);
+  }
 
   // Up to two corrective passes on the paragraphs that failed, with the reasons.
   for (let attempt = 0; attempt < 2; attempt++) {
@@ -333,7 +350,7 @@ async function processField(breedName: string, html: string) {
   const applied = new Map<number, string>();
   for (const c of checks) if (c.ok) applied.set(c.id, c.after);
 
-  return { proposed: join(parts, applied), checks, affected: paragraphs.length };
+  return { proposed: join(parts, applied), checks, affected: checks.length };
 }
 
 async function pool<T>(items: T[], size: number, fn: (t: T) => Promise<void>) {
@@ -346,7 +363,13 @@ async function main() {
   let breeds: any[] = (await (await fetch(`${API}/breeds?where[status][equals]=published&limit=500&depth=0&sort=name`)).json()).docs;
   if (slugArg) breeds = breeds.filter((b) => slugArg.includes(b.slug));
   else if (!doAll) { console.error('pass --slugs=a,b or --all'); process.exit(1); }
-  breeds = breeds.filter((b) => force || !fs.existsSync(path.join(OUT_DIR, `${b.slug}.json`)));
+  const previous = (slug: string) => {
+    const file = path.join(OUT_DIR, `${slug}.json`);
+    return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf-8')) : null;
+  };
+  breeds = retryHeld
+    ? breeds.filter((b) => Object.values<any>(previous(b.slug)?.fields ?? {}).some((f) => f.checks.some((c: Check) => !c.ok)))
+    : breeds.filter((b) => force || !previous(b.slug));
 
   console.log(`[rewrite] ${breeds.length} breed(s), model ${MODEL}`);
   let done = 0;
@@ -367,7 +390,10 @@ async function main() {
       for (const field of ['article', 'breedHistory'] as const) {
         const html = breed[field];
         if (typeof html !== 'string' || !html) continue;
-        const result = await processField(breed.name, html);
+        const before = retryHeld ? previous(breed.slug)?.fields?.[field] : null;
+        if (before && before.original !== html) throw new Error(`${field} changed in the CMS since its proposal; rerun with --force`);
+        const passed = new Map<number, Check>((before?.checks ?? []).filter((c: Check) => c.ok).map((c: Check) => [c.id, c]));
+        const result = await processField(breed.name, html, passed, before ? problemsOf(before.checks.filter((c: Check) => !c.ok)) : []);
         if (!result) continue;
         const failed = result.checks.filter((c) => !c.ok);
         record.fields[field] = {

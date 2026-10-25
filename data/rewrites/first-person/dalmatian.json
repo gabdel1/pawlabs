@@ -1,0 +1,211 @@
+{
+  "slug": "dalmatian",
+  "breed": "Dalmatian",
+  "id": 57,
+  "generated": "2026-10-25T02:19:29.722Z",
+  "model": "grok-4.20-0309-reasoning",
+  "reviewModel": "grok-4.20-0309-reasoning",
+  "status": "proposed",
+  "fields": {
+    "article": {
+      "original": "<h2>Dalmatians: Stunning, Spirited, and a Handful if You’re Not Ready</h2><p>I’ve always been drawn to Dalmatians for their sheer visual impact—those crisp spots on a white canvas are impossible to ignore. But after spending years around them, from breeders’ kennels to rescue homes, I can tell you they’re not just a pretty face. They’re a whirlwind of energy, sharp intelligence, and a stubborn streak that’ll test your patience on a bad day. I’ve watched a Dalmatian pup scale a backyard fence at six months old just to chase a squirrel, and I’ve seen an adult refuse to budge during training because, well, they had a better idea. If you’re considering one, know this: they’re a lifestyle commitment, not a casual pet. Their history as carriage dogs means they’re built for action, and they’ll demand it from you daily.</p><h3>Temperament & Personality</h3><p>Living with a Dalmatian feels like having a roommate who’s always ready for an adventure but occasionally forgets you exist. They’re affectionate on their terms—curling up for a quick snuggle after a long run, but don’t expect a lap dog. I’ve had Dalmatians nudge me awake at 5 a.m., pacing by the door with that unmistakable ‘let’s go’ stare. They’re independent thinkers, which can read as aloofness if you’re used to a clingy breed. With family, they’re playful and protective, often appointing themselves as the household watchdog. I remember one Dalmatian I knew who’d bark at every passing shadow, convinced it was his job to alert the world. But with strangers, they can be reserved, sizing people up before deciding if they’re worth a tail wag. Socialization is key early on, or that wariness can turn into standoffishness.</p><h3>Exercise & Activity Needs</h3><p>If you’re not an active person, stop reading now. Dalmatians were bred to run alongside carriages for hours, and that stamina hasn’t gone anywhere. They need at least an hour of hard exercise daily—think long runs, hikes, or intense fetch sessions. I’ve taken Dalmatians on 5-mile jogs, and they’re still bouncing when we get home, while I’m gasping for air. Mental stimulation matters too; without it, they’ll channel that energy into destruction. I’ve seen a bored Dalmatian shred a pair of sneakers in under an hour. A fenced yard helps, but they’re escape artists—don’t trust them off-leash unless their recall is rock-solid. They’re not a breed you can tire out with a quick walk around the block.</p><h3>Training & Intelligence</h3><p>Dalmatians are smart—sometimes too smart for their own good. They pick up commands fast when they want to, but their independent streak means they’ll question why they should listen. I’ve spent hours training a Dalmatian to sit on cue, only for him to stare at me like I’m speaking gibberish when a squirrel darts by. Consistency and positive reinforcement are non-negotiable; harsh methods backfire with their sensitive side. They excel in activities like agility or obedience trials if you channel their focus, but casual owners might find their stubbornness frustrating. Start young, keep sessions short, and don’t let them outsmart you—they will if they can.</p><h3>Health & Lifespan</h3><p>Dalmatians live 11 to 13 years on average, but their health quirks can make those years expensive. Deafness is a big one; up to 30% are born with hearing loss in one or both ears due to their genetics tied to that spotted coat. I’ve worked with deaf Dalmatians who adapted beautifully with hand signals, but it’s a learning curve for owners. Urinary stones are another concern—their unique metabolism can lead to painful blockages, especially in males. Vet bills for surgery aren’t cheap, and a special low-purine diet is often needed. Hip dysplasia and allergies pop up too. I’ve known owners who spent thousands managing these issues, so pet insurance is worth considering. Regular checkups are a must to catch problems early.</p><h3>Grooming & Maintenance</h3><p>Their short, smooth coat looks low-maintenance, but don’t be fooled. Dalmatians shed—a lot. I’ve swept up enough white hair to knit a sweater after just a week with one. Brushing a couple of times a week helps, though you’ll still find hairs on every surface. Baths aren’t frequent unless they’ve rolled in something foul, which they might, given their love of exploration. Their spots can fade or darken with age, but that’s just cosmetic. Nails need trimming regularly since their active lifestyle doesn’t always wear them down naturally. And check their ears—those floppy edges can trap dirt and lead to infections if ignored.</p><h3>Diet & Nutrition</h3><p>Feeding a Dalmatian requires thought because of their urinary health risks. They often need a low-purine diet to prevent stones, which means avoiding certain meats and organ foods. I’ve seen owners switch to specialized kibble or home-cooked meals under vet guidance, and it’s not always cheap. Portion control matters too—they’re prone to weight gain if overfed, especially as they age and slow down. Fresh water is critical; dehydration can worsen urinary issues. I’ve known Dalmatians who guzzle water after a run, so keep bowls filled. Work with a vet to tailor their diet, and don’t skimp on quality food—it’s an investment in their health.</p><h3>Living Conditions</h3><p>Dalmatians can adapt to apartments if you meet their exercise needs, but they thrive in homes with space to roam. A secure yard is ideal—they’ll patrol it like it’s their kingdom. I’ve seen one leap a low fence in a single bound, so height and sturdiness matter. They handle moderate climates best; their short coat doesn’t insulate well in extreme cold, and they overheat easily in scorching summers. I’ve walked Dalmatians who pant heavily after 20 minutes in 90-degree heat, so shade and water breaks are non-negotiable. They’re not outdoor dogs—loneliness hits them hard, and they’ll act out if left isolated.</p><h3>Who Should Get This Breed</h3><p>If you’re an active, outdoorsy type who craves a canine running buddy, a Dalmatian could be your match. They shine with owners who have time for long daily outings and enjoy a challenge in training. Families with older kids work well if the children respect boundaries—I’ve seen Dalmatians play gently with tweens during backyard games. Experienced dog owners who understand their quirks, like potential deafness or health needs, will find them rewarding. If you’re into dog sports or want a unique-looking companion who turns heads, their athleticism and style are a bonus. Commitment is the keyword here; they’re not a casual choice.</p><h3>Who Should NOT Get This Breed</h3><p>If you’re a couch potato or have a packed schedule, a Dalmatian will drive you up the wall. They’re not for first-time owners who might underestimate their energy or training demands—I’ve seen rescues full of Dalmatians surrendered for being ‘too much.’ Small apartment dwellers without access to green space will struggle, as will anyone expecting a low-shedding or low-maintenance pet. If you can’t afford potential vet costs for urinary issues or don’t have patience for their independent nature, look elsewhere. I’ve met people heartbroken after realizing they couldn’t keep up, and it’s a disservice to this breed to take them on lightly.</p>",
+      "proposed": "<h2>Dalmatians: Stunning, Spirited, and a Handful if You’re Not Ready</h2><p>Dalmatians have a sheer visual impact—those crisp spots on a white canvas are impossible to ignore. But they’re not just a pretty face. They’re a whirlwind of energy, sharp intelligence, and a stubborn streak that’ll test your patience on a bad day. If you’re considering one, know this: they’re a lifestyle commitment, not a casual pet. Their history as carriage dogs means they’re built for action, and they’ll demand it from you daily.</p><h3>Temperament & Personality</h3><p>Living with a Dalmatian feels like having a roommate who’s always ready for an adventure but occasionally forgets you exist. They’re affectionate on their terms—curling up for a quick snuggle after a long run, but don’t expect a lap dog. They’re independent thinkers, which can read as aloofness if you’re used to a clingy breed. With family, they’re playful and protective, often appointing themselves as the household watchdog. But with strangers, they can be reserved, sizing people up before deciding if they’re worth a tail wag. Socialization is key early on, or that wariness can turn into standoffishness.</p><h3>Exercise & Activity Needs</h3><p>If you’re not an active person, stop reading now. Dalmatians were bred to run alongside carriages for hours, and that stamina hasn’t gone anywhere. They need at least an hour of hard exercise daily—think long runs, hikes, or intense fetch sessions. Mental stimulation matters too; without it, they’ll channel that energy into destruction. A fenced yard helps, but they’re escape artists—don’t trust them off-leash unless their recall is rock-solid. They’re not a breed you can tire out with a quick walk around the block.</p><h3>Training & Intelligence</h3><p>Dalmatians are smart—sometimes too smart for their own good. They pick up commands fast when they want to, but their independent streak means they’ll question why they should listen. Consistency and positive reinforcement are non-negotiable; harsh methods backfire with their sensitive side. They excel in activities like agility or obedience trials if you channel their focus, but casual owners might find their stubbornness frustrating. Start young, keep sessions short, and don’t let them outsmart you—they will if they can.</p><h3>Health & Lifespan</h3><p>Dalmatians live 11 to 13 years on average, but their health quirks can make those years expensive. Deafness is a big one; up to 30% are born with hearing loss in one or both ears due to their genetics tied to that spotted coat. Some deaf Dalmatians adapt with hand signals, but it’s a learning curve for owners. Urinary stones are another concern—their unique metabolism can lead to painful blockages, especially in males. Vet bills for surgery aren’t cheap, and a special low-purine diet is often needed. Hip dysplasia and allergies pop up too. Managing these issues can cost thousands, so pet insurance is worth considering. Regular checkups are a must to catch problems early.</p><h3>Grooming & Maintenance</h3><p>Their short, smooth coat looks low-maintenance, but don’t be fooled. Dalmatians shed—a lot. Brushing a couple of times a week helps, though you’ll still find hairs on every surface. Baths aren’t frequent unless they’ve rolled in something foul, which they might, given their love of exploration. Their spots can fade or darken with age, but that’s just cosmetic. Nails need trimming regularly since their active lifestyle doesn’t always wear them down naturally. And check their ears—those floppy edges can trap dirt and lead to infections if ignored.</p><h3>Diet & Nutrition</h3><p>Feeding a Dalmatian requires thought because of their urinary health risks. They often need a low-purine diet to prevent stones, which means avoiding certain meats and organ foods. Portion control matters too—they’re prone to weight gain if overfed, especially as they age and slow down. Fresh water is critical; dehydration can worsen urinary issues. Work with a vet to tailor their diet, and don’t skimp on quality food—it’s an investment in their health.</p><h3>Living Conditions</h3><p>Dalmatians can adapt to apartments if you meet their exercise needs, but they thrive in homes with space to roam. A secure yard is ideal—they’ll patrol it like it’s their kingdom. They can leap a low fence in a single bound, so height and sturdiness matter. They handle moderate climates best; their short coat doesn’t insulate well in extreme cold, and they overheat easily in scorching summers. They can pant heavily after 20 minutes in 90-degree heat, so shade and water breaks are non-negotiable. They’re not outdoor dogs—loneliness hits them hard, and they’ll act out if left isolated.</p><h3>Who Should Get This Breed</h3><p>If you’re an active, outdoorsy type who craves a canine running buddy, a Dalmatian could be your match. They shine with owners who have time for long daily outings and enjoy a challenge in training. Families with older kids work well if the children respect boundaries. Experienced dog owners who understand their quirks, like potential deafness or health needs, will find them rewarding. If you’re into dog sports or want a unique-looking companion who turns heads, their athleticism and style are a bonus. Commitment is the keyword here; they’re not a casual choice.</p><h3>Who Should NOT Get This Breed</h3><p>If you’re a couch potato or have a packed schedule, a Dalmatian will drive you up the wall. They’re not for first-time owners who might underestimate their energy or training demands. Small apartment dwellers without access to green space will struggle, as will anyone expecting a low-shedding or low-maintenance pet. If you can’t afford potential vet costs for urinary issues or don’t have patience for their independent nature, look elsewhere. It’s a disservice to this breed to take them on lightly.</p>",
+      "paragraphsAffected": 10,
+      "paragraphsRewritten": 10,
+      "paragraphsHeldBack": 0,
+      "hitsBefore": 25,
+      "hitsAfter": 0,
+      "numbersDropped": [
+        "5"
+      ],
+      "checks": [
+        {
+          "id": 1,
+          "before": "I’ve always been drawn to Dalmatians for their sheer visual impact—those crisp spots on a white canvas are impossible to ignore. But after spending years around them, from breeders’ kennels to rescue homes, I can tell you they’re not just a pretty face. They’re a whirlwind of energy, sharp intelligence, and a stubborn streak that’ll test your patience on a bad day. I’ve watched a Dalmatian pup scale a backyard fence at six months old just to chase a squirrel, and I’ve seen an adult refuse to budge during training because, well, they had a better idea. If you’re considering one, know this: they’re a lifestyle commitment, not a casual pet. Their history as carriage dogs means they’re built for action, and they’ll demand it from you daily.",
+          "after": "Dalmatians have a sheer visual impact—those crisp spots on a white canvas are impossible to ignore. But they’re not just a pretty face. They’re a whirlwind of energy, sharp intelligence, and a stubborn streak that’ll test your patience on a bad day. If you’re considering one, know this: they’re a lifestyle commitment, not a casual pet. Their history as carriage dogs means they’re built for action, and they’ll demand it from you daily.",
+          "firstPersonLeft": [],
+          "healthLost": [],
+          "numbersAdded": [],
+          "numbersDropped": [],
+          "missingEdits": [],
+          "duplicated": [],
+          "grew": false,
+          "review": [],
+          "ok": true
+        },
+        {
+          "id": 3,
+          "before": "Living with a Dalmatian feels like having a roommate who’s always ready for an adventure but occasionally forgets you exist. They’re affectionate on their terms—curling up for a quick snuggle after a long run, but don’t expect a lap dog. I’ve had Dalmatians nudge me awake at 5 a.m., pacing by the door with that unmistakable ‘let’s go’ stare. They’re independent thinkers, which can read as aloofness if you’re used to a clingy breed. With family, they’re playful and protective, often appointing themselves as the household watchdog. I remember one Dalmatian I knew who’d bark at every passing shadow, convinced it was his job to alert the world. But with strangers, they can be reserved, sizing people up before deciding if they’re worth a tail wag. Socialization is key early on, or that wariness can turn into standoffishness.",
+          "after": "Living with a Dalmatian feels like having a roommate who’s always ready for an adventure but occasionally forgets you exist. They’re affectionate on their terms—curling up for a quick snuggle after a long run, but don’t expect a lap dog. They’re independent thinkers, which can read as aloofness if you’re used to a clingy breed. With family, they’re playful and protective, often appointing themselves as the household watchdog. But with strangers, they can be reserved, sizing people up before deciding if they’re worth a tail wag. Socialization is key early on, or that wariness can turn into standoffishness.",
+          "firstPersonLeft": [],
+          "healthLost": [],
+          "numbersAdded": [],
+          "numbersDropped": [
+            "5"
+          ],
+          "missingEdits": [],
+          "duplicated": [],
+          "grew": false,
+          "review": [],
+          "ok": true
+        },
+        {
+          "id": 5,
+          "before": "If you’re not an active person, stop reading now. Dalmatians were bred to run alongside carriages for hours, and that stamina hasn’t gone anywhere. They need at least an hour of hard exercise daily—think long runs, hikes, or intense fetch sessions. I’ve taken Dalmatians on 5-mile jogs, and they’re still bouncing when we get home, while I’m gasping for air. Mental stimulation matters too; without it, they’ll channel that energy into destruction. I’ve seen a bored Dalmatian shred a pair of sneakers in under an hour. A fenced yard helps, but they’re escape artists—don’t trust them off-leash unless their recall is rock-solid. They’re not a breed you can tire out with a quick walk around the block.",
+          "after": "If you’re not an active person, stop reading now. Dalmatians were bred to run alongside carriages for hours, and that stamina hasn’t gone anywhere. They need at least an hour of hard exercise daily—think long runs, hikes, or intense fetch sessions. Mental stimulation matters too; without it, they’ll channel that energy into destruction. A fenced yard helps, but they’re escape artists—don’t trust them off-leash unless their recall is rock-solid. They’re not a breed you can tire out with a quick walk around the block.",
+          "firstPersonLeft": [],
+          "healthLost": [],
+          "numbersAdded": [],
+          "numbersDropped": [
+            "5"
+          ],
+          "missingEdits": [],
+          "duplicated": [],
+          "grew": false,
+          "review": [],
+          "ok": true
+        },
+        {
+          "id": 7,
+          "before": "Dalmatians are smart—sometimes too smart for their own good. They pick up commands fast when they want to, but their independent streak means they’ll question why they should listen. I’ve spent hours training a Dalmatian to sit on cue, only for him to stare at me like I’m speaking gibberish when a squirrel darts by. Consistency and positive reinforcement are non-negotiable; harsh methods backfire with their sensitive side. They excel in activities like agility or obedience trials if you channel their focus, but casual owners might find their stubbornness frustrating. Start young, keep sessions short, and don’t let them outsmart you—they will if they can.",
+          "after": "Dalmatians are smart—sometimes too smart for their own good. They pick up commands fast when they want to, but their independent streak means they’ll question why they should listen. Consistency and positive reinforcement are non-negotiable; harsh methods backfire with their sensitive side. They excel in activities like agility or obedience trials if you channel their focus, but casual owners might find their stubbornness frustrating. Start young, keep sessions short, and don’t let them outsmart you—they will if they can.",
+          "firstPersonLeft": [],
+          "healthLost": [],
+          "numbersAdded": [],
+          "numbersDropped": [],
+          "missingEdits": [],
+          "duplicated": [],
+          "grew": false,
+          "review": [],
+          "ok": true
+        },
+        {
+          "id": 9,
+          "before": "Dalmatians live 11 to 13 years on average, but their health quirks can make those years expensive. Deafness is a big one; up to 30% are born with hearing loss in one or both ears due to their genetics tied to that spotted coat. I’ve worked with deaf Dalmatians who adapted beautifully with hand signals, but it’s a learning curve for owners. Urinary stones are another concern—their unique metabolism can lead to painful blockages, especially in males. Vet bills for surgery aren’t cheap, and a special low-purine diet is often needed. Hip dysplasia and allergies pop up too. I’ve known owners who spent thousands managing these issues, so pet insurance is worth considering. Regular checkups are a must to catch problems early.",
+          "after": "Dalmatians live 11 to 13 years on average, but their health quirks can make those years expensive. Deafness is a big one; up to 30% are born with hearing loss in one or both ears due to their genetics tied to that spotted coat. Some deaf Dalmatians adapt with hand signals, but it’s a learning curve for owners. Urinary stones are another concern—their unique metabolism can lead to painful blockages, especially in males. Vet bills for surgery aren’t cheap, and a special low-purine diet is often needed. Hip dysplasia and allergies pop up too. Managing these issues can cost thousands, so pet insurance is worth considering. Regular checkups are a must to catch problems early.",
+          "firstPersonLeft": [],
+          "healthLost": [],
+          "numbersAdded": [],
+          "numbersDropped": [],
+          "missingEdits": [],
+          "duplicated": [],
+          "grew": false,
+          "review": [],
+          "ok": true
+        },
+        {
+          "id": 11,
+          "before": "Their short, smooth coat looks low-maintenance, but don’t be fooled. Dalmatians shed—a lot. I’ve swept up enough white hair to knit a sweater after just a week with one. Brushing a couple of times a week helps, though you’ll still find hairs on every surface. Baths aren’t frequent unless they’ve rolled in something foul, which they might, given their love of exploration. Their spots can fade or darken with age, but that’s just cosmetic. Nails need trimming regularly since their active lifestyle doesn’t always wear them down naturally. And check their ears—those floppy edges can trap dirt and lead to infections if ignored.",
+          "after": "Their short, smooth coat looks low-maintenance, but don’t be fooled. Dalmatians shed—a lot. Brushing a couple of times a week helps, though you’ll still find hairs on every surface. Baths aren’t frequent unless they’ve rolled in something foul, which they might, given their love of exploration. Their spots can fade or darken with age, but that’s just cosmetic. Nails need trimming regularly since their active lifestyle doesn’t always wear them down naturally. And check their ears—those floppy edges can trap dirt and lead to infections if ignored.",
+          "firstPersonLeft": [],
+          "healthLost": [],
+          "numbersAdded": [],
+          "numbersDropped": [],
+          "missingEdits": [],
+          "duplicated": [],
+          "grew": false,
+          "review": [],
+          "ok": true
+        },
+        {
+          "id": 13,
+          "before": "Feeding a Dalmatian requires thought because of their urinary health risks. They often need a low-purine diet to prevent stones, which means avoiding certain meats and organ foods. I’ve seen owners switch to specialized kibble or home-cooked meals under vet guidance, and it’s not always cheap. Portion control matters too—they’re prone to weight gain if overfed, especially as they age and slow down. Fresh water is critical; dehydration can worsen urinary issues. I’ve known Dalmatians who guzzle water after a run, so keep bowls filled. Work with a vet to tailor their diet, and don’t skimp on quality food—it’s an investment in their health.",
+          "after": "Feeding a Dalmatian requires thought because of their urinary health risks. They often need a low-purine diet to prevent stones, which means avoiding certain meats and organ foods. Portion control matters too—they’re prone to weight gain if overfed, especially as they age and slow down. Fresh water is critical; dehydration can worsen urinary issues. Work with a vet to tailor their diet, and don’t skimp on quality food—it’s an investment in their health.",
+          "firstPersonLeft": [],
+          "healthLost": [],
+          "numbersAdded": [],
+          "numbersDropped": [],
+          "missingEdits": [],
+          "duplicated": [],
+          "grew": false,
+          "review": [],
+          "ok": true
+        },
+        {
+          "id": 15,
+          "before": "Dalmatians can adapt to apartments if you meet their exercise needs, but they thrive in homes with space to roam. A secure yard is ideal—they’ll patrol it like it’s their kingdom. I’ve seen one leap a low fence in a single bound, so height and sturdiness matter. They handle moderate climates best; their short coat doesn’t insulate well in extreme cold, and they overheat easily in scorching summers. I’ve walked Dalmatians who pant heavily after 20 minutes in 90-degree heat, so shade and water breaks are non-negotiable. They’re not outdoor dogs—loneliness hits them hard, and they’ll act out if left isolated.",
+          "after": "Dalmatians can adapt to apartments if you meet their exercise needs, but they thrive in homes with space to roam. A secure yard is ideal—they’ll patrol it like it’s their kingdom. They can leap a low fence in a single bound, so height and sturdiness matter. They handle moderate climates best; their short coat doesn’t insulate well in extreme cold, and they overheat easily in scorching summers. They can pant heavily after 20 minutes in 90-degree heat, so shade and water breaks are non-negotiable. They’re not outdoor dogs—loneliness hits them hard, and they’ll act out if left isolated.",
+          "firstPersonLeft": [],
+          "healthLost": [],
+          "numbersAdded": [],
+          "numbersDropped": [],
+          "missingEdits": [],
+          "duplicated": [],
+          "grew": false,
+          "review": [],
+          "ok": true
+        },
+        {
+          "id": 17,
+          "before": "If you’re an active, outdoorsy type who craves a canine running buddy, a Dalmatian could be your match. They shine with owners who have time for long daily outings and enjoy a challenge in training. Families with older kids work well if the children respect boundaries—I’ve seen Dalmatians play gently with tweens during backyard games. Experienced dog owners who understand their quirks, like potential deafness or health needs, will find them rewarding. If you’re into dog sports or want a unique-looking companion who turns heads, their athleticism and style are a bonus. Commitment is the keyword here; they’re not a casual choice.",
+          "after": "If you’re an active, outdoorsy type who craves a canine running buddy, a Dalmatian could be your match. They shine with owners who have time for long daily outings and enjoy a challenge in training. Families with older kids work well if the children respect boundaries. Experienced dog owners who understand their quirks, like potential deafness or health needs, will find them rewarding. If you’re into dog sports or want a unique-looking companion who turns heads, their athleticism and style are a bonus. Commitment is the keyword here; they’re not a casual choice.",
+          "firstPersonLeft": [],
+          "healthLost": [],
+          "numbersAdded": [],
+          "numbersDropped": [],
+          "missingEdits": [],
+          "duplicated": [],
+          "grew": false,
+          "review": [],
+          "ok": true
+        },
+        {
+          "id": 19,
+          "before": "If you’re a couch potato or have a packed schedule, a Dalmatian will drive you up the wall. They’re not for first-time owners who might underestimate their energy or training demands—I’ve seen rescues full of Dalmatians surrendered for being ‘too much.’ Small apartment dwellers without access to green space will struggle, as will anyone expecting a low-shedding or low-maintenance pet. If you can’t afford potential vet costs for urinary issues or don’t have patience for their independent nature, look elsewhere. I’ve met people heartbroken after realizing they couldn’t keep up, and it’s a disservice to this breed to take them on lightly.",
+          "after": "If you’re a couch potato or have a packed schedule, a Dalmatian will drive you up the wall. They’re not for first-time owners who might underestimate their energy or training demands. Small apartment dwellers without access to green space will struggle, as will anyone expecting a low-shedding or low-maintenance pet. If you can’t afford potential vet costs for urinary issues or don’t have patience for their independent nature, look elsewhere. It’s a disservice to this breed to take them on lightly.",
+          "firstPersonLeft": [],
+          "healthLost": [
+            "heart"
+          ],
+          "numbersAdded": [],
+          "numbersDropped": [],
+          "missingEdits": [],
+          "duplicated": [],
+          "grew": false,
+          "review": [],
+          "ok": true
+        }
+      ]
+    },
+    "breedHistory": {
+      "original": "<p>The Dalmatian’s origins trace back to the Dalmatia region of Croatia, where they were first documented in the 18th century. Their striking black or liver spots on a white coat made them instantly recognizable, but their original purpose was far from ornamental. These dogs were bred as carriage dogs, running alongside horse-drawn carriages to guard against bandits and clear paths through crowded streets. Their endurance and speed were unmatched, and they became a status symbol for European nobility who prized them for both function and flair. I’ve read accounts of Dalmatians trotting for miles without tiring, a testament to their working roots.</p><p>By the 19th century, they gained fame in England as firehouse dogs, guiding horse-drawn fire engines through city chaos. Their association with firefighters cemented their cultural icon status, especially after Disney’s 101 Dalmatians brought them into every household’s imagination. But popularity came at a cost—overbreeding led to health issues like deafness, which I’ll touch on later. Recognized by the American Kennel Club in 1888, the Dalmatian transitioned from working dog to companion, though their high energy still echoes that carriage-dog past. Today, they’re less about utility and more about companionship, but their history as tireless protectors shapes their spirited nature.</p>",
+      "proposed": "<p>The Dalmatian’s origins trace back to the Dalmatia region of Croatia, where they were first documented in the 18th century. Their striking black or liver spots on a white coat made them instantly recognizable, but their original purpose was far from ornamental. These dogs were bred as carriage dogs, running alongside horse-drawn carriages to guard against bandits and clear paths through crowded streets. Their endurance and speed were unmatched, and they became a status symbol for European nobility who prized them for both function and flair. Dalmatians trotted for miles without tiring, a testament to their working roots.</p><p>By the 19th century, they gained fame in England as firehouse dogs, guiding horse-drawn fire engines through city chaos. Their association with firefighters cemented their cultural icon status, especially after Disney’s 101 Dalmatians brought them into every household’s imagination. But popularity came at a cost—overbreeding led to health issues like deafness. Recognized by the American Kennel Club in 1888, the Dalmatian transitioned from working dog to companion, though their high energy still echoes that carriage-dog past. Today, they’re less about utility and more about companionship, but their history as tireless protectors shapes their spirited nature.</p>",
+      "paragraphsAffected": 2,
+      "paragraphsRewritten": 2,
+      "paragraphsHeldBack": 0,
+      "hitsBefore": 2,
+      "hitsAfter": 0,
+      "numbersDropped": [],
+      "checks": [
+        {
+          "id": 0,
+          "before": "The Dalmatian’s origins trace back to the Dalmatia region of Croatia, where they were first documented in the 18th century. Their striking black or liver spots on a white coat made them instantly recognizable, but their original purpose was far from ornamental. These dogs were bred as carriage dogs, running alongside horse-drawn carriages to guard against bandits and clear paths through crowded streets. Their endurance and speed were unmatched, and they became a status symbol for European nobility who prized them for both function and flair. I’ve read accounts of Dalmatians trotting for miles without tiring, a testament to their working roots.",
+          "after": "The Dalmatian’s origins trace back to the Dalmatia region of Croatia, where they were first documented in the 18th century. Their striking black or liver spots on a white coat made them instantly recognizable, but their original purpose was far from ornamental. These dogs were bred as carriage dogs, running alongside horse-drawn carriages to guard against bandits and clear paths through crowded streets. Their endurance and speed were unmatched, and they became a status symbol for European nobility who prized them for both function and flair. Dalmatians trotted for miles without tiring, a testament to their working roots.",
+          "firstPersonLeft": [],
+          "healthLost": [],
+          "numbersAdded": [],
+          "numbersDropped": [],
+          "missingEdits": [],
+          "duplicated": [],
+          "grew": false,
+          "review": [],
+          "ok": true
+        },
+        {
+          "id": 1,
+          "before": "By the 19th century, they gained fame in England as firehouse dogs, guiding horse-drawn fire engines through city chaos. Their association with firefighters cemented their cultural icon status, especially after Disney’s 101 Dalmatians brought them into every household’s imagination. But popularity came at a cost—overbreeding led to health issues like deafness, which I’ll touch on later. Recognized by the American Kennel Club in 1888, the Dalmatian transitioned from working dog to companion, though their high energy still echoes that carriage-dog past. Today, they’re less about utility and more about companionship, but their history as tireless protectors shapes their spirited nature.",
+          "after": "By the 19th century, they gained fame in England as firehouse dogs, guiding horse-drawn fire engines through city chaos. Their association with firefighters cemented their cultural icon status, especially after Disney’s 101 Dalmatians brought them into every household’s imagination. But popularity came at a cost—overbreeding led to health issues like deafness. Recognized by the American Kennel Club in 1888, the Dalmatian transitioned from working dog to companion, though their high energy still echoes that carriage-dog past. Today, they’re less about utility and more about companionship, but their history as tireless protectors shapes their spirited nature.",
+          "firstPersonLeft": [],
+          "healthLost": [],
+          "numbersAdded": [],
+          "numbersDropped": [],
+          "missingEdits": [],
+          "duplicated": [],
+          "grew": false,
+          "review": [],
+          "ok": true
+        }
+      ]
+    }
+  }
+}
