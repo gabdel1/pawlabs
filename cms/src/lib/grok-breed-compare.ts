@@ -4,6 +4,7 @@
  */
 
 import { BANNED_PHRASES, shapeFor, titleHintFor } from './comparison-shapes'
+import { assertNoFirstPerson } from './first-person'
 
 const XAI_API_URL = 'https://api.x.ai/v1/chat/completions'
 
@@ -180,6 +181,9 @@ export async function generateBreedComparisonWithGrok(
       throw new Error(`Missing or invalid field "${field}" in Grok response`)
     }
   }
+
+  // The prompt forbids invented experience; this enforces it.
+  assertNoFirstPerson({ title: parsed.title, summary: parsed.summary, content: parsed.content, verdict: parsed.verdict })
 
   // Sanitize slug
   parsed.slug = parsed.slug

@@ -9,6 +9,8 @@
  * the angle. The writer explains and orders the picks; it does not invent them.
  */
 
+import { assertNoFirstPerson } from './first-person'
+
 /**
  * Per-article variation, so a run of roundups does not read as one template.
  * Chosen from the topic, so regenerating an article is stable.
@@ -178,6 +180,9 @@ Rank them for this specific reader. Lead with the strongest fit. Give every bree
   if (!parsed.title || !parsed.content) {
     throw new Error('Grok response was missing a title or content')
   }
+
+  // The prompt forbids invented experience; this enforces it.
+  assertNoFirstPerson({ title: parsed.title, summary: parsed.summary, content: parsed.content, verdict: parsed.verdict })
 
   // Strip any trait notation that slipped through despite the instruction.
   const scrub = (s: string) =>

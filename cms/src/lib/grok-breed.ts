@@ -3,6 +3,8 @@
  * Called by the custom /api/ai/breed route.
  */
 
+import { assertNoFirstPerson } from './first-person';
+
 const XAI_API_URL = 'https://api.x.ai/v1/chat/completions';
 
 /** Valid breed groups — must match Breeds.ts collection options */
@@ -228,6 +230,15 @@ Remember: Be specific, honest, and opinionated. Make me understand what living w
       }
     }
   }
+
+  // The prompt forbids invented experience; this enforces it.
+  assertNoFirstPerson({
+    shortDescription: breed.shortDescription,
+    breedHistory: breed.breedHistory,
+    article: breed.article,
+    strengths: (breed.strengths ?? []).map((s) => s.point).join(' '),
+    weaknesses: (breed.weaknesses ?? []).map((w) => w.point).join(' '),
+  });
 
   return breed;
 }

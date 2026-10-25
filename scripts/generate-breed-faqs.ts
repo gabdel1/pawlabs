@@ -23,6 +23,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { findFirstPerson } from '../src/lib/first-person';
 
 const XAI_API_URL = 'https://api.x.ai/v1/chat/completions';
 const MODEL = process.env.FAQ_MODEL || 'grok-4.20-0309-non-reasoning';
@@ -153,8 +154,9 @@ HARD RULES
 8. Write about the breed in a way that could only describe THIS breed. If a sentence would be equally true of fifty other breeds, rewrite it.
 9. Do not claim what owners report, what studies show, or what is commonly observed. You have no such source. State the thing itself: "the coat mats behind the ears", not "owners report the coat mats behind the ears".
 10. Do not lean on one fact repeatedly. If you mention the breed's country or original job, do so in at most two answers — the other nine must find something else to say.
-12. The shedding question is "Does the breed shed A LOT?". If it sheds lightly or moderately, do NOT open with "Yes" — that contradicts the question. Open with "No", "Not especially", or a plain statement. Reserve "Yes" for breeds that genuinely shed heavily.
 11. Vary how the hypoallergenic answer opens. It must still make clear no breed is allergy-free, but every breed page must not begin that answer with the same words.
+12. The shedding question is "Does the breed shed A LOT?". If it sheds lightly or moderately, do NOT open with "Yes" — that contradicts the question. Open with "No", "Not especially", or a plain statement. Reserve "Yes" for breeds that genuinely shed heavily.
+13. NEVER write in the first person or claim experience. No "I", "I've seen", "in my experience", "a dog I knew". The site is an editorial team that researches breeds; it has not owned these dogs, and the page says the text was drafted with AI assistance.
 
 Return ONLY a JSON object:
 {
@@ -255,6 +257,7 @@ function validate(breed: Breed, generated: Generated): string[] {
 
     if (!stem.test(first)) problems.push(`${key}: first sentence does not name the breed`);
     if (/^(at|with|scoring|rated|scored)\b/i.test(first.trim())) problems.push(`${key}: opens with a score`);
+    for (const hit of findFirstPerson(answer, { isHtml: false })) problems.push(`${key}: first person ("${hit.match}")`);
 
     const words = wordCount(answer);
     if (words < 40 || words > 80) problems.push(`${key}: ${words} words (need 40-80)`);

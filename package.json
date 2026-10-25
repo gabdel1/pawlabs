@@ -7,10 +7,11 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "prebuild": "tsx scripts/generate-og-images.ts && tsx scripts/generate-breed-og-cards.ts && tsx scripts/sync-media.ts && tsx scripts/compute-noindex.ts && tsx scripts/compute-lastmod.ts && tsx scripts/generate-share-cards.ts",
+    "prebuild": "tsx scripts/scan-first-person.ts --check && tsx scripts/generate-og-images.ts && tsx scripts/generate-breed-og-cards.ts && tsx scripts/sync-media.ts && tsx scripts/compute-noindex.ts && tsx scripts/compute-lastmod.ts && tsx scripts/generate-share-cards.ts",
     "share:cards": "tsx scripts/generate-share-cards.ts",
     "noindex:report": "tsx scripts/compute-noindex.ts --dry",
     "check:tools": "tsx scripts/check-tools.ts",
+    "check:first-person": "tsx scripts/scan-first-person.ts --check",
     "indexnow": "tsx scripts/indexnow-submit.ts",
     "og:images": "tsx scripts/generate-og-images.ts --force && tsx scripts/generate-breed-og-cards.ts --force",
     "build": "astro build",
