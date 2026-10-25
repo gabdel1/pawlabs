@@ -1,5 +1,44 @@
 # Changelog
 
+## 2026-10-25 — Content quality
+
+Branch `content/quality-fixes`. Code changes are committed; the CMS changes
+(profile rewrites, two comparison merges) are prepared and rehearsed on a copy
+of the database but not applied.
+
+### Invented first-person experience removed
+All 201 breed profiles were written as an owner's memoir — "I've watched a
+Cavalier curl up on a toddler's lap" — beside a disclosure that they were
+drafted with AI assistance. 6,140 first-person hits in 2,561 paragraphs (201
+articles, 77 histories) are rewritten to zero: anecdotes deleted, every fact,
+figure and warning kept, nothing added. 2,546 paragraphs passed an automated
+edit plus an independent review pass; 15 were edited by hand. Comparisons, FAQ
+answers, quick answers, trait scores and the AI disclosure are untouched.
+
+`npm run check:first-person` now runs first in prebuild and fails the build on
+any first-person experience claim; the breed, comparison and roundup
+generators reject such drafts, and the FAQ generator forbids them.
+
+### Duplicate comparisons
+Three duplicates now 301 to the page they repeat (33 redirects in total), and
+are gone from the sitemap and every listing. The generator refuses a draft
+whose lineup overlaps a published page by 60% or more, or whose topic matches
+one; rejections are logged on the plan item. Nine further overlapping pairs are
+reported, not changed.
+
+### Sitemap
+The twice-weekly job skipped prebuild, so the pages it generated had no
+lastmod. It now runs the full prebuild and swaps a build in only if
+seo-verify passes. The sitemap index's lastmod is the newest content date,
+not the build time.
+
+### Also
+- One BreadcrumbList per page; a structured-data check over the build.
+- "Powered by PawLabs" inside the embed widget; /embed pitched to bloggers,
+  rescues and breed clubs.
+- New: /data/breed-trait-rankings and /data/breed-trait-scores.csv.
+- New checks: `check:structured-data`, `check:trait-csv`, `check:links`.
+
 ## 2026-10-19 — Indexing recovery
 
 Response to the Search Console drop (indexed 345 → 284, impressions −41%,
