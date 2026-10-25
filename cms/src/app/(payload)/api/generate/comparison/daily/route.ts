@@ -120,6 +120,7 @@ export async function POST(req: NextRequest) {
   const startedAt = Date.now()
   let planItemId: number | string | null = null
   let payload: any = null
+  let dryRun = false
 
   try {
     let body: Record<string, unknown> = {}
@@ -134,7 +135,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: auth.error }, { status: auth.status, headers: CORS_HEADERS })
     }
 
-    const dryRun = body.dryRun === true
+    dryRun = body.dryRun === true
     const status = body.status === 'draft' ? 'draft' : 'published'
 
     if (!dryRun && rateLimit(`daily:${clientIp(req)}`, RATE_LIMIT_MAX, RATE_LIMIT_WINDOW_MS)) {
@@ -362,8 +363,9 @@ export async function POST(req: NextRequest) {
     if (error instanceof DuplicateComparisonError) {
       // Not a failure: the plan item was a repeat. Skip it so the next run
       // moves on, and say why — this is the rejection log.
-      console.warn(`[generate/daily] ${error.message}`)
-      if (planItemId && payload) {
+      console.warn(`[generate/daily] ${error.message}${dryRun ? ' (dry run)' : ''}`)
+      // A dry run reports the rejection without touching the plan.
+      if (planItemId && payload && !dryRun) {
         try {
           await payload.update({
             collection: 'content-plan',
