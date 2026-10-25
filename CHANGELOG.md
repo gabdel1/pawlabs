@@ -34,6 +34,14 @@ lastmod. It now runs the full prebuild and swaps a build in only if
 seo-verify passes. The sitemap index's lastmod is the newest content date,
 not the build time.
 
+### IndexNow
+Every run submitted all ~260 URLs as changed: the state fingerprint was
+size:mtime, and every build rewrites every file. It is now a hash of the page
+with the per-build noise removed (`/_astro/` bundle URLs, the newsletter
+form's random id), so two builds of the same content submit nothing. The
+state was reseeded from the live build on 25 Oct; the rankings page's
+"Invalid Date" fix was submitted on its own.
+
 ### Also
 - One BreadcrumbList per page; a structured-data check over the build.
 - "Powered by PawLabs" inside the embed widget; /embed pitched to bloggers,
