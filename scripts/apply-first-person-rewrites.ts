@@ -27,7 +27,8 @@ const apply = process.argv.includes('--apply');
 const COLUMN = { article: 'article', breedHistory: 'breed_history' } as const;
 
 const env = fs.readFileSync('cms/.env', 'utf-8');
-const uri = env.match(/^DATABASE_URI=(.*)$/m)?.[1]?.replace(/^["']|["']$/g, '');
+// DATABASE_URI in the environment wins, for rehearsing against a copy.
+const uri = process.env.DATABASE_URI ?? env.match(/^DATABASE_URI=(.*)$/m)?.[1]?.replace(/^["']|["']$/g, '');
 if (!uri) throw new Error('DATABASE_URI missing from cms/.env');
 
 const client = new pg.Client({ connectionString: uri });

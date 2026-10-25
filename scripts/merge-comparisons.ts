@@ -27,7 +27,10 @@ const apply = process.argv.includes('--apply');
 const PREVIEW = path.resolve('data/rewrites/comparison-merges');
 const { merges } = JSON.parse(fs.readFileSync('data/comparison-merges.json', 'utf-8'));
 
-const uri = fs.readFileSync('cms/.env', 'utf-8').match(/^DATABASE_URI=(.*)$/m)?.[1]?.replace(/^["']|["']$/g, '');
+// DATABASE_URI in the environment wins, for rehearsing against a copy.
+const uri =
+  process.env.DATABASE_URI ??
+  fs.readFileSync('cms/.env', 'utf-8').match(/^DATABASE_URI=(.*)$/m)?.[1]?.replace(/^["']|["']$/g, '');
 const client = new pg.Client({ connectionString: uri });
 await client.connect();
 
