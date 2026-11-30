@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-11-30 — Smaller photos
+
+Every photo is now also written as WebP at 160, 320, 640 and 1024 px wide
+(`public/media-r/`, generated in prebuild), and photo tags carry a `srcset`, so
+a browser downloads the size it will show. Photos were 2048 px JPEGs of
+350-650 KB wherever they appeared; the breeds listing held 89.5 MB of them and
+now needs 1.6-4.6 MB on most screens. `src` still points at the original, so
+image URLs already in Google are unchanged.
+
 ## 2026-11-30 — Breed standings; comparisons daily
 
 Each breed profile now shows the traits on which it scores above or below most

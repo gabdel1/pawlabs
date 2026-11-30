@@ -9,6 +9,7 @@ import BreedIdQuick from '../components/BreedIdQuick.astro';
 import { withoutRetired } from '../lib/retired';
 import { TOOLS } from '../lib/tools/registry';
 import { getBreeds, getComparisons, getMediaUrl, BREED_GROUP_LABELS, SIZE_LABELS } from '../lib/payload';
+import { responsiveImg } from '../lib/responsive-image';
 import type { Media } from '../lib/payload';
 import { websiteJsonLd, organizationJsonLd } from '../lib/seo';
 import {
@@ -157,7 +158,7 @@ const methodology = [
           <div class="relative w-full aspect-[4/5] max-w-[280px] sm:max-w-none mx-auto rounded-[2rem] sm:rounded-[2.5rem] overflow-hidden glass-card p-3 sm:p-4 border border-white/60 shadow-2xl shadow-brand-900/10 sm:transform sm:rotate-2 sm:hover:rotate-0 transition-transform duration-700">
             <div class="w-full h-full rounded-[1.5rem] sm:rounded-[2rem] bg-brand-100 overflow-hidden relative">
               {heroImage ? (
-                <img src={heroImage} alt={heroBreed?.name ?? 'Dog breed'} class="w-full h-full object-cover scale-105 hover:scale-100 transition-transform duration-1000" />
+                <img {...responsiveImg(heroImage, '(min-width: 1024px) 480px, (min-width: 640px) 90vw, 280px')} fetchpriority="high" alt={heroBreed?.name ?? 'Dog breed'} class="w-full h-full object-cover scale-105 hover:scale-100 transition-transform duration-1000" />
               ) : (
                 <div class="w-full h-full bg-gradient-to-br from-brand-200/60 to-brand-50"></div>
               )}
@@ -266,7 +267,7 @@ const methodology = [
               >
                 <div class="relative aspect-[4/3] bg-brand-50">
                   {imageUrl ? (
-                    <img src={imageUrl} alt={breed.name} class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />
+                    <img {...responsiveImg(imageUrl, '(min-width: 1024px) 260px, (min-width: 640px) 33vw, 50vw')} alt={breed.name} class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />
                   ) : (
                     <div class="w-full h-full bg-gradient-to-br from-brand-200/60 to-brand-50"></div>
                   )}
@@ -424,7 +425,7 @@ const methodology = [
               <a href={`/compare/${comparison.slug}`} class="card-hover group glass-card rounded-2xl overflow-hidden border-transparent hover:border-brand-200 flex flex-col">
                 <div class="relative aspect-[16/10] bg-brand-50 overflow-hidden">
                   {imgUrl ? (
-                    <img src={imgUrl} alt={comparison.title} class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />
+                    <img {...responsiveImg(imgUrl, '(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw')} alt={comparison.title} class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />
                   ) : (
                     <div class="w-full h-full bg-gradient-to-br from-brand-200/60 to-brand-50 flex items-center justify-center">
                       <Scale class="w-10 h-10 text-brand-700/30" />

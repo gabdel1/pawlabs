@@ -17,6 +17,7 @@ import { isNoindexed } from '../../lib/noindex';
 import { withoutRetired } from '../../lib/retired';
 import { buildBreedFaqs, writtenFaqs } from '../../lib/breed-faq';
 import { breedStandings, standoutStandings } from '../../lib/trait-rankings';
+import { responsiveImg } from '../../lib/responsive-image';
 import type { Breed, Comparison, Media } from '../../lib/payload';
 import { Dog, Cat, Star as StarIcon, Scale, ArrowUpRight } from 'lucide-astro';
 
@@ -197,9 +198,10 @@ const pageSchemas = faqJsonLd ? [jsonLd, faqJsonLd] : [jsonLd];
             <div class="aspect-square lg:aspect-auto lg:h-full bg-brand-50 overflow-hidden">
               {imageUrl ? (
                 <img
-                  src={imageUrl}
+                  {...responsiveImg(imageUrl, '(min-width: 1024px) 440px, 100vw')}
                   alt={breed.name}
                   class="w-full h-full object-cover"
+                  fetchpriority="high"
                 />
               ) : (
                 <div class="w-full h-full min-h-[300px] flex items-center justify-center opacity-20">
@@ -515,7 +517,7 @@ const pageSchemas = faqJsonLd ? [jsonLd, faqJsonLd] : [jsonLd];
                       <a href={`/breeds/${b.slug}`} class="flex items-center gap-3 p-2 -mx-2 rounded-xl hover:bg-ink/5 transition-colors group">
                         <div class="w-12 h-12 rounded-xl bg-brand-50 overflow-hidden shrink-0">
                           {bImg ? (
-                            <img src={bImg} alt={b.name} class="w-full h-full object-cover" loading="lazy" />
+                            <img {...responsiveImg(bImg, '48px')} alt={b.name} class="w-full h-full object-cover" loading="lazy" />
                           ) : (
                             <div class="w-full h-full flex items-center justify-center opacity-30">
                               {b.petType === 'cat' ? <Cat class="w-6 h-6 text-ink" /> : <Dog class="w-6 h-6 text-ink" />}

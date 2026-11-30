@@ -15,6 +15,7 @@ import Footer from '../../../components/Footer.astro';
 import Breadcrumbs from '../../../components/Breadcrumbs.astro';
 import ShareButtons from '../../../components/ShareButtons.astro';
 import { getBreeds, getMediaUrl, TRAIT_LABELS, BREED_GROUP_LABELS, SIZE_LABELS } from '../../../lib/payload';
+import { responsiveImg } from '../../../lib/responsive-image';
 import type { Breed, Media } from '../../../lib/payload';
 import { breadcrumbJsonLd } from '../../../lib/seo';
 import { SITE_URL } from '../../../lib/site';
@@ -104,7 +105,7 @@ const description =
           <div class="sm:w-2/5 relative bg-brand-50">
             <div class="aspect-square sm:aspect-auto sm:h-full min-h-[240px] overflow-hidden">
               {imageUrl ? (
-                <img src={imageUrl} alt={breed.name} class="w-full h-full object-cover" />
+                <img {...responsiveImg(imageUrl, '(min-width: 640px) 320px, 100vw')} alt={breed.name} class="w-full h-full object-cover" fetchpriority="high" />
               ) : (
                 <div class="w-full h-full bg-gradient-to-br from-brand-200/60 to-brand-50 flex items-center justify-center">
                   <PawPrint class="w-12 h-12 text-brand-700/30" />

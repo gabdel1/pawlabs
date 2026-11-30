@@ -15,6 +15,7 @@ import NewsletterSignup from '../../components/NewsletterSignup.astro';
 import QuizPromo from '../../components/QuizPromo.astro';
 import Footer from '../../components/Footer.astro';
 import { getBreeds, getComparisons, getMediaUrl, BREED_GROUP_LABELS, SIZE_LABELS, CRITERION_LABELS } from '../../lib/payload';
+import { responsiveImg } from '../../lib/responsive-image';
 import type { Breed, Media } from '../../lib/payload';
 import { comparisonsListJsonLd } from '../../lib/seo';
 import { isNoindexed } from '../../lib/noindex';
@@ -153,7 +154,7 @@ const breedData = breeds.map(b => ({
                 <a href={`/compare/${comparison.slug}`} class="card-hover group glass-card rounded-2xl overflow-hidden border-transparent hover:border-brand-200 flex flex-col">
                   <div class="relative aspect-[16/10] bg-brand-50 overflow-hidden">
                     {imgUrl ? (
-                      <img src={imgUrl} alt={comparison.title} class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />
+                      <img {...responsiveImg(imgUrl, '(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw')} alt={comparison.title} class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />
                     ) : (
                       <div class="w-full h-full bg-gradient-to-br from-brand-200/60 to-brand-50 flex items-center justify-center">
                         <Scale class="w-10 h-10 text-brand-700/30" />

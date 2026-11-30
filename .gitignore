@@ -33,6 +33,7 @@ cms/media/
 .image-supervisor.pid
 .image-supervisor.log
 public/media/
+public/media-r/
 
 # Legacy CMS supervisor (scripts/cms.sh — removed; the CMS now runs under
 # systemd as pawlabs-cms and logs to journald). These are leftovers.
