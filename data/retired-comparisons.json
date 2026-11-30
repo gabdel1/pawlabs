@@ -1,6 +1,6 @@
 {
   "updated": "2026-11-30",
-  "note": "Curated retirement list. Pages redirect to a topically related roundup where one exists, otherwise stay reachable with noindex. Nothing is deleted from the CMS. Also carries duplicate-angle articles produced by the planner bug fixed in 605f321; each redirects to the original it duplicated. On 2026-11-30 two look-alike head-to-heads were restored and rewritten (Cavalier King Charles Spaniel vs English Toy Spaniel, Smooth vs Wire Fox Terrier): look-alike pairs turned out to be the comparisons that earn search clicks and Copilot citations, and the group roundups they redirected to did not answer the question.",
+  "note": "Curated retirement list. Pages redirect to a topically related roundup where one exists, otherwise stay reachable with noindex. Nothing is deleted from the CMS. Also carries duplicate-angle articles produced by the planner bug fixed in 605f321; each redirects to the original it duplicated. On 2026-11-30 two look-alike head-to-heads were restored and rewritten (Cavalier King Charles Spaniel vs English Toy Spaniel, Smooth vs Wire Fox Terrier; American Water Spaniel vs Boykin Spaniel followed the same day): look-alike pairs turned out to be the comparisons that earn search clicks and Copilot citations, and the group roundups they redirected to did not answer the question.",
   "monitorOnly": [
     "anatolian-shepherd-dog-vs-bernese-mountain-dog-comparison"
   ],
@@ -102,16 +102,6 @@
         "american-eskimo-dog",
         "chow-chow",
         "poodle"
-      ]
-    },
-    {
-      "slug": "american-water-spaniel-vs-boykin-spaniel-comparison",
-      "title": "American Water Spaniel vs Boykin Spaniel: Which Is Right for You?",
-      "redirectTo": "/compare/sporting-breeds-ranked-family-life",
-      "why": "2 shared breeds, 1 shared group(s)",
-      "breeds": [
-        "american-water-spaniel",
-        "boykin-spaniel"
       ]
     },
     {
