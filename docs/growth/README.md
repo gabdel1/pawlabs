@@ -1,0 +1,81 @@
+# Growth playbook
+
+Written 30 November 2026, from fifteen days of server logs and Search Console.
+
+## Where things stood
+
+| | |
+|---|---|
+| Google clicks, 28 days | 37 |
+| Photo identifier used, 15 days | 16 |
+| Quiz completed, 15 days | 7 |
+| Visits from ChatGPT links, 15 days | 17 |
+| Pinterest: pages crawled / visits sent | 610 / 4 |
+| Sites embedding a widget | 0 |
+
+The site cannot spread until people reach the parts that spread. The one
+feature whose result people share unprompted is the photo identifier, because
+it is about their own dog. About four in ten people who open it use it.
+
+## What was built
+
+1. **The identifier is the way in.** Primary button on the homepage; a band at
+   the top of every breed page; picking a photo there opens the identifier with
+   the analysis running. Results can make a "photo guess vs DNA test" card.
+2. **Chocolate checker widget** at `/embed/chocolate`, with copyable code on
+   `/embed`.
+3. **Five calculators in five languages** under `/es/`, `/de/`, `/fr/`, `/pt/`,
+   `/he/`.
+4. **For AI assistants:** `/llms.txt` and a full ranked page per trait under
+   `/data/breed-trait-rankings/`.
+5. **Pinterest:** a pin per breed with a photo (157) and a bulk-upload CSV.
+6. **The comparison generator** now only writes head-to-heads for breeds people
+   confuse (`data/lookalike-pairs.json`).
+
+## What only you can do
+
+Code cannot seed a community. These need a real person with a real account.
+
+- **Post the identifier where dog people already are.** Drafts in
+  [outreach.md](outreach.md). Read each community's rules first; several ban
+  self-promotion, and a removed post helps nobody. Say you built it.
+- **Send the chocolate widget before mid-December.** "My dog ate chocolate"
+  peaks in the last ten days of December. Drafts in [outreach.md](outreach.md).
+- **Upload the pins.** See below.
+- **Have a native speaker read the Hebrew pages.** They were translated
+  carefully but not checked by a Hebrew-speaking vet or editor.
+
+## Uploading the pins
+
+1. The pins must be live first: the CSV points at `https://pawlabs.org/pins/breeds/<slug>.jpg`.
+2. In Pinterest, create a board called **Dog Breeds** (or regenerate the CSV
+   with your board's name: `npm run pins:csv -- --board="Your Board"`).
+3. Pinterest → Create → **Bulk create Pins** → upload
+   `docs/growth/pinterest/breed-pins-1.csv`.
+4. The CSV schedules seven a day from its start date. If that date has passed,
+   regenerate: `npm run pins:csv -- --start=YYYY-MM-DD`.
+
+44 breeds have no photo in the CMS and so have no pin. Adding photos for them
+(`npm run pins` picks them up) is worth doing in its own right: those profiles
+also have no share image.
+
+## What to measure
+
+Give it thirty days, then look at:
+
+- **Identifier uses per day.** Target: 50. `breed_id_upload` in Analytics.
+- **Where they came from.** `breed_id_quick_pick` by `source`: `home-hero` or
+  `breed-profile`. Links carry `?from=`.
+- **Share rate.** `breed_id_share` ÷ `breed_id_result`. This is the number that
+  says whether there is a loop at all. Under 5%, the result is not worth
+  sharing yet; over 15%, pour traffic in.
+- **DNA cards made.** `breed_id_dna_card`.
+- **Widget embeds.** Requests for `/embed/chocolate` with an outside referrer.
+- **Translated pages.** Search Console → Pages, filter `/es/`, `/de/`, `/fr/`,
+  `/pt/`, `/he/`. Expect weeks before impressions.
+
+## Not done, on purpose
+
+- No new features beyond these, and no more roundups. Until the identifier has
+  fifty uses a day there is nothing to measure a loop on.
+- No quiz work: seven completions in fifteen days is a traffic problem first.

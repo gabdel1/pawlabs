@@ -1,5 +1,30 @@
 # Changelog
 
+## 2026-11-30 — Growth
+
+Branch `growth/front-door`. Fifteen days of logs and Search Console showed
+37 Google clicks in 28 days, the photo identifier used 16 times and the quiz
+completed 7 times: the features that could spread were not being reached.
+The plan, the numbers and what to measure are in `docs/growth/README.md`.
+
+- **The identifier leads.** Primary button on the homepage, a band at the top
+  of every breed page, and picking a photo there opens the identifier already
+  working on it. Results can make a "photo guess vs DNA test" card.
+- **Chocolate checker widget** at `/embed/chocolate`, for vets, rescues and
+  local news ahead of Christmas; `/embed` now covers both widgets.
+- **Five calculators in Spanish, German, French, Portuguese and Hebrew**: 25
+  pages under `/es/`, `/de/`, `/fr/`, `/pt/`, `/he/`, metric, sharing the
+  English calculators' arithmetic. No country-specific phone numbers.
+- **`/llms.txt`** and **a full ranked page per trait** (14) under
+  `/data/breed-trait-rankings/`.
+- **A Pinterest pin per breed** (157; 44 breeds have no photo) and a
+  bulk-upload CSV in `docs/growth/pinterest/`.
+- **Head-to-heads only for breeds people confuse.** 92 curated pairs in
+  `data/lookalike-pairs.json`; the picker had been writing "Cane Corso vs
+  Siberian Husky". Style weights rebalanced towards them.
+- Outreach drafts for the parts code cannot do: `docs/growth/outreach.md`.
+- New check: `check:translations`.
+
 ## 2026-10-25 — Content quality
 
 Branch `content/quality-fixes`, deployed 25 Oct. The CMS changes (profile
