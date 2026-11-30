@@ -217,6 +217,83 @@ const petCopy: Record<string, { emoji: string; label: string; blurb: string }> =
       </section>
     </div>
 
+    <!-- ── How it works ─────────────────────────────────
+         Static text below the quiz. The page was about 200 words, almost all
+         of it the start screen, and it ranks on page six or seven for
+         "dog breed quiz" type searches. This says what the quiz does, how
+         the matching works and what it cannot tell you — all of it from
+         cms/src/lib/quiz-match.ts and the privacy policy, nothing aspirational. -->
+    <section class="quiz-about" aria-labelledby="quiz-about-title">
+      <h2 id="quiz-about-title">How the Breed Match quiz works</h2>
+      <p>
+        The quiz asks {questionCount} questions about the life a dog would actually have with you:
+        where it would live, how much exercise you will really give it, how long the house is empty
+        on a weekday, who else is at home, how much you have done with dogs before, how you feel
+        about hair and brushing, how much noise your walls can take, what you want the dog for,
+        how often people come and go, and how much vet risk you can carry. A last, optional box
+        takes anything the other questions missed.
+      </p>
+      <p>Your answers are matched in two steps.</p>
+      <ol>
+        <li>
+          <strong>Scoring every breed.</strong> Each answer sets a target on one or more of the
+          14 traits every breed on this site is scored on, from energy and trainability to
+          barking, shedding and how well a breed copes with being left. All {breedCount} breeds are scored
+          against those targets, with the traits you care most about weighted more heavily. A
+          size preference nudges the score; it does not rule a breed out, because a good
+          temperament match one size up is still worth seeing. The 40 closest breeds go forward.
+        </li>
+        <li>
+          <strong>Choosing and explaining.</strong> An AI model (Claude, from Anthropic) picks your
+          final three from that shortlist, reading your answers together, including what you typed
+          in the last box, and writes why each one fits and which breeds to steer clear of. If the
+          AI service is unavailable, you still get a result: the scored ranking from step one, with
+          standard wording, and the page says so.
+        </li>
+      </ol>
+      <p>
+        The scores the quiz uses are the same ones shown on every
+        <a href="/breeds">breed profile</a> and in the
+        <a href="/data/breed-trait-rankings">trait rankings</a>, so you can check any match against
+        the numbers behind it.
+      </p>
+
+      <h2>What a quiz cannot tell you</h2>
+      <p>
+        Breed scores describe tendencies. Individual dogs vary a great deal within a breed, and
+        how a puppy is raised and socialised matters as much as its pedigree. Use your matches as a
+        shortlist: read the full profiles, meet adult dogs of the breed, and ask breeders or rescues
+        the hard questions about health testing and temperament. If you are open to a mixed-breed
+        rescue dog, the traits the quiz flags for you are the ones to ask a rescue about.
+      </p>
+
+      <h2>Questions</h2>
+      <dl class="quiz-about-faq">
+        <dt>How long does it take?</dt>
+        <dd>About two minutes: {questionCount} questions, plus an optional box at the end.</dd>
+        <dt>Do I need to sign up?</dt>
+        <dd>
+          No. You can leave an email address to have your result sent to you, but you can skip that
+          step and it does not change your result.
+        </dd>
+        <dt>What happens to my answers?</dt>
+        <dd>
+          They are kept with your result, and sent to the AI provider so it can write your match.
+          The <a href="/privacy">privacy policy</a> sets out exactly what is stored and how to have
+          it deleted.
+        </dd>
+        <dt>Why does it tell me which breeds to avoid?</dt>
+        <dd>
+          Because the breeds that look right and are wrong for your week are the ones people regret.
+          A high-energy dog in a flat that is empty all day is the classic example.
+        </dd>
+        <dt>I already have a dog. Can it tell me what breed it is?</dt>
+        <dd>
+          Not this quiz. For that, try the <a href="/what-breed-is-my-dog">photo breed identifier</a>.
+        </dd>
+      </dl>
+    </section>
+
     <canvas id="quiz-confetti" aria-hidden="true"></canvas>
   </main>
 
@@ -260,6 +337,35 @@ const petCopy: Record<string, { emoji: string; label: string; blurb: string }> =
     0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
     50% { transform: translate3d(0, -34px, 0) scale(1.06); }
   }
+
+  /* Static explainer below the quiz. */
+  .quiz-about {
+    position: relative;
+    z-index: 1;
+    max-width: 46rem;
+    margin: clamp(4rem, 10vh, 7rem) auto 0;
+    padding: 2rem clamp(1.25rem, 4vw, 2.5rem);
+    background: rgba(255, 255, 255, 0.82);
+    border: 1px solid rgba(10, 15, 26, 0.06);
+    border-radius: 1.5rem;
+    color: #41565f;
+    line-height: 1.7;
+  }
+  .quiz-about h2 {
+    font-family: var(--font-display, 'Outfit', sans-serif);
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: #122028;
+    margin: 2rem 0 0.75rem;
+  }
+  .quiz-about h2:first-child { margin-top: 0; }
+  .quiz-about p { margin-bottom: 1rem; }
+  .quiz-about ol { margin: 0 0 1rem 1.25rem; list-style: decimal; }
+  .quiz-about li { margin-bottom: 0.75rem; }
+  .quiz-about strong { color: #122028; }
+  .quiz-about a { color: #0c6076; text-decoration: underline; text-underline-offset: 2px; }
+  .quiz-about-faq dt { font-weight: 700; color: #122028; margin-top: 1rem; }
+  .quiz-about-faq dd { margin: 0.25rem 0 0; }
 
   .quiz-shell {
     position: relative;
