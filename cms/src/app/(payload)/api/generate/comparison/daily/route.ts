@@ -200,6 +200,9 @@ export async function POST(req: NextRequest) {
       const cmp = await payload.find({ collection: 'comparisons', limit: 2000, depth: 0 })
       for (const doc of cmp.docs as Record<string, any>[]) {
         const ids = (doc.breeds ?? []).map((b: any) => String(typeof b === 'object' && b ? b.id : b))
+        // Only head-to-heads and three-ways count: sharing a roundup is not
+        // a comparison.
+        if (ids.length > 3) continue
         for (const id of ids) appearances.set(id, (appearances.get(id) ?? 0) + 1)
         for (let i = 0; i < ids.length; i++)
           for (let j = i + 1; j < ids.length; j++) compared.add(pairKey(ids[i], ids[j]))

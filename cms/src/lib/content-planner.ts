@@ -19,7 +19,7 @@ import {
   type Angle,
   type ArticleStyle,
 } from './content-styles'
-import { pairKey, rankPairs, type PairBreed } from './comparison-pairs'
+import { confusable, pairKey, rankPairs, type PairBreed } from './comparison-pairs'
 import { demandFor, demandForSet, eligibleForPairing, MIN_PAIRING_DEMAND } from './search-demand'
 
 export interface PlannedItem {
@@ -42,10 +42,14 @@ export interface PlannedItem {
  * Airedale Terrier ended up as the third breed in six separate articles, and
  * the American Eskimo Dog in three. Each article was defensible alone; together
  * they are a visible generation pattern, and the clearest possible signal of
- * scaled content. Two is enough for a breed to be covered without the set
- * looking machine-made.
+ * scaled content.
+ *
+ * Raised from two to three when the pair picker was restricted to confusable
+ * pairs: the Airedale pattern cannot recur under that rule, and a breed like
+ * the French Bulldog has three genuine look-alikes (Boston Terrier, Pug,
+ * Bulldog).
  */
-export const MAX_PAIRING_APPEARANCES = 2
+export const MAX_PAIRING_APPEARANCES = 3
 
 export interface PlanInput {
   breeds: PairBreed[]
@@ -205,6 +209,10 @@ export function buildPlan(input: PlanInput): PlannedItem[] {
               c.id !== best.a.id &&
               c.id !== best.b.id &&
               c.breedGroup === best.a.breedGroup &&
+              // A third dog only belongs if it is confused with both of the
+              // others — otherwise this is the filler-breed pattern again.
+              !!confusable(c, best.a) &&
+              !!confusable(c, best.b) &&
               !compared.has(pairKey(c.id, best.a.id)) &&
               !compared.has(pairKey(c.id, best.b.id)),
           )

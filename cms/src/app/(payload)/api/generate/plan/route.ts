@@ -110,6 +110,11 @@ export async function POST(req: NextRequest) {
     const comparisons = await payload.find({ collection: 'comparisons', limit: 2000, depth: 0 })
     for (const doc of comparisons.docs as Record<string, any>[]) {
       const ids = (doc.breeds ?? []).map((b: any) => String(typeof b === 'object' && b ? b.id : b))
+      // Only head-to-heads and three-ways count. Two breeds sharing a ranked
+      // roundup have not been compared with each other, and counting them hid
+      // a third of the look-alike pairs (Beagle and Basset Hound are both in
+      // the hound roundup) from the pair picker.
+      if (ids.length > 3) continue
       for (const id of ids) appearances.set(id, (appearances.get(id) ?? 0) + 1)
       for (let i = 0; i < ids.length; i++)
         for (let j = i + 1; j < ids.length; j++) comparedPairs.add(pairKey(ids[i], ids[j]))
@@ -129,9 +134,13 @@ export async function POST(req: NextRequest) {
       if (doc.angleKey) usedAngles.add(doc.angleKey)
       if (doc.breedGroup) usedGroups.add(doc.breedGroup)
       const ids = (doc.breeds ?? []).map((b: any) => String(typeof b === 'object' && b ? b.id : b))
-      for (const id of ids) appearances.set(id, (appearances.get(id) ?? 0) + 1)
-      for (let i = 0; i < ids.length; i++)
-        for (let j = i + 1; j < ids.length; j++) comparedPairs.add(pairKey(ids[i], ids[j]))
+      // Pairings only, as above — but keep going: the date below matters for
+      // every plan row.
+      if (ids.length <= 3) {
+        for (const id of ids) appearances.set(id, (appearances.get(id) ?? 0) + 1)
+        for (let i = 0; i < ids.length; i++)
+          for (let j = i + 1; j < ids.length; j++) comparedPairs.add(pairKey(ids[i], ids[j]))
+      }
       if (doc.scheduledFor) {
         const d = new Date(doc.scheduledFor)
         if (!lastScheduled || d > lastScheduled) lastScheduled = d

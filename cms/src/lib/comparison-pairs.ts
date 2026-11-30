@@ -4,13 +4,19 @@
  * The naive version — two random breeds — produces articles nobody searches
  * for. "Chihuahua vs Great Dane" is not a decision anyone is actually weighing.
  * A comparison earns its traffic when the two breeds are genuinely
- * cross-shopped: same group, same size bracket, or names people mix up.
+ * cross-shopped: dogs people mistake for each other, or names people mix up.
  *
- * So we score every pair that has not been written yet on four things:
+ * A pair is only eligible at all if it is one of those (see `confusable`):
+ * a curated look-alike pair from data/lookalike-pairs.json, or two breeds that
+ * share a family name and are close in size. Everything else is refused,
+ * however popular the two breeds are — popularity alone is what produced
+ * "Cane Corso vs Siberian Husky".
  *
- *   0. Demand      — does anyone search for either breed? A pairing of two
- *                    breeds nobody looks up cannot earn traffic however well
- *                    it is written, so those are refused outright.
+ * Eligible pairs are then scored on:
+ *
+ *   0. Demand      — does anyone search for either breed? Curated pairs skip
+ *                    the floor (putting them on the list is that judgement);
+ *                    the rest are refused below it.
  *   1. Relevance   — would someone realistically choose between these two?
  *   2. Decisiveness — do they differ enough for the article to reach a verdict?
  *   3. Popularity  — featured breeds first.
@@ -19,6 +25,7 @@
  */
 
 import { demandFor, demandForSet, eligibleForPairing, MIN_PAIRING_DEMAND } from './search-demand'
+import { isLookalikePair } from './lookalikes'
 
 export interface PairBreed {
   id: string
@@ -52,6 +59,13 @@ const FAMILY_TOKENS = [
   'ridgeback', 'water', 'griffon', 'coonhound', 'sennenhund', 'spitz',
 ]
 
+/**
+ * Family names shared by too many unlike dogs to mean anything on their own —
+ * an Airedale and a Yorkshire are both terriers. A pair linked only by one of
+ * these is not eligible unless it is on the curated list.
+ */
+const BROAD_TOKENS = new Set(['terrier', 'hound', 'spaniel', 'shepherd', 'sheepdog', 'water'])
+
 const SIZE_ORDER = ['small', 'medium', 'large', 'giant']
 
 /** Same inverted mapping the comparison table uses — higher is always better. */
@@ -70,6 +84,27 @@ function tokensOf(name: string): Set<string> {
 function sharedFamilyToken(a: PairBreed, b: PairBreed): string | null {
   const ta = tokensOf(a.name)
   for (const t of tokensOf(b.name)) if (ta.has(t)) return t
+  return null
+}
+
+function sizeGap(a: PairBreed, b: PairBreed): number | null {
+  if (!a.size || !b.size) return null
+  return Math.abs(SIZE_ORDER.indexOf(a.size) - SIZE_ORDER.indexOf(b.size))
+}
+
+/**
+ * Why someone would confuse or cross-shop these two, or null if they would not.
+ * This is the gate: a pair that returns null is never written.
+ */
+export function confusable(a: PairBreed, b: PairBreed): { curated: boolean; why: string } | null {
+  if (isLookalikePair(a.slug, b.slug)) return { curated: true, why: 'commonly mistaken for, or weighed up against, each other' }
+  const token = sharedFamilyToken(a, b)
+  const gap = sizeGap(a, b)
+  if (!token || gap === null) return null
+  // A broad name is not enough even with matching size and group: it offered
+  // "Belgian Sheepdog vs Old English Sheepdog". Those pairs need to be curated.
+  if (BROAD_TOKENS.has(token)) return null
+  if (gap <= 1) return { curated: false, why: `both are ${token}s, which people routinely confuse` }
   return null
 }
 
@@ -107,17 +142,24 @@ function scorePair(
   // Cross-species comparisons are a different article entirely.
   if (a.petType && b.petType && a.petType !== b.petType) return null
 
+  // The gate: only dogs people actually confuse or cross-shop.
+  const link = confusable(a, b)
+  if (!link) return null
+
   // Demand floor. A hard refusal, not a penalty: no amount of trait spread
   // makes a pairing worth writing if nobody is weighing up these two dogs.
   // Both breeds must clear the bar individually — allowing one popular breed
   // to carry an obscure one is what produced six near-identical
-  // "X vs Y vs Airedale Terrier" articles.
-  if (!eligibleForPairing(a.slug) || !eligibleForPairing(b.slug)) return null
+  // "X vs Y vs Airedale Terrier" articles. Curated pairs are exempt: "Beagle
+  // vs Harrier" is searched because the Harrier is the obscure one.
   const demand = demandForSet([a.slug, b.slug])
-  if (demand < MIN_PAIRING_DEMAND) return null
+  if (!link.curated) {
+    if (!eligibleForPairing(a.slug) || !eligibleForPairing(b.slug)) return null
+    if (demand < MIN_PAIRING_DEMAND) return null
+  }
 
-  const why: string[] = []
-  let score = 0
+  const why: string[] = [link.why]
+  let score = link.curated ? 20 : 0
 
   // Demand dominates the ranking, so the well-searched pairings get written
   // first and the marginal ones sit at the back of the queue where a later
@@ -127,11 +169,8 @@ function scorePair(
   if (known.length === 2) why.push('both breeds draw real search interest')
   else if (known.length === 1) why.push(`${known[0]} draws real search interest`)
 
-  const token = sharedFamilyToken(a, b)
-  if (token) {
-    score += 6
-    why.push(`both are ${token}s, which people routinely confuse`)
-  }
+  if (link.curated && sharedFamilyToken(a, b)) score += 6
+  else if (!link.curated) score += 6
 
   if (a.breedGroup && a.breedGroup === b.breedGroup) {
     score += 3

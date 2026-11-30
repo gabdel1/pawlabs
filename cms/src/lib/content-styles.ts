@@ -34,11 +34,18 @@ export interface StyleDef {
  * filled the calendar with combinations. Three-ways are nearly gone — they were
  * the shape that produced the filler-breed pattern, where the same third dog
  * was bolted onto six different articles.
+ *
+ * Rebalanced in November 2026. Two months of Search Console data showed the
+ * clicks going to head-to-heads between look-alike breeds (German Wirehaired
+ * vs Shorthaired Pointer, Cairn vs Yorkshire Terrier), while roundups collided
+ * with each other — twelve were skipped as near-duplicates in a month. The
+ * pair picker now only offers confusable pairs (comparison-pairs.ts), which is
+ * what makes it safe to give them an equal share again.
  */
 export const STYLES: StyleDef[] = [
-  { style: 'best-for', label: 'Best breed for…', weight: 60, minBreeds: 5, maxBreeds: 8 },
-  { style: 'group-roundup', label: 'Group roundup', weight: 20, minBreeds: 5, maxBreeds: 8 },
-  { style: 'head-to-head', label: 'Head to head', weight: 17, minBreeds: 2, maxBreeds: 2 },
+  { style: 'best-for', label: 'Best breed for…', weight: 40, minBreeds: 5, maxBreeds: 8 },
+  { style: 'head-to-head', label: 'Head to head', weight: 40, minBreeds: 2, maxBreeds: 2 },
+  { style: 'group-roundup', label: 'Group roundup', weight: 17, minBreeds: 5, maxBreeds: 8 },
   { style: 'three-way', label: 'Three-way', weight: 3, minBreeds: 3, maxBreeds: 3 },
 ]
 
