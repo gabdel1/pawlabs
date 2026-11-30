@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-11-30 — Donations
+
+Bitcoin and Solana addresses on `/donate`, with QR codes rendered at build.
+A heart link in the nav, a footer button, a mobile menu entry, and one line
+under each calculator and identifier result; no pop-ups. Addresses live in
+`data/donate.json` and are validated in prebuild (Bitcoin against its
+checksum), and each QR was decoded with a second library to confirm it
+carries the address shown.
+
 ## 2026-11-30 — AI provider: xAI to Claude
 
 Branch `ai/claude`. Every AI feature now calls Claude (Opus 5.5) through the

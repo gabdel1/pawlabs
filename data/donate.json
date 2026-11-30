@@ -1,5 +1,5 @@
 {
   "note": "Wallet addresses shown on /donate. Leave both empty to switch donations off everywhere. scripts/check-donate.ts validates them in prebuild; a mistyped address fails the build.",
-  "btc": "",
-  "sol": ""
+  "btc": "bc1p54ncdz3a5nasg0xahdkgu7ejapk0pke32tdm5ks8tr5eq632yyqq5cvuz8",
+  "sol": "826PoDM783MHTesGA6LUu2qYczsPkNooxkn8hEuGpDwY"
 }
