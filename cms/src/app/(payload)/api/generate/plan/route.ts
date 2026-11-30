@@ -137,7 +137,16 @@ export async function POST(req: NextRequest) {
       // Pairings only, as above — but keep going: the date below matters for
       // every plan row.
       if (ids.length <= 3) {
-        for (const id of ids) appearances.set(id, (appearances.get(id) ?? 0) + 1)
+        // Only rows still waiting to be written count towards a breed's cap.
+        // A generated row's article is in `comparisons` and was counted
+        // above; counting the row too put every published pairing on the
+        // books twice, so a breed with one article and one queued item was
+        // already "at three". A skipped row never became an article.
+        if (doc.status === 'queued') {
+          for (const id of ids) appearances.set(id, (appearances.get(id) ?? 0) + 1)
+        }
+        // The pair itself stays used whatever the status, so a top-up never
+        // plans a pairing that was written, skipped or is already queued.
         for (let i = 0; i < ids.length; i++)
           for (let j = i + 1; j < ids.length; j++) comparedPairs.add(pairKey(ids[i], ids[j]))
       }
