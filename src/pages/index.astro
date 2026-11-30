@@ -5,6 +5,7 @@ import Footer from '../components/Footer.astro';
 import NewsletterSignup from '../components/NewsletterSignup.astro';
 import QuizPromo from '../components/QuizPromo.astro';
 import BreedIdPromo from '../components/BreedIdPromo.astro';
+import BreedIdQuick from '../components/BreedIdQuick.astro';
 import { withoutRetired } from '../lib/retired';
 import { TOOLS } from '../lib/tools/registry';
 import { getBreeds, getComparisons, getMediaUrl, BREED_GROUP_LABELS, SIZE_LABELS } from '../lib/payload';
@@ -133,19 +134,22 @@ const methodology = [
 
           <p class="text-base sm:text-lg md:text-xl text-ink-muted max-w-xl mb-8 sm:mb-12 leading-relaxed font-medium text-pretty reveal-delay-2">
             Every breed, scored on the fourteen traits that actually shape daily life together.
-            Answer ten honest questions and we'll tell you which ones fit yours.
+            Got a dog already? Upload a photo and see which breeds it looks like.
           </p>
 
           <div class="flex flex-col sm:flex-row gap-4 sm:gap-5 reveal-delay-3">
-            <a href="/quiz" class="group btn-primary bg-ink text-white font-bold py-4 px-8 sm:px-10 rounded-full text-base transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-ink/20 inline-flex items-center justify-center gap-3">
-              <Sparkles class="w-5 h-5 text-accent-300" />
-              Find My Breed
-              <ArrowUpRight class="w-5 h-5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-            </a>
-            <a href="/breeds" class="group inline-flex items-center justify-center gap-3 bg-white/50 backdrop-blur-md border border-white/60 text-ink font-bold py-4 px-8 sm:px-10 rounded-full text-base transition-all duration-300 hover:bg-white/80">
-              <PawPrint class="w-5 h-5" /> Browse All Breeds
+            {/* The identifier leads: it is the tool people use most once they
+                find it, and the only one whose result is about their own dog. */}
+            <BreedIdQuick variant="button" source="home-hero" label="What breed is my dog?" />
+            <a href="/quiz" class="group inline-flex items-center justify-center gap-3 bg-white/50 backdrop-blur-md border border-white/60 text-ink font-bold py-4 px-8 sm:px-10 rounded-full text-base transition-all duration-300 hover:bg-white/80">
+              <Sparkles class="w-5 h-5 text-brand-600" /> Find My Breed
             </a>
           </div>
+          <p class="mt-5 text-sm font-semibold reveal-delay-3">
+            <a href="/breeds" class="inline-flex items-center gap-1.5 text-ink-muted hover:text-ink transition-colors">
+              <PawPrint class="w-4 h-4" /> Or browse all {breeds.length} breeds
+            </a>
+          </p>
         </div>
 
         <!-- Hero Visual -->
@@ -178,11 +182,11 @@ const methodology = [
     </div>
   </section>
 
-  <!-- Breed Match Quiz — the front door to everything else -->
+  <!-- The two ways in: identify the dog you have, or find the one you want -->
   <section class="bg-white pt-14 sm:pt-20 pb-4 sm:pb-8">
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
-      <QuizPromo variant="hero" breedCount={breeds.length} source="home-hero" class="reveal" />
-      <BreedIdPromo variant="banner" source="home" class="mt-6 reveal" />
+      <BreedIdPromo variant="banner" source="home" class="reveal" />
+      <QuizPromo variant="hero" breedCount={breeds.length} source="home-hero" class="mt-6 reveal" />
     </div>
   </section>
 

@@ -226,6 +226,8 @@ const pageDataJson = JSON.stringify(pageData).replace(/</g, '\\u003c');
   <script type="application/json" id="bid-data" set:html={pageDataJson} />
 
   <script>
+    import { preparePhoto, takePendingPhoto } from '../lib/photo';
+
     type Card = {
       slug: string;
       name: string;
@@ -297,37 +299,6 @@ const pageDataJson = JSON.stringify(pageData).replace(/</g, '\\u003c');
       setState('error');
     }
 
-    /**
-     * Decode and shrink in the browser. Re-encoding through a canvas also drops
-     * EXIF — including GPS — so the location a phone embeds never leaves the
-     * device. createImageBitmap applies EXIF orientation, so portraits stay upright.
-     */
-    async function prepare(file: File): Promise<string> {
-      let source: ImageBitmap | HTMLImageElement;
-      try {
-        source = await createImageBitmap(file);
-      } catch {
-        source = await new Promise<HTMLImageElement>((resolve, reject) => {
-          const img = new Image();
-          const url = URL.createObjectURL(file);
-          img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
-          img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('decode')); };
-          img.src = url;
-        });
-      }
-      const w = source.width, h = source.height;
-      const scale = Math.min(1, MAX_EDGE / Math.max(w, h));
-      const canvas = document.createElement('canvas');
-      canvas.width = Math.round(w * scale);
-      canvas.height = Math.round(h * scale);
-      const ctx = canvas.getContext('2d')!;
-      ctx.fillStyle = '#fff';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.drawImage(source, 0, 0, canvas.width, canvas.height);
-      if ('close' in source) source.close();
-      return canvas.toDataURL('image/jpeg', 0.85);
-    }
-
     const STATUS_LINES = [
       'Looking at your photo…',
       'Checking the coat and colour…',
@@ -347,7 +318,7 @@ const pageDataJson = JSON.stringify(pageData).replace(/</g, '\\u003c');
       track('breed_id_upload');
 
       try {
-        photoDataUrl = await prepare(file);
+        photoDataUrl = await preparePhoto(file, MAX_EDGE);
       } catch {
         busy = false;
         track('breed_id_error', { reason: 'decode' });
@@ -532,6 +503,33 @@ const pageDataJson = JSON.stringify(pageData).replace(/</g, '\\u003c');
       actions.append(share, save, again);
       resultEl.append(actions);
 
+      // Photo guess vs DNA test: the comparison people post about. The DNA
+      // result is whatever the owner types; it is drawn onto their card in
+      // their browser and sent nowhere.
+      const dna = el('form', 'bid-dna');
+      const dnaInput = el('input', 'bid-dna-input');
+      dnaInput.type = 'text';
+      dnaInput.maxLength = 70;
+      dnaInput.placeholder = 'e.g. 50% Labrador, 25% Boxer, 25% Poodle';
+      dnaInput.setAttribute('aria-label', 'What your dog’s DNA test said');
+      const dnaButton = el('button', 'bid-btn-ghost', 'Make the comparison card');
+      dnaButton.type = 'submit';
+      const dnaRow = el('div', 'bid-dna-row');
+      dnaRow.append(dnaInput, dnaButton);
+      dna.append(
+        el('h3', 'bid-res-h3', 'Had a DNA test done?'),
+        el('p', 'bid-dna-sub', 'Type what it said and get a card with the photo guess and the DNA result side by side.'),
+        dnaRow,
+      );
+      dna.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const text = dnaInput.value.trim();
+        if (!text) { dnaInput.focus(); return; }
+        track('breed_id_dna_card');
+        shareResult(r, dnaButton, text);
+      });
+      resultEl.append(dna);
+
       setState('result');
       tool.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
@@ -564,12 +562,14 @@ const pageDataJson = JSON.stringify(pageData).replace(/</g, '\\u003c');
       return s;
     }
 
-    async function buildCard(r: Result): Promise<Blob> {
+    /** `dna` adds a second band: what the owner says the DNA test found. */
+    async function buildCard(r: Result, dna = ''): Promise<Blob> {
       const W = 1080, H = 1350, PAD = 72;
       const shown = r.matches.slice(0, 3);
+      const DNA_H = dna ? 132 : 0;
       // The photo takes whatever the text panel does not need, so a one- or
       // two-breed result is not left with an empty band above the footer.
-      const PANEL_H = 190 + shown.length * 96 + 96;
+      const PANEL_H = 190 + shown.length * 96 + DNA_H + 96;
       const PHOTO_H = H - PANEL_H;
       await Promise.all([
         document.fonts.load('800 64px Outfit'),
@@ -597,7 +597,7 @@ const pageDataJson = JSON.stringify(pageData).replace(/</g, '\\u003c');
 
       ctx.fillStyle = '#62D7AA';
       ctx.font = '700 30px "Plus Jakarta Sans", system-ui, sans-serif';
-      ctx.fillText('MY DOG LOOKS LIKE', PAD, PHOTO_H + 40);
+      ctx.fillText(dna ? 'THE PHOTO GUESS' : 'MY DOG LOOKS LIKE', PAD, PHOTO_H + 40);
 
       const title = headline(r).replace(/^Most likely an? |^Closest match: |^Looks like an? /, '');
       ctx.fillStyle = '#FFFFFF';
@@ -622,6 +622,15 @@ const pageDataJson = JSON.stringify(pageData).replace(/</g, '\\u003c');
         y += 96;
       }
 
+      if (dna) {
+        ctx.fillStyle = '#F5C26B';
+        ctx.font = '700 30px "Plus Jakarta Sans", system-ui, sans-serif';
+        ctx.fillText('THE DNA TEST', PAD, y + 8);
+        ctx.fillStyle = '#FFFFFF';
+        const size = fitText(ctx, dna, W - PAD * 2, 44, 700);
+        ctx.fillText(dna, PAD, y + 30 + size);
+      }
+
       ctx.fillStyle = 'rgba(255,255,255,0.55)';
       ctx.font = '600 28px "Plus Jakarta Sans", system-ui, sans-serif';
       ctx.fillText('What breed is your dog? pawlabs.org/what-breed-is-my-dog', PAD, H - 56);
@@ -631,23 +640,33 @@ const pageDataJson = JSON.stringify(pageData).replace(/</g, '\\u003c');
       );
     }
 
-    function shareText(r: Result) {
+    function shareText(r: Result, dna = '') {
       const top = r.matches[0];
+      if (dna) return `A photo guess said ${top.name}. The DNA test said: ${dna}. How close is yours?`;
       return r.likelyMixed && r.matches[1]
         ? `My dog looks like a ${top.name} × ${r.matches[1].name} mix. What breed is yours?`
         : `My dog looks like a ${top.name} (${top.percent}%). What breed is yours?`;
     }
 
-    async function shareResult(r: Result, button: HTMLButtonElement) {
+    async function shareResult(r: Result, button: HTMLButtonElement, dna = '') {
       const original = button.textContent;
       try {
-        const blob = await buildCard(r);
-        const file = new File([blob], 'my-dog-breed.jpg', { type: 'image/jpeg' });
-        const payload = { files: [file], title: 'What breed is my dog?', text: shareText(r), url: DATA.shareUrl };
+        const blob = await buildCard(r, dna);
+        const file = new File([blob], dna ? 'photo-guess-vs-dna.jpg' : 'my-dog-breed.jpg', { type: 'image/jpeg' });
+        const payload = { files: [file], title: 'What breed is my dog?', text: shareText(r, dna), url: DATA.shareUrl };
 
         if (navigator.canShare?.({ files: [file] })) {
           await navigator.share(payload);
           track('breed_id_share', { method: 'native_image' });
+          return;
+        }
+        if (dna) {
+          // The comparison is the picture; without a share sheet that takes
+          // files, hand over the picture rather than a line of text.
+          downloadBlob(blob, 'photo-guess-vs-dna.jpg');
+          button.textContent = 'Saved to your downloads';
+          track('breed_id_share', { method: 'download_dna' });
+          window.setTimeout(() => (button.textContent = original), 2600);
           return;
         }
         if (navigator.share) {
@@ -668,16 +687,19 @@ const pageDataJson = JSON.stringify(pageData).replace(/</g, '\\u003c');
       }
     }
 
-    async function saveImage(r: Result) {
-      const blob = await buildCard(r);
+    function downloadBlob(blob: Blob, filename: string) {
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `my-dog-looks-like-a-${r.matches[0].slug}.jpg`;
+      a.download = filename;
       document.body.append(a);
       a.click();
       a.remove();
       window.setTimeout(() => URL.revokeObjectURL(url), 5000);
+    }
+
+    async function saveImage(r: Result) {
+      downloadBlob(await buildCard(r), `my-dog-looks-like-a-${r.matches[0].slug}.jpg`);
       track('breed_id_share', { method: 'download' });
     }
 
@@ -721,6 +743,20 @@ const pageDataJson = JSON.stringify(pageData).replace(/</g, '\\u003c');
         fileInput.click();
       }
     });
+
+    // A photo picked on the homepage or a breed page arrives already shrunk
+    // (BreedIdQuick.astro). Start on it straight away.
+    const pending = takePendingPhoto();
+    if (pending) {
+      try {
+        // Decoded by hand rather than fetch(dataUrl), which a connect-src
+        // policy would be entitled to block.
+        const bytes = Uint8Array.from(atob(pending.split(',')[1]), (c) => c.charCodeAt(0));
+        identify(new File([bytes], 'photo.jpg', { type: 'image/jpeg' }));
+      } catch {
+        /* a corrupt handoff just leaves the upload box showing */
+      }
+    }
   </script>
 
   <style is:global>
@@ -852,6 +888,16 @@ const pageDataJson = JSON.stringify(pageData).replace(/</g, '\\u003c');
 
     .bid-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.75rem; }
     @media (max-width: 480px) { .bid-actions > * { flex: 1 1 100%; } }
+
+    .bid-dna { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(10, 15, 26, 0.08); }
+    .bid-dna .bid-res-h3 { margin-bottom: 0.3rem; }
+    .bid-dna-sub { font-size: 0.9rem; color: var(--color-ink-muted); margin-bottom: 0.9rem; }
+    .bid-dna-row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .bid-dna-input {
+      flex: 1 1 16rem; min-width: 0; border-radius: 999px; padding: 0.75rem 1.1rem;
+      border: 1px solid rgba(10, 15, 26, 0.15); background: #fff; font-size: 0.95rem; color: var(--color-ink);
+    }
+    .bid-dna-input:focus { outline: none; border-color: var(--color-brand-500); box-shadow: 0 0 0 3px rgba(58, 191, 142, 0.2); }
 
     .bid-section { max-width: 64rem; margin: 0 auto; padding: 2.5rem 1rem; }
     .bid-section-last { padding-bottom: 5rem; }

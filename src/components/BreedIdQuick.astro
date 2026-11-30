@@ -1,0 +1,115 @@
+---
+/**
+ * "Upload a photo" button that hands straight off to the breed identifier.
+ *
+ * Picking a photo here shrinks it in the browser, parks it for one navigation
+ * and opens /what-breed-is-my-dog with the analysis already running — one step
+ * fewer than following a link and then finding the upload box.
+ *
+ * It is a real link first: without JavaScript, or if the photo cannot be read
+ * or parked, it simply opens the identifier.
+ *
+ * Variants:
+ *  - "button" — a primary button, for the homepage hero
+ *  - "strip"  — a full-width band with a heading, for the top of breed pages
+ */
+import { Camera, ShieldCheck } from 'lucide-astro';
+
+interface Props {
+  variant?: 'button' | 'strip';
+  /** Appended to the link so we can see which placement converts. */
+  source: string;
+  label?: string;
+  heading?: string;
+  class?: string;
+}
+
+const {
+  variant = 'button',
+  source,
+  label = 'What breed is my dog?',
+  heading = 'What breed is your dog?',
+  class: className = '',
+} = Astro.props;
+
+const href = `/what-breed-is-my-dog?from=${encodeURIComponent(source)}`;
+---
+
+{variant === 'button' ? (
+  <a
+    href={href}
+    data-bidq
+    data-source={source}
+    class:list={[
+      'group btn-primary bg-ink text-white font-bold py-4 px-8 sm:px-10 rounded-full text-base transition-all duration-300',
+      'hover:-translate-y-1 hover:shadow-2xl hover:shadow-ink/20 inline-flex items-center justify-center gap-3',
+      className,
+    ]}
+  >
+    <Camera class="w-5 h-5 text-accent-300" />
+    <span data-bidq-label>{label}</span>
+  </a>
+) : (
+  <div
+    class:list={[
+      'flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5 rounded-2xl px-5 py-4 bg-brand-50 border border-brand-200',
+      className,
+    ]}
+  >
+    <div class="flex-1 min-w-0">
+      <p class="font-display font-bold text-ink text-base sm:text-lg leading-snug">{heading}</p>
+      <p class="text-sm text-ink-muted mt-0.5 inline-flex items-center gap-1.5">
+        <ShieldCheck class="w-3.5 h-3.5 text-brand-700 shrink-0" />
+        Check with a photo. Free, takes a few seconds, and the photo isn't stored.
+      </p>
+    </div>
+    <a
+      href={href}
+      data-bidq
+      data-source={source}
+      class="shrink-0 inline-flex items-center justify-center gap-2 rounded-full bg-ink text-white font-display font-bold px-5 py-3 text-sm transition-transform hover:-translate-y-0.5"
+    >
+      <Camera class="w-4 h-4" />
+      <span data-bidq-label>{label}</span>
+    </a>
+  </div>
+)}
+
+<script>
+  import { preparePhoto, stashPendingPhoto } from '../lib/photo';
+
+  // One hidden picker serves every button on the page.
+  const picker = document.createElement('input');
+  picker.type = 'file';
+  picker.accept = 'image/*';
+  picker.hidden = true;
+  document.body.append(picker);
+
+  let active: HTMLAnchorElement | null = null;
+
+  document.querySelectorAll<HTMLAnchorElement>('a[data-bidq]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      // Let modified clicks (new tab, etc.) behave like the plain link they are.
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
+      event.preventDefault();
+      active = link;
+      picker.value = '';
+      picker.click();
+    });
+  });
+
+  picker.addEventListener('change', async () => {
+    const file = picker.files?.[0];
+    const link = active;
+    if (!file || !link) return;
+    (window as any).gtag?.('event', 'breed_id_quick_pick', { source: link.dataset.source });
+    const label = link.querySelector<HTMLElement>('[data-bidq-label]');
+    if (label) label.textContent = 'Opening…';
+    try {
+      stashPendingPhoto(await preparePhoto(file));
+    } catch {
+      // Unreadable here (HEIC on some browsers): the identifier explains why.
+    }
+    window.location.href = link.href;
+  });
+</script>
