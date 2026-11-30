@@ -28,7 +28,7 @@ it is about their own dog. About four in ten people who open it use it.
    `/he/`.
 4. **For AI assistants:** `/llms.txt` and a full ranked page per trait under
    `/data/breed-trait-rankings/`.
-5. **Pinterest:** a pin per breed with a photo (157) and a bulk-upload CSV.
+5. **Pinterest:** a pin per breed (201) and a bulk-upload CSV.
 6. **The comparison generator** now only writes head-to-heads for breeds people
    confuse (`data/lookalike-pairs.json`).
 
@@ -51,13 +51,14 @@ Code cannot seed a community. These need a real person with a real account.
 2. In Pinterest, create a board called **Dog Breeds** (or regenerate the CSV
    with your board's name: `npm run pins:csv -- --board="Your Board"`).
 3. Pinterest → Create → **Bulk create Pins** → upload
-   `docs/growth/pinterest/breed-pins-1.csv`.
+   `docs/growth/pinterest/breed-pins-1.csv` (200 pins), then
+   `breed-pins-2.csv` (the last one). The files are split at 200 rows.
 4. The CSV schedules seven a day from its start date. If that date has passed,
    regenerate: `npm run pins:csv -- --start=YYYY-MM-DD`.
 
-44 breeds have no photo in the CMS and so have no pin. Adding photos for them
-(`npm run pins` picks them up) is worth doing in its own right: those profiles
-also have no share image.
+Every published breed has a photo and a pin since 2026-11-30. A breed added
+later gets its pin in the next build once it has a photo in the CMS; rerun
+`npm run pins:csv` afterwards for an upload file that includes it.
 
 ## What to measure
 

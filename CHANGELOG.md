@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-11-30 — Photos for every breed
+
+The last 44 breed profiles without a photo now have one, in the same studio
+style as the rest, so all 201 breeds have a hero image, an OG card, a share
+card and a Pinterest pin. The Pinterest CSV covers all 201 (two files, split
+at 200 rows). Prebuild now syncs media from the CMS before it generates OG
+cards and pins; before, a newly added photo only got those on the second
+build.
+
 ## 2026-11-30 — Donations
 
 Bitcoin and Solana addresses on `/donate`, with QR codes rendered at build.
