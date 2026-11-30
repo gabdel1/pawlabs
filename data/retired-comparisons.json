@@ -1,6 +1,6 @@
 {
-  "updated": "2026-10-25",
-  "note": "Curated retirement list. Pages redirect to a topically related roundup where one exists, otherwise stay reachable with noindex. Nothing is deleted from the CMS. Also carries duplicate-angle articles produced by the planner bug fixed in 605f321; each redirects to the original it duplicated.",
+  "updated": "2026-11-30",
+  "note": "Curated retirement list. Pages redirect to a topically related roundup where one exists, otherwise stay reachable with noindex. Nothing is deleted from the CMS. Also carries duplicate-angle articles produced by the planner bug fixed in 605f321; each redirects to the original it duplicated. On 2026-11-30 two look-alike head-to-heads were restored and rewritten (Cavalier King Charles Spaniel vs English Toy Spaniel, Smooth vs Wire Fox Terrier): look-alike pairs turned out to be the comparisons that earn search clicks and Copilot citations, and the group roundups they redirected to did not answer the question.",
   "monitorOnly": [
     "anatolian-shepherd-dog-vs-bernese-mountain-dog-comparison"
   ],
@@ -122,16 +122,6 @@
       "breeds": [
         "soft-coated-wheaten-terrier",
         "staffordshire-bull-terrier"
-      ]
-    },
-    {
-      "slug": "smooth-fox-terrier-vs-wire-fox-terrier-comparison",
-      "title": "Smooth Fox Terrier vs Wire Fox Terrier: Which Is Right for You?",
-      "redirectTo": "/compare/terrier-breeds-ranked-for-family-life",
-      "why": "all 2 breeds are in the terrier group",
-      "breeds": [
-        "smooth-fox-terrier",
-        "wire-fox-terrier"
       ]
     },
     {
@@ -277,16 +267,6 @@
         "akita",
         "mastiff",
         "tibetan-mastiff"
-      ]
-    },
-    {
-      "slug": "cavalier-king-charles-spaniel-vs-english-toy-spaniel-comparison",
-      "title": "Cavalier King Charles Spaniel vs English Toy Spaniel: Which Is Right for You?",
-      "redirectTo": "/compare/toy-breeds-ranked-family-life",
-      "why": "hand-picked: closest ranking for these breeds",
-      "breeds": [
-        "cavalier-king-charles-spaniel",
-        "english-toy-spaniel"
       ]
     },
     {

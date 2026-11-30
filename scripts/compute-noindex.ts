@@ -25,6 +25,18 @@ import path from 'node:path';
 import { assessDemand, demandSource } from '../src/lib/search-demand';
 import { isRetired } from '../src/lib/retired';
 
+/**
+ * Curated look-alike pairs (data/lookalike-pairs.json) are never hidden for low
+ * demand. The comparison generator already exempts them from its demand floor —
+ * "Beagle vs Harrier" is searched because the Harrier is the obscure one — so
+ * hiding the article once written contradicted the reason it was written.
+ */
+const LOOKALIKES = new Set(
+  (JSON.parse(fs.readFileSync(path.resolve(process.cwd(), 'data/lookalike-pairs.json'), 'utf-8')).pairs as [string, string][])
+    .map(([a, b]) => [a, b].sort().join('|')),
+);
+const isLookalike = (slugs: string[]) => slugs.length === 2 && LOOKALIKES.has([...slugs].sort().join('|'));
+
 const API = process.env.PAYLOAD_API_URL || 'http://127.0.0.1:3000/api';
 const OUT = path.resolve(process.cwd(), 'data/noindex-comparisons.json');
 const dry = process.argv.includes('--dry');
@@ -65,7 +77,7 @@ async function main() {
       .filter((b: unknown) => typeof b !== 'string')
       .map((b: any) => b.slug as string);
     const verdict = assessDemand(breeds, doc.title);
-    if (verdict.lowDemand) {
+    if (verdict.lowDemand && !isLookalike(breeds)) {
       low.push({ slug: doc.slug, title: doc.title, score: verdict.score, shape: verdict.shape, breeds });
     } else {
       kept += 1;
