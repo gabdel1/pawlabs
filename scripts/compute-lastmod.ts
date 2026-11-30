@@ -52,6 +52,7 @@ const STATIC_ROUTES: Record<string, string> = {
   '/quiz': 'src/pages/quiz.astro',
   '/what-breed-is-my-dog': 'src/pages/what-breed-is-my-dog.astro',
   '/embed': 'src/pages/embed/index.astro',
+  '/donate': 'src/pages/donate.astro',
   '/tools': 'src/pages/tools/index.astro',
   '/guides/hypoallergenic-dogs': 'src/pages/guides/hypoallergenic-dogs.astro',
 };

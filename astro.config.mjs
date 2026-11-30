@@ -32,6 +32,19 @@ const lastmodByUrl = (() => {
  */
 const newestLastmod = Object.values(lastmodByUrl).sort().at(-1);
 
+/**
+ * /donate is only a real page once wallet addresses are configured
+ * (data/donate.json). Until then it carries noindex and stays out of here.
+ */
+const donateEnabled = (() => {
+  try {
+    const d = JSON.parse(fs.readFileSync('data/donate.json', 'utf-8'));
+    return Boolean(String(d.btc ?? '').trim() || String(d.sol ?? '').trim());
+  } catch {
+    return false;
+  }
+})();
+
 const noindexedComparisons = new Set(
   (() => {
     try {
@@ -63,6 +76,7 @@ export default defineConfig({
         // Quiz result pages carry noindex — a sitemap must never advertise a
         // URL we are asking search engines to drop.
         !page.includes('/quiz/result/') &&
+        (donateEnabled || !/\/donate\/?$/.test(page)) &&
         // Low-demand comparisons carry noindex; keep them out of the sitemap too.
         ![...noindexedComparisons].some((slug) => page.includes(`/compare/${slug}`)),
       /**

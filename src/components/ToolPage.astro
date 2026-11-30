@@ -20,6 +20,7 @@ import { toolJsonLd } from '../lib/seo';
 import { alternatesFor, localPath, LOCALES, toolKeyForEnglishSlug } from '../i18n/tools';
 import '../styles/tools.css';
 import { ArrowRight, Stethoscope } from 'lucide-astro';
+import DonateNudge from './DonateNudge.astro';
 
 interface Props {
   tool: ToolDef;
@@ -79,6 +80,8 @@ const breadcrumbs = [
         </p>
       )}
     </section>
+
+    <DonateNudge source={`tool-${tool.slug}`} class="mt-2 mb-8" />
 
     <!-- Everything the page says beyond the calculator -->
     <div class="tool-body">

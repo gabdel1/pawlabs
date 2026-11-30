@@ -18,6 +18,7 @@ import Footer from '../components/Footer.astro';
 import QuizPromo from '../components/QuizPromo.astro';
 import { getBreeds, BREED_GROUP_LABELS, SIZE_LABELS } from '../lib/payload';
 import { breadcrumbJsonLd, breedIdentifierJsonLd } from '../lib/seo';
+import { DONATE_ENABLED } from '../lib/donate';
 import { ScanSearch, ImagePlus, ShieldCheck, Timer, PawPrint, Camera, Sun, Maximize, Dog } from 'lucide-astro';
 
 const breeds = (await getBreeds()).filter((b) => b.petType === 'dog');
@@ -70,6 +71,7 @@ const pageData = {
   groupLabels: BREED_GROUP_LABELS,
   sizeLabels: SIZE_LABELS,
   shareUrl: 'https://pawlabs.org/what-breed-is-my-dog',
+  donate: DONATE_ENABLED,
 };
 const pageDataJson = JSON.stringify(pageData).replace(/</g, '\\u003c');
 ---
@@ -256,6 +258,7 @@ const pageDataJson = JSON.stringify(pageData).replace(/</g, '\\u003c');
       groupLabels: Record<string, string>;
       sizeLabels: Record<string, string>;
       shareUrl: string;
+      donate: boolean;
     };
 
     const tool = document.getElementById('bid-tool')!;
@@ -529,6 +532,16 @@ const pageDataJson = JSON.stringify(pageData).replace(/</g, '\\u003c');
         shareResult(r, dnaButton, text);
       });
       resultEl.append(dna);
+
+      // Each result costs an AI call. One line, after everything else, for
+      // anyone who wants to help pay for it.
+      if (DATA.donate) {
+        const support = el('p', 'bid-support', 'PawLabs is free. If this helped, you can ');
+        const link = el('a', undefined, 'support the site');
+        link.href = '/donate?from=identifier';
+        support.append(link, '.');
+        resultEl.append(support);
+      }
 
       setState('result');
       tool.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -889,6 +902,8 @@ const pageDataJson = JSON.stringify(pageData).replace(/</g, '\\u003c');
     .bid-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.75rem; }
     @media (max-width: 480px) { .bid-actions > * { flex: 1 1 100%; } }
 
+    .bid-support { margin-top: 1.5rem; text-align: center; font-size: 0.88rem; color: var(--color-ink-muted); }
+    .bid-support a { color: var(--color-brand-700); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
     .bid-dna { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(10, 15, 26, 0.08); }
     .bid-dna .bid-res-h3 { margin-bottom: 0.3rem; }
     .bid-dna-sub { font-size: 0.9rem; color: var(--color-ink-muted); margin-bottom: 0.9rem; }

@@ -11,7 +11,8 @@
 import Logo from './Logo.astro';
 import { CONTACT_EMAIL } from '../lib/site';
 import { TOOLS } from '../lib/tools/registry';
-import { Mail } from 'lucide-astro';
+import { Heart, Mail } from 'lucide-astro';
+import { DONATE_ENABLED } from '../lib/donate';
 
 interface Props {
   /** Optional second line, e.g. a page-specific sourcing note. */
@@ -87,6 +88,20 @@ const columns = [
           <Mail class="w-4 h-4" />
           {CONTACT_EMAIL}
         </a>
+        {DONATE_ENABLED && (
+          <div class="mt-6">
+            <p class="text-sm text-white/50 leading-relaxed max-w-xs mb-3">
+              Free to use, with no sign-up. Donations help keep it that way.
+            </p>
+            <a
+              href="/donate?from=footer"
+              class="inline-flex items-center gap-2 rounded-full border border-white/25 px-4 py-2 text-sm font-bold text-white hover:bg-white/10 transition-colors"
+            >
+              <Heart class="w-4 h-4 text-brand-300" />
+              Support PawLabs
+            </a>
+          </div>
+        )}
       </div>
 
       <!-- Link columns -->

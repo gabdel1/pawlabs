@@ -1,0 +1,130 @@
+---
+/**
+ * /donate — wallet addresses for supporting the site.
+ *
+ * Addresses come from data/donate.json and are validated in prebuild. QR codes
+ * are rendered to SVG here at build time, so the page ships no QR library and
+ * the code a phone scans is exactly the address printed beside it.
+ *
+ * With no addresses configured the page is noindexed and says so; nothing
+ * links to it in that state.
+ */
+import QRCode from 'qrcode';
+import ContentPage from '../layouts/ContentPage.astro';
+import { DONATE_ENABLED, WALLETS } from '../lib/donate';
+
+const wallets = await Promise.all(
+  WALLETS.map(async (w) => ({
+    ...w,
+    // The bare address, not a payment URI: every wallet app reads it, and some
+    // reject a URI scheme they do not know.
+    qr: await QRCode.toString(w.address, { type: 'svg', margin: 1, errorCorrectionLevel: 'M' }),
+    ends: `${w.address.slice(0, 6)}…${w.address.slice(-6)}`,
+  })),
+);
+---
+
+<ContentPage
+  title="Support PawLabs"
+  metaTitle="Support PawLabs: Donate with Bitcoin or Solana"
+  description="PawLabs is free to use, with no sign-up and no paywall. If it helped you choose or understand a dog, you can help keep it running with a donation in Bitcoin or Solana."
+  canonicalUrl="/donate"
+  lede="PawLabs is free: no sign-up, no paywall, nothing held back. If it helped you, you can help keep it running."
+  robots={DONATE_ENABLED ? undefined : 'noindex, follow'}
+>
+  {DONATE_ENABLED ? (
+    <>
+      <p>
+        Donations go towards the server and the AI calls behind the photo breed identifier and the
+        breed quiz, which cost money every time someone uses them.
+      </p>
+
+      <div class="donate-grid">
+        {wallets.map((w) => (
+          <section class="donate-card" aria-labelledby={`donate-${w.key}`}>
+            <h2 id={`donate-${w.key}`}>{w.name} <span>{w.symbol}</span></h2>
+            <div class="donate-qr" set:html={w.qr} role="img" aria-label={`QR code for the ${w.name} address`} />
+            <code class="donate-address" id={`donate-address-${w.key}`}>{w.address}</code>
+            <div class="donate-actions">
+              <button type="button" class="donate-copy" data-copy={`donate-address-${w.key}`} data-wallet={w.key}>
+                Copy address
+              </button>
+              <a href={w.uri} class="donate-open" data-wallet={w.key}>Open in wallet</a>
+            </div>
+            <p class="donate-note">
+              {w.warning} After pasting, check that it starts and ends <strong>{w.ends}</strong>.
+            </p>
+          </section>
+        ))}
+      </div>
+
+      <h2>Before you send</h2>
+      <ul>
+        <li>Crypto payments cannot be reversed or refunded, so check the address and the network first.</li>
+        <li>
+          A donation is a gift. It does not buy anything: no trait score, quiz result or place in a
+          comparison can be paid for, here or anywhere else on the site.
+        </li>
+        <li>
+          Something wrong with this page? <a href="/contact">Tell us</a> before sending anything.
+        </li>
+      </ul>
+
+      <p>Thank you. It makes a real difference to a site this size.</p>
+    </>
+  ) : (
+    <p>Donations are not set up yet.</p>
+  )}
+</ContentPage>
+
+<style is:global>
+  .donate-grid { display: grid; gap: 1.25rem; margin-top: 1.75rem; }
+  @media (min-width: 640px) { .donate-grid { grid-template-columns: 1fr 1fr; } }
+  .donate-card {
+    background: #fff; border: 1px solid color-mix(in srgb, var(--color-ink) 10%, transparent);
+    border-radius: 1.25rem; padding: 1.25rem; text-align: center;
+  }
+  .legal-prose .donate-card h2 { margin: 0 0 0.9rem; font-size: 1.15rem; }
+  .donate-card h2 span { color: var(--color-ink-muted); font-weight: 600; font-size: 0.85em; }
+  .donate-qr { width: min(100%, 13rem); margin: 0 auto 0.9rem; }
+  .donate-qr svg { width: 100%; height: auto; display: block; }
+  .donate-address {
+    display: block; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.78rem; line-height: 1.5; word-break: break-all; user-select: all;
+    background: color-mix(in srgb, var(--color-ink) 5%, transparent); border-radius: 0.6rem; padding: 0.6rem 0.7rem;
+  }
+  .donate-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin-top: 0.8rem; }
+  .donate-copy, .legal-prose a.donate-open {
+    font: inherit; font-size: 0.85rem; font-weight: 700; border-radius: 999px; padding: 0.55rem 1.05rem;
+    cursor: pointer; text-decoration: none;
+  }
+  .donate-copy { background: var(--color-ink); color: #fff; border: 1px solid var(--color-ink); }
+  .legal-prose a.donate-open { color: var(--color-ink); border: 1px solid color-mix(in srgb, var(--color-ink) 18%, transparent); }
+  .legal-prose a.donate-open:hover { border-color: var(--color-ink); }
+  .donate-note { font-size: 0.8rem; color: var(--color-ink-muted); margin-top: 0.8rem; text-align: left; }
+</style>
+
+<script>
+  const track = (event: string, params: Record<string, unknown>) => (window as any).gtag?.('event', event, params);
+
+  document.querySelectorAll<HTMLButtonElement>('.donate-copy').forEach((button) => {
+    const label = button.textContent;
+    button.addEventListener('click', async () => {
+      const text = document.getElementById(button.dataset.copy!)!.textContent!.trim();
+      try {
+        await navigator.clipboard.writeText(text);
+        button.textContent = 'Copied';
+      } catch {
+        // Clipboard blocked: select the address so it can be copied by hand.
+        window.getSelection()?.selectAllChildren(document.getElementById(button.dataset.copy!)!);
+        button.textContent = 'Selected — copy it';
+      }
+      track('donate_copy', { wallet: button.dataset.wallet });
+      window.setTimeout(() => (button.textContent = label), 2200);
+    });
+  });
+
+  document.querySelectorAll<HTMLAnchorElement>('.donate-open').forEach((link) => {
+    link.addEventListener('click', () => track('donate_open_wallet', { wallet: link.dataset.wallet }));
+  });
+</script>

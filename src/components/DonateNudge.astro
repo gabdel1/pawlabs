@@ -1,0 +1,26 @@
+---
+/**
+ * One quiet line asking for support, for the moment a tool has just been
+ * useful. Renders nothing while donations are switched off.
+ */
+import { Heart } from 'lucide-astro';
+import { DONATE_ENABLED } from '../lib/donate';
+
+interface Props {
+  /** Appended to the link so we can see which placement people use. */
+  source: string;
+  class?: string;
+}
+
+const { source, class: className = '' } = Astro.props;
+---
+
+{DONATE_ENABLED && (
+  <p class:list={['flex items-center justify-center gap-1.5 text-sm text-ink-muted', className]}>
+    <Heart class="w-3.5 h-3.5 text-brand-600 shrink-0" />
+    <span>
+      PawLabs is free. If this helped, you can
+      <a href={`/donate?from=${source}`} class="font-semibold text-brand-700 hover:text-brand-900 underline underline-offset-2">support the site</a>.
+    </span>
+  </p>
+)}

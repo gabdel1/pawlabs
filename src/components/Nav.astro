@@ -1,6 +1,7 @@
 ---
 import Logo from './Logo.astro';
-import { PawPrint, Scale, Sparkles, ScanSearch, Wrench } from 'lucide-astro';
+import { PawPrint, Scale, Sparkles, ScanSearch, Wrench, Heart } from 'lucide-astro';
+import { DONATE_ENABLED } from '../lib/donate';
 
 interface Props {
   activePage?: 'breeds' | 'compare' | 'quiz' | 'identify' | 'tools';
@@ -37,6 +38,18 @@ const navLinks = [
           {link.label}
         </a>
       ))}
+      {/* Present on every page, but as a quiet link rather than a button: the
+          heart alone at medium widths, with the word once there is room. */}
+      {DONATE_ENABLED && (
+        <a
+          href="/donate?from=nav"
+          class="nav-link text-sm tracking-wide font-semibold text-brand-700 inline-flex items-center gap-1.5"
+          aria-label="Donate to support PawLabs"
+        >
+          <Heart class="w-4 h-4" />
+          <span class="hidden lg:inline">Donate</span>
+        </a>
+      )}
     </div>
     <div class="flex items-center gap-2">
       <a href="/quiz" class="btn-primary bg-ink text-white text-sm font-bold py-3 px-5 sm:px-7 rounded-full transition-transform hidden sm:inline-flex items-center gap-2">
@@ -68,6 +81,9 @@ const navLinks = [
   <a href="/tools" class="flex items-center gap-2.5"><Wrench class="w-[18px] h-[18px] opacity-70" /> Calculators</a>
   <a href="/breeds" class="flex items-center gap-2.5"><PawPrint class="w-[18px] h-[18px] opacity-70" /> Breeds</a>
   <a href="/compare" class="flex items-center gap-2.5"><Scale class="w-[18px] h-[18px] opacity-70" /> Compare</a>
+  {DONATE_ENABLED && (
+    <a href="/donate?from=menu" class="flex items-center gap-2.5"><Heart class="w-[18px] h-[18px] opacity-70" /> Donate</a>
+  )}
   <div class="mt-auto pt-6">
     <a href="/quiz" class="!bg-ink !text-white !rounded-full !justify-center !font-bold">Find My Breed</a>
   </div>
