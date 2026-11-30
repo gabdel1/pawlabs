@@ -7,7 +7,7 @@ import {
 } from '../../../../../../lib/grok-breed-compare'
 import { generateRoundupWithGrok, type RoundupBreed } from '../../../../../../lib/grok-roundup'
 import { clientIp, extractApiKey, rateLimit, verifyApiKey } from '../../../../../../lib/api-key'
-import { pairKey, rankPairs, type PairBreed } from '../../../../../../lib/comparison-pairs'
+import { confusable, pairKey, rankPairs, type PairBreed } from '../../../../../../lib/comparison-pairs'
 import { ANGLES, scoreForAngle } from '../../../../../../lib/content-styles'
 import { findDuplicate, type DuplicateMatch } from '../../../../../../lib/comparison-overlap'
 
@@ -111,6 +111,9 @@ class DuplicateComparisonError extends Error {
     )
   }
 }
+
+/** A plan item that should not be written at all. Skipped like a duplicate, so the job asks for the next one. */
+class SkippedPlanItemError extends Error {}
 
 export async function OPTIONS() {
   return new NextResponse(null, { status: 204, headers: CORS_HEADERS })
@@ -244,6 +247,23 @@ export async function POST(req: NextRequest) {
       throw new Error(`Style ${style} needs ${minimum} breeds, resolved ${breeds.length}`)
     }
 
+    // ── Refuse pairings nobody is weighing up ────────────────────────
+    // The planner only proposes confusable pairs now, but a plan item queued
+    // before that rule keeps its breeds. Check here too, so an old
+    // "Bullmastiff vs Samoyed" is skipped rather than written.
+    if (style === 'head-to-head' || style === 'three-way') {
+      for (let i = 0; i < breeds.length; i++) {
+        for (let j = i + 1; j < breeds.length; j++) {
+          if (!confusable(breeds[i], breeds[j])) {
+            throw new SkippedPlanItemError(
+              `Skipped: ${breeds[i].name} and ${breeds[j].name} are not breeds people confuse or cross-shop ` +
+                `(not in data/lookalike-pairs.json, no shared family name)`,
+            )
+          }
+        }
+      }
+    }
+
     // ── Refuse near-duplicates of what is already published ──────────
     // Retired pages are included on purpose: a topic retired as a duplicate
     // should not come back under a new slug.
@@ -363,7 +383,7 @@ export async function POST(req: NextRequest) {
       { headers: CORS_HEADERS },
     )
   } catch (error: any) {
-    if (error instanceof DuplicateComparisonError) {
+    if (error instanceof DuplicateComparisonError || error instanceof SkippedPlanItemError) {
       // Not a failure: the plan item was a repeat. Skip it so the next run
       // moves on, and say why — this is the rejection log.
       console.warn(`[generate/daily] ${error.message}${dryRun ? ' (dry run)' : ''}`)
@@ -380,7 +400,13 @@ export async function POST(req: NextRequest) {
         }
       }
       return NextResponse.json(
-        { error: error.message, duplicate: true, duplicateOf: error.match.slug, planItemId },
+        {
+          error: error.message,
+          // "duplicate" is what the timer job keys on to ask for the next item.
+          duplicate: true,
+          duplicateOf: error instanceof DuplicateComparisonError ? error.match.slug : null,
+          planItemId,
+        },
         { status: 409, headers: CORS_HEADERS },
       )
     }

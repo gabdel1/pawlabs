@@ -100,37 +100,23 @@ export function buildPlan(input: PlanInput): PlannedItem[] {
   const groupsLeft = viableGroups.filter((g) => !input.usedGroups.has(g))
 
   /**
-   * Roundup subjects, broadest first.
+   * Roundup subjects: the lifestyle angles that have not been written yet.
    *
-   * There are only ~25 lifestyle angles, which on its own leaves the year
-   * dominated by head-to-heads. Crossing each angle with a breed group —
-   * "Best terriers for apartments" — turns 25 subjects into a couple of
-   * hundred, and those combinations are real searches in their own right.
+   * These used to be crossed with every breed group — "Best terriers for
+   * apartments" — to turn ~25 subjects into a couple of hundred. Readers and
+   * Google saw the same topic twice: "best hounds for runners" beside "best
+   * dogs for runners". The generation guard now rejects those as duplicates
+   * of the all-breeds page (comparison-overlap.ts), and the all-breeds page is
+   * always written first, so queueing the crossed versions only filled the
+   * calendar with items that would be skipped. When the angles run out, the
+   * plan moves to head-to-heads and group roundups.
    */
   type RoundupSubject = { angle: Angle; group?: string; key: string }
   const plainAngles: RoundupSubject[] = ANGLES.filter((a) => !input.usedAngles.has(a.key)).map(
     (angle) => ({ angle, key: angle.key }),
   )
 
-  const combos: RoundupSubject[] = []
-  for (const angle of ANGLES) {
-    for (const group of viableGroups) {
-      const key = `${angle.key}::${group}`
-      if (input.usedAngles.has(key)) continue
-      // Only worth writing if enough breeds in the group actually suit the angle.
-      const fits = groupCounts
-        .get(group)!
-        .filter((b) => scoreForAngle(b.traits, b.size, angle) >= 55)
-      if (fits.length >= 4) combos.push({ angle, group, key })
-    }
-  }
-  // Shuffle combos so consecutive weeks are not all the same angle.
-  for (let i = combos.length - 1; i > 0; i--) {
-    const j = Math.floor(rand() * (i + 1))
-    ;[combos[i], combos[j]] = [combos[j], combos[i]]
-  }
-
-  const roundupsLeft: RoundupSubject[] = [...plainAngles, ...combos]
+  const roundupsLeft: RoundupSubject[] = [...plainAngles]
 
   const noteUsed = (ids: string[]) => {
     for (const id of ids) appearances.set(id, (appearances.get(id) ?? 0) + 1)
