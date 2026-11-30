@@ -16,7 +16,7 @@ import Nav from '../../components/Nav.astro';
 import Footer from '../../components/Footer.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { getBreeds } from '../../lib/payload';
-import { Code2, Check, Info, PenLine, HeartHandshake, Award } from 'lucide-astro';
+import { Code2, Check, Info, PenLine, HeartHandshake, Award, Siren } from 'lucide-astro';
 
 const breeds = await getBreeds();
 
@@ -31,8 +31,8 @@ const optionsJson = JSON.stringify(options).replace(/</g, '\\u003c');
 ---
 
 <Layout
-  title="Embed our breed comparison tool — free widget for your site"
-  description="Add a free dog breed comparison widget to your site. Pick two breeds, copy one line of HTML, and give your readers side-by-side trait ratings for 201 breeds."
+  title="Free dog widgets for your site: breed comparison and chocolate checker"
+  description="Two free widgets for vet practices, rescues, breed clubs and pet blogs: a side-by-side dog breed comparison and a chocolate toxicity checker. Copy one line of HTML."
   canonicalUrl="/embed"
   ogType="website"
 >
@@ -40,7 +40,7 @@ const optionsJson = JSON.stringify(options).replace(/</g, '\\u003c');
 
   <div class="pt-32 sm:pt-36">
     <div class="max-w-4xl mx-auto px-4 sm:px-6">
-      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Embed our compare tool' }]} />
+      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Free widgets' }]} />
     </div>
   </div>
 
@@ -52,12 +52,13 @@ const optionsJson = JSON.stringify(options).replace(/</g, '\\u003c');
           <Code2 class="w-3.5 h-3.5" /> Free Widget
         </div>
         <h1 class="display-heading display-fluid-md text-ink mb-4 text-balance">
-          Embed our breed comparison tool
+          Free dog widgets for your site
         </h1>
         <p class="text-ink-muted text-base sm:text-lg font-medium leading-relaxed text-pretty max-w-2xl">
-          Breeders, rescues and pet blogs: drop a side-by-side breed comparison into any page with
-          one line of HTML. It covers all {breeds.length} breeds we've profiled, scored on the traits
-          that actually decide things. Free, no signup, no tracking scripts.
+          Two tools you can drop into any page with one line of HTML: a side-by-side comparison of
+          all {breeds.length} breeds we've profiled, and a
+          <a href="#chocolate" class="text-brand-700 font-semibold hover:text-brand-900">chocolate toxicity checker</a>
+          for Christmas, Easter and any other day a dog finds the chocolate. Free, no signup, no tracking scripts.
         </p>
       </header>
 
@@ -178,6 +179,53 @@ const optionsJson = JSON.stringify(options).replace(/</g, '\\u003c');
         </div>
       </section>
 
+      <!-- Chocolate checker -->
+      <section id="chocolate" class="glass-card rounded-2xl p-6 sm:p-8 mb-6 reveal scroll-mt-32">
+        <div class="inline-flex items-center gap-2 badge bg-red-50 text-red-800 mb-3">
+          <Siren class="w-3.5 h-3.5" /> For vets, rescues and local news
+        </div>
+        <h2 class="font-display font-bold text-ink text-xl mb-1.5">The chocolate toxicity checker</h2>
+        <p class="text-sm text-ink-muted font-medium mb-5 max-w-2xl">
+          Calls about dogs and chocolate climb every Christmas and Easter. Put the checker on your
+          advice page: owners enter the dog's weight, the type of chocolate and the amount, and get
+          the dose and what to do. Its first line tells them to phone their vet, and it never says a
+          dog is fine.
+        </p>
+
+        <label class="block mb-4 max-w-xs">
+          <span class="block text-xs font-bold uppercase tracking-widest text-ink-muted mb-2">Starts in</span>
+          <select id="embed-choc-units" class="w-full rounded-xl border border-ink/10 bg-white px-4 py-3 text-sm font-semibold text-ink outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-200">
+            <option value="">Pounds and ounces</option>
+            <option value="metric">Kilograms and grams</option>
+          </select>
+        </label>
+
+        <div class="rounded-xl overflow-hidden border border-ink/10 bg-white mb-5">
+          <iframe
+            id="embed-choc-preview"
+            src="/embed/chocolate"
+            width="100%"
+            height="400"
+            style="border:0;display:block"
+            title="Dog chocolate toxicity checker — PawLabs"
+            loading="lazy"
+          ></iframe>
+        </div>
+
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-bold uppercase tracking-widest text-ink-muted">The widget and credit line</span>
+          <button type="button" data-copy="embed-choc-iframe embed-choc-credit" class="copy-btn inline-flex items-center gap-1.5 rounded-full bg-brand-600 px-4 py-2 text-xs font-bold text-white transition-all hover:bg-brand-700">
+            <Check class="w-3.5 h-3.5 copy-done hidden" />
+            <span class="copy-label">Copy both</span>
+          </button>
+        </div>
+        <pre class="embed-code mb-3" id="embed-choc-iframe"></pre>
+        <pre class="embed-code" id="embed-choc-credit">&lt;p&gt;Chocolate toxicity checker by &lt;a href="https://pawlabs.org/tools/dog-chocolate-toxicity-calculator"&gt;PawLabs&lt;/a&gt;&lt;/p&gt;</pre>
+        <p class="text-xs text-ink-muted mt-3">
+          Works from 300px wide. On a narrow column the fields stack, so raise the height to about 560.
+        </p>
+      </section>
+
       <!-- Notes -->
       <section class="glass-card rounded-2xl p-6 sm:p-8 reveal reveal-delay-3">
         <h2 class="font-display font-bold text-ink text-lg mb-4">Good to know</h2>
@@ -238,6 +286,21 @@ const optionsJson = JSON.stringify(options).replace(/</g, '\\u003c');
     a.addEventListener('change', update);
     b.addEventListener('change', update);
     update();
+
+    // Chocolate checker: one option, the starting units.
+    var chocUnits = document.getElementById('embed-choc-units');
+    var chocFrame = document.getElementById('embed-choc-preview');
+    var chocCode = document.getElementById('embed-choc-iframe');
+    function updateChoc() {
+      var query = chocUnits.value ? '?units=' + chocUnits.value : '';
+      chocCode.textContent =
+        '<iframe src="https://pawlabs.org/embed/chocolate' + query + '" ' +
+        'width="100%" height="400" style="border:0;border-radius:12px" ' +
+        'title="Dog chocolate toxicity checker — PawLabs" loading="lazy"></iframe>';
+      if (chocFrame.getAttribute('src') !== '/embed/chocolate' + query) chocFrame.src = '/embed/chocolate' + query;
+    }
+    chocUnits.addEventListener('change', updateChoc);
+    updateChoc();
 
     document.querySelectorAll('.copy-btn').forEach(function (btn) {
       var initial = btn.querySelector('.copy-label');

@@ -1,0 +1,185 @@
+---
+/**
+ * Embeddable chocolate toxicity checker — /embed/chocolate
+ *
+ * For vet practices, rescues and local news sites to put on their own pages,
+ * above all in the weeks around Christmas and Easter when "my dog ate
+ * chocolate" peaks. Like /embed/compare it does not use the site Layout: no
+ * analytics, no cookies, no third-party resources, system fonts.
+ *
+ * The arithmetic is the same module the full calculator uses
+ * (src/lib/tools/toxicity.ts) — imported, not copied, because a second copy of
+ * a dose calculation is a second thing to get wrong. Like the full tool, it
+ * never tells anyone their dog is fine.
+ *
+ *   ?units=metric   start in kilograms and grams (default: pounds and ounces)
+ */
+import { CHOCOLATE_TYPES } from '../../lib/tools/toxicity';
+
+const ORIGIN = 'https://pawlabs.org';
+const FULL = `${ORIGIN}/tools/dog-chocolate-toxicity-calculator?utm_source=embed&utm_medium=widget&utm_campaign=chocolate`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dog chocolate toxicity checker — PawLabs</title>
+    <!-- The widget must not compete with the real page in search. -->
+    <meta name="robots" content="noindex, follow" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <link rel="canonical" href={`${ORIGIN}/tools/dog-chocolate-toxicity-calculator`} />
+
+    <style is:inline>
+      *, *::before, *::after { box-sizing: border-box; }
+      :root {
+        --brand: #207A5B;
+        --ink: #0A0F1A;
+        --muted: #5A6982;
+        --line: rgba(10, 15, 26, 0.1);
+        --panel: #F8F9FA;
+      }
+      html, body {
+        margin: 0; padding: 0; background: #fff; color: var(--ink);
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        font-size: 15px; line-height: 1.45; -webkit-font-smoothing: antialiased;
+      }
+      .w { padding: 14px 14px 10px; max-width: 720px; margin: 0 auto; }
+      h1 { font-size: 18px; margin: 0 0 4px; letter-spacing: -0.01em; }
+      .first { margin: 0 0 12px; font-size: 13px; color: #8c2020; font-weight: 600; }
+      .fields { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+      @media (max-width: 520px) { .fields { grid-template-columns: 1fr; } }
+      label.f { display: block; font-size: 12px; font-weight: 700; color: var(--muted); }
+      .row { display: flex; margin-top: 4px; }
+      input[type="number"], select {
+        width: 100%; min-width: 0; font: inherit; color: var(--ink); background: var(--panel);
+        border: 1px solid var(--line); border-radius: 9px; padding: 9px 10px;
+      }
+      .row input { border-radius: 9px 0 0 9px; border-right: 0; }
+      .unit {
+        border: 1px solid var(--line); border-radius: 0 9px 9px 0; background: #fff; color: var(--ink);
+        font: inherit; font-weight: 700; padding: 0 12px; cursor: pointer; min-width: 46px;
+      }
+      .unit:hover { border-color: var(--brand); }
+      input:focus, select:focus, .unit:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
+      .result { margin-top: 12px; border-radius: 11px; padding: 12px 14px; border: 1px solid var(--line); background: var(--panel); }
+      .result[data-level="monitor"] { background: #FFF9E8; border-color: #EBD48A; }
+      .result[data-level="concerning"] { background: #FFF3E3; border-color: #F0BE7C; }
+      .result[data-level="serious"] { background: #FFECE6; border-color: #EE9F86; }
+      .result[data-level="critical"] { background: #FDE5E5; border-color: #E07F7F; }
+      .headline { margin: 0 0 4px; font-weight: 800; font-size: 15px; }
+      .dose { margin: 0 0 6px; font-size: 13px; color: var(--muted); }
+      .dose strong { color: var(--ink); }
+      .action { margin: 0; font-size: 14px; }
+      .small { margin: 8px 0 0; font-size: 11.5px; color: var(--muted); }
+      .credit {
+        margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line);
+        display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px;
+        font-size: 12px; color: var(--muted);
+      }
+      .credit a { color: var(--brand); font-weight: 700; text-decoration: none; }
+      .credit a:hover { text-decoration: underline; }
+    </style>
+  </head>
+
+  <body>
+    <div class="w">
+      <h1>Dog ate chocolate? Check the dose</h1>
+      <p class="first">If it has just happened, phone your vet first. Treatment works best in the first two hours.</p>
+
+      <div class="fields">
+        <label class="f">Dog's weight
+          <span class="row">
+            <input type="number" id="c-weight" min="1" max="250" step="0.5" value="30" inputmode="decimal" />
+            <button type="button" class="unit" id="c-weight-unit" aria-label="Switch between pounds and kilograms">lb</button>
+          </span>
+        </label>
+        <label class="f">Type of chocolate
+          <span class="row">
+            <select id="c-type">
+              {CHOCOLATE_TYPES.map((t) => <option value={t.key} selected={t.key === 'milk'}>{t.label}</option>)}
+            </select>
+          </span>
+        </label>
+        <label class="f">Amount eaten
+          <span class="row">
+            <input type="number" id="c-amount" min="0.1" max="2000" step="0.1" value="2" inputmode="decimal" />
+            <button type="button" class="unit" id="c-amount-unit" aria-label="Switch between ounces and grams">oz</button>
+          </span>
+        </label>
+      </div>
+
+      <div class="result" id="c-result" aria-live="polite">
+        <p class="headline" id="c-headline">Enter the weight, type and amount.</p>
+        <p class="dose" id="c-dose"></p>
+        <p class="action" id="c-action"></p>
+      </div>
+      <p class="small">
+        An estimate from typical theobromine and caffeine content. General information, not veterinary
+        advice. If unsure of the amount, estimate high.
+      </p>
+
+      <!-- Rendered server-side so the attribution exists even if JS never runs. -->
+      <div class="credit">
+        <span>Powered by <a href="https://pawlabs.org/" target="_blank" rel="noopener">PawLabs</a></span>
+        <a href={FULL} target="_blank" rel="noopener">Signs to watch for and poison lines →</a>
+      </div>
+    </div>
+
+    <script>
+      import { assessChocolate } from '../../lib/tools/toxicity';
+
+      const LB_PER_KG = 2.20462;
+      const OZ_PER_G = 0.035274;
+      const $ = (id: string) => document.getElementById(id)!;
+      const weight = $('c-weight') as HTMLInputElement;
+      const amount = $('c-amount') as HTMLInputElement;
+      const type = $('c-type') as HTMLSelectElement;
+      const weightUnit = $('c-weight-unit');
+      const amountUnit = $('c-amount-unit');
+
+      const round = (n: number) => String(Math.round(n * 100) / 100);
+
+      function update() {
+        const w = Number(weight.value);
+        const a = Number(amount.value);
+        if (!Number.isFinite(w) || !Number.isFinite(a) || w <= 0 || a <= 0) return;
+        const lb = weightUnit.textContent === 'kg' ? w * LB_PER_KG : w;
+        const oz = amountUnit.textContent === 'g' ? a * OZ_PER_G : a;
+        const r = assessChocolate(lb, oz, type.value);
+        $('c-result').dataset.level = r.level;
+        $('c-headline').textContent = r.headline;
+        // A trace dose rounds to 0.0, and "0 mg/kg" reads as "nothing happened".
+        const dose = r.totalMg > 0 && r.mgPerKg < 0.1 ? '<0.1' : String(r.mgPerKg);
+        $('c-dose').replaceChildren('Dose: ', Object.assign(document.createElement('strong'), { textContent: `${dose} mg/kg` }), ' of theobromine and caffeine');
+        $('c-action').textContent = r.action;
+      }
+
+      // Convert what is typed when the unit changes: silently reading 30 lb as
+      // 30 kg would more than double the assumed weight and understate the dose.
+      function toggle(button: HTMLElement, input: HTMLInputElement, a: string, b: string, aPerB: number) {
+        button.addEventListener('click', () => {
+          const toB = button.textContent === a;
+          const v = Number(input.value);
+          if (Number.isFinite(v) && v > 0) input.value = round(toB ? v / aPerB : v * aPerB);
+          button.textContent = toB ? b : a;
+          update();
+        });
+      }
+      toggle(weightUnit, weight, 'lb', 'kg', LB_PER_KG);
+      toggle(amountUnit, amount, 'oz', 'g', OZ_PER_G);
+
+      if (new URLSearchParams(location.search).get('units') === 'metric') {
+        weightUnit.textContent = 'kg';
+        weight.value = '14';
+        amountUnit.textContent = 'g';
+        amount.value = '50';
+      }
+
+      [weight, amount].forEach((i) => i.addEventListener('input', update));
+      type.addEventListener('change', update);
+      update();
+    </script>
+  </body>
+</html>
