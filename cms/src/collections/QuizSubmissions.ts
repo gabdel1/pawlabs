@@ -57,10 +57,10 @@ export const QuizSubmissions: CollectionConfig = {
       label: 'Matched By',
       admin: {
         position: 'sidebar',
-        description: 'Fallback means Grok was unavailable and trait scoring decided the result.',
+        description: 'Fallback means the AI was unavailable and trait scoring decided the result.',
       },
       options: [
-        { label: 'Grok', value: 'ai' },
+        { label: 'AI', value: 'ai' },
         { label: 'Trait Scoring (fallback)', value: 'fallback' },
       ],
     },

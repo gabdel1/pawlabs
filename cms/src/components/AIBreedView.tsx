@@ -246,7 +246,7 @@ export default function AIBreedView() {
             AI Breed Profile Generator
           </h1>
           <p style={{ fontSize: 13, color: 'var(--theme-elevation-500, #666)', marginBottom: 24, marginTop: 0 }}>
-            Enter a breed name and Grok generates a complete profile with traits, ratings, history, and a detailed article.
+            Enter a breed name and Claude generates a complete profile with traits, ratings, history, and a detailed article.
           </p>
 
           {/* Form */}

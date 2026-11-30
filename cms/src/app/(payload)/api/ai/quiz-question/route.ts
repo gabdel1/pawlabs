@@ -2,9 +2,9 @@ import { NextRequest, NextResponse } from 'next/server'
 import { getPayload } from 'payload'
 import configPromise from '@payload-config'
 import {
-  generateQuizQuestionsWithGrok,
+  generateQuizQuestions,
   type GeneratedQuizQuestion,
-} from '../../../../../lib/grok-quiz-questions'
+} from '../../../../../lib/generate-quiz-questions'
 
 /**
  * Admin-only endpoint behind /admin/ai-quiz.
@@ -151,7 +151,7 @@ export async function POST(req: NextRequest) {
       sort: 'order',
     })
 
-    const generated = await generateQuizQuestionsWithGrok(notes, {
+    const generated = await generateQuizQuestions(notes, {
       count: Number(body.count) || 3,
       petScope: ['both', 'dog', 'cat'].includes(body.petScope) ? body.petScope : 'both',
       existingQuestions: (existing.docs as Record<string, any>[]).map((d) => ({

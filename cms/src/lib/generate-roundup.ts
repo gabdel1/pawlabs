@@ -5,11 +5,13 @@
  * ranked run through each breed explaining who it is for and who it is not,
  * then a verdict that names a winner and a runner-up for different readers.
  *
- * The breeds are shortlisted before Grok sees them, by trait scoring against
+ * The breeds are shortlisted before the model sees them, by trait scoring against
  * the angle. The writer explains and orders the picks; it does not invent them.
  */
 
 import { assertNoFirstPerson } from './first-person'
+import { claudeJson } from './claude'
+import { ARTICLE_SCHEMA } from './generate-comparison'
 
 /**
  * Per-article variation, so a run of roundups does not read as one template.
@@ -40,8 +42,6 @@ function pick<T>(list: T[], seed: string): T {
   }
   return list[Math.abs(h) % list.length]
 }
-
-const XAI_API_URL = 'https://api.x.ai/v1/chat/completions'
 
 export interface RoundupBreed {
   id: string
@@ -77,7 +77,7 @@ HOW YOU WRITE:
 - NEVER use: "game-changer", "it's worth noting", "in conclusion", "overall", "when it comes to", "perfect companion", "furry friend", "look no further", "make a great addition".
 - Never mention trait codes, numeric scores, our shortlist, or that any scoring took place. Say "sheds almost nothing", never "scores 2/10 for shedding".
 
-STRUCTURE — raw HTML only, no code fences, no markdown:
+STRUCTURE — the content field is raw HTML, no markdown:
 - Open with an <h2> and TWO OR THREE FULL <p> paragraphs (140+ words combined) framing the actual problem, using the OPENING ANGLE supplied with this request. Name the specific constraint, what usually goes wrong, and what separates a breed that works here from one that does not.
 - One <h3> per breed, in rank order, formatted exactly: <h3>1. Breed Name</h3>
 - Under each breed, THREE <p> paragraphs totalling AT LEAST 120 WORDS:
@@ -92,14 +92,12 @@ STRUCTURE — raw HTML only, no code fences, no markdown:
 
 LENGTH IS NOT OPTIONAL. With six breeds this comes to 1000-1400 words. An article of 500 words fails the brief and is worthless to the reader — they came here to decide, and three sentences per breed cannot support a decision. Write the full length.
 
-RESPONSE FORMAT — return ONLY valid JSON, no code fences:
-{
-  "title": "Compelling, specific headline under 70 characters",
-  "slug": "url-friendly-slug",
-  "summary": "One or two sentences for search results and cards, under 200 characters",
-  "content": "<h2>...</h2><p>...</p><h3>1. ...</h3><p>...</p>",
-  "verdict": "<p>2-3 sentences naming your top pick and a runner-up for a different kind of reader.</p>"
-}`
+FIELDS
+- title: compelling, specific headline under 70 characters
+- slug: url-friendly-slug
+- summary: one or two sentences for search results and cards, under 200 characters
+- content: <h2>...</h2><p>...</p><h3>1. ...</h3><p>...</p>
+- verdict: <p>2-3 sentences naming your top pick and a runner-up for a different kind of reader.</p>`
 
 function formatBreeds(breeds: RoundupBreed[]): string {
   return breeds
@@ -115,7 +113,7 @@ function formatBreeds(breeds: RoundupBreed[]): string {
     .join('\n')
 }
 
-export async function generateRoundupWithGrok(
+export async function generateRoundup(
   opts: {
     /** e.g. "apartment living" */
     angleLabel: string
@@ -126,8 +124,6 @@ export async function generateRoundupWithGrok(
     breedGroup?: string
   },
 ): Promise<GeneratedRoundup> {
-  const apiKey = process.env.XAI_API_KEY
-  if (!apiKey) throw new Error('XAI_API_KEY environment variable is not set')
   if (opts.breeds.length < 3) throw new Error('A roundup needs at least 3 breeds')
 
   const framing = opts.breedGroup
@@ -148,37 +144,15 @@ ${formatBreeds(opts.breeds)}
 
 Rank them for this specific reader. Lead with the strongest fit. Give every breed its honest downside.`
 
-  const response = await fetch(XAI_API_URL, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
-    body: JSON.stringify({
-      model: 'grok-3',
-      messages: [
-        { role: 'system', content: SYSTEM_PROMPT },
-        { role: 'user', content: userPrompt },
-      ],
-      temperature: 0.75,
-      max_tokens: 8192,
-    }),
-    signal: AbortSignal.timeout(180000),
+  const { data: parsed } = await claudeJson<GeneratedRoundup>({
+    system: SYSTEM_PROMPT,
+    user: userPrompt,
+    schema: ARTICLE_SCHEMA,
+    maxTokens: 32_000,
+    effort: 'medium',
   })
-
-  if (!response.ok) {
-    throw new Error(`Grok API error (${response.status}): ${(await response.text()).slice(0, 300)}`)
-  }
-
-  const data = await response.json()
-  const content: string | undefined = data.choices?.[0]?.message?.content
-  if (!content) throw new Error('Grok returned an empty response')
-
-  let jsonStr = content.trim()
-  if (jsonStr.startsWith('```')) {
-    jsonStr = jsonStr.replace(/^```(?:json)?\n?/, '').replace(/\n?```$/, '')
-  }
-
-  const parsed = JSON.parse(jsonStr) as Partial<GeneratedRoundup>
-  if (!parsed.title || !parsed.content) {
-    throw new Error('Grok response was missing a title or content')
+  if (!parsed.title?.trim() || !parsed.content?.trim()) {
+    throw new Error('Claude returned an empty title or content')
   }
 
   // The prompt forbids invented experience; this enforces it.

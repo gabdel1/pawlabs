@@ -1,12 +1,11 @@
 /**
- * Server-side Grok API client for generating breed comparison guides.
- * Called by the /api/ai/breed-compare route.
+ * Writes breed comparison guides (head-to-heads and three-ways).
+ * Called by the /api/ai/breed-compare and /api/generate/comparison routes.
  */
 
 import { BANNED_PHRASES, shapeFor, titleHintFor } from './comparison-shapes'
 import { assertNoFirstPerson } from './first-person'
-
-const XAI_API_URL = 'https://api.x.ai/v1/chat/completions'
+import { claudeJson, objectSchema, stringField } from './claude'
 
 export interface BreedForComparison {
   id: string
@@ -42,9 +41,12 @@ export interface GeneratedComparisonGuide {
   verdict: string
 }
 
-const SYSTEM_PROMPT = `You are a veteran dog breed expert and writer for PawLabs. You've lived with dozens of different breeds, trained dogs professionally for 15 years, and you write honestly from real experience.
+// The persona is an editor, deliberately. An earlier version opened with "you've
+// lived with dozens of breeds and trained dogs for 15 years", and the articles
+// duly invented a narrator who had.
+const SYSTEM_PROMPT = `You write breed comparison guides for PawLabs, an independent dog breed encyclopedia. You are an editor on a research team: your authority comes from kennel club breed standards, veterinary references and each breed's working history.
 
-You're being asked to write a breed comparison guide — a long-form article that helps prospective pet owners decide which breed fits their life best.
+A comparison guide is a long-form article that helps someone decide which of the breeds fits their life.
 
 YOUR WRITING PERSONALITY:
 - Write with authority drawn from breed standards, veterinary data and what owners consistently report — not from claimed personal experience.
@@ -60,7 +62,7 @@ YOUR WRITING PERSONALITY:
 - DO describe real situations: training a Chow Chow vs a Lab, walking a Husky in winter, grooming a Poodle — in the second person ("you will find…"), never as something you personally did.
 
 STRUCTURE REQUIREMENTS:
-- Write a rich, detailed article in HTML (no \`\`\`html wrapper — raw HTML only)
+- Write a rich, detailed article in raw HTML
 - Use <h2>, <h3>, <p>, <ul>, <li>, <strong> tags
 - Follow the ARTICLE PLAN supplied with each request. It changes from article to
   article by design: two editors writing the same comparison would not reach for
@@ -72,7 +74,7 @@ STRUCTURE REQUIREMENTS:
 - Minimum 1200 words in content
 
 VERDICT REQUIREMENTS:
-- Separate <verdict> field (HTML)
+- The verdict goes in its own field, as HTML
 - 3–5 paragraphs, opinionated and decisive
 - Name a "top pick" scenario for each breed ("If you're X, go with Y")
 - End with a strong recommendation or honest "it depends" with clear conditions`
@@ -120,66 +122,40 @@ ${planBlock}
 ${contextNote}
 Breed names being compared: ${breeds.map(b => b.name).join(' vs ')}
 
-Return ONLY valid JSON matching this exact structure:
-{
-  "title": "string — headline. Use '${titleHint}' unless you can write a better one in the same spirit. Never use 'Which Is Right for You?' — it is on every older article here.",
-  "slug": "string — URL-safe, e.g. 'golden-retriever-vs-labrador-comparison'",
-  "summary": "string — 1-2 sentence SEO meta description (no HTML)",
-  "content": "string — full HTML article, minimum 1200 words",
-  "verdict": "string — HTML verdict section, 3-5 paragraphs"
-}`
+FIELDS
+- title: headline. Use '${titleHint}' unless you can write a better one in the same spirit. Never use 'Which Is Right for You?' — it is on every older article here.
+- slug: URL-safe, e.g. 'golden-retriever-vs-labrador-comparison'
+- summary: 1-2 sentence meta description, no HTML
+- content: the full HTML article, minimum 1200 words
+- verdict: HTML verdict section, 3-5 paragraphs`
 }
 
-export async function generateBreedComparisonWithGrok(
+/** What every long-form article comes back as. */
+export const ARTICLE_SCHEMA = objectSchema({
+  title: stringField('Headline.'),
+  slug: stringField('URL-safe slug: lowercase letters, digits and hyphens.'),
+  summary: stringField('One or two sentences for search results. Plain text, no HTML.'),
+  content: stringField('The article as raw HTML.'),
+  verdict: stringField('The verdict as raw HTML.'),
+})
+
+export async function generateBreedComparison(
   breeds: BreedForComparison[],
   criteria: string[],
   context?: string,
 ): Promise<GeneratedComparisonGuide> {
-  const apiKey = process.env.XAI_API_KEY
-  if (!apiKey) throw new Error('XAI_API_KEY environment variable is not set')
-
-  const response = await fetch(XAI_API_URL, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${apiKey}`,
-    },
-    body: JSON.stringify({
-      model: 'grok-3',
-      messages: [
-        { role: 'system', content: SYSTEM_PROMPT },
-        { role: 'user', content: buildPrompt(breeds, criteria, context) },
-      ],
-      temperature: 0.75,
-      max_tokens: 6000,
-    }),
+  const { data: parsed } = await claudeJson<GeneratedComparisonGuide>({
+    system: SYSTEM_PROMPT,
+    user: buildPrompt(breeds, criteria, context),
+    schema: ARTICLE_SCHEMA,
+    maxTokens: 32_000,
+    effort: 'medium',
   })
 
-  if (!response.ok) {
-    const text = await response.text()
-    throw new Error(`Grok API error ${response.status}: ${text.slice(0, 300)}`)
-  }
-
-  const data = await response.json()
-  const raw = data.choices?.[0]?.message?.content?.trim()
-  if (!raw) throw new Error('Empty response from Grok API')
-
-  // Strip possible markdown code fences
-  const jsonStr = raw.replace(/^```(?:json)?\n?/, '').replace(/\n?```$/, '').trim()
-
-  let parsed: GeneratedComparisonGuide
-  try {
-    parsed = JSON.parse(jsonStr)
-  } catch {
-    throw new Error(`Failed to parse Grok response as JSON. Raw: ${jsonStr.slice(0, 500)}`)
-  }
-
-  // Validate required fields
+  // The schema guarantees the fields exist; it cannot guarantee they have content.
   const required = ['title', 'slug', 'summary', 'content', 'verdict'] as const
   for (const field of required) {
-    if (!parsed[field] || typeof parsed[field] !== 'string') {
-      throw new Error(`Missing or invalid field "${field}" in Grok response`)
-    }
+    if (!parsed[field]?.trim()) throw new Error(`Claude returned an empty "${field}"`)
   }
 
   // The prompt forbids invented experience; this enforces it.

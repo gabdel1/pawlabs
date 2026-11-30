@@ -2,11 +2,11 @@ import { NextRequest, NextResponse } from 'next/server'
 import { getPayload } from 'payload'
 import configPromise from '@payload-config'
 import {
-  matchBreedsWithGrok,
+  matchBreeds,
   type BreedLite,
   type ResolvedAnswer,
   type TraitKey,
-} from '../../../../../lib/grok-quiz-match'
+} from '../../../../../lib/quiz-match'
 import { isValidEmail, subscribeToBrevo } from '../../../../../lib/brevo'
 
 /**
@@ -25,7 +25,7 @@ const CORS_HEADERS = {
   'Access-Control-Allow-Headers': 'Content-Type',
 }
 
-/** Each match costs a Grok call, so the ceiling is deliberately low. */
+/** Each match costs an AI call, so the ceiling is deliberately low. */
 const RATE_LIMIT_MAX = 12
 const RATE_LIMIT_WINDOW_MS = 60 * 60 * 1000
 const MAX_ANSWERS = 40
@@ -227,7 +227,7 @@ export async function POST(req: NextRequest) {
       )
     }
 
-    const { payload: match } = await matchBreedsWithGrok(answers, breeds, note)
+    const { payload: match } = await matchBreeds(answers, breeds, note)
 
     // ── Enrich the three winners with what the results page renders ──
     const matchedIds = match.matches.map((m) => m.id)

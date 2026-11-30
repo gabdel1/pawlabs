@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getPayload } from 'payload'
 import configPromise from '@payload-config'
-import { generateBreedWithGrok } from '../../../../../lib/grok-breed'
+import { generateBreed } from '../../../../../lib/generate-breed'
 
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
@@ -55,7 +55,7 @@ export async function POST(req: NextRequest) {
       )
     }
 
-    // Preview action: generate via Grok AI
+    // Preview action: generate with Claude
     if (!breedName) {
       return NextResponse.json(
         { error: 'Breed name is required' },
@@ -63,7 +63,7 @@ export async function POST(req: NextRequest) {
       )
     }
 
-    const breed = await generateBreedWithGrok(breedName, petType || 'dog', context)
+    const breed = await generateBreed(breedName, petType || 'dog', context)
 
     return NextResponse.json(
       { success: true, breed },

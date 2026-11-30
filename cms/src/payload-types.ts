@@ -511,7 +511,7 @@ export interface QuizSubmission {
   subscribed?: boolean | null;
   petType?: ('dog' | 'cat' | 'either') | null;
   /**
-   * Fallback means Grok was unavailable and trait scoring decided the result.
+   * Fallback means the AI was unavailable and trait scoring decided the result.
    */
   matchedBy?: ('ai' | 'fallback') | null;
   topBreedName?: string | null;

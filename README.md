@@ -35,7 +35,7 @@ A dog breed encyclopedia built with **Astro** (frontend) and **Payload CMS** (ba
     │   │   ├── Media.ts           # Image uploads
     │   │   └── Users.ts           # Admin authentication
     │   ├── components/         # Custom admin views (AI generators)
-    │   ├── lib/                # Grok API clients, Brevo helper
+    │   ├── lib/                # Claude client and generators, Brevo helper
     │   ├── scripts/            # Seed scripts
     │   ├── migrations/
     │   └── app/(payload)/      # Next.js admin + API routes
@@ -91,12 +91,12 @@ The site's cornerstone feature, at **`/quiz`**. Ten questions about the visitor'
 week and household, then three breed recommendations written for them specifically.
 
 **How a match is made** — two stages, so the AI never reasons over 200 breeds at once
-and the quiz still works when xAI is down:
+and the quiz still works when the AI service is down:
 
 1. **Trait scoring.** Every answer option carries trait weights (a target score 1–10 for
    one of the 14 breed traits, plus how much it matters). All published breeds are scored
    against the answers; the top 40 go forward.
-2. **Grok picks and writes.** It chooses three from that shortlist and writes the
+2. **Claude picks and writes.** It chooses three from that shortlist and writes the
    personalised read — why each fits, what to watch out for, a day in the life.
 
 If step 2 fails, step 1's ranking is returned with templated copy. The visitor always
@@ -160,7 +160,7 @@ python3 -c "import re,json,glob; [json.loads(b) for f in glob.glob('dist/**/inde
 
 ## AI Generation
 
-Three custom admin views generate content via the Grok API (requires `XAI_API_KEY` in `cms/.env`):
+Three custom admin views generate content with Claude (requires `ANTHROPIC_API_KEY` in `cms/.env`; the model is `claude-opus-5-5` unless `CLAUDE_MODEL` says otherwise):
 
 - **AI Breeds** (`/admin/ai-breed`) — generate a full breed profile with trait ratings
 - **Breed Compare** (`/admin/ai-breed-compare`) — generate a head-to-head comparison from 2+ breeds

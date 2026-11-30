@@ -197,7 +197,7 @@ export default function AIBreedCompareView() {
             ⚖️ Breed Comparison Review Generator
           </h1>
           <p style={{ fontSize: 13, color: 'var(--theme-elevation-500, #666)', marginBottom: 28, marginTop: 0 }}>
-            Select 2 or more breeds, choose comparison criteria, and Grok writes a full breed review with a modern comparison table and verdict.
+            Select 2 or more breeds, choose comparison criteria, and Claude writes a full breed review with a modern comparison table and verdict.
           </p>
 
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 32, alignItems: 'start' }}>
@@ -366,7 +366,7 @@ export default function AIBreedCompareView() {
                 }}
               >
                 {generating
-                  ? '⏳ Generating comparison with Grok…'
+                  ? '⏳ Generating comparison with Claude…'
                   : selected.length < 2
                     ? 'Select at least 2 breeds'
                     : `⚖️ Generate Breed Comparison (${selected.length} breeds)`}

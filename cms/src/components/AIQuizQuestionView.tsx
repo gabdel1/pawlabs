@@ -312,7 +312,7 @@ export default function AIQuizQuestionView() {
             Quiz Question Generator
           </h1>
           <p style={{ fontSize: 13, color: 'var(--theme-elevation-500, #666)', marginBottom: 24, marginTop: 0 }}>
-            Paste notes — your own, or what quiz takers told us we forgot to ask — and Grok drafts questions with the
+            Paste notes — your own, or what quiz takers told us we forgot to ask — and Claude drafts questions with the
             trait weights that steer the match. Everything saves as a draft for review.
           </p>
 

@@ -2,21 +2,21 @@
  * Breed Match engine.
  *
  * Two stages, so the AI never has to reason over 200 breeds at once and the
- * quiz still works when xAI is down:
+ * quiz still works when the AI service is down:
  *
  *   1. Deterministic scoring. Every answer carries trait weights (set per
  *      option in the Quiz Questions collection). We score all published breeds
  *      against them and keep the strongest candidates.
- *   2. Grok picks the final three from that shortlist and writes the
+ *   2. Claude picks the final three from that shortlist and writes the
  *      personalised read — the part a scoring function cannot do.
  *
  * If step 2 fails for any reason, step 1's ranking is returned with templated
  * copy, so the visitor always gets a result.
  */
 
-const XAI_API_URL = 'https://api.x.ai/v1/chat/completions'
+import { arrayOf, claudeConfigured, claudeJson, describeClaudeError, integerField, objectSchema, stringField } from './claude'
 
-/** Number of breeds handed to Grok after deterministic scoring. */
+/** Number of breeds handed to the model after deterministic scoring. */
 const SHORTLIST_SIZE = 40
 
 export const TRAIT_KEYS = [
@@ -68,13 +68,13 @@ export interface TraitWeight {
 export interface ResolvedAnswer {
   key: string
   question: string
-  /** Human-readable answer(s) — what we show Grok. */
+  /** Human-readable answer(s) — what we show the model. */
   answerLabels: string[]
   /** Raw stored value(s). */
   answerValues: string[]
   weights: TraitWeight[]
   prefersSizes: string[]
-  /** Free-text answers carry no weights but still inform Grok. */
+  /** Free-text answers carry no weights but still inform the model. */
   freeText?: string
 }
 
@@ -173,7 +173,7 @@ export function rankBreeds(breeds: BreedLite[], answers: ResolvedAnswer[]): Scor
     .sort((a, b) => b.score - a.score || a.breed.name.localeCompare(b.breed.name))
 }
 
-/** One compact line per breed — id first so Grok can only answer with real ids. */
+/** One compact line per breed — id first so the model can only answer with real ids. */
 function formatShortlist(scored: ScoredBreed[]): string {
   return scored
     .map(({ breed, score }) => {
@@ -202,7 +202,7 @@ function formatAnswers(answers: ResolvedAnswer[]): string {
     .join('\n')
 }
 
-const SYSTEM_PROMPT = `You are PawLabs' breed matcher — a veteran breed consultant who has spent twenty years placing dogs and cats with families, and who has seen every way a mismatch goes wrong.
+const SYSTEM_PROMPT = `You are PawLabs' breed matcher. You know what each breed is like to live with from breed standards, veterinary references and working history, and you know the ways a mismatch between a household and a breed goes wrong. You never claim to have owned, met or placed a dog yourself.
 
 Someone just finished our quiz. You get their answers and a shortlist of breeds that already passed our trait scoring. Your job is to pick the three that genuinely fit THIS person and explain why in a way that feels like it was written for them and nobody else.
 
@@ -225,22 +225,17 @@ NEVER EXPOSE OUR INTERNALS. The shortlist gives you trait codes and scores — "
 
 Name only the three breeds you picked. Never mention a breed that is not one of your three.
 
-RESPONSE FORMAT — return ONLY a valid JSON object, no code fences:
-{
-  "profileLabel": "A 2-5 word name for this person's owner profile, title case (e.g. The Apartment Minimalist, Weekend Trail Family)",
-  "summary": "2-3 sentences reading their lifestyle back to them — what they actually need in a pet, based on their answers. Second person.",
-  "matches": [
-    {
-      "id": 12,
-      "matchScore": 94,
-      "headline": "One sentence, under 15 words, on why this breed and this person fit.",
-      "why": ["Three to four sentences, each a separate string, each tied to a specific answer they gave."],
-      "watchOut": "One honest sentence about the hardest part of living with this breed, given what they told us.",
-      "dayInTheLife": "Two sentences painting a concrete ordinary Tuesday with this breed in their described home."
-    }
-  ],
-  "tips": ["Three short, practical, specific next steps for this person — finding a breeder or rescue, what to budget for, what to train first."]
-}
+FIELDS
+- profileLabel: a 2-5 word name for this person's owner profile, title case (e.g. The Apartment Minimalist, Weekend Trail Family).
+- summary: 2-3 sentences reading their lifestyle back to them — what they actually need in a pet, based on their answers. Second person.
+- matches, each with:
+    id: the shortlist id, e.g. 12
+    matchScore: e.g. 94
+    headline: one sentence, under 15 words, on why this breed and this person fit.
+    why: three to four sentences, each a separate string, each tied to a specific answer they gave.
+    watchOut: one honest sentence about the hardest part of living with this breed, given what they told us.
+    dayInTheLife: two sentences painting a concrete ordinary Tuesday with this breed in their described home.
+- tips: three short, practical, specific next steps for this person — finding a breeder or rescue, what to budget for, what to train first.
 
 matchScore must be 60-99, honest, and strictly descending across the three matches. Return exactly 3 matches unless the shortlist is shorter.`
 
@@ -279,14 +274,30 @@ function sanitizeCopy(text: string): string {
     .trim()
 }
 
-interface GrokMatchResponse {
+interface MatchResponse {
   profileLabel?: string
   summary?: string
   matches?: MatchResult[]
   tips?: string[]
 }
 
-/** Templated result used when Grok is unreachable — the quiz never dead-ends. */
+const MATCH_SCHEMA = objectSchema({
+  profileLabel: stringField(),
+  summary: stringField(),
+  matches: arrayOf(
+    objectSchema({
+      id: integerField('The shortlist id of the breed.'),
+      matchScore: integerField('60-99'),
+      headline: stringField(),
+      why: arrayOf(stringField()),
+      watchOut: stringField(),
+      dayInTheLife: stringField(),
+    }),
+  ),
+  tips: arrayOf(stringField()),
+})
+
+/** Templated result used when the model is unreachable — the quiz never dead-ends. */
 export function buildFallbackPayload(scored: ScoredBreed[]): QuizMatchPayload {
   const top = scored.slice(0, 3)
   return {
@@ -314,7 +325,7 @@ export function buildFallbackPayload(scored: ScoredBreed[]): QuizMatchPayload {
   }
 }
 
-export async function matchBreedsWithGrok(
+export async function matchBreeds(
   answers: ResolvedAnswer[],
   breeds: BreedLite[],
   visitorNote?: string,
@@ -326,9 +337,8 @@ export async function matchBreedsWithGrok(
     throw new Error('No published breeds are available to match against')
   }
 
-  const apiKey = process.env.XAI_API_KEY
-  if (!apiKey || apiKey === 'your-xai-api-key-here') {
-    console.warn('[quiz-match] XAI_API_KEY not configured — returning trait-scored fallback')
+  if (!claudeConfigured()) {
+    console.warn('[quiz-match] ANTHROPIC_API_KEY not configured — returning trait-scored fallback')
     return { payload: buildFallbackPayload(shortlist), scored }
   }
 
@@ -344,40 +354,19 @@ TRAIT CODES: aff=affection kid=child-friendly pet=pet-friendly str=stranger-frie
 Pick the three that fit this specific person and write it so they can feel you read their answers.`
 
   try {
-    const response = await fetch(XAI_API_URL, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${apiKey}`,
-      },
-      body: JSON.stringify({
-        model: 'grok-3',
-        messages: [
-          { role: 'system', content: SYSTEM_PROMPT },
-          { role: 'user', content: userPrompt },
-        ],
-        temperature: 0.7,
-        max_tokens: 4096,
-      }),
-      signal: AbortSignal.timeout(45000),
+    // A visitor is waiting on this, so: low effort, one attempt, and a
+    // timeout short enough that the trait-scored fallback still feels prompt.
+    const { data: parsed } = await claudeJson<MatchResponse>({
+      system: SYSTEM_PROMPT,
+      user: userPrompt,
+      schema: MATCH_SCHEMA,
+      maxTokens: 16_000,
+      effort: 'low',
+      timeoutMs: 45_000,
+      maxRetries: 0,
     })
 
-    if (!response.ok) {
-      throw new Error(`Grok API error (${response.status}): ${(await response.text()).slice(0, 300)}`)
-    }
-
-    const data = await response.json()
-    const content: string | undefined = data.choices?.[0]?.message?.content
-    if (!content) throw new Error('Grok returned an empty response')
-
-    let jsonStr = content.trim()
-    if (jsonStr.startsWith('```')) {
-      jsonStr = jsonStr.replace(/^```(?:json)?\n?/, '').replace(/\n?```$/, '')
-    }
-
-    const parsed = JSON.parse(jsonStr) as GrokMatchResponse
-
-    // Grok can only be trusted to the extent we can verify it: drop any id that
+    // The model can only be trusted to the extent we can verify it: drop any id that
     // is not on the shortlist we sent.
     const allowed = new Map(shortlist.map((s) => [String(s.breed.id), s]))
     const matches: MatchResult[] = []
@@ -399,7 +388,7 @@ Pick the three that fit this specific person and write it so they can feel you r
     }
 
     if (matches.length === 0) {
-      console.warn('[quiz-match] Grok returned no usable ids — falling back to trait scoring')
+      console.warn('[quiz-match] no usable ids came back — falling back to trait scoring')
       return { payload: buildFallbackPayload(shortlist), scored }
     }
 
@@ -424,7 +413,7 @@ Pick the three that fit this specific person and write it so they can feel you r
       scored,
     }
   } catch (err) {
-    console.error('[quiz-match] Grok match failed, using trait scoring:', err)
+    console.error('[quiz-match] AI match failed, using trait scoring:', describeClaudeError(err))
     return { payload: buildFallbackPayload(shortlist), scored }
   }
 }

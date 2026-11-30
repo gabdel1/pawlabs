@@ -2,10 +2,10 @@ import { NextRequest, NextResponse } from 'next/server'
 import { getPayload } from 'payload'
 import configPromise from '@payload-config'
 import {
-  generateBreedComparisonWithGrok,
+  generateBreedComparison,
   type BreedForComparison,
-} from '../../../../../../lib/grok-breed-compare'
-import { generateRoundupWithGrok, type RoundupBreed } from '../../../../../../lib/grok-roundup'
+} from '../../../../../../lib/generate-comparison'
+import { generateRoundup, type RoundupBreed } from '../../../../../../lib/generate-roundup'
 import { clientIp, extractApiKey, rateLimit, verifyApiKey } from '../../../../../../lib/api-key'
 import { confusable, pairKey, rankPairs, type PairBreed } from '../../../../../../lib/comparison-pairs'
 import { ANGLES, scoreForAngle } from '../../../../../../lib/content-styles'
@@ -99,7 +99,7 @@ function toPairBreed(d: Record<string, any>): PairBreed {
 }
 
 /**
- * A candidate that would repeat a published page. Thrown before the Grok call
+ * A candidate that would repeat a published page. Thrown before the model is called
  * when the planned breeds or angle already match one, and again after it when
  * the generated title does.
  */
@@ -313,18 +313,18 @@ export async function POST(req: NextRequest) {
         id: b.id, name: b.name, slug: b.slug, size: b.size,
         breedGroup: b.breedGroup, traits: b.traits,
       }))
-      article = await generateRoundupWithGrok({
+      article = await generateRoundup({
         angleLabel: angle?.label ?? `${breedGroup} breeds`,
         intent: angle?.intent ?? `Someone weighing up the ${breedGroup} group as a whole.`,
         breeds: roundupBreeds,
         breedGroup: style === 'group-roundup' ? breedGroup : undefined,
       })
     } else {
-      const forGrok: BreedForComparison[] = breeds.map((b) => ({
+      const forModel: BreedForComparison[] = breeds.map((b) => ({
         id: b.id, name: b.name, slug: b.slug, petType: b.petType,
         breedGroup: b.breedGroup, size: b.size, traits: b.traits,
       }))
-      article = await generateBreedComparisonWithGrok(forGrok, criteria)
+      article = await generateBreedComparison(forModel, criteria)
     }
 
     const generatedDuplicate = findDuplicate(

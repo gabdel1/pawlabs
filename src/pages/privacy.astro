@@ -72,7 +72,7 @@ const toc = [
     <li><strong>Your IP address, briefly.</strong> We hold it in memory for up to an hour to stop one person running the quiz hundreds of times, because each run costs us an AI request. It is not written to the database and not linked to your answers.</li>
   </ul>
   <p>
-    Your answers are sent to our AI provider (xAI, the Grok API) along with a shortlist of breeds, so
+    Your answers are sent to our AI provider (Anthropic, the Claude API) along with a shortlist of breeds, so
     it can write your match. Do not type anything into the free-text box you would not want processed
     by a third party — it is there for things like "I'm allergic to dander", not for anything sensitive.
   </p>
@@ -85,7 +85,7 @@ const toc = [
   <p>The photo identifier is built so that your photo does not stay anywhere:</p>
   <ul>
     <li><strong>Your photo is resized in your own browser first.</strong> Re-encoding it also strips the hidden metadata phones attach to pictures, including the location it was taken.</li>
-    <li><strong>It is sent once, to our AI provider (xAI), to be analysed.</strong> We do not save it — not to disk, not to our database, not to our logs. When the request finishes, our copy is gone.</li>
+    <li><strong>It is sent once, to our AI provider (Anthropic), to be analysed.</strong> We do not save it — not to disk, not to our database, not to our logs. When the request finishes, our copy is gone.</li>
     <li><strong>We log the outcome, not the photo or you:</strong> which breeds were suggested, how long it took and what it cost. No image and no IP address is written.</li>
     <li><strong>Your IP address is held briefly in memory</strong> to limit how many photos one person can check in an hour, exactly as with the quiz.</li>
     <li><strong>The shareable result image is made on your device.</strong> Sharing or saving it does not send your photo to us.</li>
@@ -209,11 +209,11 @@ const toc = [
       </div>
     ))}
     <div class="legal-row">
-      <div class="legal-row-title">xAI (Grok API)</div>
+      <div class="legal-row-title">Anthropic (Claude API)</div>
       <dl>
         <dt>Why</dt><dd>Writes your Breed Match result, identifies breeds from photos you upload, and drafts breed profiles for our editors to review.</dd>
         <dt>What</dt><dd>Your quiz answers and free-text note, and any photo you upload to the breed identifier (resized, with its metadata removed). Your email address is never sent.</dd>
-        <dt>Policy</dt><dd><a href="https://x.ai/legal/privacy-policy" rel="nofollow noopener" target="_blank">x.ai/legal/privacy-policy</a></dd>
+        <dt>Policy</dt><dd><a href="https://www.anthropic.com/legal/privacy" rel="nofollow noopener" target="_blank">anthropic.com/legal/privacy</a></dd>
       </dl>
     </div>
   </div>

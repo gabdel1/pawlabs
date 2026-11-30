@@ -1,5 +1,28 @@
 # Changelog
 
+## 2026-11-30 — AI provider: xAI to Claude
+
+Branch `ai/claude`. Every AI feature now calls Claude (Opus 5.5) through the
+official Anthropic SDK instead of xAI's Grok over raw HTTP.
+
+- One client, `cms/src/lib/claude.ts`, used by all six generators and the two
+  site scripts. Answers come back as schema-constrained JSON, so the
+  fence-stripping and guarded parsing are gone. Refusals and truncated
+  answers are errors, never half-parsed content.
+- Modules renamed off the provider: `generate-breed`, `generate-comparison`,
+  `generate-roundup`, `generate-quiz-questions`, `quiz-match`,
+  `breed-identify`.
+- Prompts: the writer personas that claimed years of hands-on experience
+  ("you've trained dogs professionally for 15 years") are replaced by an
+  editor working from breed standards. That persona is where the invented
+  first-person anecdotes came from.
+- Photo identifier, same 40 labelled photos: correct breed first 80% of the
+  time (was 53%), in the top three 98% (was 78%); median 3.5s (was 2.6s);
+  about 1.1 cents a photo (was 0.5).
+- Privacy policy names Anthropic as the AI processor.
+- Needs `ANTHROPIC_API_KEY` in `cms/.env`. `CLAUDE_MODEL` changes the model
+  without a deploy. `XAI_API_KEY` is no longer read.
+
 ## 2026-11-30 — Growth
 
 Branch `growth/front-door`. Fifteen days of logs and Search Console showed

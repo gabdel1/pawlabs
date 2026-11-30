@@ -33,13 +33,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { findFirstPerson } from '../src/lib/first-person';
+import { CLAUDE_MODEL, arrayOf, claudeJson, enumField, integerField, objectSchema, stringField } from '../cms/src/lib/claude';
 
-const XAI_API_URL = 'https://api.x.ai/v1/chat/completions';
-// Reasoning models for both passes: the non-reasoning model generalised
-// anecdotes into breed-wide claims when editing, and flagged sound sentences as
-// fragments when reviewing. Slower (~2 min a breed), but far fewer held back.
-const MODEL = process.env.REWRITE_MODEL || 'grok-4.20-0309-reasoning';
-const REVIEW_MODEL = process.env.REVIEW_MODEL || 'grok-4.20-0309-reasoning';
+// The October 2026 run that produced data/rewrites/first-person/ used xAI's
+// grok-4.20 reasoning model for both passes (recorded in each proposal file).
+// The script now runs on Claude like everything else.
+const MODEL = process.env.REWRITE_MODEL || CLAUDE_MODEL;
+const REVIEW_MODEL = process.env.REVIEW_MODEL || CLAUDE_MODEL;
 const API = process.env.PAYLOAD_API_URL || 'http://127.0.0.1:3000/api';
 const OUT_DIR = path.resolve(process.cwd(), 'data/rewrites/first-person');
 const CONCURRENCY = Number(process.env.CONCURRENCY || 8);
@@ -139,27 +139,28 @@ function assemble(sentences: { text: string; sep: string }[], edits: Map<number,
     .trim();
 }
 
-async function grok(system: string, user: string, temperature: number, model = MODEL): Promise<any> {
-  const apiKey = process.env.XAI_API_KEY;
-  if (!apiKey) throw new Error('XAI_API_KEY is not set');
-  const res = await fetch(XAI_API_URL, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
-    body: JSON.stringify({
-      model,
-      temperature,
-      max_tokens: 6000,
-      response_format: { type: 'json_object' },
-      messages: [
-        { role: 'system', content: system },
-        { role: 'user', content: user },
-      ],
+const EDITS_SCHEMA = objectSchema({
+  edits: arrayOf(objectSchema({ p: integerField('paragraph id'), n: integerField('sentence number'), text: stringField() })),
+});
+
+const REVIEWS_SCHEMA = objectSchema({
+  reviews: arrayOf(
+    objectSchema({
+      id: integerField(),
+      problems: arrayOf(
+        objectSchema({
+          type: enumField(['ungrammatical', 'added', 'dropped', 'overstated']),
+          quote: stringField(),
+          reason: stringField(),
+        }),
+      ),
     }),
-    signal: AbortSignal.timeout(300000),
-  });
-  if (!res.ok) throw new Error(`xAI ${res.status}: ${(await res.text()).slice(0, 200)}`);
-  const content = (await res.json()).choices?.[0]?.message?.content ?? '';
-  return JSON.parse(content.trim().replace(/^```(?:json)?\s*/, '').replace(/\s*```$/, ''));
+  ),
+});
+
+async function ask(system: string, user: string, schema: Record<string, unknown>, model = MODEL): Promise<any> {
+  const { data } = await claudeJson<any>({ system, user, schema, maxTokens: 32_000, effort: 'high', timeoutMs: 300_000, model });
+  return data;
 }
 
 const EDIT_PROMPT = `You are an editor removing invented first-person experience from dog breed profiles.
@@ -181,7 +182,7 @@ For each marked sentence:
 7. Write natural, grammatical English that fits the sentences around it. Avoid stiff passives like "time must be dedicated" or "this breed should not be chosen"; use "you", "owners" or the breed name as the subject. Addressing the reader as "you" is fine.
 8. Keep the original spelling conventions and curly apostrophes, and any HTML inline tags exactly as given.
 
-Return ONLY JSON: { "edits": [ { "p": <paragraph id>, "n": <sentence number>, "text": "<replacement, or empty string to delete>" } ] } with exactly one entry per marked sentence.`;
+Return exactly one edit per marked sentence: p is the paragraph id, n the sentence number, text the replacement, or an empty string to delete it.`;
 
 const REVIEW_PROMPT = `You review edits to dog breed profiles. An editor removed invented first-person experience ("I've seen", "a dog I fostered") from each paragraph. The editor was allowed to delete invented incidents and to drop the narrator from sentences. Nothing else.
 
@@ -197,9 +198,7 @@ Some pairs list "numbersGone": figures present in BEFORE but absent in AFTER. Gu
 
 Also check that every remaining sentence still makes sense without the deleted ones: "Puppies need even more" after the sentence it compared with was removed is "ungrammatical".
 
-Report a problem only if you can say concretely what is wrong in the "reason". A complete imperative ("Wipe the ears weekly.") is grammatical. Plain, slightly repetitive or less vivid wording is NOT a problem. Do not report style preferences. Return ONLY JSON:
-{ "reviews": [ { "id": <number>, "problems": [ { "type": "ungrammatical"|"added"|"dropped"|"overstated", "quote": "...", "reason": "..." } ] } ] }
-with one entry per pair; an empty problems array means the edit is fine.`;
+Report a problem only if you can say concretely what is wrong in the "reason". A complete imperative ("Wipe the ears weekly.") is grammatical. Plain, slightly repetitive or less vivid wording is NOT a problem. Do not report style preferences. Return one review per pair; an empty problems array means the edit is fine.`;
 
 interface Paragraph {
   id: number;
@@ -220,7 +219,7 @@ async function editSentences(breedName: string, paragraphs: Paragraph[], fixes?:
     fixes?.length ? `\nYour previous attempt had these problems — fix exactly these:\n${fixes.map((f) => `  - ${f}`).join('\n')}\n` : '',
     JSON.stringify({ paragraphs: payload }, null, 2),
   ].join('\n');
-  const parsed = await grok(EDIT_PROMPT, user, 0.2);
+  const parsed = await ask(EDIT_PROMPT, user, EDITS_SCHEMA);
   const out = new Map<number, Map<number, string>>();
   for (const e of parsed.edits ?? []) {
     const p = Number(e.p);
@@ -235,7 +234,7 @@ async function reviewParagraphs(
   breedName: string,
   pairs: { id: number; before: string; after: string; healthTermsGone?: string[]; numbersGone?: string[] }[],
 ) {
-  const parsed = await grok(REVIEW_PROMPT, `Breed: ${breedName}\n\n${JSON.stringify({ pairs }, null, 2)}`, 0, REVIEW_MODEL);
+  const parsed = await ask(REVIEW_PROMPT, `Breed: ${breedName}\n\n${JSON.stringify({ pairs }, null, 2)}`, REVIEWS_SCHEMA, REVIEW_MODEL);
   const out = new Map<number, string[]>();
   for (const r of parsed.reviews ?? []) {
     out.set(Number(r.id), (r.problems ?? [])

@@ -1,11 +1,10 @@
 /**
- * Server-side Grok API client for generating breed profiles.
- * Called by the custom /api/ai/breed route.
+ * Writes a complete breed profile: facts, the fourteen trait scores, history
+ * and the long article. Called by the custom /api/ai/breed route.
  */
 
 import { assertNoFirstPerson } from './first-person';
-
-const XAI_API_URL = 'https://api.x.ai/v1/chat/completions';
+import { arrayOf, claudeJson, enumField, integerField, objectSchema, stringField } from './claude';
 
 /** Valid breed groups — must match Breeds.ts collection options */
 const VALID_BREED_GROUPS = [
@@ -73,7 +72,10 @@ export interface GeneratedBreed {
   article: string;
 }
 
-const SYSTEM_PROMPT = `You are a veteran pet breed expert and writer for PawLabs, a trusted resource for pet parents researching breeds. You've worked with hundreds of breeders, veterinarians, and rescue organizations.
+// The persona is an editor on a research team. It used to be "a veteran breed
+// expert who has worked with hundreds of breeders", and the profiles came back
+// as that person's memoirs.
+const SYSTEM_PROMPT = `You write breed profiles for PawLabs, an independent dog breed encyclopedia that people use to research breeds. You are an editor on a research team, working from kennel club breed standards, veterinary and breed-health references, and each breed's working history.
 
 YOUR WRITING PERSONALITY:
 - You write with authority drawn from breed standards, veterinary data and what owners consistently report. You have real opinions and you state them plainly.
@@ -108,111 +110,74 @@ The article MUST be 1000-1500 words of flowing prose. Dense with real informatio
 
 BREED HISTORY should be 150-300 words covering origin, original purpose, how the breed developed, and key milestones.
 
-RESPONSE FORMAT:
-Return ONLY a valid JSON object (no markdown, no code fences):
-{
-  "name": "Full Breed Name",
-  "slug": "url-friendly-slug",
-  "petType": "dog" or "cat",
-  "shortDescription": "One compelling sentence, 20 words max",
-  "breedGroup": "MUST be one of: sporting, working, herding, toy, terrier, hound, non-sporting, foundation-stock, natural, hybrid, mutation, crossbreed",
-  "breedRole": "Original purpose (e.g. Retrieving waterfowl, Herding sheep, Companion)",
-  "size": "small, medium, large, or giant",
-  "heightMin": 21,
-  "heightMax": 24,
-  "weightMin": 55,
-  "weightMax": 75,
-  "lifeExpectancyMin": 10,
-  "lifeExpectancyMax": 12,
-  "coatType": "one of: smooth, double, wire, curly, silky, hairless, long, short, medium, rough",
-  "coatLength": "short, medium, long, or hairless",
-  "colors": [{"color": "Golden"}, {"color": "Cream"}],
-  "origin": "Country or region",
-  "temperament": [{"trait": "Loyal"}, {"trait": "Gentle"}, {"trait": "Intelligent"}],
-  "strengths": [{"point": "Specific strength"}],
-  "weaknesses": [{"point": "Specific weakness"}],
-  "traits": {
-    "affectionLevel": 9,
-    "childFriendly": 9,
-    "petFriendly": 8,
-    "strangerFriendly": 8,
-    "trainability": 9,
-    "energyLevel": 7,
-    "groomingNeeds": 6,
-    "sheddingLevel": 8,
-    "barkingLevel": 4,
-    "intelligence": 9,
-    "playfulness": 8,
-    "watchdogAbility": 5,
-    "adaptability": 7,
-    "healthRobustness": 5
-  },
-  "breedHistory": "<p>HTML history content...</p>",
-  "article": "<h2>...</h2><p>...</p><h3>...</h3><p>...</p>"
-}
+FIELDS
+- name: full breed name. slug: url-friendly-slug.
+- shortDescription: one compelling sentence, 20 words max.
+- breedRole: original purpose (e.g. Retrieving waterfowl, Herding sheep, Companion).
+- heightMin/heightMax in inches, weightMin/weightMax in pounds, lifeExpectancyMin/Max in years.
+- colors, temperament (3-6 single words), strengths and weaknesses (specific, 3-6 each).
+- traits: fourteen whole numbers from 1 to 10, per the guide above.
+- breedHistory: <p>HTML history content...</p>
+- article: <h2>...</h2><p>...</p><h3>...</h3><p>...</p>
 
-IMPORTANT: All HTML fields must use <h2>, <h3>, and <p> tags. No markdown. No code fences around the JSON.`;
+All HTML fields use <h2>, <h3> and <p> tags only. No markdown.`;
 
-export async function generateBreedWithGrok(
+const TRAIT_FIELDS = [
+  'affectionLevel', 'childFriendly', 'petFriendly', 'strangerFriendly', 'trainability', 'energyLevel',
+  'groomingNeeds', 'sheddingLevel', 'barkingLevel', 'intelligence', 'playfulness', 'watchdogAbility',
+  'adaptability', 'healthRobustness',
+] as const;
+
+const BREED_SCHEMA = objectSchema({
+  name: stringField(),
+  slug: stringField(),
+  petType: enumField(['dog', 'cat']),
+  shortDescription: stringField(),
+  breedGroup: enumField(VALID_BREED_GROUPS),
+  breedRole: stringField(),
+  size: enumField(VALID_SIZES),
+  heightMin: integerField('inches'),
+  heightMax: integerField('inches'),
+  weightMin: integerField('pounds'),
+  weightMax: integerField('pounds'),
+  lifeExpectancyMin: integerField('years'),
+  lifeExpectancyMax: integerField('years'),
+  coatType: enumField(VALID_COAT_TYPES),
+  coatLength: enumField(VALID_COAT_LENGTHS),
+  colors: arrayOf(objectSchema({ color: stringField() })),
+  origin: stringField('Country or region.'),
+  temperament: arrayOf(objectSchema({ trait: stringField() })),
+  strengths: arrayOf(objectSchema({ point: stringField() })),
+  weaknesses: arrayOf(objectSchema({ point: stringField() })),
+  traits: objectSchema(Object.fromEntries(TRAIT_FIELDS.map((t) => [t, integerField('1-10')]))),
+  breedHistory: stringField('HTML.'),
+  article: stringField('HTML.'),
+});
+
+export async function generateBreed(
   breedName: string,
   petType: 'dog' | 'cat' = 'dog',
   extraContext?: string,
 ): Promise<GeneratedBreed> {
-  const apiKey = process.env.XAI_API_KEY;
-  if (!apiKey || apiKey === 'your-xai-api-key-here') {
-    throw new Error('XAI_API_KEY is not configured. Add it to cms/.env');
-  }
-
   const userPrompt = `Generate a complete breed profile for:
 
 BREED: ${breedName}
 PET TYPE: ${petType}
 
 ${extraContext ? `ADDITIONAL CONTEXT: ${extraContext}\n` : ''}
-Use your deep knowledge of this breed — the real temperament data, real health issues, real kennel club standards. Write like someone who has spent years with this breed. Make the trait ratings ACCURATE to established breed data, not inflated.
+Use what is established about this breed — the real temperament data, real health issues, real kennel club standards. Make the trait ratings ACCURATE to established breed data, not inflated.
 
 Remember: Be specific, honest, and opinionated. Make me understand what living with this breed is REALLY like.`;
 
-  const response = await fetch(XAI_API_URL, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'Authorization': `Bearer ${apiKey}`,
-    },
-    body: JSON.stringify({
-      model: 'grok-3',
-      messages: [
-        { role: 'system', content: SYSTEM_PROMPT },
-        { role: 'user', content: userPrompt },
-      ],
-      temperature: 0.8,
-      max_tokens: 8192,
-    }),
+  const { data: breed } = await claudeJson<GeneratedBreed>({
+    system: SYSTEM_PROMPT,
+    user: userPrompt,
+    schema: BREED_SCHEMA,
+    maxTokens: 32_000,
+    // The one call whose numbers are reused everywhere else on the site — the
+    // trait scores feed the quiz, the rankings and every comparison.
+    effort: 'high',
   });
-
-  if (!response.ok) {
-    const errorText = await response.text();
-    throw new Error(`Grok API error (${response.status}): ${errorText}`);
-  }
-
-  const data = await response.json();
-  const content = data.choices?.[0]?.message?.content;
-
-  if (!content) {
-    throw new Error('Grok returned empty response');
-  }
-
-  let jsonStr = content.trim();
-  if (jsonStr.startsWith('```')) {
-    jsonStr = jsonStr.replace(/^```(?:json)?\n?/, '').replace(/\n?```$/, '');
-  }
-
-  let breed: GeneratedBreed;
-  try {
-    breed = JSON.parse(jsonStr);
-  } catch (e) {
-    throw new Error(`Failed to parse Grok response as JSON: ${(e as Error).message}`);
-  }
 
   // Normalize enums
   breed.petType = petType;

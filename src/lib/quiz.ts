@@ -3,7 +3,7 @@
  *
  * The questions ship inside the static page, so the quiz starts instantly and
  * keeps working even if the CMS is down. Only the final match — the part that
- * needs Grok and the live breed list — hits the API at runtime.
+ * needs the AI model and the live breed list — hits the API at runtime.
  *
  * Trait weights are deliberately NOT shipped to the browser. The client sends
  * back which option was picked; the server looks the weights up itself.

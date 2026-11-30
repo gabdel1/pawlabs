@@ -15,28 +15,19 @@
  *      to the model, and is gone when the request ends.
  */
 
-const XAI_API_URL = 'https://api.x.ai/v1/chat/completions'
+import { claudeJson, describeClaudeError, arrayOf, enumField, integerField, objectSchema, stringField, CLAUDE_MODEL, ClaudeRefusalError } from './claude'
 
 /**
- * Chosen by src/scripts/eval-breed-identify.ts on 40 labelled breed photos
- * (September 2026):
+ * The model that looks at the photo. Claude Opus 5.5 unless BREED_ID_MODEL
+ * says otherwise — set it to trial another model without a deploy.
  *
- *   model                          top-1  top-3  median   $/photo
- *   grok-4.20-0309-non-reasoning    53%    78%    2.6s    0.0052
- *   grok-4.3                        60%    60%    6.9s    0.0051
- *   grok-4.6                        63%    70%   33.1s    0.0097  (25% timed out)
- *
- * Top-3 is the number that matters: the page shows up to four breeds, so what
- * counts is whether the right one is among them. grok-4.3 names a single breed
- * at 100% even when told to list lookalikes, which is how an Affenpinscher
- * comes back as "100% Brussels Griffon". The non-reasoning model hedges, and
- * answers in a third of the time.
- *
- * Several misses were the test photos, not the model — some profile images do
- * not depict their breed well — so treat all three columns as understated.
- * Override with BREED_ID_MODEL to trial another model without a deploy.
+ * History: until December 2026 this was xAI's grok-4.20 non-reasoning, picked
+ * by src/scripts/eval-breed-identify.ts on 40 labelled breed photos (53% top-1,
+ * 78% top-3, 2.6s median). Top-3 is the number that matters: the page shows up
+ * to four breeds, so what counts is whether the right one is among them. Run
+ * the same script to see how the current model does.
  */
-export const DEFAULT_BREED_ID_MODEL = 'grok-4.20-0309-non-reasoning'
+export const DEFAULT_BREED_ID_MODEL = CLAUDE_MODEL
 
 export interface BreedChoice {
   slug: string
@@ -82,16 +73,6 @@ function systemPrompt(breeds: BreedChoice[]): string {
   const list = breeds.map((b) => `${b.slug} = ${b.name}`).join('\n')
   return `You identify dog breeds from a single photo for a dog breed encyclopedia.
 
-Return ONLY a JSON object, no prose, no code fences:
-{
-  "status": "ok" | "no_dog" | "multiple_dogs" | "unclear",
-  "confidence": "high" | "medium" | "low",
-  "likelyMixed": boolean,
-  "matches": [{ "slug": string, "percent": number, "evidence": string }],
-  "visibleTraits": string[],
-  "summary": string
-}
-
 RULES
 - "slug" MUST be copied exactly from the BREEDS list below. Never use a breed that is not on it. If the dog looks like a breed we do not list, choose the closest listed breeds and lower your confidence.
 - "matches": 1 to ${MAX_MATCHES} entries, most likely first, "percent" values are whole numbers that add up to 100.
@@ -108,6 +89,15 @@ RULES
 BREEDS (slug = name)
 ${list}`
 }
+
+const IDENTIFY_SCHEMA = objectSchema({
+  status: enumField(['ok', 'no_dog', 'multiple_dogs', 'unclear']),
+  confidence: enumField(['high', 'medium', 'low']),
+  likelyMixed: { type: 'boolean' },
+  matches: arrayOf(objectSchema({ slug: stringField(), percent: integerField(), evidence: stringField() })),
+  visibleTraits: arrayOf(stringField()),
+  summary: stringField(),
+})
 
 const DATA_URL = /^data:image\/(jpeg|png|webp);base64,([A-Za-z0-9+/=]+)$/
 
@@ -194,54 +184,47 @@ export async function identifyBreedFromPhoto(options: {
   model?: string
   timeoutMs?: number
 }): Promise<IdentifyResult> {
-  const apiKey = process.env.XAI_API_KEY
-  if (!apiKey) throw new BreedIdentifyError('XAI_API_KEY is not configured')
-
   const model = options.model || process.env.BREED_ID_MODEL || DEFAULT_BREED_ID_MODEL
   const allowed = new Set(options.breeds.map((b) => b.slug))
   const started = Date.now()
 
-  let response: Response
-  try {
-    response = await fetch(XAI_API_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
-      body: JSON.stringify({
-        model,
-        temperature: 0.2,
-        max_tokens: 900,
-        response_format: { type: 'json_object' },
-        messages: [
-          { role: 'system', content: systemPrompt(options.breeds) },
-          {
-            role: 'user',
-            content: [
-              { type: 'image_url', image_url: { url: options.imageDataUrl, detail: 'high' } },
-              { type: 'text', text: 'Identify this dog.' },
-            ],
-          },
-        ],
-      }),
-      signal: AbortSignal.timeout(options.timeoutMs ?? 45000),
-    })
-  } catch (e) {
-    throw new BreedIdentifyError(`xAI request failed: ${(e as Error).message}`)
-  }
-
-  if (!response.ok) {
-    throw new BreedIdentifyError(`xAI error ${response.status}: ${(await response.text()).slice(0, 300)}`)
-  }
-
-  const data = await response.json()
-  const content: string | undefined = data.choices?.[0]?.message?.content
-  if (!content) throw new BreedIdentifyError('xAI returned an empty response')
+  // validateImageDataUrl has already vouched for this shape in the route.
+  const image = options.imageDataUrl.match(DATA_URL)
+  if (!image) throw new BreedIdentifyError('image is not a jpeg, png or webp data URL')
 
   let parsed: Record<string, unknown>
+  let answeredBy = model
+  let usage: IdentifyResult['usage'] = null
   try {
-    const json = content.trim().replace(/^```(?:json)?\s*/, '').replace(/\s*```$/, '')
-    parsed = JSON.parse(json)
-  } catch {
-    throw new BreedIdentifyError(`xAI returned unparseable JSON: ${content.slice(0, 200)}`)
+    const result = await claudeJson<Record<string, unknown>>({
+      // The rules and the breed list are identical on every request, so they
+      // are marked cacheable: repeat requests read them at a fraction of the
+      // price and start sooner.
+      system: [{ type: 'text', text: systemPrompt(options.breeds), cache_control: { type: 'ephemeral' } }],
+      user: [
+        {
+          type: 'image',
+          source: { type: 'base64', media_type: `image/${image[1]}` as 'image/jpeg' | 'image/png' | 'image/webp', data: image[2] },
+        },
+        { type: 'text', text: 'Identify this dog.' },
+      ],
+      schema: IDENTIFY_SCHEMA,
+      // A visitor is watching a progress line: low effort, one attempt.
+      maxTokens: 8_000,
+      effort: 'low',
+      timeoutMs: options.timeoutMs ?? 45_000,
+      maxRetries: 0,
+      model,
+    })
+    parsed = result.data
+    answeredBy = result.model
+    usage = { promptTokens: result.usage.inputTokens, completionTokens: result.usage.outputTokens }
+  } catch (e) {
+    if (e instanceof ClaudeRefusalError) {
+      // Declined for policy reasons: almost certainly not a photo of a dog.
+      throw new BreedIdentifyError(e.message, 'We could not use that photo. Please try a clear photo of your dog.')
+    }
+    throw new BreedIdentifyError(`identify request failed: ${describeClaudeError(e)}`)
   }
 
   const rawStatus = String(parsed.status ?? '')
@@ -269,10 +252,8 @@ export async function identifyBreedFromPhoto(options: {
       .filter(Boolean)
       .slice(0, 5),
     summary: cleanText(parsed.summary, 400),
-    model,
-    usage: data.usage
-      ? { promptTokens: data.usage.prompt_tokens ?? 0, completionTokens: data.usage.completion_tokens ?? 0 }
-      : null,
+    model: answeredBy,
+    usage,
     latencyMs: Date.now() - started,
   }
 }

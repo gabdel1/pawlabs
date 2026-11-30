@@ -3,13 +3,12 @@
  *
  * The notes can be anything: a line from the team ("we never ask about
  * allergies"), or the raw "anything else we should know?" answers quiz takers
- * leave behind. Grok turns them into properly weighted questions, which land in
+ * leave behind. Claude turns them into properly weighted questions, which land in
  * the Quiz Questions collection as drafts for review.
  */
 
-import { TRAIT_KEYS, type TraitKey } from './grok-quiz-match'
-
-const XAI_API_URL = 'https://api.x.ai/v1/chat/completions'
+import { TRAIT_KEYS, type TraitKey } from './quiz-match'
+import { arrayOf, claudeJson, enumField, integerField, objectSchema, stringField } from './claude'
 
 const VALID_TYPES = ['single', 'multi', 'text'] as const
 const VALID_LAYOUTS = ['grid', 'list', 'scale'] as const
@@ -81,35 +80,41 @@ Rules for weights:
 - Use weight 4-5 only where the answer is close to a dealbreaker (small children, a flat with thin walls, a diagnosed allergy).
 - prefersSizes is optional, only for questions about space or physical handling: any of small, medium, large, giant.
 
-RESPONSE FORMAT — return ONLY a valid JSON object, no code fences:
-{
-  "questions": [
-    {
-      "question": "The question as the visitor reads it",
-      "helper": "Optional one-line nudge under the question, or empty string",
-      "key": "kebab-case-machine-key",
-      "emoji": "single emoji",
-      "type": "single | multi | text",
-      "layout": "grid | list | scale",
-      "petScope": "both | dog | cat",
-      "options": [
-        {
-          "label": "What they click",
-          "value": "kebab-case-value",
-          "emoji": "single emoji",
-          "description": "Optional half-sentence, or empty string",
-          "weights": [{"trait": "energyLevel", "target": 3, "weight": 4}],
-          "prefersSizes": []
-        }
-      ]
-    }
-  ]
-}
+FIELDS, per question
+- question: the question as the visitor reads it. helper: an optional one-line nudge under it, or an empty string.
+- key: kebab-case machine key. emoji: a single emoji.
+- options: each has label (what they click), value (kebab-case), emoji, description (an optional half-sentence, or an empty string), weights (e.g. trait energyLevel, target 3, weight 4) and prefersSizes (usually empty).
 
 Use layout "scale" only when the options form an ordered 1-5 style progression. Use "list" when option labels run long. Otherwise "grid".
 Use type "text" only if the note genuinely calls for free-text; give it an empty options array.`
 
-export async function generateQuizQuestionsWithGrok(
+const QUESTIONS_SCHEMA = objectSchema({
+  questions: arrayOf(
+    objectSchema({
+      question: stringField(),
+      helper: stringField(),
+      key: stringField(),
+      emoji: stringField(),
+      type: enumField(VALID_TYPES),
+      layout: enumField(VALID_LAYOUTS),
+      petScope: enumField(VALID_SCOPES),
+      options: arrayOf(
+        objectSchema({
+          label: stringField(),
+          value: stringField(),
+          emoji: stringField(),
+          description: stringField(),
+          weights: arrayOf(
+            objectSchema({ trait: enumField(TRAIT_KEYS), target: integerField('1-10'), weight: integerField('1-5') }),
+          ),
+          prefersSizes: arrayOf(enumField(VALID_SIZES)),
+        }),
+      ),
+    }),
+  ),
+})
+
+export async function generateQuizQuestions(
   notes: string,
   opts: {
     count?: number
@@ -117,10 +122,6 @@ export async function generateQuizQuestionsWithGrok(
     existingQuestions?: { key: string; question: string }[]
   } = {},
 ): Promise<GeneratedQuizQuestion[]> {
-  const apiKey = process.env.XAI_API_KEY
-  if (!apiKey || apiKey === 'your-xai-api-key-here') {
-    throw new Error('XAI_API_KEY is not configured. Add it to cms/.env')
-  }
   if (!notes.trim()) {
     throw new Error('Notes are required to draft questions')
   }
@@ -143,43 +144,14 @@ ${existing.map((q) => `- [${q.key}] ${q.question}`).join('\n')}`
 
 Every question must earn its place. If the notes only support fewer good questions than asked for, write fewer.`
 
-  const response = await fetch(XAI_API_URL, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${apiKey}`,
-    },
-    body: JSON.stringify({
-      model: 'grok-3',
-      messages: [
-        { role: 'system', content: SYSTEM_PROMPT },
-        { role: 'user', content: userPrompt },
-      ],
-      temperature: 0.8,
-      max_tokens: 6144,
-    }),
-    signal: AbortSignal.timeout(60000),
+  const { data: parsed } = await claudeJson<{ questions?: unknown[] }>({
+    system: SYSTEM_PROMPT,
+    user: userPrompt,
+    schema: QUESTIONS_SCHEMA,
+    maxTokens: 24_000,
+    effort: 'medium',
+    timeoutMs: 120_000,
   })
-
-  if (!response.ok) {
-    throw new Error(`Grok API error (${response.status}): ${(await response.text()).slice(0, 300)}`)
-  }
-
-  const data = await response.json()
-  const content: string | undefined = data.choices?.[0]?.message?.content
-  if (!content) throw new Error('Grok returned an empty response')
-
-  let jsonStr = content.trim()
-  if (jsonStr.startsWith('```')) {
-    jsonStr = jsonStr.replace(/^```(?:json)?\n?/, '').replace(/\n?```$/, '')
-  }
-
-  let parsed: { questions?: unknown[] }
-  try {
-    parsed = JSON.parse(jsonStr)
-  } catch (e) {
-    throw new Error(`Failed to parse Grok response as JSON: ${(e as Error).message}`)
-  }
 
   const takenKeys = new Set(existing.map((q) => q.key))
   const out: GeneratedQuizQuestion[] = []
@@ -255,7 +227,7 @@ Every question must earn its place. If the notes only support fewer good questio
   }
 
   if (out.length === 0) {
-    throw new Error('Grok did not return any usable questions. Try more specific notes.')
+    throw new Error('No usable questions came back. Try more specific notes.')
   }
 
   return out

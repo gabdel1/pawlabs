@@ -6,7 +6,7 @@ import {
   identifyBreedFromPhoto,
   validateImageDataUrl,
   type BreedChoice,
-} from '../../../../lib/grok-breed-identify'
+} from '../../../../lib/breed-identify'
 
 /**
  * Public photo breed identifier. Called from /what-breed-is-my-dog.
@@ -31,9 +31,9 @@ const RATE_LIMIT_MAX = 10
 const RATE_LIMIT_WINDOW_MS = 60 * 60 * 1000
 
 /**
- * About half a cent per photo at current prices, so the default caps a bad
- * day at roughly $8. Raise it with BREED_ID_DAILY_CAP once real traffic shows
- * what normal looks like.
+ * About 1.1 cents per photo on Claude Opus 5.5 (measured 30 November 2026),
+ * so the default caps a bad day at roughly $17. Change it with
+ * BREED_ID_DAILY_CAP once real traffic shows what normal looks like.
  */
 const DAILY_CAP = Number(process.env.BREED_ID_DAILY_CAP) || 1500
 

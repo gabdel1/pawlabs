@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getPayload } from 'payload'
 import configPromise from '@payload-config'
-import { generateBreedComparisonWithGrok, type BreedForComparison } from '../../../../../lib/grok-breed-compare'
+import { generateBreedComparison, type BreedForComparison } from '../../../../../lib/generate-comparison'
 
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': '*',
@@ -68,8 +68,8 @@ export async function POST(req: NextRequest) {
       )
     }
 
-    // Generate comparison with Grok
-    const guide = await generateBreedComparisonWithGrok(breeds, criteria, context)
+    // Generate the comparison
+    const guide = await generateBreedComparison(breeds, criteria, context)
 
     if (action === 'save') {
       const saved = await payload.create({

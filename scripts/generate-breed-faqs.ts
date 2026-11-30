@@ -24,14 +24,15 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { findFirstPerson } from '../src/lib/first-person';
+// The CMS owns the Claude client and the SDK it depends on; the site has neither.
+import { CLAUDE_MODEL, claudeJson, objectSchema, stringField } from '../cms/src/lib/claude';
 
-const XAI_API_URL = 'https://api.x.ai/v1/chat/completions';
-const MODEL = process.env.FAQ_MODEL || 'grok-4.20-0309-non-reasoning';
+const MODEL = process.env.FAQ_MODEL || CLAUDE_MODEL;
 const API = process.env.PAYLOAD_API_URL || 'http://127.0.0.1:3000/api';
 const OUT_DIR = path.resolve(process.cwd(), 'src/data/faqs');
 const CONCURRENCY = 4;
 
-// Load XAI_API_KEY the way the other scripts here do.
+// Load ANTHROPIC_API_KEY from cms/.env, the way the other scripts here do.
 const envPath = path.resolve(process.cwd(), 'cms/.env');
 if (fs.existsSync(envPath)) {
   for (const line of fs.readFileSync(envPath, 'utf-8').split('\n')) {
@@ -158,15 +159,11 @@ HARD RULES
 12. The shedding question is "Does the breed shed A LOT?". If it sheds lightly or moderately, do NOT open with "Yes" — that contradicts the question. Open with "No", "Not especially", or a plain statement. Reserve "Yes" for breeds that genuinely shed heavily.
 13. NEVER write in the first person or claim experience. No "I", "I've seen", "in my experience", "a dog I knew". The site is an editorial team that researches breeds; it has not owned these dogs, and the page says the text was drafted with AI assistance.
 
-Return ONLY a JSON object:
-{
-  "answers": { "<key>": "<answer text>", ... one entry per brief you were given },
-  "quick": {
-    "sheds": "<max 5 words, e.g. 'Moderately, year-round'>",
-    "hypoallergenic": "<max 5 words, e.g. 'No — heavy double coat'>",
-    "barks": "<max 5 words, e.g. 'Rarely, and only on alert'>"
-  }
-}`;
+FIELDS
+- answers: one entry per brief you were given, keyed as the briefs are.
+- quick.sheds: max 5 words, e.g. 'Moderately, year-round'
+- quick.hypoallergenic: max 5 words, e.g. 'No — heavy double coat'
+- quick.barks: max 5 words, e.g. 'Rarely, and only on alert'`;
 
 interface Generated {
   answers: Record<string, string>;
@@ -174,9 +171,6 @@ interface Generated {
 }
 
 async function generate(breed: Breed, fixes?: string[]): Promise<Generated> {
-  const apiKey = process.env.XAI_API_KEY;
-  if (!apiKey) throw new Error('XAI_API_KEY is not set');
-
   const keys = (onlyKeys?.length ? onlyKeys.filter((k) => (FAQ_KEYS as readonly string[]).includes(k)) : FAQ_KEYS) as readonly FaqKey[]
   const briefs = keys.map((key) => `  "${key}": ${BRIEFS[key]}`).join('\n');
   const userPrompt = `Write ${keys.length === 1 ? 'this FAQ answer' : `these ${keys.length} FAQ answers`} for this breed.
@@ -192,28 +186,20 @@ Remember: first sentence answers the question and names the breed; everything af
       : ''
   }`;
 
-  const res = await fetch(XAI_API_URL, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
-    body: JSON.stringify({
-      model: MODEL,
-      temperature: 0.8,
-      max_tokens: 2600,
-      response_format: { type: 'json_object' },
-      messages: [
-        { role: 'system', content: SYSTEM_PROMPT },
-        { role: 'user', content: userPrompt },
-      ],
+  const { data: parsed } = await claudeJson<Generated>({
+    system: SYSTEM_PROMPT,
+    user: userPrompt,
+    // The schema names exactly the answers asked for, so none can be missing
+    // or invented.
+    schema: objectSchema({
+      answers: objectSchema(Object.fromEntries(keys.map((key) => [key, stringField()]))),
+      quick: objectSchema({ sheds: stringField(), hypoallergenic: stringField(), barks: stringField() }),
     }),
-    signal: AbortSignal.timeout(90000),
+    maxTokens: 16_000,
+    effort: 'medium',
+    timeoutMs: 120_000,
+    model: MODEL,
   });
-
-  if (!res.ok) throw new Error(`xAI ${res.status}: ${(await res.text()).slice(0, 200)}`);
-  const data = await res.json();
-  const content: string | undefined = data.choices?.[0]?.message?.content;
-  if (!content) throw new Error('empty response');
-
-  const parsed = JSON.parse(content.trim().replace(/^```(?:json)?\s*/, '').replace(/\s*```$/, '')) as Generated;
 
   const requested = (onlyKeys?.length ? onlyKeys : FAQ_KEYS) as readonly string[]
   const missing = requested.filter((k) => !parsed.answers?.[k]?.trim());

@@ -33,7 +33,7 @@ export default buildConfig({
           path: '/ai-breed',
           meta: {
             title: 'AI Breed Generator',
-            description: 'Generate breed profiles with traits and ratings using Grok AI',
+            description: 'Generate breed profiles with traits and ratings using Claude',
           },
         },
         aiBreedCompare: {
@@ -41,7 +41,7 @@ export default buildConfig({
           path: '/ai-breed-compare',
           meta: {
             title: 'AI Breed Compare',
-            description: 'Generate breed comparisons with a comparison table and verdict using Grok AI',
+            description: 'Generate breed comparisons with a comparison table and verdict using Claude',
           },
         },
         aiQuiz: {
@@ -49,7 +49,7 @@ export default buildConfig({
           path: '/ai-quiz',
           meta: {
             title: 'AI Quiz Questions',
-            description: 'Draft Breed Match quiz questions from notes using Grok AI',
+            description: 'Draft Breed Match quiz questions from notes using Claude',
           },
         },
       },

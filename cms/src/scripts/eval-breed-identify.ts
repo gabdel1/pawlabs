@@ -31,13 +31,13 @@ if (fs.existsSync(envPath)) {
   }
 }
 
-const { identifyBreedFromPhoto } = await import('../lib/grok-breed-identify')
+const { identifyBreedFromPhoto } = await import('../lib/breed-identify')
 
 const API = process.env.PAYLOAD_API_URL || 'http://127.0.0.1:3000/api'
 const MEDIA_DIR = path.resolve(dirname, '../../../public/media')
 
 const arg = (name: string) => process.argv.find((a) => a.startsWith(`--${name}=`))?.split('=')[1]
-const models = (arg('models') ?? 'grok-4.3').split(',')
+const models = (arg('models') ?? 'claude-opus-5-5').split(',')
 const sampleSize = Number(arg('n') ?? 40)
 const CONCURRENCY = 4
 
@@ -69,18 +69,18 @@ const breedsRes = await fetch(`${API}/breeds?where[status][equals]=published&lim
 const breeds: any[] = (await breedsRes.json()).docs
 const choices = breeds.map((b) => ({ slug: b.slug, name: b.name }))
 
-// Live prices, so the cost column is not a guess. xAI quotes them in units of
-// 1/10,000 of a dollar per million tokens.
-const priceRes = await fetch('https://api.x.ai/v1/language-models', {
-  headers: { Authorization: `Bearer ${process.env.XAI_API_KEY}` },
-})
-const prices = new Map<string, { input: number; output: number }>()
-for (const m of (await priceRes.json()).models ?? []) {
-  prices.set(m.id, {
-    input: (m.prompt_image_token_price ?? m.prompt_text_token_price ?? 0) / 10000 / 1e6,
-    output: (m.completion_text_token_price ?? 0) / 10000 / 1e6,
-  })
+// List prices in dollars per million tokens (input, output), as of November
+// 2026 — update these when they change, or the cost column is a guess. A model
+// that is not listed shows no cost.
+const PRICE_PER_MTOK: Record<string, [number, number]> = {
+  'claude-opus-5-5': [4, 20],
+  'claude-sonnet-5-5': [2, 10],
+  'claude-haiku-5-5': [0.1, 0.5],
+  'claude-fable-5-2': [8, 40],
 }
+const prices = new Map<string, { input: number; output: number }>(
+  Object.entries(PRICE_PER_MTOK).map(([id, [input, output]]) => [id, { input: input / 1e6, output: output / 1e6 }]),
+)
 
 const labelled = breeds.filter((b) => b.image?.filename && fs.existsSync(path.join(MEDIA_DIR, b.image.filename)))
 // Evenly spaced through the alphabet, so the sample is stable between runs.

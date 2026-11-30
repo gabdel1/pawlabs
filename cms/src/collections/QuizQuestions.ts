@@ -6,7 +6,7 @@ import type { CollectionConfig } from 'payload'
  * Each option carries trait weights: a target score (1-10) for one of the 14
  * breed traits plus how strongly that answer should pull the match. The public
  * /api/quiz/match endpoint uses those weights to score every published breed
- * deterministically, then hands the strongest candidates to Grok for the final
+ * deterministically, then hands the strongest candidates to Claude for the final
  * pick and the personalised write-up.
  *
  * Questions are editable here by hand, or drafted from free-text notes at

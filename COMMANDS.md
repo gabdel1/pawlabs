@@ -161,7 +161,7 @@ Breed profiles and comparisons are generated from custom admin views in the CMS
 | AI Quiz Questions | `/admin/ai-quiz` | Draft Breed Match quiz questions from notes |
 
 All save as **drafts** so you can review before publishing. Generation requires
-`XAI_API_KEY` in `cms/.env`.
+`ANTHROPIC_API_KEY` in `cms/.env`.
 
 ---
 
@@ -308,12 +308,12 @@ With `dryRun: true` there is no `comparison` key — the article comes back unde
 | `404` | A breed slug or id did not match anything |
 | `429` | Rate limit — 30 calls/hour per IP |
 | `503` | `GENERATE_API_KEY` not configured on the server |
-| `500` | Generation failed (usually xAI erroring or `XAI_API_KEY` missing) |
+| `500` | Generation failed (usually the Claude API erroring or `ANTHROPIC_API_KEY` missing) |
 
 ### Operational notes
 
 - **A call takes 20–60 seconds.** Set your client timeout to at least 120s; curl's default is fine, but most HTTP libraries will give up too early.
-- **Every call costs an xAI request**, including `dryRun`. The 30/hour cap is there to stop a loop with a bug in it running up a bill.
+- **Every call costs a Claude request**, including `dryRun`. The 30/hour cap is there to stop a loop with a bug in it running up a bill.
 - **Slug collisions are handled** — a clashing slug gets `-2`, `-3` appended rather than failing.
 - **Drafts do not appear on the site.** Nothing is public until `status` is `published` *and* you rebuild:
 
@@ -504,7 +504,7 @@ baked into the static build; only the final match calls the CMS at runtime.
 
 | Endpoint | Auth | Description |
 |---|---|---|
-| `POST /api/quiz/match` | Public | Scores breeds against the answers, asks Grok to pick three, stores the submission, subscribes the email. Rate limited to 12/hour per IP. |
+| `POST /api/quiz/match` | Public | Scores breeds against the answers, asks Claude to pick three, stores the submission, subscribes the email. Rate limited to 12/hour per IP. |
 | `POST /api/ai/quiz-question` | Admin | `action: notes` reads recent visitor notes, `preview` drafts questions, `save` stores them as drafts. |
 
 **After editing questions in the CMS, rebuild the site** — questions are static:
@@ -519,7 +519,7 @@ Test the match endpoint directly:
 curl -s -X POST http://127.0.0.1:3000/api/quiz/match -H 'Content-Type: application/json' -d '{"petType":"dog","answers":[{"key":"home-setup","value":"apartment"},{"key":"activity-level","value":"daily-walk"}]}'
 ```
 
-> Each match costs a Grok call (~20s). If `XAI_API_KEY` is missing or xAI errors, the
+> Each match costs a Claude call. If `ANTHROPIC_API_KEY` is missing or the API errors, the
 > endpoint falls back to pure trait scoring and flags the result `matchedBy: "fallback"`.
 
 ---
@@ -580,7 +580,8 @@ sudo -u postgres psql -c "DROP DATABASE pawlabs_scratch;"
 |---|---|---|
 | `PAYLOAD_API_URL` | `http://127.0.0.1:3000/api` | CMS API base URL |
 | `CMS_PORT` | `3000` | Port for the CMS server |
-| `XAI_API_KEY` | — | xAI API key for breed/comparison generation |
+| `ANTHROPIC_API_KEY` | — | Anthropic API key for every AI feature: generation, quiz matching, the photo identifier |
+| `CLAUDE_MODEL` | `claude-opus-5-5` | Model used for all of them. `BREED_ID_MODEL` overrides it for the photo identifier only |
 | `GENERATE_API_KEY` | — | Shared secret for `POST /api/generate/*`. Unset = those endpoints return 503 |
 | `BREVO_API_KEY` | — | Brevo key for newsletter and quiz-result email |
 | `CMS_EMAIL` | — | CMS admin email |

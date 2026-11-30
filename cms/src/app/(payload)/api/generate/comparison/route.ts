@@ -2,9 +2,9 @@ import { NextRequest, NextResponse } from 'next/server'
 import { getPayload } from 'payload'
 import configPromise from '@payload-config'
 import {
-  generateBreedComparisonWithGrok,
+  generateBreedComparison,
   type BreedForComparison,
-} from '../../../../../lib/grok-breed-compare'
+} from '../../../../../lib/generate-comparison'
 import { clientIp, extractApiKey, rateLimit, verifyApiKey } from '../../../../../lib/api-key'
 
 /**
@@ -280,7 +280,7 @@ export async function POST(req: NextRequest) {
         verdict: typeof providedGuide.verdict === 'string' ? providedGuide.verdict : '',
       }
     } else {
-      guide = await generateBreedComparisonWithGrok(breeds, resolvedCriteria, context)
+      guide = await generateBreedComparison(breeds, resolvedCriteria, context)
     }
 
     const responseBase = {
