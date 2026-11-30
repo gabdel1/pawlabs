@@ -256,7 +256,7 @@ export const ANGLES: Angle[] = [
     key: 'small-easy-to-train',
     label: 'people who want a small dog that is easy to train',
     intent:
-      'Wants a small dog, 20 lb or under, and has little training experience. Needs a breed that learns readily and is not stubborn, and wants to know which small breeds are harder than they look.',
+      'Wants a small dog, 20 lb or under, and has little training experience. Needs a breed that learns readily and is not stubborn, and wants to know which small breeds are harder than they look. (Speak to this reader as "you"; do not put their questions in the first person.)',
     targets: [t('trainability', 10, 5), t('adaptability', 8, 1), t('healthRobustness', 7, 1)],
     maxWeightLb: 20,
   },

@@ -1,0 +1,256 @@
+---
+/**
+ * What dogs can and cannot eat at Christmas.
+ *
+ * A seasonal page: searches for "can dogs eat Christmas dinner", "mince pies
+ * dogs" and similar peak in December. It sends anything about chocolate to
+ * the calculator rather than repeating it, and uses the same checked poison
+ * lines (EMERGENCY_CONTACTS). Every hazard listed is one veterinary bodies
+ * routinely warn about; nothing here gives a "safe amount" for anything that
+ * has none.
+ */
+import Layout from '../../layouts/Layout.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { SITE_URL } from '../../lib/seo';
+import { EMERGENCY_CONTACTS } from '../../lib/tools/toxicity';
+import { AlertTriangle, Phone } from 'lucide-astro';
+
+const PATH = '/guides/christmas-foods-for-dogs';
+const title = 'What Can Dogs Eat at Christmas? The Foods and Hazards to Keep Away';
+const description =
+  'Which Christmas foods are dangerous for dogs and which are fine in small amounts: chocolate, mince pies and Christmas pudding, stuffing, xylitol, cooked bones, fatty leftovers, and the decorations that cause trouble too.';
+
+const faqs = [
+  {
+    question: 'Can dogs eat Christmas dinner?',
+    answer:
+      'A small amount of plain cooked turkey breast with no skin, bones, gravy or stuffing, plus some plain cooked vegetables such as carrots or green beans, is fine for most dogs. Stuffing, gravy, pigs in blankets, fatty trimmings and anything cooked with onion or garlic should stay off the plate.',
+  },
+  {
+    question: 'Are mince pies and Christmas pudding dangerous for dogs?',
+    answer:
+      'Yes. Both contain raisins, sultanas or currants, and there is no known safe amount of these for dogs: some dogs develop sudden kidney failure after a small quantity. Christmas pudding and Christmas cake often contain alcohol as well. Phone your vet if your dog eats any, even if it seems fine.',
+  },
+  {
+    question: 'Can dogs eat turkey bones?',
+    answer:
+      'No. Cooked bones are brittle and can splinter into sharp pieces that block or tear the gut. Put the carcass straight into an outside bin your dog cannot reach.',
+  },
+  {
+    question: 'My dog ate something it should not have. What should I do?',
+    answer:
+      'Phone your vet or an emergency vet straight away, before symptoms appear, and say what was eaten, roughly how much and when. Do not try to make your dog sick unless a vet tells you to. Many hazards are far easier to treat in the first couple of hours.',
+  },
+];
+
+const jsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      '@id': `${SITE_URL}${PATH}#article`,
+      headline: title,
+      description,
+      url: `${SITE_URL}${PATH}`,
+      publisher: { '@type': 'Organization', name: 'PawLabs', url: SITE_URL },
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${SITE_URL}${PATH}#faq`,
+      mainEntity: faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.question,
+        acceptedAnswer: { '@type': 'Answer', text: f.answer },
+      })),
+    },
+  ],
+});
+---
+
+<Layout
+  title={`${title} | PawLabs`}
+  description={description}
+  ogTitle="What can dogs eat at Christmas?"
+  canonicalUrl={PATH}
+  ogType="article"
+  jsonLd={[jsonLd]}
+>
+  <Nav />
+
+  <div class="pt-32 sm:pt-36">
+    <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Christmas foods for dogs' }]} />
+  </div>
+
+  <main class="min-h-screen bg-surface noise">
+    <article class="max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+      <header class="mb-8">
+        <h1 class="display-heading display-fluid-lg text-ink mb-4 text-balance">
+          What can dogs eat at Christmas?
+        </h1>
+        <p class="text-ink-muted text-base sm:text-lg leading-relaxed text-pretty">
+          Less than you would think from the way they look at the table. Most of the danger is in a
+          handful of foods, a few of which are dangerous in tiny amounts, plus the things that end up on
+          the floor or under the tree.
+        </p>
+      </header>
+
+      <div class="glass-card rounded-2xl p-6 sm:p-8 breed-prose">
+        <div class="legal-callout not-prose">
+          <p class="flex gap-2 items-start text-sm">
+            <AlertTriangle class="w-4 h-4 shrink-0 mt-0.5" />
+            <span>
+              If your dog has already eaten something on this page, phone your vet or an emergency vet
+              now rather than reading on. Many of these are far easier to treat before symptoms start.
+              Over the holidays your own practice may be shut, so find your nearest out-of-hours
+              emergency vet before Christmas Day.
+            </span>
+          </p>
+        </div>
+
+        <h2 id="dangerous">Keep these away completely</h2>
+
+        <h3>Chocolate</h3>
+        <p>
+          Selection boxes, chocolate coins, tree decorations and advent calendars put more chocolate
+          within reach in December than at any other time of year. How dangerous it is depends on the
+          type, the amount and the size of the dog: cocoa powder and dark or baking chocolate are far more
+          potent than milk chocolate, and white chocolate contains very little of the toxic compounds at
+          all. Use the <a href="/tools/dog-chocolate-toxicity-calculator">chocolate toxicity
+          calculator</a> to see where your dog's dose falls, and phone your vet whatever it says.
+        </p>
+
+        <h3>Mince pies, Christmas pudding, Christmas cake and stollen</h3>
+        <p>
+          All of these contain raisins, sultanas or currants, as do panettone and most fruit cakes.
+          Grapes and dried grapes can cause sudden kidney failure in dogs, and there is no known safe
+          amount: some dogs eat a lot with no effect, others become seriously ill after a few. Because
+          you cannot tell in advance which kind of dog yours is, treat any amount as an emergency.
+          Christmas pudding and cake often contain alcohol too.
+        </p>
+
+        <h3>Stuffing, gravy and anything with onion or garlic</h3>
+        <p>
+          Onions, garlic, leeks, shallots and chives damage dogs' red blood cells, and they are in most
+          stuffing, gravy, sausage meat and bread sauce. Cooking does not make them safe, and powdered
+          forms are concentrated. Signs of anaemia, such as weakness, pale gums and breathlessness, can
+          take several days to show, so a dog that seems fine the next morning is not necessarily in the
+          clear.
+        </p>
+
+        <h3>Xylitol (sugar-free sweets and some baking)</h3>
+        <p>
+          Xylitol, sometimes labelled birch sugar, is used in sugar-free sweets, chewing gum, some
+          peanut butters and some low-sugar baking. In dogs it causes a fast, dangerous drop in blood
+          sugar, and larger amounts can damage the liver. Check labels on anything sugar-free before it
+          goes anywhere near a stocking your dog can reach.
+        </p>
+
+        <h3>Macadamia nuts</h3>
+        <p>
+          A common ingredient in Christmas biscuits and nut selections. They can cause weakness
+          (especially in the back legs), wobbliness, tremors and a high temperature. Dogs usually recover
+          with treatment, but it still needs a vet.
+        </p>
+
+        <h3>Alcohol</h3>
+        <p>
+          Dogs are far more sensitive to alcohol than people. Spilt drinks, eggnog, liqueur chocolates and
+          boozy desserts are the usual sources at Christmas. So is raw bread or pizza dough: the yeast
+          keeps fermenting in the stomach, producing alcohol as the dough expands.
+        </p>
+
+        <h3>Cooked bones</h3>
+        <p>
+          Turkey, chicken and ham bones become brittle when cooked and can splinter into sharp pieces
+          that block or tear the gut. The carcass is the classic Christmas emergency: it goes into the
+          kitchen bin, and the dog goes into the bin after it. Take it straight outside.
+        </p>
+
+        <h3>Fatty leftovers</h3>
+        <p>
+          Turkey skin, pigs in blankets, roast potatoes in goose fat, pork crackling and gravy are not
+          poisonous in the way chocolate is, but a big helping of fat can trigger pancreatitis, a painful
+          inflammation that can need hospital treatment. Small dogs and breeds prone to it, such as
+          Miniature Schnauzers, are most at risk.
+        </p>
+
+        <h2 id="fine">What is fine in small amounts</h2>
+        <p>
+          If you want your dog to share the day, a few pieces of plain cooked turkey breast, with no skin,
+          bones, seasoning or gravy, are fine for most dogs. So are small amounts of plain cooked
+          carrots, green beans, parsnips and plain boiled potato, without butter or salt. Brussels sprouts
+          are safe but may make the rest of the afternoon less pleasant for everyone. Keep the total
+          small, and take it out of the dog's normal food for the day: a sudden rich meal is the most
+          common cause of a Boxing Day upset stomach.
+        </p>
+
+        <h2 id="decorations">Under the tree and around the house</h2>
+        <ul>
+          <li>
+            <strong>Tinsel, ribbon and string</strong> can bunch up in the gut and cause a blockage that
+            needs surgery.
+          </li>
+          <li>
+            <strong>Batteries</strong>, especially button batteries in toys and cards, can burn the mouth,
+            throat and stomach. Treat a swallowed battery as an emergency.
+          </li>
+          <li>
+            <strong>Salt dough ornaments</strong> contain a lot of salt, which is dangerous to dogs in
+            large amounts.
+          </li>
+          <li>
+            <strong>Holly, mistletoe and poinsettia</strong> usually cause vomiting, drooling or an upset
+            stomach rather than serious poisoning, but holly and mistletoe berries are worth keeping well
+            out of reach.
+          </li>
+          <li>
+            <strong>Antifreeze</strong> tastes sweet and is extremely dangerous even in small amounts.
+            Mop up drips on the drive or in the garage straight away.
+          </li>
+          <li>
+            <strong>Presents with food in them</strong>: a dog will find the chocolate in a wrapped box
+            under the tree long before anyone opens it.
+          </li>
+        </ul>
+
+        <h2 id="phone">Who to call</h2>
+        <p>
+          Your own vet first, or your nearest emergency vet if the practice is closed. These poison
+          lines are open around the clock and can tell you how urgent it is:
+        </p>
+        <ul class="not-prose space-y-2 my-4">
+          {EMERGENCY_CONTACTS.map((c) => (
+            <li class="flex gap-2 items-start text-sm">
+              <Phone class="w-4 h-4 shrink-0 mt-0.5 text-brand-700" />
+              <span>
+                <strong>{c.name}</strong> ({c.region}): <a href={c.href} class="text-brand-700 font-semibold underline">{c.phone}</a>.
+                {' '}{c.note}
+              </span>
+            </li>
+          ))}
+        </ul>
+        <p>
+          Have the packaging to hand if you can, and know roughly how much your dog weighs. Do not try to
+          make your dog sick unless a vet tells you to.
+        </p>
+
+        <h2 id="faq">Questions</h2>
+        {faqs.map((f) => (
+          <div class="mb-4">
+            <h3>{f.question}</h3>
+            <p>{f.answer}</p>
+          </div>
+        ))}
+      </div>
+
+      <p class="text-sm text-ink-muted mt-6">
+        This page is general information, not veterinary advice. If you are worried about your own dog,
+        talk to a vet who can examine it.
+      </p>
+    </article>
+  </main>
+
+  <Footer />
+</Layout>

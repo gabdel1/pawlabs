@@ -58,6 +58,7 @@ const STATIC_ROUTES: Record<string, string> = {
   '/donate': 'src/pages/donate.astro',
   '/tools': 'src/pages/tools/index.astro',
   '/guides/hypoallergenic-dogs': 'src/pages/guides/hypoallergenic-dogs.astro',
+  '/guides/christmas-foods-for-dogs': 'src/pages/guides/christmas-foods-for-dogs.astro',
 };
 
 const iso = (value: string | null | undefined): string | null => {
