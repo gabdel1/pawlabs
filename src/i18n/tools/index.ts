@@ -7,6 +7,7 @@ import { de } from './de';
 import { fr } from './fr';
 import { pt } from './pt';
 import { he } from './he';
+import { it } from './it';
 import type { LocaleStrings, ToolKey } from './types';
 
 export type { LocaleStrings, ToolKey } from './types';
@@ -30,7 +31,7 @@ function isolateRanges<T>(value: T, key = ''): T {
   return value;
 }
 
-export const LOCALES: LocaleStrings[] = [es, de, fr, pt, he].map((l) => (l.dir === 'rtl' ? isolateRanges(l) : l));
+export const LOCALES: LocaleStrings[] = [es, de, fr, pt, it, he].map((l) => (l.dir === 'rtl' ? isolateRanges(l) : l));
 
 export const TOOL_KEYS: ToolKey[] = ['age', 'puppy', 'food', 'chocolate', 'pregnancy'];
 

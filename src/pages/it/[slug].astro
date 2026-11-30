@@ -16,6 +16,7 @@ import { responsiveImg } from '../../lib/responsive-image';
 import { demoteParagraphHeadings } from '../../lib/article-html';
 import { translatedRoundups, translatedPath, type TranslatedRoundup } from '../../lib/translated-roundups';
 import { SITE_URL } from '../../lib/seo';
+import { LOCALES, TOOL_KEYS, localPath } from '../../i18n/tools';
 import '../../styles/article.css';
 
 export async function getStaticPaths() {
@@ -32,6 +33,9 @@ const breeds = t.breedSlugs
   .map((b) => ({ ...b, nameIt: translatedName.get(b.name) ?? b.name }));
 
 const path = translatedPath(t);
+// The calculators in the same language, and the other translated articles.
+const locale = LOCALES.find((l) => l.code === 'it');
+const otherArticles = translatedRoundups('it').filter((o) => o.slug !== t.slug);
 const englishPath = `/compare/${t.sourceSlug}`;
 const date = new Date(t.translatedAt).toLocaleDateString('it-IT', { year: 'numeric', month: 'long', day: 'numeric' });
 
@@ -116,6 +120,20 @@ const jsonLd = JSON.stringify({
               );
             })}
           </div>
+        </section>
+      )}
+
+      {(locale || otherArticles.length > 0) && (
+        <section class="mb-12 reveal">
+          <h2 class="display-heading text-xl sm:text-2xl text-ink mb-4">Anche in italiano</h2>
+          <ul class="grid sm:grid-cols-2 gap-3 text-sm">
+            {otherArticles.map((o) => (
+              <li><a href={translatedPath(o)} class="font-semibold text-brand-700 hover:text-brand-900 underline underline-offset-2">{o.title}</a></li>
+            ))}
+            {locale && TOOL_KEYS.map((k) => (
+              <li><a href={localPath(locale, k)} class="font-semibold text-brand-700 hover:text-brand-900 underline underline-offset-2">{locale[k].h1}</a></li>
+            ))}
+          </ul>
         </section>
       )}
 

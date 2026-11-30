@@ -15,6 +15,7 @@ import { toolBySlug } from '../../lib/tools/registry';
 import { SITE_URL } from '../../lib/seo';
 import { alternatesFor, ENGLISH_SLUG, localPath, LOCALES, TOOL_KEYS, type LocaleStrings, type ToolKey } from '../../i18n/tools';
 import '../../styles/tools.css';
+import { translatedRoundups, translatedPath } from '../../lib/translated-roundups';
 import { Stethoscope } from 'lucide-astro';
 
 interface Props {
@@ -62,6 +63,9 @@ const jsonLd = JSON.stringify({
 
 const others = TOOL_KEYS.filter((k) => k !== toolKey);
 const otherLanguages = LOCALES.filter((l) => l.code !== locale.code);
+const articles = translatedRoundups(locale.code);
+// Only Italian has translated articles so far; add a heading here with the next language.
+const ARTICLES_HEADING: Record<string, string> = { it: 'Articoli in italiano' };
 ---
 
 <Layout
@@ -141,6 +145,15 @@ const otherLanguages = LOCALES.filter((l) => l.code !== locale.code);
         })}
       </div>
     </section>
+
+    {articles.length > 0 && ARTICLES_HEADING[locale.code] && (
+      <section class="tool-section">
+        <h2 class="tool-h2">{ARTICLES_HEADING[locale.code]}</h2>
+        <ul class="lt-articles">
+          {articles.map((a) => <li><a href={translatedPath(a)}>{a.title}</a></li>)}
+        </ul>
+      </section>
+    )}
   </main>
 
   <footer class="lt-footer">
@@ -169,6 +182,8 @@ const otherLanguages = LOCALES.filter((l) => l.code !== locale.code);
     border: 1px solid rgba(10, 15, 26, 0.12); border-radius: 999px; padding: 0.4rem 0.9rem;
   }
   .lt-english:hover { border-color: var(--color-brand-500); }
+  .lt-articles { display: grid; gap: 0.6rem; }
+  .lt-articles a { color: var(--color-brand-700); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
   .lt-crumbs { max-width: 64rem; margin: 0 auto; padding: 1.25rem 1rem 0; }
   /* The English pages clear a fixed nav; these have none. */
   .lt-main { padding-top: 1rem; }
