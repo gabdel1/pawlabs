@@ -47,6 +47,10 @@ const datasetLd = JSON.stringify({
   ...(updated ? { dateModified: updated } : {}),
   variableMeasured: SHOWN_TRAITS.map((t) => t.label),
   license: 'https://creativecommons.org/licenses/by/4.0/',
+  sameAs: [
+    'https://github.com/gabdel1/dog-breed-trait-scores',
+    'https://www.kaggle.com/datasets/abderrahimgadmy/dog-breed-trait-scores-201-breeds-14-traits',
+  ],
   distribution: {
     '@type': 'DataDownload',
     encodingFormat: 'text/csv',
@@ -158,6 +162,12 @@ const datasetLd = JSON.stringify({
     The data is free to use, including commercially, under the
     <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">Creative Commons Attribution 4.0</a>
     licence. The one condition is credit: name PawLabs and link to this page.
+  </p>
+  <p>
+    A dated copy is also on
+    <a href="https://github.com/gabdel1/dog-breed-trait-scores" rel="noopener">GitHub</a> and
+    <a href="https://www.kaggle.com/datasets/abderrahimgadmy/dog-breed-trait-scores-201-breeds-14-traits" rel="noopener">Kaggle</a>.
+    The file on this page is the current one.
   </p>
 </ContentPage>
 
