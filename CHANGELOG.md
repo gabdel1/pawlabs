@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-11-30 — Breed standings; comparisons daily
+
+Each breed profile now shows the traits on which it scores above or below most
+other breeds, as counts from our own scores with a link to the full ranking.
+Search Console had indexed 67 of the 201 profiles; the 134 it had crawled and
+not indexed are listed in `docs/growth/indexing-queue.md`, most in-demand first.
+The comparison timer runs daily again instead of twice a week: comparisons are
+the pages that get indexed and clicked, and 78 look-alike head-to-heads were
+queued.
+
 ## 2026-11-30 — Photos for every breed
 
 The last 44 breed profiles without a photo now have one, in the same studio

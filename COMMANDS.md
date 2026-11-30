@@ -325,12 +325,13 @@ cd /srv/pet && npm run build
 
 ## Comparison Automation
 
-Two comparison articles a week, published and live without anyone touching it.
+One comparison article a day, published and live without anyone touching it.
 
-`pawlabs-daily-comparison.timer` fires **Tuesday and Saturday at 04:17** (plus up to
+`pawlabs-daily-comparison.timer` fires **every day at 04:17** (plus up to
 10 minutes of jitter), runs `scripts/daily-comparison.sh`, which asks the CMS for the
 best remaining subject, writes and publishes the article, then rebuilds the static site.
-The unit keeps its original name; only the schedule changed.
+It ran twice a week from September to November 2026 (see the ads review below) and went
+back to daily on 2026-11-30, once the queue held only look-alike head-to-heads.
 
 ### What it will and will not write
 
