@@ -77,7 +77,9 @@ const otherLanguages = LOCALES.filter((l) => l.code !== locale.code);
   alternates={alternatesFor(toolKey)}
 >
   <header class="lt-header">
-    <a href="/" aria-label="PawLabs"><Logo width={140} height={35} /></a>
+    {/* dir="ltr": the wordmark is Latin lettering inside an SVG, and inherits
+        right-to-left on the Hebrew pages otherwise, which scrambles it. */}
+    <a href="/" aria-label="PawLabs" dir="ltr"><Logo width={140} height={35} /></a>
     <a href={`/tools/${english.slug}`} hreflang="en" lang="en" class="lt-english">English</a>
   </header>
 

@@ -28,7 +28,7 @@ const { locale, toolKey } = Astro.props;
 const t = locale[toolKey] as any;
 
 // What the script needs, serialised into the page.
-const data = JSON.stringify({ key: toolKey, lang: locale.htmlLang, t }).replace(/</g, '\\u003c');
+const data = JSON.stringify({ key: toolKey, lang: locale.htmlLang, rtl: locale.dir === 'rtl', t }).replace(/</g, '\\u003c');
 ---
 
 <div class="tool-card-shell" data-local-tool={toolKey}>
@@ -223,7 +223,10 @@ const data = JSON.stringify({ key: toolKey, lang: locale.htmlLang, t }).replace(
   import { assessChocolate } from '../../lib/tools/toxicity';
   import { calculatePregnancy, type DateBasis } from '../../lib/tools/whelping';
 
-  const { key, lang, t } = JSON.parse(document.getElementById('lt-data')!.textContent || '{}');
+  const { key, lang, rtl, t } = JSON.parse(document.getElementById('lt-data')!.textContent || '{}');
+  // A range built here ("726–982") would display reversed in right-to-left
+  // text; isolate it left-to-right, as src/i18n/tools does for the strings.
+  const range = (a: string, b: string) => (rtl ? `\u2066${a}–${b}\u2069` : `${a}–${b}`);
   const LB_PER_KG = 2.20462;
   const OZ_PER_G = 0.035274;
   const $ = (id: string) => document.getElementById(id)!;
@@ -270,7 +273,7 @@ const data = JSON.stringify({ key: toolKey, lang: locale.htmlLang, t }).replace(
       if (!positive(kg, weeks)) return;
       const r = predictAdultWeight(kg * LB_PER_KG, weeks, input('lt-class').value as GrowthClass);
       $('lt-adult').textContent = `${num(r.adultLb / LB_PER_KG, 1)} kg`;
-      $('lt-range').textContent = `${num(r.rangeLb[0] / LB_PER_KG, 1)}–${num(r.rangeLb[1] / LB_PER_KG, 1)} kg`;
+      $('lt-range').textContent = `${range(num(r.rangeLb[0] / LB_PER_KG, 1), num(r.rangeLb[1] / LB_PER_KG, 1))} kg`;
       $('lt-grown').textContent = `${num(r.percentGrown)} %`;
       $('lt-left').textContent = num(r.weeksRemaining);
       $('lt-confidence').textContent = t.confidence[r.confidence];
@@ -285,7 +288,7 @@ const data = JSON.stringify({ key: toolKey, lang: locale.htmlLang, t }).replace(
       if (!positive(kg)) return;
       const r = dailyCalories(kg * LB_PER_KG, profile);
       $('lt-kcal-day').textContent = `${num(r.mer)} kcal`;
-      $('lt-range').textContent = `${num(r.range[0])}–${num(r.range[1])} kcal`;
+      $('lt-range').textContent = `${range(num(r.range[0]), num(r.range[1]))} kcal`;
       $('lt-meals').textContent = num(r.mealsPerDay);
       // Grams straight from the bag's kcal per 100 g — no cups involved.
       const kcal100 = Number(input('lt-kcal').value);
