@@ -22,6 +22,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { withoutRetired } from '../src/lib/retired';
+import { TRAIT_PAGES } from '../src/lib/trait-rankings';
 
 const API = process.env.PAYLOAD_API_URL || 'http://127.0.0.1:3000/api';
 const OUT = path.resolve(process.cwd(), 'data/lastmod.json');
@@ -130,6 +131,11 @@ async function main() {
   // The rankings page is rebuilt from every breed's scores.
   const rankings = newest([gitDate('src/pages/data/breed-trait-rankings.astro'), breedsIndex]);
   if (rankings) map['/data/breed-trait-rankings'] = rankings;
+  // …and so is each per-trait page under it.
+  const traitPage = newest([gitDate('src/pages/data/breed-trait-rankings/[trait].astro'), breedsIndex]);
+  for (const page of TRAIT_PAGES) {
+    if (traitPage) map[`/data/breed-trait-rankings/${page.slug}`] = traitPage;
+  }
 
   const payload = {
     updated: new Date().toISOString(),

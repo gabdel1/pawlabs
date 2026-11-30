@@ -161,3 +161,61 @@ export function assertFullDataset(breeds: unknown[]): void {
     throw new Error(`trait data: only ${breeds.length} breeds loaded — refusing to publish a partial dataset`);
   }
 }
+
+/**
+ * One page per trait with every breed ranked: /data/breed-trait-rankings/<slug>.
+ *
+ * The overview shows ten at each end and then "27 more breeds also score
+ * 9/10"; these pages are where the other 27 are. Titles are the question the
+ * list answers, and say whose score it is — "smartest" here means highest on
+ * our intelligence score, not a claim about a study.
+ */
+export interface TraitPage {
+  key: string;
+  slug: string;
+  /** H1 and link text. */
+  title: string;
+  /** How the top of the list is described in a sentence: "the most affectionate". */
+  superlative: string;
+}
+
+export const TRAIT_PAGES: TraitPage[] = [
+  { key: 'affectionLevel', slug: 'affection-level', title: 'Most affectionate dog breeds, ranked', superlative: 'the most affectionate' },
+  { key: 'childFriendly', slug: 'child-friendly', title: 'Best dog breeds with children, ranked', superlative: 'the best with children' },
+  { key: 'petFriendly', slug: 'pet-friendly', title: 'Dog breeds that get along with other pets, ranked', superlative: 'the easiest with other pets' },
+  { key: 'strangerFriendly', slug: 'stranger-friendly', title: 'Friendliest dog breeds with strangers, ranked', superlative: 'the friendliest with strangers' },
+  { key: 'trainability', slug: 'trainability', title: 'Easiest dog breeds to train, ranked', superlative: 'the easiest to train' },
+  { key: 'energyLevel', slug: 'energy-level', title: 'Highest- and lowest-energy dog breeds, ranked', superlative: 'the highest-energy' },
+  { key: 'easyGrooming', slug: 'easy-grooming', title: 'Dog breeds that need the least grooming, ranked', superlative: 'the easiest to groom' },
+  { key: 'lowShedding', slug: 'low-shedding', title: 'Dog breeds that shed the least, ranked', superlative: 'the lightest shedders' },
+  { key: 'barkingLevel', slug: 'barking-level', title: 'Dog breeds that bark the most and the least, ranked', superlative: 'the most vocal' },
+  { key: 'intelligence', slug: 'intelligence', title: 'Smartest dog breeds by intelligence score, ranked', superlative: 'the quickest learners' },
+  { key: 'playfulness', slug: 'playfulness', title: 'Most playful dog breeds, ranked', superlative: 'the most playful' },
+  { key: 'watchdogAbility', slug: 'watchdog-ability', title: 'Best watchdog breeds, ranked', superlative: 'the most alert watchdogs' },
+  { key: 'adaptability', slug: 'adaptability', title: 'Most adaptable dog breeds, ranked', superlative: 'the most adaptable' },
+  { key: 'healthRobustness', slug: 'health-robustness', title: 'Healthiest dog breeds by inherited-health score, ranked', superlative: 'the most robust' },
+];
+
+export const traitPageFor = (key: string) => TRAIT_PAGES.find((p) => p.key === key);
+
+export interface FullRankedEntry extends RankedEntry {
+  breedGroup?: string;
+  size?: string;
+}
+
+/** Every scored breed for one shown trait, highest first, ties sharing a rank. */
+export function fullRanking(breeds: ScoredBreed[], key: string): FullRankedEntry[] {
+  const trait = SHOWN_TRAITS.find((t) => t.key === key);
+  if (!trait) throw new Error(`unknown trait "${key}"`);
+  const entries = breeds
+    .map((b) => ({ name: b.name, slug: b.slug, breedGroup: b.breedGroup, size: b.size, score: trait.value(b.traits) }))
+    .filter((e): e is typeof e & { score: number } => e.score !== undefined)
+    .sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
+  const count = new Map<number, number>();
+  for (const e of entries) count.set(e.score, (count.get(e.score) ?? 0) + 1);
+  return entries.map((e) => ({
+    ...e,
+    rank: 1 + entries.filter((o) => o.score > e.score).length,
+    tied: (count.get(e.score) ?? 0) > 1,
+  }));
+}

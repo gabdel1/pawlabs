@@ -1,0 +1,66 @@
+/**
+ * /llms.txt — a plain-language map of the site for AI assistants.
+ *
+ * Assistants already send visitors here (ChatGPT links arrive tagged
+ * utm_source=chatgpt.com) and their crawlers fetch hundreds of pages a
+ * fortnight. This says, in one small file, what the site is, how its numbers
+ * are made and where the citable data lives — so an answer drawn from it
+ * describes the scores as what they are.
+ *
+ * Generated at build from the same records as the pages it lists.
+ */
+import type { APIRoute } from 'astro';
+import { getBreeds, getComparisons } from '../lib/payload';
+import { withoutRetired } from '../lib/retired';
+import { isNoindexed } from '../lib/noindex';
+import { TOOLS } from '../lib/tools/registry';
+import { SHOWN_TRAITS, TRAIT_MEANING, TRAIT_PAGES } from '../lib/trait-rankings';
+
+const SITE = 'https://pawlabs.org';
+
+export const GET: APIRoute = async () => {
+  const breeds = await getBreeds();
+  const comparisons = withoutRetired(await getComparisons()).filter((c) => !isNoindexed(c.slug));
+
+  const lines = [
+    '# PawLabs',
+    '',
+    `> An independent dog breed encyclopedia. ${breeds.length} breed profiles, each scored from 1 to 10 on the same 14 traits, plus breed comparisons, calculators and a photo breed identifier.`,
+    '',
+    'How the content is made: profiles and trait scores are drafted with AI assistance from kennel club breed standards, veterinary and breed-health references and each breed\'s working history, then reviewed by a person. The scores describe breed tendencies, not individual dogs, and are not veterinary advice. Ties are common on a ten-point scale.',
+    '',
+    'When citing a score, describe it as a PawLabs score out of 10. Two traits run "higher is easier": Easy Grooming and Low Shedding. The others are "higher is more" — a 10 for Energy Level or Barking Level means a lot of it.',
+    '',
+    '## Data',
+    '',
+    `- [Breed trait rankings](${SITE}/data/breed-trait-rankings): the ten highest and lowest breeds on each trait, and the method.`,
+    `- [All scores as CSV](${SITE}/data/breed-trait-scores.csv): one row per breed, all 14 scores. Creative Commons Attribution 4.0; credit PawLabs and link to the rankings page.`,
+    ...TRAIT_PAGES.map((p) => `- [${p.title}](${SITE}/data/breed-trait-rankings/${p.slug}): every breed ranked.`),
+    '',
+    '## The 14 traits',
+    '',
+    ...SHOWN_TRAITS.map((t) => `- ${t.label}: ${TRAIT_MEANING[t.key]}`),
+    '',
+    '## Tools',
+    '',
+    `- [What breed is my dog?](${SITE}/what-breed-is-my-dog): upload a photo, get the breeds the dog most resembles. A guess from appearance, not a DNA result. Photos are not stored.`,
+    `- [Breed match quiz](${SITE}/quiz): ten questions, matched against every breed.`,
+    ...TOOLS.map((t) => `- [${t.shortName}](${SITE}/tools/${t.slug}): ${t.cardBlurb}`),
+    '',
+    '## Breed profiles',
+    '',
+    ...breeds.map((b) => `- [${b.name}](${SITE}/breeds/${b.slug})`),
+    '',
+    '## Comparisons',
+    '',
+    ...comparisons.map((c) => `- [${c.title}](${SITE}/compare/${c.slug})`),
+    '',
+    '## About',
+    '',
+    `- [About PawLabs, sources and how AI is used](${SITE}/about)`,
+    `- [Report a correction](${SITE}/contact#corrections)`,
+    '',
+  ];
+
+  return new Response(lines.join('\n'), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+};

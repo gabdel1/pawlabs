@@ -11,7 +11,7 @@ import fs from 'node:fs';
 import ContentPage from '../../layouts/ContentPage.astro';
 import { getBreeds } from '../../lib/payload';
 import { SITE_URL } from '../../lib/seo';
-import { assertFullDataset, rankTraits, SHOWN_TRAITS, type RankedEntry } from '../../lib/trait-rankings';
+import { assertFullDataset, rankTraits, SHOWN_TRAITS, traitPageFor, type RankedEntry } from '../../lib/trait-rankings';
 
 const breeds = await getBreeds();
 assertFullDataset(breeds);
@@ -110,6 +110,9 @@ const datasetLd = JSON.stringify({
           </div>
         ))}
       </div>
+      <p class="rank-all">
+        <a href={`${PATH}/${traitPageFor(r.key)!.slug}`}>All {r.scored} breeds ranked by {r.label} →</a>
+      </p>
     </section>
   ))}
 
@@ -197,5 +200,6 @@ const datasetLd = JSON.stringify({
   .rank-n, .rank-score { font-variant-numeric: tabular-nums; white-space: nowrap; }
   .rank-n { color: var(--color-ink-muted); width: 3.5rem; }
   .rank-score { text-align: right; font-weight: 700; }
+  .rank-all { margin-top: 0.9rem; font-weight: 700; font-size: 0.92rem; }
   .rank-more { font-size: 0.8rem; color: var(--color-ink-muted); margin-top: 0.5rem; }
 </style>

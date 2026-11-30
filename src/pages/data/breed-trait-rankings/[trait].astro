@@ -1,0 +1,141 @@
+---
+/**
+ * /data/breed-trait-rankings/<trait> — every breed ranked on one trait.
+ *
+ * The overview page shows ten at each end. This is the whole list, opening
+ * with the answer in a sentence so that a person, a search engine or an AI
+ * assistant quoting the page gets the same thing: which breeds, what score,
+ * out of how many, and whose score it is.
+ */
+import fs from 'node:fs';
+import ContentPage from '../../../layouts/ContentPage.astro';
+import { getBreeds, BREED_GROUP_LABELS, SIZE_LABELS } from '../../../lib/payload';
+import { SITE_URL } from '../../../lib/seo';
+import {
+  assertFullDataset, fullRanking, SHOWN_TRAITS, TRAIT_MEANING, TRAIT_PAGES, type TraitPage,
+} from '../../../lib/trait-rankings';
+
+export async function getStaticPaths() {
+  const breeds = await getBreeds();
+  assertFullDataset(breeds);
+  return TRAIT_PAGES.map((page) => ({ params: { trait: page.slug }, props: { page, breeds } }));
+}
+
+const { page, breeds } = Astro.props as { page: TraitPage; breeds: Awaited<ReturnType<typeof getBreeds>> };
+const label = SHOWN_TRAITS.find((t) => t.key === page.key)!.label;
+const ranking = fullRanking(breeds, page.key);
+const PARENT = '/data/breed-trait-rankings';
+const PATH = `${PARENT}/${page.slug}`;
+
+const list = (names: string[]) =>
+  names.length <= 1 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`;
+
+/** "A, B and C score 10/10" or, for a crowd, "23 breeds share …, including A, B …". */
+function describe(group: typeof ranking, position: 'highest' | 'lowest'): string {
+  const score = group[0].score;
+  const names = group.map((e) => e.name);
+  if (names.length === 1) return `${names[0]} has the ${position} ${label} score, at ${score}/10`;
+  if (names.length <= 8) return `${list(names)} share the ${position} ${label} score, at ${score}/10`;
+  return `${names.length} breeds share the ${position} ${label} score of ${score}/10, including ${list(names.slice(0, 6))}`;
+}
+
+const top = ranking.filter((e) => e.score === ranking[0].score);
+const bottom = ranking.filter((e) => e.score === ranking.at(-1)!.score);
+const answer = `Of the ${ranking.length} dog breeds PawLabs scores, ${describe(top, 'highest')}. ${describe(bottom, 'lowest')[0].toUpperCase()}${describe(bottom, 'lowest').slice(1)}.`;
+
+const updated: string | undefined = (() => {
+  try {
+    return JSON.parse(fs.readFileSync('data/lastmod.json', 'utf-8')).urls?.[PATH]?.slice(0, 10);
+  } catch {
+    return undefined;
+  }
+})();
+
+const rankLabel = (e: (typeof ranking)[number]) => (e.tied ? `=${e.rank}` : String(e.rank));
+
+const itemListLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: page.title,
+  description: answer,
+  numberOfItems: ranking.length,
+  itemListElement: ranking.map((e, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: e.name,
+    url: `${SITE_URL}/breeds/${e.slug}`,
+  })),
+});
+
+const others = TRAIT_PAGES.filter((p) => p.slug !== page.slug);
+---
+
+<ContentPage
+  title={page.title}
+  metaTitle={`${page.title} | PawLabs`}
+  description={`All ${ranking.length} dog breeds ranked by ${label} score. ${describe(top, 'highest')}.`.slice(0, 158)}
+  canonicalUrl={PATH}
+  lede={answer}
+  updated={updated}
+  jsonLd={[itemListLd]}
+  parent={{ label: 'Trait rankings', href: PARENT }}
+>
+  <p>
+    <strong>{label}.</strong> {TRAIT_MEANING[page.key]} Scores run from 1 to 10 and are the same
+    numbers shown on each breed's profile. Ties are common on a ten-point scale: tied breeds share a
+    rank (shown as =3) and are listed alphabetically, which says nothing about one beating another.
+    <a href={`${PARENT}#method`}>How the scores are made</a>.
+  </p>
+
+  <div class="rank-full-wrap">
+    <table class="rank-full">
+      <thead>
+        <tr>
+          <th scope="col">Rank</th><th scope="col">Breed</th><th scope="col">{label}</th>
+          <th scope="col">Group</th><th scope="col">Size</th>
+        </tr>
+      </thead>
+      <tbody>
+        {ranking.map((e) => (
+          <tr>
+            <td class="rank-n">{rankLabel(e)}</td>
+            <td><a href={`/breeds/${e.slug}`}>{e.name}</a></td>
+            <td class="rank-score">{e.score}/10</td>
+            <td>{e.breedGroup ? BREED_GROUP_LABELS[e.breedGroup] ?? e.breedGroup : ''}</td>
+            <td>{e.size ? SIZE_LABELS[e.size] ?? e.size : ''}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Use the data</h2>
+  <p>
+    Every breed's scores on all 14 traits are in
+    <a href="/data/breed-trait-scores.csv" download="pawlabs-breed-trait-scores.csv">one CSV file</a>,
+    free to use under the
+    <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">Creative Commons Attribution 4.0</a>
+    licence with credit to PawLabs. They describe breed tendencies, not any individual dog, and they
+    are not veterinary advice.
+  </p>
+
+  <h2>Other traits</h2>
+  <ul class="rank-others">
+    {others.map((p) => <li><a href={`${PARENT}/${p.slug}`}>{p.title}</a></li>)}
+  </ul>
+</ContentPage>
+
+<style is:global>
+  .rank-full-wrap { overflow-x: auto; margin-top: 1.5rem; }
+  .rank-full { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+  .rank-full th {
+    text-align: left; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--color-ink-muted); padding: 0 0.5rem 0.5rem;
+    border-bottom: 1px solid color-mix(in srgb, var(--color-ink) 12%, transparent);
+  }
+  .rank-full td { padding: 0.45rem 0.5rem; border-bottom: 1px solid color-mix(in srgb, var(--color-ink) 6%, transparent); }
+  .rank-full .rank-n { color: var(--color-ink-muted); font-variant-numeric: tabular-nums; white-space: nowrap; width: 3.5rem; }
+  .rank-full .rank-score { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .rank-others { columns: 2; column-gap: 2rem; }
+  @media (max-width: 640px) { .rank-others { columns: 1; } }
+</style>

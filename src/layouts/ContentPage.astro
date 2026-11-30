@@ -25,12 +25,15 @@ interface Props {
   jsonLd?: string | string[];
   /** Anchor links rendered as an on-page contents list. */
   toc?: { id: string; label: string }[];
+  /** A page this one sits under, shown in the breadcrumb between Home and the title. */
+  parent?: { label: string; href: string };
 }
 
-const { title, metaTitle, description, canonicalUrl, lede, updated, jsonLd, toc = [] } = Astro.props;
+const { title, metaTitle, description, canonicalUrl, lede, updated, jsonLd, toc = [], parent } = Astro.props;
 
 const breadcrumbs = [
   { label: 'Home', href: '/' },
+  ...(parent ? [parent] : []),
   { label: title },
 ];
 ---
