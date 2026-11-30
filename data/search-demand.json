@@ -2,7 +2,7 @@
   "version": 1,
   "updated": "2026-11-30",
   "source": "seed",
-  "note": "Seed list: an informed estimate of relative search interest per breed, 0-100, not impressions. Do not replace it wholesale with the output of cms/src/scripts/import-search-demand.ts while the site's Search Console history is this thin: that data scores where the site is already shown, not what people search for, and on 2026-11-30 it would have marked 63 of 83 published comparisons low-demand (Golden Retriever scored 5, Redbone Coonhound 100). It is useful for spotting unlisted breeds that draw real impressions: on that date four were added at 45 (16-month impressions: Redbone Coonhound 1,099, Bedlington Terrier 260, English Toy Spaniel 142, Scottish Deerhound 109).",
+  "note": "Seed list: an informed estimate of relative search interest per breed, 0-100, not impressions. Do not replace it wholesale with the output of cms/src/scripts/import-search-demand.ts while the site's Search Console history is this thin: that data scores where the site is already shown, not what people search for, and on 2026-11-30 it would have marked 63 of 83 published comparisons low-demand (Golden Retriever scored 5, Redbone Coonhound 100). It is useful for spotting unlisted breeds that draw real impressions: on that date four were added, Redbone Coonhound at 55 and the others at 45 (16-month impressions: Redbone Coonhound 1,099, Bedlington Terrier 260, English Toy Spaniel 142, Scottish Deerhound 109).",
   "default": 8,
   "breeds": {
     "afghan-hound": 45,
@@ -89,7 +89,7 @@
     "poodle": 85,
     "portuguese-water-dog": 45,
     "pug": 85,
-    "redbone-coonhound": 45,
+    "redbone-coonhound": 55,
     "rhodesian-ridgeback": 45,
     "rottweiler": 85,
     "saint-bernard": 45,
