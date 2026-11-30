@@ -8,7 +8,7 @@ import {
 import { generateRoundup, type RoundupBreed } from '../../../../../../lib/generate-roundup'
 import { clientIp, extractApiKey, rateLimit, verifyApiKey } from '../../../../../../lib/api-key'
 import { confusable, pairKey, rankPairs, type PairBreed } from '../../../../../../lib/comparison-pairs'
-import { ANGLES, scoreForAngle } from '../../../../../../lib/content-styles'
+import { ANGLES, scoreForAngle, inAnglePool } from '../../../../../../lib/content-styles'
 import { findDuplicate, type DuplicateMatch } from '../../../../../../lib/comparison-overlap'
 
 /**
@@ -230,7 +230,8 @@ export async function POST(req: NextRequest) {
     if (style === 'best-for') {
       if (!angle) throw new Error(`Plan item references unknown angle "${angleKey}"`)
       const scopeGroup = angleGroup ?? breedGroup
-      const pool = scopeGroup ? allBreeds.filter((b) => b.breedGroup === scopeGroup) : allBreeds
+      const pool = (scopeGroup ? allBreeds.filter((b) => b.breedGroup === scopeGroup) : allBreeds)
+        .filter((b) => inAnglePool(b, angle))
       // Shortlisted now, not at plan time, so picks track the latest ratings.
       breeds = pool
         .map((b) => ({ b, s: scoreForAngle(b.traits, b.size, angle) }))

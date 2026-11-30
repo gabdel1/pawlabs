@@ -66,6 +66,19 @@ export interface Angle {
   targets: TraitTarget[]
   /** Optional soft size preference. */
   prefersSizes?: string[]
+  /**
+   * Optional hard limit: only breeds whose standard top weight is at or under
+   * this many pounds. The size bands are too wide for "small dog" questions —
+   * "small" includes 40 lb breeds — so an angle about small dogs filters on
+   * weight instead.
+   */
+  maxWeightLb?: number
+}
+
+/** Whether a breed can appear in a roundup for this angle at all. */
+export function inAnglePool(breed: { weightMax?: number | null }, angle: Angle): boolean {
+  if (!angle.maxWeightLb) return true
+  return typeof breed.weightMax === 'number' && breed.weightMax <= angle.maxWeightLb
 }
 
 const t = (trait: string, target: number, weight: number): TraitTarget => ({ trait, target, weight })
@@ -235,6 +248,17 @@ export const ANGLES: Angle[] = [
     label: 'households with teenagers',
     intent: 'Older kids who want to be involved in training and walking.',
     targets: [t('childFriendly', 8, 3), t('trainability', 8, 3), t('playfulness', 8, 3), t('energyLevel', 7, 2)],
+  },
+  {
+    // Added 2026-11-30 from Bing's AI Performance report: Copilot answers
+    // "easy-to-train small dog breeds" questions with this site's pages, and
+    // there was no page that answered them directly.
+    key: 'small-easy-to-train',
+    label: 'people who want a small dog that is easy to train',
+    intent:
+      'Wants a small dog, 20 lb or under, and has little training experience. Needs a breed that learns readily and is not stubborn, and wants to know which small breeds are harder than they look.',
+    targets: [t('trainability', 10, 5), t('adaptability', 8, 1), t('healthRobustness', 7, 1)],
+    maxWeightLb: 20,
   },
 ]
 

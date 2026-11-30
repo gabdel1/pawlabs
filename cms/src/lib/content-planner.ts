@@ -18,6 +18,7 @@ import {
   seededRandom,
   type Angle,
   type ArticleStyle,
+  inAnglePool,
 } from './content-styles'
 import { confusable, pairKey, rankPairs, type PairBreed } from './comparison-pairs'
 import { demandFor, demandForSet, eligibleForPairing, MIN_PAIRING_DEMAND } from './search-demand'
@@ -73,6 +74,7 @@ function titleCase(value: string): string {
 /** Pick the best-fitting breeds for an angle, spreading across size bands. */
 function shortlistForAngle(breeds: PairBreed[], angle: Angle, count: number): PairBreed[] {
   return breeds
+    .filter((b) => inAnglePool(b, angle))
     .map((b) => ({ b, s: scoreForAngle(b.traits, b.size, angle) }))
     .filter((x) => x.s > 0)
     .sort((x, y) => y.s - x.s)
