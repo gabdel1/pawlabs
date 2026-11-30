@@ -16,6 +16,7 @@ import { findSimilarBreeds } from '../../lib/similar-breeds';
 import { isNoindexed } from '../../lib/noindex';
 import { withoutRetired } from '../../lib/retired';
 import { buildBreedFaqs, writtenFaqs } from '../../lib/breed-faq';
+import { breedStandings, standoutStandings } from '../../lib/trait-rankings';
 import type { Breed, Comparison, Media } from '../../lib/payload';
 import { Dog, Cat, Star as StarIcon, Scale, ArrowUpRight } from 'lucide-astro';
 
@@ -48,7 +49,13 @@ const { breed, featuredIn = [], speciesCount = 1 } = Astro.props as {
 };
 // Ranked by actual similarity — same group and size band, closest trait
 // scores. These five are the main breed-to-breed links on the site.
-const similarBreeds = findSimilarBreeds(breed, await getBreeds(), 5);
+const allBreeds = await getBreeds();
+const similarBreeds = findSimilarBreeds(breed, allBreeds, 5);
+// Where this breed sits among all the others on its most distinctive traits.
+// Built from the same scores as /data/breed-trait-rankings, which each line
+// links to, so the profile and the ranking pages cannot disagree.
+const standouts = standoutStandings(breedStandings(breed, allBreeds));
+const otherBreedCount = allBreeds.length - 1;
 const imageUrl = getMediaUrl(breed.image as Media);
 
 /**
@@ -363,6 +370,39 @@ const pageSchemas = faqJsonLd ? [jsonLd, faqJsonLd] : [jsonLd];
             <div class="glass-card rounded-2xl p-6 sm:p-8 reveal reveal-delay-3">
               <div class="breed-prose" set:html={breed.article} />
             </div>
+          )}
+
+          <!-- Standing among all breeds — counts from our own scores, linked to the full rankings -->
+          {standouts.high.length + standouts.low.length >= 2 && (
+            <section id="standing" class="glass-card rounded-2xl p-6 sm:p-8 reveal reveal-delay-3">
+              <h2 class="font-display font-bold text-ink text-xl mb-4 flex items-center gap-2">
+                <span class="text-lg">📈</span> {breed.name} against the other {otherBreedCount} breeds
+              </h2>
+              <div class="grid gap-6 sm:grid-cols-2">
+                {[
+                  { title: 'Scores higher than most', rows: standouts.high, high: true },
+                  { title: 'Scores lower than most', rows: standouts.low, high: false },
+                ].filter((g) => g.rows.length > 0).map((g) => (
+                  <div>
+                    <h3 class="font-display font-bold text-ink text-sm mb-2">{g.title}</h3>
+                    <ul class="space-y-2.5 text-sm text-ink-light leading-relaxed">
+                      {g.rows.map((s) => (
+                        <li>
+                          <span class="font-semibold text-ink">{s.label} {s.score}/10.</span>{' '}
+                          {`${g.high ? 'Higher' : 'Lower'} than ${g.high ? s.lower : s.higher} of ${s.others} breeds${s.same > 0 ? `, level with ${s.same}` : ''}.`}
+                          {s.page && (
+                            <> <a href={`/data/breed-trait-rankings/${s.page.slug}`} class="underline underline-offset-2 text-brand-700">Full ranking</a></>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+              <p class="text-xs text-ink-muted font-medium mt-5">
+                <a href="/data/breed-trait-rankings" class="underline underline-offset-2">All 14 trait rankings and the scores as a CSV</a>
+              </p>
+            </section>
           )}
 
           <!-- FAQs — mirrored exactly by the FAQPage JSON-LD -->

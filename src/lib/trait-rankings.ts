@@ -219,3 +219,66 @@ export function fullRanking(breeds: ScoredBreed[], key: string): FullRankedEntry
     tied: (count.get(e.score) ?? 0) > 1,
   }));
 }
+
+/**
+ * Where one breed stands on each trait among every scored breed.
+ *
+ * Counts, not a rank: on a 1–10 scale dozens of breeds share a score, so
+ * "ranked 14th" would mostly be alphabetical order. "Higher than 150 of the
+ * other 200" is what the data actually says.
+ */
+export interface TraitStanding {
+  key: string;
+  label: string;
+  score: number;
+  /** Other breeds with a higher score, the same score, a lower score. */
+  higher: number;
+  same: number;
+  lower: number;
+  /** Other breeds scored on this trait (the breed itself excluded). */
+  others: number;
+  page?: TraitPage;
+}
+
+export function breedStandings(breed: ScoredBreed, breeds: ScoredBreed[]): TraitStanding[] {
+  const out: TraitStanding[] = [];
+  for (const trait of SHOWN_TRAITS) {
+    const score = trait.value(breed.traits);
+    if (score === undefined) continue;
+    const others = breeds
+      .filter((b) => b.slug !== breed.slug)
+      .map((b) => trait.value(b.traits))
+      .filter((v): v is number => v !== undefined);
+    out.push({
+      key: trait.key,
+      label: trait.label,
+      score,
+      higher: others.filter((v) => v > score).length,
+      same: others.filter((v) => v === score).length,
+      lower: others.filter((v) => v < score).length,
+      others: others.length,
+      page: traitPageFor(trait.key),
+    });
+  }
+  return out;
+}
+
+/**
+ * The traits on which a breed is furthest from the middle of the pack: up to
+ * `size` where it outscores the most breeds, and up to `size` where the most
+ * breeds outscore it. A trait only counts as a standout if the breed beats (or
+ * trails) at least half of the others, so an average breed gets a short list
+ * rather than a padded one.
+ */
+export function standoutStandings(standings: TraitStanding[], size = 3) {
+  const half = (s: TraitStanding) => s.others / 2;
+  const high = standings
+    .filter((s) => s.lower >= half(s))
+    .sort((a, b) => b.lower - a.lower || a.higher - b.higher || a.label.localeCompare(b.label))
+    .slice(0, size);
+  const low = standings
+    .filter((s) => s.higher >= half(s) && !high.includes(s))
+    .sort((a, b) => b.higher - a.higher || a.lower - b.lower || a.label.localeCompare(b.label))
+    .slice(0, size);
+  return { high, low };
+}
