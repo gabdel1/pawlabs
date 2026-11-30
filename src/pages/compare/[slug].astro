@@ -9,6 +9,9 @@ import AuthorByline from '../../components/AuthorByline.astro';
 import Footer from '../../components/Footer.astro';
 import { getComparisons, getMediaUrl, comparisonBreedIds, comparisonDate } from '../../lib/payload';
 import { responsiveImg } from '../../lib/responsive-image';
+import { demoteParagraphHeadings } from '../../lib/article-html';
+import '../../styles/article.css';
+import { translationsOf, translatedPath, LANGUAGE_NAMES } from '../../lib/translated-roundups';
 import type { Breed, Comparison, Media } from '../../lib/payload';
 import { comparisonJsonLd, comparisonFaqJsonLd } from '../../lib/seo';
 import { comparisonMetaTitle, comparisonDescription } from '../../lib/meta';
@@ -76,6 +79,16 @@ const formattedDate = publishedDate
   ? new Date(publishedDate).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })
   : null;
 
+// Hand-picked translations of this article, if any (see translated-roundups.ts).
+const translations = translationsOf(comparison.slug);
+const alternates = translations.length
+  ? [
+      { hreflang: 'en', href: `/compare/${comparison.slug}` },
+      ...translations.map((t) => ({ hreflang: t.lang, href: translatedPath(t) })),
+      { hreflang: 'x-default', href: `/compare/${comparison.slug}` },
+    ]
+  : undefined;
+
 const breadcrumbs = [
   { label: 'Home', href: '/' },
   { label: 'Compare', href: '/compare' },
@@ -96,6 +109,7 @@ const breadcrumbs = [
     : [comparisonJsonLd(comparison, linkedBreeds)]}
   publishedTime={publishedDate}
   modifiedTime={comparison.updatedAt}
+  alternates={alternates}
 >
   <Nav activePage="compare" />
 
@@ -127,6 +141,11 @@ const breadcrumbs = [
             </span>
           )}
           {linkedBreeds.length > 0 && <span>{linkedBreeds.length} breeds compared</span>}
+          {translations.map((t) => (
+            <a href={translatedPath(t)} hreflang={t.lang} lang={t.lang} class="font-semibold text-brand-700 hover:text-brand-900 transition-colors">
+              {LANGUAGE_NAMES[t.lang] ?? t.lang}
+            </a>
+          ))}
         </div>
 
         {linkedBreeds.length > 0 && (
@@ -162,7 +181,7 @@ const breadcrumbs = [
 
       <!-- Article body -->
       {comparison.content && (
-        <article class="article-content glass-card rounded-3xl p-6 sm:p-10 mb-12 reveal" set:html={comparison.content} />
+        <article class="article-content glass-card rounded-3xl p-6 sm:p-10 mb-12 reveal" set:html={demoteParagraphHeadings(comparison.content)} />
       )}
 
       <!-- Verdict -->
@@ -291,70 +310,3 @@ const breadcrumbs = [
 
   <Footer note="Comparison scores are derived from our breed trait ratings, sourced from kennel club standards." />
 </Layout>
-
-<style is:global>
-  .article-content h2 {
-    font-family: var(--font-display, 'Outfit', sans-serif);
-    font-size: 1.65rem;
-    font-weight: 800;
-    color: #122028;
-    letter-spacing: -0.02em;
-    margin-top: 2.25rem;
-    margin-bottom: 0.85rem;
-  }
-  .article-content h2:first-child { margin-top: 0; }
-  .article-content h3 {
-    font-family: var(--font-display, 'Outfit', sans-serif);
-    font-size: 1.2rem;
-    font-weight: 700;
-    color: #1b2f38;
-    margin-top: 1.75rem;
-    margin-bottom: 0.6rem;
-  }
-  .article-content p {
-    color: #41565f;
-    line-height: 1.75;
-    margin-bottom: 1.1rem;
-  }
-  .article-content ul, .article-content ol {
-    margin: 0 0 1.25rem 1.25rem;
-    color: #41565f;
-    line-height: 1.7;
-  }
-  .article-content li { margin-bottom: 0.5rem; }
-  .article-content ul { list-style: disc; }
-  .article-content ol { list-style: decimal; }
-  .article-content strong { color: #122028; font-weight: 700; }
-  .article-content a { color: #0c6076; text-decoration: underline; }
-
-  .verdict-block {
-    background: linear-gradient(135deg, #122028, #1b3742);
-    box-shadow: 0 24px 48px -24px rgba(18, 32, 40, 0.6);
-  }
-  .verdict-body p {
-    color: rgba(255, 255, 255, 0.78);
-    line-height: 1.75;
-    margin-bottom: 1rem;
-  }
-  .verdict-body h3 {
-    font-family: var(--font-display, 'Outfit', sans-serif);
-    color: #fff;
-    font-weight: 700;
-    font-size: 1.15rem;
-    margin-top: 1.5rem;
-    margin-bottom: 0.5rem;
-  }
-  .verdict-body strong { color: #fff; font-weight: 700; }
-  .verdict-body ul, .verdict-body ol {
-    margin: 0 0 1.1rem 1.25rem;
-    color: rgba(255, 255, 255, 0.78);
-    line-height: 1.7;
-  }
-  .verdict-body ul { list-style: disc; }
-  .verdict-body ol { list-style: decimal; }
-
-  @media (max-width: 640px) {
-    .article-content h2 { font-size: 1.35rem; }
-    .article-content h3 { font-size: 1.08rem; }
-  }
-</style>

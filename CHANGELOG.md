@@ -1,5 +1,22 @@
 # Changelog
 
+## 2026-11-30 — Two roundups in Italian; stray subdomains; long headings
+
+- **Italian:** Bing's AI Performance report showed Copilot citing the English
+  hot-climates roundup for Italian questions ("razze cani clima caldo"). That
+  roundup and the low-grooming one are now also at
+  `/it/razze-di-cani-per-climi-caldi` and `/it/razze-di-cani-senza-toelettatura`,
+  translated by `scripts/translate-roundup.ts` (which refuses output whose
+  headings, paragraphs or numbers differ from the English) and linked to the
+  English pages with hreflang. Not yet read by a native speaker.
+- **Subdomains:** DNS answers for every `*.pawlabs.org` name and the site used
+  to answer them all over HTTPS; Bing had found `sitemap.pawlabs.org`. An nginx
+  catch-all (`deploy/nginx-catchall.conf`) now redirects any other hostname to
+  `https://pawlabs.org`.
+- **Headings:** 21 roundups had their whole opening paragraph inside an `<h2>`.
+  Headings over 160 characters are now rendered as paragraphs
+  (`src/lib/article-html.ts`); the stored articles are unchanged.
+
 ## 2026-11-30 — Smaller photos
 
 Every photo is now also written as WebP at 160, 320, 640 and 1024 px wide

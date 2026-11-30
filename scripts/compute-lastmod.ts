@@ -24,6 +24,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { withoutRetired } from '../src/lib/retired';
 import { breedModified } from '../src/lib/site';
+import { translatedRoundups, translatedPath } from '../src/lib/translated-roundups';
 import { TRAIT_PAGES } from '../src/lib/trait-rankings';
 import { LOCALES, TOOL_KEYS, localPath } from '../src/i18n/tools';
 
@@ -86,6 +87,12 @@ async function main() {
     const slug = file.replace(/\.astro$/, '');
     const d = newest([gitDate(`src/pages/tools/${file}`), shellDate]);
     if (d) map[`/tools/${slug}`] = d;
+  }
+
+  // ── Translated roundups: the date they were translated ──
+  for (const t of translatedRoundups()) {
+    const d = iso(t.translatedAt);
+    if (d) map[translatedPath(t)] = d;
   }
 
   // ── CMS content ──

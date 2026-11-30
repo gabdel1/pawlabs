@@ -12,6 +12,8 @@
  *                   whose every question and answer appears verbatim on the page
  *   /compare/*      Article with datePublished and dateModified; FAQPage, if
  *                   present, visible verbatim
+ *   /<lang>/*       translated roundups: Article as for /compare/*;
+ *                   translated calculators: as for /tools/*
  *   /tools/*        WebApplication or SoftwareApplication with name, category
  *                   and offers; FAQPage visible verbatim
  *
@@ -159,6 +161,12 @@ for (const file of fs.globSync(`${DIST}/**/index.html`)) {
       & +checkFaq(url, items, text, false) & +crumbsOk & +(ofType(items, 'BreadcrumbList').length === 1);
     if (!ofType(items, 'BreadcrumbList').length) fail.push(`${url}: no BreadcrumbList`);
     tally('compare', !!ok);
+  } else if (/^\/[a-z]{2}\/[^/]+$/.test(url) && ofType(items, 'Article').length) {
+    // A roundup translated into another language (src/pages/<lang>/[slug].astro).
+    const ok = checkArticle(url, items, ['headline', 'datePublished', 'dateModified', 'author', 'publisher', 'inLanguage'])
+      & +checkFaq(url, items, text, false) & +crumbsOk & +(ofType(items, 'BreadcrumbList').length === 1);
+    if (!ofType(items, 'BreadcrumbList').length) fail.push(`${url}: no BreadcrumbList`);
+    tally('translated article', !!ok);
   } else if (/^\/tools\/[^/]+$/.test(url) || /^\/[a-z]{2}\/[^/]+$/.test(url)) {
     // Calculators, including the translated ones at /<language>/<slug>.
     const apps = ofType(items, 'WebApplication', 'SoftwareApplication');

@@ -1,0 +1,164 @@
+---
+/**
+ * A roundup translated into Italian, at /it/<slug>.
+ *
+ * Built from data/translations/it/<slug>.json (scripts/translate-roundup.ts).
+ * Lean on purpose, like the translated calculators: the article, the verdict
+ * and the breeds, with a small header saying the rest of the site is in
+ * English. Breed links go to the English profiles.
+ */
+import Layout from '../../layouts/Layout.astro';
+import Logo from '../../components/Logo.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import { getBreeds, getMediaUrl } from '../../lib/payload';
+import type { Media } from '../../lib/payload';
+import { responsiveImg } from '../../lib/responsive-image';
+import { demoteParagraphHeadings } from '../../lib/article-html';
+import { translatedRoundups, translatedPath, type TranslatedRoundup } from '../../lib/translated-roundups';
+import { SITE_URL } from '../../lib/seo';
+import '../../styles/article.css';
+
+export async function getStaticPaths() {
+  return translatedRoundups('it').map((t) => ({ params: { slug: t.slug }, props: { t } }));
+}
+
+const { t } = Astro.props as { t: TranslatedRoundup };
+const allBreeds = await getBreeds();
+const bySlug = new Map(allBreeds.map((b) => [b.slug, b]));
+const translatedName = new Map(t.breedNames.map((n) => [n.english, n.translated]));
+const breeds = t.breedSlugs
+  .map((s) => bySlug.get(s))
+  .filter((b): b is NonNullable<typeof b> => Boolean(b))
+  .map((b) => ({ ...b, nameIt: translatedName.get(b.name) ?? b.name }));
+
+const path = translatedPath(t);
+const englishPath = `/compare/${t.sourceSlug}`;
+const date = new Date(t.translatedAt).toLocaleDateString('it-IT', { year: 'numeric', month: 'long', day: 'numeric' });
+
+const jsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: t.title,
+  description: t.summary,
+  inLanguage: 'it',
+  url: `${SITE_URL}${path}`,
+  datePublished: t.translatedAt,
+  dateModified: t.translatedAt,
+  author: { '@type': 'Organization', name: 'PawLabs', url: SITE_URL },
+  publisher: { '@type': 'Organization', name: 'PawLabs', url: SITE_URL },
+  translationOfWork: { '@type': 'Article', '@id': `${SITE_URL}${englishPath}`, url: `${SITE_URL}${englishPath}`, inLanguage: 'en' },
+  about: breeds.map((b) => ({ '@type': 'Thing', name: b.nameIt, url: `${SITE_URL}/breeds/${b.slug}` })),
+});
+---
+
+<Layout
+  title={`${t.title} | PawLabs`}
+  description={t.metaDescription}
+  ogTitle={t.title}
+  canonicalUrl={path}
+  ogType="article"
+  jsonLd={[jsonLd]}
+  publishedTime={t.translatedAt}
+  modifiedTime={t.translatedAt}
+  lang="it"
+  ogLocale="it_IT"
+  alternates={[
+    { hreflang: 'it', href: path },
+    { hreflang: 'en', href: englishPath },
+    { hreflang: 'x-default', href: englishPath },
+  ]}
+>
+  <header class="lt-header">
+    <a href="/" aria-label="PawLabs"><Logo width={140} height={35} /></a>
+    <a href={englishPath} hreflang="en" lang="en" class="lt-english">English</a>
+  </header>
+
+  <div class="lt-crumbs">
+    <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: t.title }]} />
+  </div>
+
+  <main class="min-h-screen bg-surface noise">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+      <header class="mb-10 reveal">
+        <h1 class="display-heading display-fluid-lg text-ink mb-5 text-balance">{t.title}</h1>
+        <p class="text-ink-muted text-base sm:text-xl leading-relaxed text-pretty mb-6">{t.summary}</p>
+        <p class="text-sm text-ink-light font-medium">
+          Redazione PawLabs · {date} · {breeds.length} razze a confronto
+        </p>
+      </header>
+
+      <article class="article-content glass-card rounded-3xl p-6 sm:p-10 mb-12 reveal" set:html={demoteParagraphHeadings(t.contentHtml)} />
+
+      {t.verdictHtml && (
+        <section class="verdict-block rounded-3xl p-6 sm:p-10 mb-12 reveal">
+          <h2 class="display-heading text-2xl sm:text-3xl text-white mb-5">Il verdetto</h2>
+          <div class="verdict-body" set:html={t.verdictHtml} />
+        </section>
+      )}
+
+      {breeds.length > 0 && (
+        <section class="mb-12 reveal">
+          <h2 class="display-heading text-xl sm:text-2xl text-ink mb-2">Le razze di questa classifica</h2>
+          <p class="text-sm text-ink-muted font-medium mb-5">Le schede complete sono in inglese.</p>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {breeds.map((b) => {
+              const img = getMediaUrl(b.image as Media);
+              return (
+                <a href={`/breeds/${b.slug}`} hreflang="en" class="card-hover group glass-card rounded-2xl overflow-hidden border-transparent hover:border-brand-200 flex items-center gap-3 p-3">
+                  <div class="w-16 h-16 rounded-xl bg-brand-50 overflow-hidden shrink-0">
+                    {img && <img {...responsiveImg(img, '64px')} alt={b.nameIt} class="w-full h-full object-cover" loading="lazy" />}
+                  </div>
+                  <div class="min-w-0">
+                    <h3 class="font-bold text-ink text-sm group-hover:text-brand-700 transition-colors truncate">{b.nameIt}</h3>
+                    <p class="text-xs text-ink-muted mt-0.5">Scheda della razza (in inglese)</p>
+                  </div>
+                </a>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
+      <section class="glass-card rounded-2xl p-6 sm:p-8 mb-12 text-sm text-ink-light leading-relaxed reveal">
+        <p>
+          Questa pagina è la traduzione italiana di un articolo di PawLabs, un’enciclopedia indipendente delle razze canine
+          in lingua inglese: <a href={englishPath} hreflang="en" lang="en" class="underline underline-offset-2 text-brand-700">leggi l’originale</a>.
+          I punteggi delle razze sono valutazioni editoriali, non misurazioni.
+        </p>
+        <p class="mt-3">
+          Le informazioni sulle razze sono di carattere generale e non sostituiscono il parere del veterinario.
+          Per qualsiasi dubbio sul tuo cane, rivolgiti a un veterinario che possa visitarlo.
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="lt-footer">
+    <p class="lt-footer-links">
+      <a href="/about" hreflang="en">Chi siamo</a>
+      <a href="/privacy" hreflang="en">Privacy</a>
+      <a href="/contact" hreflang="en">Contatti</a>
+      <span>(in inglese)</span>
+    </p>
+  </footer>
+</Layout>
+
+<style is:global>
+  .lt-header {
+    max-width: 64rem; margin: 0 auto; padding: 1.25rem 1rem 0;
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  }
+  .lt-english {
+    font-size: 0.85rem; font-weight: 700; color: var(--color-ink);
+    border: 1px solid rgba(10, 15, 26, 0.12); border-radius: 999px; padding: 0.4rem 0.9rem;
+  }
+  .lt-english:hover { border-color: var(--color-brand-500); }
+  .lt-crumbs { max-width: 64rem; margin: 0 auto; padding: 1.25rem 1rem 0; }
+  .lt-footer {
+    max-width: 64rem; margin: 0 auto; padding: 2rem 1rem 3rem;
+    font-size: 0.85rem; color: var(--color-ink-muted); text-align: center;
+  }
+  .lt-footer-links { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; justify-content: center; }
+  .lt-footer-links a { color: var(--color-brand-700); font-weight: 600; }
+  .lt-footer-links a:hover { text-decoration: underline; }
+</style>
