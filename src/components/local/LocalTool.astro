@@ -226,7 +226,8 @@ const data = JSON.stringify({ key: toolKey, lang: locale.htmlLang, rtl: locale.d
   const { key, lang, rtl, t } = JSON.parse(document.getElementById('lt-data')!.textContent || '{}');
   // A range built here ("726–982") would display reversed in right-to-left
   // text; isolate it left-to-right, as src/i18n/tools does for the strings.
-  const range = (a: string, b: string) => (rtl ? `\u2066${a}–${b}\u2069` : `${a}–${b}`);
+  const ltr = (text: string) => (rtl ? `\u2066${text}\u2069` : text);
+  const range = (a: string, b: string) => ltr(`${a}–${b}`);
   const LB_PER_KG = 2.20462;
   const OZ_PER_G = 0.035274;
   const $ = (id: string) => document.getElementById(id)!;
@@ -272,9 +273,9 @@ const data = JSON.stringify({ key: toolKey, lang: locale.htmlLang, rtl: locale.d
       const weeks = Number(input('lt-weeks').value);
       if (!positive(kg, weeks)) return;
       const r = predictAdultWeight(kg * LB_PER_KG, weeks, input('lt-class').value as GrowthClass);
-      $('lt-adult').textContent = `${num(r.adultLb / LB_PER_KG, 1)} kg`;
-      $('lt-range').textContent = `${range(num(r.rangeLb[0] / LB_PER_KG, 1), num(r.rangeLb[1] / LB_PER_KG, 1))} kg`;
-      $('lt-grown').textContent = `${num(r.percentGrown)} %`;
+      $('lt-adult').textContent = ltr(`${num(r.adultLb / LB_PER_KG, 1)} kg`);
+      $('lt-range').textContent = ltr(`${num(r.rangeLb[0] / LB_PER_KG, 1)}–${num(r.rangeLb[1] / LB_PER_KG, 1)} kg`);
+      $('lt-grown').textContent = ltr(`${num(r.percentGrown)} %`);
       $('lt-left').textContent = num(r.weeksRemaining);
       $('lt-confidence').textContent = t.confidence[r.confidence];
     });
@@ -287,15 +288,15 @@ const data = JSON.stringify({ key: toolKey, lang: locale.htmlLang, rtl: locale.d
       $('lt-profile-note').textContent = t.profiles[profile].description;
       if (!positive(kg)) return;
       const r = dailyCalories(kg * LB_PER_KG, profile);
-      $('lt-kcal-day').textContent = `${num(r.mer)} kcal`;
-      $('lt-range').textContent = `${range(num(r.range[0]), num(r.range[1]))} kcal`;
+      $('lt-kcal-day').textContent = ltr(`${num(r.mer)} kcal`);
+      $('lt-range').textContent = ltr(`${num(r.range[0])}–${num(r.range[1])} kcal`);
       $('lt-meals').textContent = num(r.mealsPerDay);
       // Grams straight from the bag's kcal per 100 g — no cups involved.
       const kcal100 = Number(input('lt-kcal').value);
       if (positive(kcal100)) {
         const grams = (r.mer / kcal100) * 100;
-        $('lt-grams').textContent = `${num(grams)} g`;
-        $('lt-per-meal').textContent = `${num(grams / r.mealsPerDay)} g ${t.perMeal}`;
+        $('lt-grams').textContent = ltr(`${num(grams)} g`);
+        $('lt-per-meal').textContent = `${ltr(`${num(grams / r.mealsPerDay)} g`)} ${t.perMeal}`;
       } else {
         $('lt-grams').textContent = '—';
         $('lt-per-meal').textContent = '';
@@ -319,8 +320,8 @@ const data = JSON.stringify({ key: toolKey, lang: locale.htmlLang, rtl: locale.d
       $('lt-headline').textContent = level.headline;
       $('lt-expected').textContent = level.expected;
       // A trace dose rounds to 0.0, and "0 mg/kg" reads as "nothing happened".
-      $('lt-dose').textContent = r.totalMg > 0 && r.mgPerKg < 0.1 ? `<${num(0.1, 1)} mg/kg` : `${num(r.mgPerKg, 1)} mg/kg`;
-      $('lt-total').textContent = `${num(r.totalMg)} mg`;
+      $('lt-dose').textContent = ltr(r.totalMg > 0 && r.mgPerKg < 0.1 ? `<${num(0.1, 1)} mg/kg` : `${num(r.mgPerKg, 1)} mg/kg`);
+      $('lt-total').textContent = ltr(`${num(r.totalMg)} mg`);
       $('lt-action').textContent = level.action;
       $('lt-signs').replaceChildren(
         ...level.signs.map((s: string) => Object.assign(document.createElement('li'), { textContent: s })),
