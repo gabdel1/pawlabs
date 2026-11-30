@@ -159,7 +159,8 @@ for (const file of fs.globSync(`${DIST}/**/index.html`)) {
       & +checkFaq(url, items, text, false) & +crumbsOk & +(ofType(items, 'BreadcrumbList').length === 1);
     if (!ofType(items, 'BreadcrumbList').length) fail.push(`${url}: no BreadcrumbList`);
     tally('compare', !!ok);
-  } else if (/^\/tools\/[^/]+$/.test(url)) {
+  } else if (/^\/tools\/[^/]+$/.test(url) || /^\/[a-z]{2}\/[^/]+$/.test(url)) {
+    // Calculators, including the translated ones at /<language>/<slug>.
     const apps = ofType(items, 'WebApplication', 'SoftwareApplication');
     let ok = crumbsOk && ofType(items, 'BreadcrumbList').length === 1;
     if (!ofType(items, 'BreadcrumbList').length) fail.push(`${url}: no BreadcrumbList`);

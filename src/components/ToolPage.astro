@@ -17,6 +17,7 @@ import Footer from './Footer.astro';
 import Breadcrumbs from './Breadcrumbs.astro';
 import { TOOLS, type ToolDef } from '../lib/tools/registry';
 import { toolJsonLd } from '../lib/seo';
+import { alternatesFor, localPath, LOCALES, toolKeyForEnglishSlug } from '../i18n/tools';
 import '../styles/tools.css';
 import { ArrowRight, Stethoscope } from 'lucide-astro';
 
@@ -32,6 +33,9 @@ const { tool, metaTitle, description, faqs } = Astro.props;
 
 const related = TOOLS.filter((t) => t.slug !== tool.slug).slice(0, 4);
 
+// The same calculator in other languages, for hreflang and the links below it.
+const toolKey = toolKeyForEnglishSlug(tool.slug);
+
 const breadcrumbs = [
   { label: 'Home', href: '/' },
   { label: 'Tools', href: '/tools' },
@@ -46,6 +50,7 @@ const breadcrumbs = [
   ogImage={tool.ogImage}
   canonicalUrl={`/tools/${tool.slug}`}
   jsonLd={[toolJsonLd(tool, description, faqs)]}
+  alternates={toolKey ? alternatesFor(toolKey) : undefined}
 >
   <Nav activePage="tools" />
 
@@ -92,6 +97,15 @@ const breadcrumbs = [
           ))}
         </div>
       </section>
+    )}
+
+    {toolKey && (
+      <p class="tool-languages">
+        This calculator in other languages:
+        {LOCALES.map((l) => (
+          <a href={localPath(l, toolKey)} hreflang={l.htmlLang} lang={l.htmlLang}>{l.name}</a>
+        ))}
+      </p>
     )}
 
     <section class="tool-section">

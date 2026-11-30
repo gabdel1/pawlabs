@@ -24,6 +24,16 @@ interface Props {
   robots?: string;
   publishedTime?: string;
   modifiedTime?: string;
+  /** BCP 47 language of the page. The site is English; the translated calculators set this. */
+  lang?: string;
+  dir?: 'ltr' | 'rtl';
+  /** og:locale, e.g. "es_ES". */
+  ogLocale?: string;
+  /**
+   * Every language version of this page, itself included, for hreflang.
+   * Paths or absolute URLs. Without it the page declares itself English-only.
+   */
+  alternates?: { hreflang: string; href: string }[];
 }
 
 const {
@@ -39,6 +49,10 @@ const {
   robots,
   publishedTime,
   modifiedTime,
+  lang = 'en-US',
+  dir = 'ltr',
+  ogLocale = 'en_US',
+  alternates,
 } = Astro.props;
 
 const siteUrl = 'https://pawlabs.org';
@@ -81,7 +95,7 @@ const socialTitle = ogTitle ?? pageTitle;
 ---
 
 <!doctype html>
-<html lang="en-US" dir="ltr">
+<html lang={lang} dir={dir}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -174,10 +188,18 @@ const socialTitle = ogTitle ?? pageTitle;
     <link rel="canonical" href={fullCanonical} />
 
     <!-- Language & Locale -->
-    <meta property="og:locale" content="en_US" />
-    <meta name="language" content="en-US" />
-    <link rel="alternate" hreflang="en-US" href={fullCanonical} />
-    <link rel="alternate" hreflang="x-default" href={fullCanonical} />
+    <meta property="og:locale" content={ogLocale} />
+    <meta name="language" content={lang} />
+    {alternates ? (
+      alternates.map((a) => (
+        <link rel="alternate" hreflang={a.hreflang} href={a.href.startsWith('http') ? a.href : `${siteUrl}${a.href}`} />
+      ))
+    ) : (
+      <>
+        <link rel="alternate" hreflang="en-US" href={fullCanonical} />
+        <link rel="alternate" hreflang="x-default" href={fullCanonical} />
+      </>
+    )}
 
     <!-- Favicons -->
     <link rel="icon" href="/favicon.ico" sizes="48x48" />

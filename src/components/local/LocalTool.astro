@@ -1,0 +1,372 @@
+---
+/**
+ * The calculator on a translated page.
+ *
+ * Markup and labels come from the locale's strings; the arithmetic comes from
+ * the same modules the English calculators use (src/lib/tools). Those modules
+ * work in pounds and ounces and answer in English, so the script below converts
+ * metric input on the way in, and on the way out uses only their numbers and
+ * keys — a risk level, a life stage, a milestone's position — to pick the
+ * translated sentence.
+ *
+ * Everything here is metric. The one departure from the English tools is the
+ * food calculator, which takes kcal per 100 g (what European bags print)
+ * instead of kcal per cup, and answers in grams.
+ */
+import { CHOCOLATE_TYPES } from '../../lib/tools/toxicity';
+import { PROFILES } from '../../lib/tools/calories';
+import { BASES } from '../../lib/tools/whelping';
+import type { LocaleStrings, ToolKey } from '../../i18n/tools';
+import { AlertTriangle } from 'lucide-astro';
+
+interface Props {
+  locale: LocaleStrings;
+  toolKey: ToolKey;
+}
+
+const { locale, toolKey } = Astro.props;
+const t = locale[toolKey] as any;
+
+// What the script needs, serialised into the page.
+const data = JSON.stringify({ key: toolKey, lang: locale.htmlLang, t }).replace(/</g, '\\u003c');
+---
+
+<div class="tool-card-shell" data-local-tool={toolKey}>
+  {toolKey === 'age' && (
+    <>
+      <div class="tool-fields">
+        <div class="tool-field">
+          <label for="lt-age">{t.ageLabel}</label>
+          <input class="tool-input" type="number" id="lt-age" min="0" max="25" step="0.5" value="5" inputmode="decimal" />
+        </div>
+        <div class="tool-field">
+          <label for="lt-size">{t.sizeLabel}</label>
+          <select class="tool-select" id="lt-size">
+            {Object.entries(t.sizes).map(([key, label]) => <option value={key} selected={key === 'medium'}>{label}</option>)}
+          </select>
+        </div>
+      </div>
+      <div class="tool-result" aria-live="polite">
+        <p class="tool-sub">{t.humanYears}</p>
+        <p class="tool-big" id="lt-human">—</p>
+        <h3 class="tool-h3">{t.stageLabel}: <span id="lt-stage"></span></h3>
+        <p class="tool-sub" id="lt-stage-note"></p>
+        <h3 class="tool-h3">{t.tableTitle}</h3>
+        <div class="tool-table-wrap">
+          <table class="tool-table">
+            <thead><tr><th>{t.colDog}</th><th>{t.colHuman}</th><th>{t.stageLabel}</th></tr></thead>
+            <tbody id="lt-table"></tbody>
+          </table>
+        </div>
+      </div>
+    </>
+  )}
+
+  {toolKey === 'puppy' && (
+    <>
+      <div class="tool-fields">
+        <div class="tool-field">
+          <label for="lt-weight">{t.weightLabel}</label>
+          <input class="tool-input" type="number" id="lt-weight" min="0.1" max="90" step="0.1" value="5" inputmode="decimal" />
+        </div>
+        <div class="tool-field">
+          <label for="lt-weeks">{t.ageLabel}</label>
+          <input class="tool-input" type="number" id="lt-weeks" min="4" max="104" step="1" value="12" inputmode="numeric" />
+        </div>
+        <div class="tool-field">
+          <label for="lt-class">{t.classLabel}</label>
+          <select class="tool-select" id="lt-class">
+            {Object.entries(t.classes).map(([key, label]) => <option value={key} selected={key === 'medium'}>{label}</option>)}
+          </select>
+        </div>
+      </div>
+      <div class="tool-result" aria-live="polite">
+        <p class="tool-sub">{t.adult}</p>
+        <p class="tool-big" id="lt-adult">—</p>
+        <dl class="tool-stats">
+          <div class="tool-stat"><dt>{t.range}</dt><dd id="lt-range">—</dd></div>
+          <div class="tool-stat"><dt>{t.grown}</dt><dd id="lt-grown">—</dd></div>
+          <div class="tool-stat"><dt>{t.weeksLeft}</dt><dd id="lt-left">—</dd></div>
+        </dl>
+        <p class="tool-sub" id="lt-confidence"></p>
+      </div>
+    </>
+  )}
+
+  {toolKey === 'food' && (
+    <>
+      <div class="tool-fields">
+        <div class="tool-field">
+          <label for="lt-weight">{t.weightLabel}</label>
+          <input class="tool-input" type="number" id="lt-weight" min="0.5" max="110" step="0.5" value="15" inputmode="decimal" />
+        </div>
+        <div class="tool-field">
+          <label for="lt-profile">{t.profileLabel}</label>
+          <select class="tool-select" id="lt-profile">
+            {PROFILES.map((p) => <option value={p.key} selected={p.key === 'neutered'}>{t.profiles[p.key].label}</option>)}
+          </select>
+          <span class="tool-hint" id="lt-profile-note"></span>
+        </div>
+        <div class="tool-field">
+          <label for="lt-kcal">{t.kcalLabel}</label>
+          <input class="tool-input" type="number" id="lt-kcal" min="100" max="700" step="1" placeholder="360" inputmode="numeric" />
+          <span class="tool-hint">{t.kcalHint}</span>
+        </div>
+      </div>
+      <div class="tool-result" aria-live="polite">
+        <p class="tool-sub">{t.perDay}</p>
+        <p class="tool-big" id="lt-kcal-day">—</p>
+        <dl class="tool-stats">
+          <div class="tool-stat"><dt>{t.range}</dt><dd id="lt-range">—</dd></div>
+          <div class="tool-stat"><dt>{t.grams}</dt><dd id="lt-grams">—</dd><small id="lt-per-meal"></small></div>
+          <div class="tool-stat"><dt>{t.meals}</dt><dd id="lt-meals">—</dd></div>
+        </dl>
+        <div class="tool-alert tool-alert-concerning" id="lt-warning" hidden><p></p></div>
+      </div>
+    </>
+  )}
+
+  {toolKey === 'chocolate' && (
+    <>
+      <div class="tool-alert tool-alert-critical" style="margin-bottom:1.25rem">
+        <p class="tool-alert-title"><AlertTriangle class="w-5 h-5" style="flex-shrink:0" /> {t.callFirst}</p>
+      </div>
+      <div class="tool-fields">
+        <div class="tool-field">
+          <label for="lt-weight">{t.weightLabel}</label>
+          <input class="tool-input" type="number" id="lt-weight" min="0.5" max="110" step="0.5" value="15" inputmode="decimal" />
+        </div>
+        <div class="tool-field">
+          <label for="lt-type">{t.typeLabel}</label>
+          <select class="tool-select" id="lt-type">
+            {CHOCOLATE_TYPES.map((c) => <option value={c.key} selected={c.key === 'milk'}>{t.types[c.key].label}</option>)}
+          </select>
+          <span class="tool-hint" id="lt-type-note"></span>
+        </div>
+        <div class="tool-field">
+          <label for="lt-amount">{t.amountLabel}</label>
+          <input class="tool-input" type="number" id="lt-amount" min="1" max="5000" step="1" value="50" inputmode="numeric" />
+          <span class="tool-hint">{t.amountHint}</span>
+        </div>
+      </div>
+      <div class="tool-result" aria-live="polite">
+        <div class="tool-alert" id="lt-alert">
+          <p class="tool-alert-title" id="lt-headline"></p>
+          <p id="lt-expected"></p>
+        </div>
+        <dl class="tool-stats">
+          <div class="tool-stat"><dt>{t.dose}</dt><dd id="lt-dose">—</dd><small>{t.doseUnit}</small></div>
+          <div class="tool-stat"><dt>{t.total}</dt><dd id="lt-total">—</dd><small>{t.totalUnit}</small></div>
+          <div class="tool-stat"><dt>{t.signsStart}</dt><dd>{t.signsStartValue}</dd></div>
+        </dl>
+        <h3 class="tool-h3">{t.whatToDo}</h3>
+        <p class="tool-sub" id="lt-action"></p>
+        <h3 class="tool-h3">{t.watchFor}</h3>
+        <ul class="tool-prose" id="lt-signs" style="margin-inline-start:1.1rem"></ul>
+      </div>
+
+      <h2 class="tool-h2" style="margin-top:2rem">{t.grapes.title}</h2>
+      <div class="tool-alert tool-alert-critical">
+        <p class="tool-alert-title"><AlertTriangle class="w-5 h-5" style="flex-shrink:0" /> {t.grapes.headline}</p>
+        <p>{t.grapes.explanation}</p>
+      </div>
+      <h3 class="tool-h3">{t.whatToDo}</h3>
+      <p class="tool-sub">{t.grapes.action}</p>
+      <h3 class="tool-h3">{t.watchFor}</h3>
+      <ul class="tool-prose" style="margin-inline-start:1.1rem">
+        {t.grapes.signs.map((s: string) => <li>{s}</li>)}
+      </ul>
+      <p class="tool-sub">{t.grapes.timeline}</p>
+    </>
+  )}
+
+  {toolKey === 'pregnancy' && (
+    <>
+      <div class="tool-fields">
+        <div class="tool-field">
+          <label for="lt-date">{t.dateLabel}</label>
+          <input class="tool-input" type="date" id="lt-date" />
+        </div>
+        <div class="tool-field">
+          <label for="lt-basis">{t.basisLabel}</label>
+          <select class="tool-select" id="lt-basis">
+            {BASES.map((b) => <option value={b.key}>{t.bases[b.key].label}</option>)}
+          </select>
+          <span class="tool-hint" id="lt-basis-note"></span>
+        </div>
+      </div>
+      <div class="tool-result" aria-live="polite">
+        <p class="tool-sub">{t.due}</p>
+        <p class="tool-big" id="lt-due">—</p>
+        <dl class="tool-stats">
+          <div class="tool-stat"><dt>{t.window}</dt><dd id="lt-window" style="font-size:1rem">—</dd></div>
+          <div class="tool-stat"><dt>{t.dayOf}</dt><dd id="lt-day">—</dd></div>
+          <div class="tool-stat"><dt>{t.daysToGo}</dt><dd id="lt-left">—</dd></div>
+        </dl>
+        <h3 class="tool-h3">{t.timelineTitle}</h3>
+        <div class="tool-timeline" id="lt-timeline"></div>
+      </div>
+      <h3 class="tool-h3" style="margin-top:1.5rem">{t.redFlagsTitle}</h3>
+      <ul class="tool-prose" style="margin-inline-start:1.1rem">
+        {t.redFlags.map((f: string) => <li>{f}</li>)}
+      </ul>
+    </>
+  )}
+</div>
+
+<script type="application/json" id="lt-data" set:html={data}></script>
+
+<script>
+  import { dogAgeToHuman, type SizeKey } from '../../lib/tools/dog-age';
+  import { predictAdultWeight, type GrowthClass } from '../../lib/tools/puppy-weight';
+  import { dailyCalories } from '../../lib/tools/calories';
+  import { assessChocolate } from '../../lib/tools/toxicity';
+  import { calculatePregnancy, type DateBasis } from '../../lib/tools/whelping';
+
+  const { key, lang, t } = JSON.parse(document.getElementById('lt-data')!.textContent || '{}');
+  const LB_PER_KG = 2.20462;
+  const OZ_PER_G = 0.035274;
+  const $ = (id: string) => document.getElementById(id)!;
+  const input = (id: string) => $(id) as HTMLInputElement;
+  const num = (n: number, digits = 0) =>
+    n.toLocaleString(lang, { minimumFractionDigits: 0, maximumFractionDigits: digits });
+  const positive = (...values: number[]) => values.every((v) => Number.isFinite(v) && v > 0);
+  const listen = (ids: string[], fn: () => void) => {
+    for (const id of ids) {
+      $(id).addEventListener('input', fn);
+      $(id).addEventListener('change', fn);
+    }
+    fn();
+  };
+
+  if (key === 'age') {
+    listen(['lt-age', 'lt-size'], () => {
+      const years = Number(input('lt-age').value);
+      const size = input('lt-size').value as SizeKey;
+      if (!Number.isFinite(years) || years < 0) return;
+      const r = dogAgeToHuman(years, size);
+      $('lt-human').textContent = num(r.humanYears);
+      $('lt-stage').textContent = t.stages[r.stage].label;
+      $('lt-stage-note').textContent = t.stages[r.stage].note;
+      const rows = [];
+      for (let y = 1; y <= 16; y++) {
+        const row = dogAgeToHuman(y, size);
+        const tr = document.createElement('tr');
+        for (const cell of [num(y), num(row.humanYears), t.stages[row.stage].label]) {
+          const td = document.createElement('td');
+          td.textContent = cell;
+          tr.append(td);
+        }
+        rows.push(tr);
+      }
+      $('lt-table').replaceChildren(...rows);
+    });
+  }
+
+  if (key === 'puppy') {
+    listen(['lt-weight', 'lt-weeks', 'lt-class'], () => {
+      const kg = Number(input('lt-weight').value);
+      const weeks = Number(input('lt-weeks').value);
+      if (!positive(kg, weeks)) return;
+      const r = predictAdultWeight(kg * LB_PER_KG, weeks, input('lt-class').value as GrowthClass);
+      $('lt-adult').textContent = `${num(r.adultLb / LB_PER_KG, 1)} kg`;
+      $('lt-range').textContent = `${num(r.rangeLb[0] / LB_PER_KG, 1)}–${num(r.rangeLb[1] / LB_PER_KG, 1)} kg`;
+      $('lt-grown').textContent = `${num(r.percentGrown)} %`;
+      $('lt-left').textContent = num(r.weeksRemaining);
+      $('lt-confidence').textContent = t.confidence[r.confidence];
+    });
+  }
+
+  if (key === 'food') {
+    listen(['lt-weight', 'lt-profile', 'lt-kcal'], () => {
+      const kg = Number(input('lt-weight').value);
+      const profile = input('lt-profile').value;
+      $('lt-profile-note').textContent = t.profiles[profile].description;
+      if (!positive(kg)) return;
+      const r = dailyCalories(kg * LB_PER_KG, profile);
+      $('lt-kcal-day').textContent = `${num(r.mer)} kcal`;
+      $('lt-range').textContent = `${num(r.range[0])}–${num(r.range[1])} kcal`;
+      $('lt-meals').textContent = num(r.mealsPerDay);
+      // Grams straight from the bag's kcal per 100 g — no cups involved.
+      const kcal100 = Number(input('lt-kcal').value);
+      if (positive(kcal100)) {
+        const grams = (r.mer / kcal100) * 100;
+        $('lt-grams').textContent = `${num(grams)} g`;
+        $('lt-per-meal').textContent = `${num(grams / r.mealsPerDay)} g ${t.perMeal}`;
+      } else {
+        $('lt-grams').textContent = '—';
+        $('lt-per-meal').textContent = '';
+      }
+      const warning = t.profiles[profile].warning;
+      $('lt-warning').hidden = !warning;
+      $('lt-warning').querySelector('p')!.textContent = warning ?? '';
+    });
+  }
+
+  if (key === 'chocolate') {
+    listen(['lt-weight', 'lt-type', 'lt-amount'], () => {
+      const kg = Number(input('lt-weight').value);
+      const grams = Number(input('lt-amount').value);
+      const type = input('lt-type').value;
+      $('lt-type-note').textContent = t.types[type].note;
+      if (!positive(kg, grams)) return;
+      const r = assessChocolate(kg * LB_PER_KG, grams * OZ_PER_G, type);
+      const level = t.levels[r.level];
+      $('lt-alert').className = `tool-alert tool-alert-${r.level}`;
+      $('lt-headline').textContent = level.headline;
+      $('lt-expected').textContent = level.expected;
+      // A trace dose rounds to 0.0, and "0 mg/kg" reads as "nothing happened".
+      $('lt-dose').textContent = r.totalMg > 0 && r.mgPerKg < 0.1 ? `<${num(0.1, 1)} mg/kg` : `${num(r.mgPerKg, 1)} mg/kg`;
+      $('lt-total').textContent = `${num(r.totalMg)} mg`;
+      $('lt-action').textContent = level.action;
+      $('lt-signs').replaceChildren(
+        ...level.signs.map((s: string) => Object.assign(document.createElement('li'), { textContent: s })),
+      );
+    });
+  }
+
+  if (key === 'pregnancy') {
+    const date = input('lt-date');
+    // Four weeks ago by default, so the timeline shows a pregnancy in progress.
+    date.value = new Date(Date.now() - 28 * 86400000).toISOString().slice(0, 10);
+    const fmt = (d: Date, long = true) =>
+      d.toLocaleDateString(lang, { day: 'numeric', month: long ? 'long' : 'short', year: long ? 'numeric' : undefined, timeZone: 'UTC' });
+    listen(['lt-date', 'lt-basis'], () => {
+      const basis = input('lt-basis').value as DateBasis;
+      $('lt-basis-note').textContent = t.bases[basis].description;
+      const start = new Date(`${date.value}T00:00:00Z`);
+      if (Number.isNaN(start.getTime())) return;
+      const r = calculatePregnancy(start, basis);
+      $('lt-due').textContent = fmt(r.dueDate);
+      $('lt-window').textContent = `${fmt(r.windowStart, false)} – ${fmt(r.windowEnd, false)}`;
+      $('lt-day').textContent = r.dayOfPregnancy === null ? '—' : num(r.dayOfPregnancy);
+      $('lt-left').textContent = r.daysRemaining === null ? '—' : num(r.daysRemaining);
+      $('lt-timeline').replaceChildren(
+        ...r.milestones.map((ms, i) => {
+          const row = document.createElement('div');
+          row.className = `tool-milestone${ms.past ? ' is-past' : ''}${ms.vet ? ' is-vet' : ''}`;
+          const day = document.createElement('div');
+          day.className = 'tool-milestone-day';
+          day.textContent = `${t.dayWord} ${num(ms.day)}`;
+          const when = document.createElement('small');
+          when.textContent = fmt(ms.date, false);
+          day.append(when);
+          const body = document.createElement('div');
+          const h4 = document.createElement('h4');
+          h4.textContent = t.milestones[i].title;
+          if (ms.vet) {
+            const tag = document.createElement('span');
+            tag.className = 'tool-vet-tag';
+            tag.textContent = t.vetBadge;
+            h4.append(tag);
+          }
+          const p = document.createElement('p');
+          p.textContent = t.milestones[i].detail;
+          body.append(h4, p);
+          row.append(day, body);
+          return row;
+        }),
+      );
+    });
+  }
+</script>

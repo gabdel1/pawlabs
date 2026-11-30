@@ -23,6 +23,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { withoutRetired } from '../src/lib/retired';
 import { TRAIT_PAGES } from '../src/lib/trait-rankings';
+import { LOCALES, TOOL_KEYS, localPath } from '../src/i18n/tools';
 
 const API = process.env.PAYLOAD_API_URL || 'http://127.0.0.1:3000/api';
 const OUT = path.resolve(process.cwd(), 'data/lastmod.json');
@@ -131,6 +132,17 @@ async function main() {
   // The rankings page is rebuilt from every breed's scores.
   const rankings = newest([gitDate('src/pages/data/breed-trait-rankings.astro'), breedsIndex]);
   if (rankings) map['/data/breed-trait-rankings'] = rankings;
+  // Translated calculators: the strings file for that language, or the shared
+  // component, whichever changed last.
+  const localShell = newest([
+    gitDate('src/components/local/LocalTool.astro'),
+    gitDate('src/components/local/LocalToolPage.astro'),
+  ]);
+  for (const locale of LOCALES) {
+    const d = newest([gitDate(`src/i18n/tools/${locale.code}.ts`), localShell]);
+    for (const key of TOOL_KEYS) if (d) map[localPath(locale, key)] = d;
+  }
+
   // …and so is each per-trait page under it.
   const traitPage = newest([gitDate('src/pages/data/breed-trait-rankings/[trait].astro'), breedsIndex]);
   for (const page of TRAIT_PAGES) {

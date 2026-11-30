@@ -1,0 +1,24 @@
+---
+/**
+ * Translated calculators: /es/calculadora-edad-perro, /de/hundealter-rechner …
+ *
+ * Five calculators in each language in src/i18n/tools. Everything a page says
+ * comes from that language's strings file; the numbers come from the same
+ * modules as the English calculators.
+ */
+import LocalToolPage from '../../components/local/LocalToolPage.astro';
+import { LOCALES, TOOL_KEYS, type LocaleStrings, type ToolKey } from '../../i18n/tools';
+
+export function getStaticPaths() {
+  return LOCALES.flatMap((locale) =>
+    TOOL_KEYS.map((toolKey) => ({
+      params: { locale: locale.code, slug: locale[toolKey].slug },
+      props: { locale, toolKey },
+    })),
+  );
+}
+
+const { locale, toolKey } = Astro.props as { locale: LocaleStrings; toolKey: ToolKey };
+---
+
+<LocalToolPage locale={locale} toolKey={toolKey} />
