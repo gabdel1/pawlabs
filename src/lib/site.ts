@@ -132,3 +132,28 @@ export const DATA_PROCESSORS = [
     policy: 'https://policies.google.com/technologies/ads',
   },
 ] as const;
+
+/**
+ * When every breed profile last changed for a reason the CMS record does not
+ * show.
+ *
+ * A profile's modified date is normally its CMS record's updatedAt. A change
+ * to what all 201 profiles say that is made in the template leaves updatedAt
+ * alone, so the sitemap, the Article markup and the byline would all keep
+ * telling Google the page had not changed. This date is the floor for those
+ * three, so they move together.
+ *
+ * Move it only when the visible content of every profile changes — not for
+ * styling, markup or performance work. A date that moves for nothing teaches
+ * Google to ignore it.
+ *
+ *   2026-11-30  "against the other breeds" section added to every profile
+ */
+export const BREED_PROFILES_REVISED = '2026-11-30T15:46:00.000Z';
+
+/** A breed profile's modified date: its record's updatedAt, or the template revision if that is later. */
+export function breedModified(updatedAt?: string | null): string {
+  const record = updatedAt ? new Date(updatedAt) : null;
+  if (record && !Number.isNaN(record.getTime()) && record.toISOString() > BREED_PROFILES_REVISED) return record.toISOString();
+  return BREED_PROFILES_REVISED;
+}

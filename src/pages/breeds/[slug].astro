@@ -18,6 +18,7 @@ import { withoutRetired } from '../../lib/retired';
 import { buildBreedFaqs, writtenFaqs } from '../../lib/breed-faq';
 import { breedStandings, standoutStandings } from '../../lib/trait-rankings';
 import { responsiveImg } from '../../lib/responsive-image';
+import { breedModified } from '../../lib/site';
 import type { Breed, Comparison, Media } from '../../lib/payload';
 import { Dog, Cat, Star as StarIcon, Scale, ArrowUpRight } from 'lucide-astro';
 
@@ -179,7 +180,7 @@ const pageSchemas = faqJsonLd ? [jsonLd, faqJsonLd] : [jsonLd];
   ogType="article"
   jsonLd={pageSchemas}
   publishedTime={breed.publishedDate || breed.createdAt}
-  modifiedTime={breed.updatedAt}
+  modifiedTime={breedModified(breed.updatedAt)}
 >
   <Nav activePage="breeds" />
 
@@ -438,7 +439,7 @@ const pageSchemas = faqJsonLd ? [jsonLd, faqJsonLd] : [jsonLd];
           <AuthorByline
             author={breed.author}
             published={breed.publishedDate || breed.createdAt}
-            updated={breed.updatedAt}
+            updated={breedModified(breed.updatedAt)}
             class="reveal reveal-delay-3"
           />
         </div>

@@ -11,7 +11,8 @@
  * discounts the signal when it does not match what it sees.
  *
  * Real dates come from three places:
- *   - breeds and comparisons: the CMS record's updatedAt
+ *   - breeds and comparisons: the CMS record's updatedAt (for breeds, no
+ *     earlier than BREED_PROFILES_REVISED in src/lib/site.ts)
  *   - static pages and tools: the last git commit that touched the source file
  *   - index pages: the newest date among the things they list
  *
@@ -22,6 +23,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { withoutRetired } from '../src/lib/retired';
+import { breedModified } from '../src/lib/site';
 import { TRAIT_PAGES } from '../src/lib/trait-rankings';
 import { LOCALES, TOOL_KEYS, localPath } from '../src/i18n/tools';
 
@@ -99,7 +101,9 @@ async function main() {
       // The FAQ answers live in the repo, not the CMS, so a hand-edited answer
       // is a real change to the page that updatedAt would not show.
       const faqFile = `src/data/faqs/${b.slug}.json`;
-      const d = newest([iso(b.updatedAt), fs.existsSync(faqFile) ? gitDate(faqFile) : null]);
+      // breedModified() adds the floor for template-wide content changes, the
+      // same date the page's own markup and byline use.
+      const d = newest([breedModified(b.updatedAt), fs.existsSync(faqFile) ? iso(gitDate(faqFile)) : null]);
       if (d) {
         map[`/breeds/${b.slug}`] = d;
         breedDates.push(d);

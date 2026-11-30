@@ -6,7 +6,7 @@
 
 import type { Breed, Comparison, Media } from './payload';
 import { getMediaUrl } from './payload';
-import { CONTACT_EMAIL, EDITORIAL_TEAM } from './site';
+import { CONTACT_EMAIL, EDITORIAL_TEAM, breedModified } from './site';
 
 const SITE_URL = 'https://pawlabs.org';
 const SITE_NAME = 'PawLabs';
@@ -160,7 +160,7 @@ export function breedJsonLd(breed: Breed): string {
       '@id': `${SITE_URL}/breeds/${breed.slug}`,
     },
     datePublished: breed.publishedDate || breed.createdAt,
-    dateModified: breed.updatedAt,
+    dateModified: breedModified(breed.updatedAt),
     author: authorNode(),
     publisher: organizationNode(),
     about: {
