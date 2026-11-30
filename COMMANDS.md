@@ -25,7 +25,7 @@ sudo systemctl start pawlabs-cms
 
 The `build` command automatically runs these hooks in order:
 
-1. **`prebuild`** → `tsx scripts/sync-media.ts` — Syncs all images from `cms/media/` to `public/media/`, and downloads any missing files from the CMS API.
+1. **`prebuild`** → content checks, then `tsx scripts/sync-media.ts` (syncs all images from `cms/media/` to `public/media/`, and downloads any missing files from the CMS API), then the generators that read those images: OG cards, Pinterest pins, share cards. The sync runs before the generators so a photo added in the CMS gets its cards in the same build.
 2. **`build`** → `astro build` — Generates the static site into `dist/`.
 3. **`postbuild`** → `tsx scripts/image-health-check.ts --check` — Validates all CMS-referenced images exist. Exits with code 1 if any are missing or corrupted.
 
