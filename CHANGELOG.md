@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-07 — Food calculator: pregnant and nursing dogs
+
+- **Calculator, all languages:** the last three weeks of pregnancy used 1.8
+  times the resting requirement, the same as an adult that is not pregnant. The
+  AAHA 2021 guidelines give 3.0. Nursing goes from 3.5 to 4.0, the middle of the
+  published range. Both are now split into four meals, not two.
+- Puppy and adult multipliers matched the Merck Veterinary Manual and are
+  unchanged. `src/lib/tools/calories.ts` lists what each source gives.
+- **Grams a day** assumed 110 g a cup; now 100 g, and the page says so.
+- **Wording:** weight-loss diets need food made for it; hard work can take up to
+  eleven times the resting requirement; the translations said dogs vary by 15%,
+  Merck says 30%.
+
 ## 2026-12-07 — Chocolate calculator: dark chocolate was understated
 
 - **Calculator, widget and all translations:** "Extra dark (70%+)" used 254

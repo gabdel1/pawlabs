@@ -116,19 +116,19 @@ export const de: LocaleStrings = {
       active: {
         label: 'Aktiv oder Arbeitshund',
         description: 'Täglich Stunden echter Arbeit oder Bewegung: Hüten, Jagd, Canicross – kein langer Spaziergang.',
-        warning: 'Echte Arbeitshunde können das Zwei- bis Fünffache ihres Ruhebedarfs brauchen. Arbeitet Ihr Hund hart bei Kälte, kann dieser Wert noch zu niedrig sein.',
+        warning: 'Echte Arbeitshunde können das Zwei- bis Fünffache ihres Ruhebedarfs brauchen, bei sehr schwerer Arbeit das Fünf- bis Elffache. Arbeitet Ihr Hund hart, kann dieser Wert zu niedrig sein.',
       },
       inactive: { label: 'Wenig aktiv oder neigt zu Übergewicht', description: 'Kurze Spaziergänge, viel Sofa oder ein Hund, der leicht zunimmt.' },
       'weight-loss': {
         label: 'Soll abnehmen',
         description: 'Geben Sie das Zielgewicht ein, nicht das aktuelle Gewicht.',
-        warning: 'Abnehmen sollte tierärztlich begleitet werden. Eine Radikaldiät ist gefährlich. Ziel sind 1–2 % des Körpergewichts pro Woche.',
+        warning: 'Abnehmen sollte tierärztlich begleitet werden. Bei so wenigen Kalorien kann normales Futter zu wenig Nährstoffe liefern; meist wird deshalb ein spezielles Diätfutter empfohlen. Ziel sind 1–2 % des Körpergewichts pro Woche.',
       },
       senior: { label: 'Senior, weniger aktiv', description: 'Ältere Hunde brauchen meist weniger, manche aber mehr, wenn sie an Substanz verlieren.' },
       pregnant: {
         label: 'Trächtig, letzte drei Wochen',
         description: 'Der Bedarf steigt gegen Ende der Trächtigkeit steil an.',
-        warning: 'Der Bedarf ändert sich in Trächtigkeit und Säugezeit von Woche zu Woche. Säugende Hündinnen können das Vier- bis Sechsfache ihres Ruhebedarfs brauchen. Stimmen Sie die Fütterung mit Ihrer Tierarztpraxis ab.',
+        warning: 'Der Bedarf ändert sich in Trächtigkeit und Säugezeit von Woche zu Woche. Säugende Hündinnen können das Drei- bis Sechsfache ihres Ruhebedarfs oder mehr brauchen. Stimmen Sie die Fütterung mit Ihrer Tierarztpraxis ab.',
       },
       nursing: {
         label: 'Säugt einen Wurf',
@@ -145,7 +145,7 @@ export const de: LocaleStrings = {
     perMeal: 'pro Mahlzeit',
     intro: [
       'Die Rechnung geht vom Ruheenergiebedarf aus, 70 × (Gewicht in kg)^0,75, und multipliziert ihn mit einem Faktor für Lebensphase und Aktivität. Dieselbe Formel dient Tierärzten als Ausgangspunkt.',
-      'Es ist ein Ausgangspunkt, kein Rezept. Zwei gleich schwere Hunde können bis zu 15 % mehr oder weniger brauchen. Passen Sie die Menge an die Körperkondition an: Die Rippen sollten sich unter einer dünnen Fettschicht leicht ertasten lassen, und von oben sollte eine Taille sichtbar sein.',
+      'Es ist ein Ausgangspunkt, kein Rezept. Zwei gleich schwere Hunde können bis zu 30 % mehr oder weniger brauchen. Passen Sie die Menge an die Körperkondition an: Die Rippen sollten sich unter einer dünnen Fettschicht leicht ertasten lassen, und von oben sollte eine Taille sichtbar sein.',
     ],
     faqs: [
       { q: 'Wie oft am Tag sollte ein Hund fressen?', a: 'Ein erwachsener Hund in der Regel zweimal. Welpen unter vier Monaten drei- bis viermal; mit etwa sechs Monaten stellen die meisten auf zwei Mahlzeiten um.' },

@@ -116,19 +116,19 @@ export const es: LocaleStrings = {
       active: {
         label: 'Activo o de trabajo',
         description: 'Horas de trabajo o ejercicio real cada día: pastoreo, caza, canicross. No un paseo largo.',
-        warning: 'Un perro de trabajo de verdad puede necesitar entre dos y cinco veces su requerimiento en reposo. Si trabaja duro con frío, esta cifra puede quedarse corta.',
+        warning: 'Un perro de trabajo de verdad puede necesitar entre dos y cinco veces su requerimiento en reposo, y de cinco a once con un trabajo muy intenso. Si trabaja duro, esta cifra puede quedarse corta.',
       },
       inactive: { label: 'Poco activo o con tendencia a engordar', description: 'Paseos cortos, mucho sofá, o un perro que gana peso con facilidad.' },
       'weight-loss': {
         label: 'Necesita adelgazar',
         description: 'Introduce el peso objetivo, no el peso actual.',
-        warning: 'La pérdida de peso debe supervisarla un veterinario. Una dieta drástica es peligrosa. El objetivo es perder entre un 1 y un 2 % del peso corporal por semana.',
+        warning: 'La pérdida de peso debe supervisarla un veterinario. Con tan pocas calorías, el pienso normal puede quedarse corto de nutrientes, por eso se suele recomendar un alimento específico para adelgazar. El objetivo es perder entre un 1 y un 2 % del peso corporal por semana.',
       },
       senior: { label: 'Sénior, menos activo', description: 'Los perros mayores suelen necesitar menos, aunque algunos necesitan más si están perdiendo masa.' },
       pregnant: {
         label: 'Gestante, últimas tres semanas',
         description: 'Las necesidades suben con rapidez al final de la gestación.',
-        warning: 'Las necesidades cambian de una semana a otra durante la gestación y la lactancia. Una perra lactante puede necesitar de cuatro a seis veces su requerimiento en reposo. Consulta con tu veterinario.',
+        warning: 'Las necesidades cambian de una semana a otra durante la gestación y la lactancia. Una perra lactante puede necesitar de tres a seis veces o más su requerimiento en reposo. Consulta con tu veterinario.',
       },
       nursing: {
         label: 'Amamantando una camada',
@@ -145,7 +145,7 @@ export const es: LocaleStrings = {
     perMeal: 'por toma',
     intro: [
       'El cálculo parte del requerimiento energético en reposo, 70 × (peso en kg)^0,75, y lo multiplica por un factor según la etapa de vida y la actividad. Es la misma fórmula que usan los veterinarios como punto de partida.',
-      'Es un punto de partida, no una receta. Dos perros del mismo peso pueden necesitar hasta un 15 % más o menos. Ajusta la ración según su condición corporal: deberías notarle las costillas con facilidad bajo una capa fina de grasa y verle la cintura desde arriba.',
+      'Es un punto de partida, no una receta. Dos perros del mismo peso pueden necesitar hasta un 30 % más o menos. Ajusta la ración según su condición corporal: deberías notarle las costillas con facilidad bajo una capa fina de grasa y verle la cintura desde arriba.',
     ],
     faqs: [
       { q: '¿Cuántas veces al día debe comer un perro?', a: 'Un adulto, normalmente dos. Los cachorros de menos de cuatro meses, tres o cuatro veces, y hacia los seis meses la mayoría pasa a dos tomas.' },

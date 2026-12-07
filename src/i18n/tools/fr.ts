@@ -116,19 +116,19 @@ export const fr: LocaleStrings = {
       active: {
         label: 'Actif ou chien de travail',
         description: "Des heures de vrai travail ou d'exercice chaque jour : troupeau, chasse, canicross. Pas une longue promenade.",
-        warning: "Un vrai chien de travail peut avoir besoin de deux à cinq fois ses besoins au repos. S'il travaille dur par temps froid, ce chiffre peut encore être trop bas.",
+        warning: "Un vrai chien de travail peut avoir besoin de deux à cinq fois ses besoins au repos, et de cinq à onze fois pour un travail très intense. S'il travaille dur, ce chiffre peut être trop bas.",
       },
       inactive: { label: 'Peu actif ou sujet à la prise de poids', description: 'Courtes promenades, beaucoup de canapé, ou un chien qui grossit facilement.' },
       'weight-loss': {
         label: 'Doit perdre du poids',
         description: 'Indiquez le poids visé, pas le poids actuel.',
-        warning: "Une perte de poids doit être suivie par un vétérinaire. Un régime brutal est dangereux. Visez 1 à 2 % du poids corporel par semaine.",
+        warning: "Une perte de poids doit être suivie par un vétérinaire. Avec si peu de calories, un aliment ordinaire peut manquer de nutriments : un aliment spécial perte de poids est en général recommandé. Visez 1 à 2 % du poids corporel par semaine.",
       },
       senior: { label: 'Senior, moins actif', description: "Les chiens âgés ont en général besoin de moins, mais certains de plus s'ils perdent de l'état." },
       pregnant: {
         label: 'Gestante, trois dernières semaines',
         description: 'Les besoins augmentent fortement en fin de gestation.',
-        warning: "Les besoins changent d'une semaine à l'autre pendant la gestation et la lactation. Une chienne allaitante peut avoir besoin de quatre à six fois ses besoins au repos. Voyez cela avec votre vétérinaire.",
+        warning: "Les besoins changent d'une semaine à l'autre pendant la gestation et la lactation. Une chienne allaitante peut avoir besoin de trois à six fois ses besoins au repos, voire plus. Voyez cela avec votre vétérinaire.",
       },
       nursing: {
         label: 'Allaite une portée',
@@ -145,7 +145,7 @@ export const fr: LocaleStrings = {
     perMeal: 'par repas',
     intro: [
       "Le calcul part du besoin énergétique au repos, 70 × (poids en kg)^0,75, multiplié par un coefficient selon l'étape de vie et l'activité. C'est la formule que les vétérinaires utilisent comme point de départ.",
-      "C'est un point de départ, pas une ordonnance. Deux chiens de même poids peuvent avoir besoin de 15 % de plus ou de moins. Ajustez la ration selon l'état corporel : les côtes doivent se sentir facilement sous une fine couche de graisse, et la taille doit être visible vue de dessus.",
+      "C'est un point de départ, pas une ordonnance. Deux chiens de même poids peuvent avoir besoin de 30 % de plus ou de moins. Ajustez la ration selon l'état corporel : les côtes doivent se sentir facilement sous une fine couche de graisse, et la taille doit être visible vue de dessus.",
     ],
     faqs: [
       { q: 'Combien de repas par jour pour un chien ?', a: "Deux pour un adulte, en général. Trois ou quatre pour un chiot de moins de quatre mois ; vers six mois, la plupart passent à deux repas." },

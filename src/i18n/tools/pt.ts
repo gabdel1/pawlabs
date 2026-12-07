@@ -117,19 +117,19 @@ export const pt: LocaleStrings = {
       active: {
         label: 'Ativo ou de trabalho',
         description: 'Horas de trabalho ou exercício de verdade todos os dias: pastoreio, caça, canicross. Não um passeio longo.',
-        warning: 'Um cão de trabalho de verdade pode precisar de duas a cinco vezes a necessidade em repouso. Se ele trabalha pesado no frio, este valor ainda pode ficar baixo.',
+        warning: 'Um cão de trabalho de verdade pode precisar de duas a cinco vezes a necessidade em repouso, e de cinco a onze em trabalho muito intenso. Se ele trabalha pesado, este valor pode ficar baixo.',
       },
       inactive: { label: 'Pouco ativo ou com tendência a engordar', description: 'Passeios curtos, muito sofá, ou um cão que ganha peso com facilidade.' },
       'weight-loss': {
         label: 'Precisa emagrecer',
         description: 'Informe o peso desejado, não o peso atual.',
-        warning: 'A perda de peso deve ser acompanhada por um veterinário. Uma dieta drástica é perigosa. A meta é perder de 1 a 2 % do peso corporal por semana.',
+        warning: 'A perda de peso deve ser acompanhada por um veterinário. Com tão poucas calorias, a ração comum pode não fornecer nutrientes suficientes, por isso costuma-se recomendar uma ração própria para emagrecimento. A meta é perder de 1 a 2 % do peso corporal por semana.',
       },
       senior: { label: 'Idoso, menos ativo', description: 'Cães mais velhos geralmente precisam de menos, embora alguns precisem de mais se estiverem perdendo condição.' },
       pregnant: {
         label: 'Gestante, últimas três semanas',
         description: 'A necessidade sobe rapidamente no fim da gestação.',
-        warning: 'A necessidade muda de uma semana para outra na gestação e na amamentação. Uma cadela amamentando pode precisar de quatro a seis vezes a necessidade em repouso. Converse com o seu veterinário.',
+        warning: 'A necessidade muda de uma semana para outra na gestação e na amamentação. Uma cadela amamentando pode precisar de três a seis vezes a necessidade em repouso, ou mais. Converse com o seu veterinário.',
       },
       nursing: {
         label: 'Amamentando uma ninhada',
@@ -146,7 +146,7 @@ export const pt: LocaleStrings = {
     perMeal: 'por refeição',
     intro: [
       'O cálculo parte da necessidade energética em repouso, 70 × (peso em kg)^0,75, multiplicada por um fator conforme a fase da vida e a atividade. É a mesma fórmula que os veterinários usam como ponto de partida.',
-      'É um ponto de partida, não uma receita. Dois cães do mesmo peso podem precisar de até 15 % a mais ou a menos. Ajuste a porção pela condição corporal: as costelas devem ser sentidas com facilidade sob uma camada fina de gordura, e a cintura deve aparecer vista de cima.',
+      'É um ponto de partida, não uma receita. Dois cães do mesmo peso podem precisar de até 30 % a mais ou a menos. Ajuste a porção pela condição corporal: as costelas devem ser sentidas com facilidade sob uma camada fina de gordura, e a cintura deve aparecer vista de cima.',
     ],
     faqs: [
       { q: 'Quantas vezes por dia um cachorro deve comer?', a: 'Um adulto, em geral duas. Filhotes com menos de quatro meses, três ou quatro vezes; por volta dos seis meses, a maioria passa a duas refeições.' },

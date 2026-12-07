@@ -9,7 +9,7 @@
  */
 import { dogAgeToHuman, ageTable } from '../src/lib/tools/dog-age';
 import { predictAdultWeight, monthsToWeeks, classForAdultWeight, breedGrowthChart, GROWTH_CLASSES } from '../src/lib/tools/puppy-weight';
-import { dailyCalories } from '../src/lib/tools/calories';
+import { dailyCalories, profileFor } from '../src/lib/tools/calories';
 import { CHOCOLATE_TYPES, assessChocolate, ouncesForDose } from '../src/lib/tools/toxicity';
 import { convertUnit, G_PER_OZ, KG_PER_LB, prefersMetric } from '../src/lib/tools/units';
 import { calculatePregnancy } from '../src/lib/tools/whelping';
@@ -58,8 +58,14 @@ check('22 lb dog RER = 394', dailyCalories(22, 'neutered').rer, 394, 1);
 check('  ... neutered adult MER = RER x 1.6', dailyCalories(22, 'neutered').mer, 630, 2);
 check('  ... intact is higher', dailyCalories(22, 'intact').mer, 709, 2);
 check('  ... puppy under 4 mo = RER x 3', dailyCalories(22, 'puppy-young').mer, 1181, 2);
+// Published multipliers: Merck for puppies and adults, AAHA 2021 for the rest.
+for (const [key, low, high] of [['puppy-young', 3, 3], ['puppy-older', 2, 2], ['neutered', 1.6, 1.6], ['intact', 1.8, 1.8], ['weight-loss', 1, 1], ['pregnant', 3, 3], ['nursing', 3, 6], ['active', 2, 5]] as const) {
+  const f = profileFor(key).factor;
+  check(`  ... ${key} factor ${f} is within ${low}-${high}`, f >= low && f <= high ? 'yes' : 'no', 'yes');
+}
 check('cups from 400 kcal/cup', dailyCalories(22, 'neutered', 400).cupsPerDay!, 1.57, 0.02);
 check('puppies fed more often', dailyCalories(22, 'puppy-young').mealsPerDay, 4);
+check('late pregnancy: smaller, more frequent meals', dailyCalories(45, 'pregnant').mealsPerDay, 4);
 check('weight-loss profile carries a warning', dailyCalories(22, 'weight-loss').warning ? 'yes' : 'no', 'yes');
 
 console.log('\nChocolate toxicity (methylxanthines mg/kg)');

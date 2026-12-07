@@ -116,19 +116,19 @@ export const it: LocaleStrings = {
       active: {
         label: 'Attivo o da lavoro',
         description: 'Ore di lavoro o di esercizio vero ogni giorno: conduzione del gregge, caccia, canicross. Non una passeggiata lunga.',
-        warning: 'Un vero cane da lavoro può avere bisogno da due a cinque volte il suo fabbisogno a riposo. Se lavora duro al freddo, questa cifra può essere troppo bassa.',
+        warning: 'Un vero cane da lavoro può avere bisogno da due a cinque volte il suo fabbisogno a riposo, e da cinque a undici con un lavoro molto intenso. Se lavora duro, questa cifra può essere troppo bassa.',
       },
       inactive: { label: 'Poco attivo o incline a ingrassare', description: 'Passeggiate brevi, tanto divano, o un cane che prende peso facilmente.' },
       'weight-loss': {
         label: 'Deve dimagrire',
         description: 'Inserisci il peso obiettivo, non quello attuale.',
-        warning: 'Il dimagrimento va seguito da un veterinario. Una dieta drastica è pericolosa. L’obiettivo è perdere tra l’1 e il 2 % del peso corporeo a settimana.',
+        warning: 'Il dimagrimento va seguito da un veterinario. Con così poche calorie il cibo normale può non fornire abbastanza nutrienti, perciò di solito si consiglia un alimento specifico per dimagrire. L’obiettivo è perdere tra l’1 e il 2 % del peso corporeo a settimana.',
       },
       senior: { label: 'Anziano, meno attivo', description: 'I cani anziani di solito hanno bisogno di meno, anche se alcuni ne hanno bisogno di più se stanno perdendo massa.' },
       pregnant: {
         label: 'In gravidanza, ultime tre settimane',
         description: 'Il fabbisogno sale rapidamente verso la fine della gravidanza.',
-        warning: 'Il fabbisogno cambia di settimana in settimana durante la gravidanza e l’allattamento. Una cagna che allatta può aver bisogno da quattro a sei volte il suo fabbisogno a riposo. Chiedi al tuo veterinario.',
+        warning: 'Il fabbisogno cambia di settimana in settimana durante la gravidanza e l’allattamento. Una cagna che allatta può aver bisogno da tre a sei volte il suo fabbisogno a riposo, o anche di più. Chiedi al tuo veterinario.',
       },
       nursing: {
         label: 'Allatta una cucciolata',
@@ -145,7 +145,7 @@ export const it: LocaleStrings = {
     perMeal: 'a pasto',
     intro: [
       'Il calcolo parte dal fabbisogno energetico a riposo, 70 × (peso in kg)^0,75, e lo moltiplica per un fattore che dipende dalla fase della vita e dall’attività. È la stessa formula che i veterinari usano come punto di partenza.',
-      'È un punto di partenza, non una ricetta. Due cani dello stesso peso possono aver bisogno fino al 15 % in più o in meno. Regola la razione in base alla condizione corporea: dovresti sentire le costole facilmente sotto un sottile strato di grasso e vedere il punto vita guardandolo dall’alto.',
+      'È un punto di partenza, non una ricetta. Due cani dello stesso peso possono aver bisogno fino al 30 % in più o in meno. Regola la razione in base alla condizione corporea: dovresti sentire le costole facilmente sotto un sottile strato di grasso e vedere il punto vita guardandolo dall’alto.',
     ],
     faqs: [
       { q: 'Quante volte al giorno deve mangiare un cane?', a: 'Un adulto, di solito due. I cuccioli sotto i quattro mesi tre o quattro volte, e verso i sei mesi la maggior parte passa a due pasti.' },

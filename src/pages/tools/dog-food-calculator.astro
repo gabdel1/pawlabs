@@ -2,9 +2,13 @@
 import ToolPage from '../../components/ToolPage.astro';
 import UnitSwitch from '../../components/UnitSwitch.astro';
 import { toolBySlug } from '../../lib/tools/registry';
-import { PROFILES, BODY_CONDITION } from '../../lib/tools/calories';
+import { PROFILES, BODY_CONDITION, GRAMS_PER_CUP, dailyCalories } from '../../lib/tools/calories';
 
 const tool = toolBySlug('dog-food-calculator')!;
+
+// What the page shows before the script runs: the default inputs, worked out.
+const start = dailyCalories(45, 'neutered', 380);
+const n = (value: number) => value.toLocaleString('en-US');
 
 const description =
   'Work out how much to feed your dog in calories, cups and meals a day. Uses the resting energy requirement formula vets use, adjusted for age, neuter status and activity — then converts it into your actual food.';
@@ -76,17 +80,17 @@ const faqs = [
     <div class="tool-result" id="food-result">
       <div aria-live="polite" aria-atomic="true">
       <p class="tool-sub">Feed about</p>
-      <p class="tool-big" id="food-kcal">1,030 kcal</p>
-      <p class="tool-headline" id="food-cups">roughly 2.7 cups a day, split into 2 meals</p>
+      <p class="tool-big" id="food-kcal">{n(start.mer)} kcal</p>
+      <p class="tool-headline" id="food-cups">roughly {start.cupsPerDay} cups a day, split into {start.mealsPerDay} meals</p>
       </div>
       <ul class="bowls" id="food-bowls" aria-hidden="true"></ul>
       <p class="tool-sub" id="food-permeal"></p>
 
       <dl class="tool-stats">
-        <div class="tool-stat"><dt>Resting need</dt><dd id="food-rer">644</dd><small>kcal/day at rest</small></div>
-        <div class="tool-stat"><dt>Sensible range</dt><dd id="food-range">875–1,185</dd><small>kcal/day</small></div>
-        <div class="tool-stat"><dt>By weight</dt><dd id="food-grams">297 g</dd><small>per day, dry food</small></div>
-        <div class="tool-stat"><dt>Treat budget</dt><dd id="food-treats">103</dd><small>kcal/day max (10%)</small></div>
+        <div class="tool-stat"><dt>Resting need</dt><dd id="food-rer">{n(start.rer)}</dd><small>kcal/day at rest</small></div>
+        <div class="tool-stat"><dt>Sensible range</dt><dd id="food-range">{n(start.range[0])}–{n(start.range[1])}</dd><small>kcal/day</small></div>
+        <div class="tool-stat"><dt>By weight</dt><dd id="food-grams">{start.gramsPerDay} g</dd><small>dry food, at {GRAMS_PER_CUP} g a cup</small></div>
+        <div class="tool-stat"><dt>Treat budget</dt><dd id="food-treats">{n(Math.round(start.mer * 0.1))}</dd><small>kcal/day max (10%)</small></div>
       </dl>
 
       <div class="tool-alert tool-alert-concerning" id="food-warning" hidden>
@@ -128,8 +132,13 @@ const faqs = [
       </table>
     </div>
     <p class="tool-hint">
-      Published sources give ranges rather than single values, because real dogs vary by up to half
-      either side. These are mid-points, which is why the calculator shows a range too.
+      The puppy and adult figures follow the
+      <a href="https://www.merckvetmanual.com/multimedia/table/daily-maintenance-energy-requirements-for-dogs-and-cats" rel="noopener">Merck Veterinary Manual</a>;
+      the others fall within or near the ranges in the
+      <a href="https://www.aaha.org/wp-content/uploads/globalassets/02-guidelines/2021-nutrition-and-weight-management/resourcepdfs/nutritiongl_box1.pdf" rel="noopener">AAHA 2021 guidelines</a>,
+      which put adults slightly lower: 1.4–1.6 neutered, 1.6–1.8 not. Neither gives a senior
+      figure, so that one is our estimate. The calculator shows 15% either side, but a healthy dog can
+      need 30% more or less than another of the same weight, and sometimes further from the estimate than that.
     </p>
 
     <h2 class="tool-h2">Check the dog, not the calculator</h2>
@@ -150,7 +159,7 @@ const faqs = [
     <p>
       Keeping a dog lean is the single most effective thing an owner controls. Dogs kept at a lean
       body condition through life stay mobile longer and need less intervention for joint problems
-      than littermates fed freely.
+      than littermates fed more.
     </p>
   </section>
 
@@ -185,7 +194,7 @@ const faqs = [
         ? `roughly ${result.cupsPerDay} cups a day, split into ${result.mealsPerDay} meals`
         : `split into ${result.mealsPerDay} meals a day`;
       el('food-permeal').textContent = result.cupsPerMeal
-        ? `That is about ${result.cupsPerMeal} cups per meal. Weighing is more accurate than scooping — a cup of dry food varies with kibble size.`
+        ? `That is about ${result.cupsPerMeal} cups per meal. Weighing is more accurate than scooping: a cup can hold roughly 80 to 130 g depending on the food, so weigh one cup of yours.`
         : 'Enter the calories per cup from your food’s label to convert this into cups.';
 
       // One bowl per meal, so "split into 3" is something you can see.

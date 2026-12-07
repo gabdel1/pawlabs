@@ -27,8 +27,20 @@ export interface ActivityProfile {
 }
 
 /**
- * Life-stage and activity factors. Where sources give a range, the middle is
- * used and the range is shown on the page.
+ * Life-stage and activity factors, with what the sources give for dogs:
+ *
+ *                     Merck   AAHA 2021          Pet Nutrition Alliance
+ *   puppy < 4 months  3       3.0                2-3
+ *   puppy > 4 months  2       2.0                2-3
+ *   neutered          1.6     1.4-1.6            1.6
+ *   intact            1.8     1.6-1.8            1.8
+ *   inactive          1.4     1.0-1.2            1.2-1.4
+ *   weight loss       -       1.0 (ideal weight) 1.0
+ *   pregnant          -       3.0 (last 21 days) 1.6-2.0 (whole pregnancy)
+ *   nursing           -       3.0 to 6.0+        2-6
+ *   work              -       light 1.6-2.0, moderate 2.0-5.0, heavy 5.0-11.0
+ *
+ * None gives a senior factor; 1.4 is the bottom of AAHA's neutered range.
  */
 export const PROFILES: ActivityProfile[] = [
   {
@@ -60,7 +72,7 @@ export const PROFILES: ActivityProfile[] = [
     label: 'Active or working',
     factor: 2.5,
     description: 'Hours of real work or exercise daily — herding, gundog work, canicross, not a long walk.',
-    warning: 'Genuine working dogs can need two to five times their resting requirement. If your dog works hard in cold weather, this may still be low.',
+    warning: 'Moderate work takes two to five times the resting requirement, and heavy work such as endurance sledding five to eleven. If your dog works hard, this may be too low.',
   },
   {
     key: 'inactive',
@@ -73,7 +85,7 @@ export const PROFILES: ActivityProfile[] = [
     label: 'Needs to lose weight',
     factor: 1.0,
     description: 'Calculated from target weight, not current weight.',
-    warning: 'Weight loss should be supervised by a vet. Crash dieting a dog is dangerous, and rapid weight loss in cats especially can be fatal. Aim for 1–2% of body weight per week.',
+    warning: 'Weight loss should be supervised by a vet. At this few calories, ordinary food can leave a dog short of nutrients, so vets usually recommend a diet made for weight loss. Aim for 1–2% of body weight per week.',
   },
   {
     key: 'senior',
@@ -84,16 +96,16 @@ export const PROFILES: ActivityProfile[] = [
   {
     key: 'pregnant',
     label: 'Pregnant, last three weeks',
-    factor: 1.8,
-    description: 'Needs climb steeply in late pregnancy.',
-    warning: 'Pregnancy and nursing needs change week to week — nursing mothers can need four to six times their resting requirement. Work with your vet rather than a calculator.',
+    factor: 3.0,
+    description: 'Needs climb steeply in late pregnancy. Before that, feed as a normal adult.',
+    warning: 'Pregnancy and nursing needs change week to week — nursing mothers can need three to six times their resting requirement, or more. Work with your vet rather than a calculator.',
   },
   {
     key: 'nursing',
     label: 'Nursing a litter',
-    factor: 3.5,
+    factor: 4.0,
     description: 'The highest demand any healthy dog has. Varies enormously with litter size.',
-    warning: 'This is a rough midpoint of a very wide range (2–6× RER depending on litter size and week). Nursing mothers are usually fed free-choice. Ask your vet.',
+    warning: 'This is a rough midpoint of a very wide range (2 to 6 times the resting requirement, or more, depending on litter size and week). Nursing mothers are usually fed free-choice. Ask your vet.',
   },
 ];
 
@@ -102,6 +114,7 @@ export function profileFor(key: string): ActivityProfile {
 }
 
 export const LB_PER_KG = 2.20462;
+export const GRAMS_PER_CUP = 100;
 
 export interface CalorieResult {
   /** Resting energy requirement, kcal/day. */
@@ -136,7 +149,8 @@ export function dailyCalories(weightLb: number, profileKey: string, kcalPerCup?:
   // estimate alone invites people to treat it as precise.
   const range: [number, number] = [Math.round(mer * 0.85), Math.round(mer * 1.15)];
 
-  const mealsPerDay = profileKey === 'puppy-young' ? 4 : profileKey === 'puppy-older' ? 3 : 2;
+  // Late in pregnancy there is little room for a full stomach, so smaller meals.
+  const mealsPerDay = ['puppy-young', 'pregnant', 'nursing'].includes(profileKey) ? 4 : profileKey === 'puppy-older' ? 3 : 2;
   const cupsPerDay = kcalPerCup && kcalPerCup > 0 ? mer / kcalPerCup : null;
 
   return {
@@ -144,9 +158,9 @@ export function dailyCalories(weightLb: number, profileKey: string, kcalPerCup?:
     mer: Math.round(mer),
     range,
     cupsPerDay: cupsPerDay ? Math.round(cupsPerDay * 100) / 100 : null,
-    // A cup of dry dog food is roughly 110 g; useful for anyone weighing food,
-    // which is more accurate than scooping.
-    gramsPerDay: cupsPerDay ? Math.round(cupsPerDay * 110) : null,
+    // A cup of dry food is roughly 100 g, but runs from about 80 to 130 g
+    // between foods, so the page names the assumption.
+    gramsPerDay: cupsPerDay ? Math.round(cupsPerDay * GRAMS_PER_CUP) : null,
     mealsPerDay,
     cupsPerMeal: cupsPerDay ? Math.round((cupsPerDay / mealsPerDay) * 100) / 100 : null,
     warning: profile.warning,
