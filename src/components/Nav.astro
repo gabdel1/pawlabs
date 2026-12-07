@@ -26,7 +26,7 @@ const navLinks = [
         <Logo width={130} height={32} />
       </a>
     </div>
-    <div class="hidden md:flex items-center gap-8">
+    <div class="hidden lg:flex items-center gap-6 xl:gap-8 whitespace-nowrap">
       {navLinks.map(link => (
         <a
           href={link.href}
@@ -39,8 +39,7 @@ const navLinks = [
           {link.label}
         </a>
       ))}
-      {/* Present on every page, but as a quiet link rather than a button: the
-          heart alone at medium widths, with the word once there is room. */}
+      {/* Present on every page, but as a quiet link rather than a button. */}
       {DONATE_ENABLED && (
         <a
           href="/donate?from=nav"
@@ -48,16 +47,16 @@ const navLinks = [
           aria-label="Donate to support PawLabs"
         >
           <Heart class="w-4 h-4" />
-          <span class="hidden lg:inline">Donate</span>
+          <span>Donate</span>
         </a>
       )}
     </div>
     <div class="flex items-center gap-2">
-      <a href="/quiz" class="btn-primary bg-ink text-white text-sm font-bold py-3 px-5 sm:px-7 rounded-full transition-transform hidden sm:inline-flex items-center gap-2">
+      <a href="/quiz" class="btn-primary bg-ink text-white text-sm font-bold py-3 px-5 sm:px-7 rounded-full transition-transform hidden sm:inline-flex items-center gap-2 whitespace-nowrap">
         <Sparkles class="w-4 h-4 text-accent-300" />
         Find My Breed
       </a>
-      <button id="hamburger-btn" class="hamburger-btn md:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
+      <button id="hamburger-btn" class="hamburger-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
         <svg class="w-6 h-6 text-ink" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
           <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
         </svg>

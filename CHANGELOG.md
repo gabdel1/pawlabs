@@ -19,6 +19,10 @@
   breed pages. Its script now ships with the nav.
 - **Fixed, guides:** the two guides had no heading, paragraph or list styling,
   because those rules were scoped to breed profiles.
+- **Fonts:** each weight was a separate copy of the same variable font, so a page
+  downloaded it up to eleven times. There is now one file per family and subset;
+  a calculator page is about half its former weight. The old per-weight files are
+  still in `public/fonts` and nothing uses them.
 - **Share cards:** redrawn with the same dogs. `scripts/generate-og-images.ts`
   now needs `CHROME_BIN` when a card has to be drawn; the cards are committed, so
   a normal build does not.

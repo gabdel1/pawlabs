@@ -610,6 +610,8 @@ body {
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
+/* Here and not as a utility class: the rule above would win over it. */
+@media (min-width: 1024px) { .hamburger-btn { display: none; } }
 .hamburger-btn:active {
   background: rgba(10, 15, 26, 0.05);
 }

@@ -30,9 +30,9 @@ if (!from || !fs.existsSync(from)) {
 
 const HAZE = 28;
 const SOLID = 240;
-const WIDTHS = [240, 480, 800];
+const WIDTHS = [240, 360, 480, 800];
 /** Pieces shown across the page rather than in a card. */
-const WIDE: Record<string, number[]> = { lineup: [640, 1024, 1600] };
+const WIDE: Record<string, number[]> = { lineup: [640, 1024, 1280, 1600] };
 
 const manifest: Record<string, { width: number; height: number; widths: number[] }> = {};
 fs.mkdirSync(OUT, { recursive: true });
@@ -69,7 +69,7 @@ for (const file of fs.readdirSync(from).filter((f) => f.endsWith('.png')).sort()
   const sizes: string[] = [];
   for (const w of widths) {
     const out = path.join(OUT, `${name}-${w}.webp`);
-    const r = await sharp(trimmed).resize({ width: w }).webp({ quality: 80, alphaQuality: 90, effort: 6 }).toFile(out);
+    const r = await sharp(trimmed).resize({ width: w }).webp({ quality: 74, alphaQuality: 85, effort: 6 }).toFile(out);
     sizes.push(`${w}px ${(r.size / 1024).toFixed(0)} KB`);
   }
   manifest[name] = { width: box.width, height: box.height, widths };
