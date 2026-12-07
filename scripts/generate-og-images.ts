@@ -23,7 +23,7 @@ import sharp from 'sharp';
 
 const OUT_DIR = path.resolve(process.cwd(), 'public/og');
 const ART_DIR = path.resolve(process.cwd(), 'public/art');
-const FONT = path.resolve(process.cwd(), 'public/fonts/outfit-800-latin.woff2');
+const FONT = path.resolve(process.cwd(), 'public/fonts/outfit-latin.woff2');
 const CHROME = process.env.CHROME_BIN;
 const W = 1200;
 const H = 630;

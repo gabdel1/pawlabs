@@ -18,8 +18,8 @@ import urllib.request
 UA = ('Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) '
       'Chrome/120.0.0.0 Safari/537.36')  # woff2 is only served to modern UAs
 CSS_URL = ('https://fonts.googleapis.com/css2'
-           '?family=Outfit:wght@300;400;500;600;700;800;900'
-           '&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap')
+           '?family=Outfit:wght@300..900'
+           '&family=Plus+Jakarta+Sans:wght@400..700&display=swap')
 KEEP = {'latin', 'latin-ext'}  # breed names carry accents; nothing needs Cyrillic
 
 HEADER = """/*
@@ -35,6 +35,10 @@ HEADER = """/*
  * scripts/fetch-fonts.py if the weights in use ever change.
  *
  * Subsets: latin, latin-ext (breed names carry accents; nothing needs Cyrillic).
+ *
+ * One file per family and subset: these are variable fonts, so a single file
+ * holds every weight. (Listing each weight separately made browsers download
+ * the same file again under a different name.)
  */
 
 """
@@ -55,11 +59,10 @@ def main():
         if subset and subset not in KEEP:
             continue
         family = re.search(r"font-family:\s*'([^']+)'", body).group(1)
-        weight = re.search(r'font-weight:\s*(\d+)', body).group(1)
         url = re.search(r'url\((https://[^)]+\.woff2)\)', body).group(1)
 
         slug = family.lower().replace(' ', '-')
-        name = f'{slug}-{weight}-{subset or "latin"}.woff2'
+        name = f'{slug}-{subset or "latin"}.woff2'
         if name not in seen:
             data = get(url, binary=True)
             with open(f'public/fonts/{name}', 'wb') as fh:
@@ -68,7 +71,7 @@ def main():
 
         body = re.sub(r'url\(https://[^)]+\.woff2\)', f'url(/fonts/{name})', body)
         body = '\n'.join('  ' + l.strip() for l in body.strip().split('\n') if l.strip())
-        rules.append(f'/* {family} {weight} — {subset} */\n@font-face {{\n{body}\n}}')
+        rules.append(f'/* {family} — {subset} */\n@font-face {{\n{body}\n}}')
 
     with open('public/fonts/fonts.css', 'w') as fh:
         fh.write(HEADER + '\n\n'.join(rules) + '\n')
