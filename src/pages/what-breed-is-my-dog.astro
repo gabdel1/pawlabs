@@ -17,13 +17,59 @@ import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import PageStage from '../components/PageStage.astro';
 import QuizPromo from '../components/QuizPromo.astro';
-import { getBreeds, BREED_GROUP_LABELS, SIZE_LABELS } from '../lib/payload';
+import { getBreeds, getComparisons, getMediaUrl, BREED_GROUP_LABELS, SIZE_LABELS } from '../lib/payload';
+import { responsiveImg } from '../lib/responsive-image';
+import { withoutRetired } from '../lib/retired';
 import { breedIdentifierJsonLd } from '../lib/seo';
 import { DONATE_ENABLED } from '../lib/donate';
 import { ImagePlus, ShieldCheck, Timer, PawPrint, Camera, Sun, Maximize, Dog } from 'lucide-astro';
 
 const breeds = (await getBreeds()).filter((b) => b.petType === 'dog');
 const breedCount = breeds.length;
+
+/**
+ * Look-alikes, with the difference you can see. The tells are the ones in the
+ * breed standards; weights come from the profiles, so they cannot drift. A
+ * pair belongs here only if its photos show the difference, so check both.
+ */
+const LOOKALIKES: { slugs: [string, string]; tell: string }[] = [
+  { slugs: ['siberian-husky', 'alaskan-malamute'], tell: 'Look at the eyes and the bulk. A Husky is lean and may have blue eyes, or one of each colour. A Malamute is far heavier, with a broad head, and its eyes should be brown.' },
+  { slugs: ['belgian-malinois', 'german-shepherd-dog'], tell: 'Look at the back and the coat. A Malinois is square, with a level back and short fawn hair tipped with black. A German Shepherd is longer, slopes towards the tail, and has a thicker coat, often with a black saddle.' },
+  { slugs: ['boston-terrier', 'french-bulldog'], tell: 'Look at the ears and legs. A Frenchie has wide, round-tipped bat ears and a low, heavy body. A Boston has pointed ears, longer legs and tuxedo markings.' },
+  { slugs: ['australian-shepherd', 'border-collie'], tell: 'Look at the tail and the build. Many Aussies have a short, bobbed tail and a sturdier body. A Border Collie is lighter, with a long tail carried low.' },
+  { slugs: ['bernese-mountain-dog', 'great-swiss-mountain-dog'], tell: 'Look at the coat. The colours are the same, but a Bernese has long, silky hair and a Greater Swiss has a short, close coat.' },
+  { slugs: ['collie', 'shetland-sheepdog'], tell: 'Look at the size. A Sheltie has the same long coat and narrow face, but stands 13 to 16 inches tall, where a Collie reaches 22 to 26.' },
+  { slugs: ['samoyed', 'american-eskimo-dog'], tell: 'Look at the size next to a person. Both are white and fluffy with upright ears, but the largest American Eskimo only weighs about as much as the smallest Samoyed. A Samoyed also has the turned-up mouth people call a smile.' },
+  { slugs: ['greyhound', 'whippet'], tell: 'Look at the size. They are nearly the same shape, so a photo without anything for scale can fool anyone. A Greyhound is usually about twice the weight of a Whippet.' },
+];
+const bySlug = new Map(breeds.map((b) => [b.slug, b]));
+const comparisons = withoutRetired(await getComparisons());
+function articleFor(slugs: [string, string]) {
+  return comparisons.find((c) => {
+    const own = (c.breeds || []).map((b) => (typeof b === 'object' ? b.slug : ''));
+    return own.length === 2 && slugs.every((slug) => own.includes(slug));
+  });
+}
+const lookalikes = LOOKALIKES.map(({ slugs, tell }) => {
+  const pair = slugs.map((slug) => {
+    const breed = bySlug.get(slug);
+    if (!breed) throw new Error(`[what-breed-is-my-dog] no published breed "${slug}"`);
+    return breed;
+  });
+  return { pair, tell, article: articleFor(slugs) };
+});
+
+// Pairs with an article but no photos that show the difference well enough.
+const MORE_PAIRS: [string, string][] = [
+  ['cardigan-welsh-corgi', 'pembroke-welsh-corgi'],
+  ['cavalier-king-charles-spaniel', 'english-toy-spaniel'],
+  ['australian-shepherd', 'miniature-american-shepherd'],
+  ['flat-coated-retriever', 'golden-retriever'],
+  ['smooth-fox-terrier', 'wire-fox-terrier'],
+  ['american-water-spaniel', 'boykin-spaniel'],
+];
+const morePairs = MORE_PAIRS.map((slugs) => ({ names: slugs.map((slug) => bySlug.get(slug)?.name), article: articleFor(slugs) }))
+  .filter((p) => p.article);
 
 const faqs = [
   {
@@ -33,6 +79,10 @@ const faqs = [
   {
     question: "Can a photo tell me my dog's real breed mix?",
     answer: `No. The percentages describe how strongly your dog's look points to each breed, not its ancestry. Two dogs with very different family trees can look alike, and a mix often looks nothing like either parent. If you need to know your dog's genetics, a canine DNA test is the only reliable way.`,
+  },
+  {
+    question: 'How can I tell what breed my dog is without a DNA test?',
+    answer: `Start with adult size, then the coat, ears, tail and muzzle, and compare them with breeds that share all five. That works well for purebred dogs. For mixes it only narrows things down: when researchers DNA-tested dogs at a San Diego shelter, staff judging by eye had named at least one correct breed for about two dogs in three, but both main breeds for only one in ten.`,
   },
   {
     question: 'Is my photo stored?',
@@ -168,6 +218,36 @@ const pageDataJson = JSON.stringify(pageData).replace(/</g, '\\u003c');
       </div>
     </section>
 
+    <!-- Look-alikes -->
+    <section class="bid-section" id="lookalikes">
+      <h2 class="bid-h2">Dog breeds people mix up, and how to tell them apart</h2>
+      <p class="bid-lede">If your result shows two breeds close together, it may be one of these pairs. Here is what to check on the dog in front of you.</p>
+      <div class="bid-pairs">
+        {lookalikes.map(({ pair, tell, article }) => (
+          <article class="bid-pair">
+            <div class="bid-pair-photos">
+              {pair.map((breed) => {
+                const url = getMediaUrl(breed.image as any);
+                return (
+                  <a href={`/breeds/${breed.slug}`}>
+                    {url && <img {...responsiveImg(url, '(min-width: 800px) 240px, 46vw')} alt={breed.name} loading="lazy" />}
+                    <span>{breed.name}<small>{breed.weightMin}–{breed.weightMax} lb</small></span>
+                  </a>
+                );
+              })}
+            </div>
+            <h3>{pair[0].name} or {pair[1].name}?</h3>
+            <p>{tell}</p>
+            {article && <a class="bid-pair-more" href={`/compare/${article.slug}`}>Compare living with each</a>}
+          </article>
+        ))}
+      </div>
+      <h3 class="bid-more-title">More look-alikes, compared in full</h3>
+      <ul class="bid-more">
+        {morePairs.map(({ names, article }) => <li><a href={`/compare/${article!.slug}`}>{names[0]} or {names[1]}</a></li>)}
+      </ul>
+    </section>
+
     <!-- Honesty -->
     <section class="bid-section">
       <div class="bid-honest">
@@ -179,6 +259,11 @@ const pageDataJson = JSON.stringify(pageData).replace(/</g, '\\u003c');
             different things. A Labrador mix can look like a pointer; two littermates can look like
             different breeds. When the result says "mix", read it as "looks like a mix of", and if you
             need your dog's genetics, a canine DNA test is the only reliable way.
+          </p>
+          <p>
+            People find it hard too. When <a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0202633" rel="noopener">researchers
+            DNA-tested 919 dogs</a> at two US shelters, fewer than one in twenty was purebred, and most
+            mixes carried about three breeds.
           </p>
         </div>
         <ul class="bid-how">
@@ -899,10 +984,31 @@ const pageDataJson = JSON.stringify(pageData).replace(/</g, '\\u003c');
     .bid-tip h3 { font-family: var(--font-display); font-weight: 800; color: var(--color-ink); margin-bottom: 0.3rem; }
     .bid-tip p { font-size: 0.9rem; color: var(--color-ink-muted); line-height: 1.55; }
 
+    .bid-lede { color: var(--color-ink-muted); line-height: 1.6; max-width: 42rem; margin: -0.5rem 0 1.5rem; }
+    .bid-pairs { display: grid; gap: 1.25rem; }
+    @media (min-width: 720px) { .bid-pairs { grid-template-columns: 1fr 1fr; } }
+    .bid-pair { background: #fff; border-radius: 1.5rem; border: 1px solid rgba(10, 15, 26, 0.06); padding: 0.75rem 0.75rem 1.35rem; }
+    .bid-pair-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+    .bid-pair-photos a { display: block; color: var(--color-ink); font-weight: 700; font-size: 0.9rem; line-height: 1.3; }
+    .bid-pair-photos a:hover span { text-decoration: underline; text-underline-offset: 2px; }
+    .bid-pair-photos img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 1rem; background: var(--color-brand-100); margin-bottom: 0.5rem; }
+    .bid-pair-photos span { display: block; padding: 0 0.35rem; }
+    .bid-pair-photos small { display: block; font-weight: 500; font-size: 0.82rem; color: var(--color-ink-muted); }
+    .bid-pair h3 { font-family: var(--font-display); font-weight: 800; font-size: 1.1rem; line-height: 1.3; color: var(--color-ink); margin: 1rem 0.35rem 0.35rem; }
+    .bid-pair p { margin: 0 0.35rem; font-size: 0.95rem; line-height: 1.6; color: var(--color-ink-muted); }
+    .bid-pair-more { display: inline-block; margin: 0.75rem 0.35rem 0; font-weight: 700; font-size: 0.92rem; color: var(--color-brand-700); text-decoration: underline; text-underline-offset: 3px; }
+
+    .bid-more-title { font-family: var(--font-display); font-weight: 800; font-size: 1.15rem; color: var(--color-ink); margin: 2rem 0 0.75rem; }
+    .bid-more { display: grid; gap: 0.25rem 2rem; }
+    @media (min-width: 720px) { .bid-more { grid-template-columns: 1fr 1fr; } }
+    .bid-more a { display: inline-block; padding: 0.3rem 0; font-weight: 600; color: var(--color-brand-700); text-decoration: underline; text-underline-offset: 3px; }
+
     .bid-honest { display: grid; gap: 2rem; background: var(--color-ink); color: rgba(255, 255, 255, 0.78); border-radius: 2rem; padding: clamp(1.5rem, 4vw, 3rem); }
     @media (min-width: 860px) { .bid-honest { grid-template-columns: 1.2fr 1fr; } }
     .bid-honest .bid-h2 { color: #fff; }
     .bid-honest p { line-height: 1.7; }
+    .bid-honest p + p { margin-top: 1rem; }
+    .bid-honest p a { color: #fff; text-decoration: underline; text-underline-offset: 2px; }
     .bid-how { display: grid; gap: 1rem; align-content: center; }
     .bid-how li { display: grid; grid-template-columns: 2.25rem 1fr; gap: 0.85rem; align-items: start; }
     .bid-how strong { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 999px; background: var(--color-brand-500); color: var(--color-ink); font-family: var(--font-display); }

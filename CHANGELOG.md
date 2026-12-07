@@ -1,5 +1,24 @@
 # Changelog
 
+## 2026-12-07 — One page for working owners; look-alikes; chocolate by weight
+
+- **Full-time workers:** rewritten as "Best Dogs for Full-Time Workers and Busy
+  Professionals", with advice by type of job. The old page ranked the Havanese,
+  Cavalier and English Toy Spaniel as fine alone for a workday, while their own
+  profiles say they are not. Breeds whose profiles warn about being left are now
+  listed as ones to avoid. Two busy-professionals roundups redirect to it, and
+  the second travel roundup redirects to the first.
+- **Teens:** rewritten as "Best Dog Breeds for Teens and High Schoolers". The
+  Labrador and Miniature Schnauzer replace the Welsh Springer and American Eskimo.
+- `scripts/apply-roundup-rewrite.ts` puts a reviewed file from
+  `data/rewrites/roundups/` into the CMS; without `--apply` it only checks.
+- **Photo identifier:** eight look-alike pairs with the difference to check, links
+  to six more, and what a DNA study of 919 shelter dogs found. Cardigan Corgi and
+  English Toy Spaniel are left out of the photo pairs because their photos do not
+  show the feature that tells them apart.
+- **Chocolate calculator:** a chart of amounts by dog's weight, from the same
+  figures as the calculator and checked against it, and a shorter title.
+
 ## 2026-12-07 — Studio dogs: a redesign of the site and the calculators
 
 - **Artwork:** 21 studio cut-outs of dogs (made with Higgsfield, `gpt_image_2_6`,
