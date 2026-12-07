@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-07 — Cardigan Welsh Corgi height
+
+- The profile said 10 to 12 inches. The AKC standard gives 10.5 to 12.5, as the
+  corgi comparison does. Corrected in the CMS and in the size answer.
+
 ## 2026-12-07 — Cardigan vs Pembroke corgi, rewritten
 
 - The page was shown 179 times in 28 days at about position 26, for searches
