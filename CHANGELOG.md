@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-07 — Puppy weights: corrected curves, and a chart for each breed
+
+- **Puppy weight calculator (all languages):** the old curves had puppies
+  growing too fast, so predicted adult weights came out too low: by a fifth for
+  a medium puppy at 16 weeks. They now come from the WALTHAM growth charts
+  (Salt et al. 2017, about 50,000 dogs). The text that quoted the old curves is
+  corrected too. `src/lib/tools/puppy-weight.ts` says how they were derived.
+- **Breed profiles:** a puppy weight chart from 8 weeks to adult on 199 of 201,
+  from the same curves. Poodle and American Eskimo Dog have none, because one
+  weight range covers several sizes. The calculator links to every chart.
+- **Compare tool:** its script contained `/breeds/${breed.slug}` as link text,
+  which Google tried to crawl.
+
 ## 2026-12-07 — New Cardigan Corgi and English Toy Spaniel photos
 
 - The old Cardigan photo hid the tail and the old English Toy Spaniel had a

@@ -17,6 +17,7 @@ import { isNoindexed } from '../../lib/noindex';
 import { withoutRetired } from '../../lib/retired';
 import { buildBreedFaqs, writtenFaqs } from '../../lib/breed-faq';
 import { breedStandings, standoutStandings } from '../../lib/trait-rankings';
+import { breedGrowthChart } from '../../lib/tools/puppy-weight';
 import { responsiveImg } from '../../lib/responsive-image';
 import { breedModified } from '../../lib/site';
 import type { Breed, Comparison, Media } from '../../lib/payload';
@@ -58,6 +59,7 @@ const similarBreeds = findSimilarBreeds(breed, allBreeds, 5);
 // links to, so the profile and the ranking pages cannot disagree.
 const standouts = standoutStandings(breedStandings(breed, allBreeds));
 const otherBreedCount = allBreeds.length - 1;
+const growth = breed.petType === 'dog' ? breedGrowthChart(breed.weightMin, breed.weightMax) : null;
 const imageUrl = getMediaUrl(breed.image as Media);
 
 /**
@@ -373,6 +375,45 @@ const pageSchemas = faqJsonLd ? [jsonLd, faqJsonLd] : [jsonLd];
             <div class="glass-card rounded-2xl p-6 sm:p-8 reveal reveal-delay-3">
               <div class="breed-prose" set:html={breed.article} />
             </div>
+          )}
+
+          <!-- Puppy weights — the adult range above run through the puppy calculator's curves -->
+          {growth && (
+            <section id="puppy-weight" class="glass-card rounded-2xl p-6 sm:p-8 scroll-mt-28 reveal reveal-delay-3">
+              <h2 class="font-display font-bold text-ink text-xl mb-3">{breed.name} puppy weight chart</h2>
+              <p class="text-sm text-ink-light leading-relaxed mb-4">
+                At 8 weeks, a typical {breed.name} puppy weighs {growth.rows[0].lb.join('–')} lb. By 6 months that is {growth.rows[3].lb.join('–')} lb,
+                and most reach their adult weight at around {growth.matureMonths} months.
+              </p>
+              <table class="w-full text-sm text-left">
+                <thead>
+                  <tr class="text-ink-muted border-b border-ink/10">
+                    <th scope="col" class="py-2 pr-2 font-semibold">Age</th>
+                    <th scope="col" class="py-2 pr-2 font-semibold">Pounds</th>
+                    <th scope="col" class="py-2 pr-2 font-semibold">Kilograms</th>
+                    <th scope="col" class="py-2 font-semibold text-right">Grown</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {growth.rows.map((row) => (
+                    <tr class="border-b border-ink/5 text-ink-light">
+                      <th scope="row" class="py-2 pr-2 font-semibold text-ink whitespace-nowrap">{row.label}</th>
+                      <td class="py-2 pr-2 whitespace-nowrap">{row.lb.join('–')}</td>
+                      <td class="py-2 pr-2 whitespace-nowrap">{row.kg.join('–')}</td>
+                      <td class="py-2 text-right">{row.percent}%</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <p class="text-sm text-ink-light leading-relaxed mt-4">
+                These are estimates: the breed's adult range combined with <a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0182064" rel="noopener" class="underline underline-offset-2 text-brand-700">published growth curves</a> for
+                dogs of its size, not weights recorded from {breed.name} puppies. Females tend to be nearer the lower number. If your puppy
+                stops gaining or its weight changes pace suddenly, ask your vet.
+              </p>
+              <p class="text-sm font-semibold mt-3">
+                <a href={`/tools/puppy-weight-calculator#size-${growth.cls.key}`} class="underline underline-offset-2 text-brand-700">Estimate your own puppy's adult weight</a>
+              </p>
+            </section>
           )}
 
           <!-- Standing among all breeds — counts from our own scores, linked to the full rankings -->

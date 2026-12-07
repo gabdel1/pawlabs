@@ -148,8 +148,9 @@ export const DATA_PROCESSORS = [
  * Google to ignore it.
  *
  *   2026-11-30  "against the other breeds" section added to every profile
+ *   2026-12-07  puppy weight chart added (199 of 201)
  */
-export const BREED_PROFILES_REVISED = '2026-11-30T15:46:00.000Z';
+export const BREED_PROFILES_REVISED = '2026-12-07T14:30:00.000Z';
 
 /** A breed profile's modified date: its record's updatedAt, or the template revision if that is later. */
 export function breedModified(updatedAt?: string | null): string {
