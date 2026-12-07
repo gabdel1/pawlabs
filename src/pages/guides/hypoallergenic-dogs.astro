@@ -13,7 +13,7 @@
 import Layout from '../../layouts/Layout.astro';
 import Nav from '../../components/Nav.astro';
 import Footer from '../../components/Footer.astro';
-import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import PageStage from '../../components/PageStage.astro';
 import { getBreeds } from '../../lib/payload';
 import { SITE_URL } from '../../lib/seo';
 import { AlertTriangle } from 'lucide-astro';
@@ -85,23 +85,16 @@ const jsonLd = JSON.stringify({
 >
   <Nav />
 
-  <div class="pt-32 sm:pt-36">
-    <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Hypoallergenic dogs' }]} />
-  </div>
+  <main id="content" class="min-h-screen bg-surface">
+    <PageStage flush width="60rem" art="group-non-sporting" tint="#dde3ec" title="Hypoallergenic dogs: what the label actually means" items={[{ label: 'Home', href: '/' }, { label: 'Hypoallergenic dogs' }]}>
+      <p>
+        Short version: no dog is hypoallergenic. Some are markedly easier to live with if you
+        react to dogs, and the difference is worth understanding before you choose one.
+      </p>
+    </PageStage>
 
-  <main id="content" class="min-h-screen bg-surface noise">
     <article class="max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
-      <header class="mb-8">
-        <h1 class="display-heading display-fluid-lg text-ink mb-4 text-balance">
-          Hypoallergenic dogs: what the label actually means
-        </h1>
-        <p class="text-ink-muted text-base sm:text-lg leading-relaxed text-pretty">
-          Short version: no dog is hypoallergenic. Some are markedly easier to live with if you
-          react to dogs, and the difference is worth understanding before you choose one.
-        </p>
-      </header>
-
-      <div class="glass-card rounded-2xl p-6 sm:p-8 breed-prose">
+      <div class="glass-card rounded-2xl p-6 sm:p-8 breed-prose breed-prose-top">
         <h2 id="hypoallergenic">Why no breed is allergy-free</h2>
         <p>
           The allergens are proteins — principally <strong>Can f 1</strong> and its relatives —

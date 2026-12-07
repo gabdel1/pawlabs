@@ -15,11 +15,12 @@ import path from 'node:path';
 import Layout from '../layouts/Layout.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
+import PageStage from '../components/PageStage.astro';
 import QuizPromo from '../components/QuizPromo.astro';
 import { getBreeds, BREED_GROUP_LABELS, SIZE_LABELS } from '../lib/payload';
-import { breadcrumbJsonLd, breedIdentifierJsonLd } from '../lib/seo';
+import { breedIdentifierJsonLd } from '../lib/seo';
 import { DONATE_ENABLED } from '../lib/donate';
-import { ScanSearch, ImagePlus, ShieldCheck, Timer, PawPrint, Camera, Sun, Maximize, Dog } from 'lucide-astro';
+import { ImagePlus, ShieldCheck, Timer, PawPrint, Camera, Sun, Maximize, Dog } from 'lucide-astro';
 
 const breeds = (await getBreeds()).filter((b) => b.petType === 'dog');
 const breedCount = breeds.length;
@@ -86,31 +87,19 @@ const pageDataJson = JSON.stringify(pageData).replace(/</g, '\\u003c');
   ogType="website"
   jsonLd={[
     breedIdentifierJsonLd(breedCount, faqs),
-    breadcrumbJsonLd([
-      { name: 'Home', url: '/' },
-      { name: 'What breed is my dog?', url: '/what-breed-is-my-dog' },
-    ]),
   ]}
 >
   <Nav activePage="identify" />
 
-  <main id="content" class="bid-main noise">
-    <section class="bid-hero">
-      <div class="bid-intro">
-        <div class="bid-badge">
-          <ScanSearch class="w-4 h-4" />
-          <span>Free AI photo breed identifier</span>
-        </div>
-        <h1 class="bid-title">
-          What breed is
-          <span class="bid-title-accent">my dog?</span>
-        </h1>
-        <p class="bid-lede">
-          Upload a photo and we'll tell you which breeds your dog looks like, how confident we are,
-          and what gave it away — checked against all {breedCount} breeds we've profiled.
-        </p>
-      </div>
+  <main id="content" class="bid-main">
+    <PageStage art="identify" tint="#bff3de" title="What breed is my dog?" items={[{ label: 'Home', href: '/' }, { label: 'What breed is my dog?' }]} artSizes="(min-width: 800px) 190px, 90px">
+      <p>
+        Upload a photo and we'll tell you which breeds your dog looks like, how confident we are,
+        and what gave it away — checked against all {breedCount} breeds we've profiled.
+      </p>
+    </PageStage>
 
+    <section class="bid-hero stage-follow" aria-label="Photo breed identifier">
       <!-- The tool. Its states are toggled by the script: idle → working → result | error. -->
       <div class="bid-tool" id="bid-tool" data-state="idle">
 
@@ -773,28 +762,15 @@ const pageDataJson = JSON.stringify(pageData).replace(/</g, '\\u003c');
   </script>
 
   <style is:global>
-    .bid-main { background: var(--color-surface, #F7F9F8); padding-top: 7.5rem; }
-    .bid-hero { max-width: 64rem; margin: 0 auto; padding: 1.5rem 1rem 3.5rem; }
-    .bid-intro { text-align: center; max-width: 42rem; margin: 0 auto 2.25rem; }
-    .bid-badge {
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      padding: 0.45rem 0.95rem; border-radius: 999px;
-      background: var(--color-brand-100); color: var(--color-brand-800);
-      font-size: 0.8rem; font-weight: 700; margin-bottom: 1.1rem;
-    }
-    .bid-title {
-      font-family: var(--font-display); font-weight: 800; letter-spacing: -0.03em;
-      font-size: clamp(2.5rem, 7vw, 4.4rem); line-height: 1; color: var(--color-ink); margin-bottom: 1.1rem;
-    }
-    .bid-title-accent { display: block; color: var(--color-brand-600); }
-    .bid-lede { color: var(--color-ink-muted); font-size: clamp(1rem, 2.2vw, 1.15rem); line-height: 1.6; }
-
+    .bid-main { background: var(--color-surface, #F7F9F8); }
+    .bid-hero { max-width: 70rem; margin-inline: auto; padding: 0 1rem 3.5rem; }
     .bid-tool {
       background: #fff; border: 1px solid rgba(10, 15, 26, 0.07); border-radius: 2rem;
       box-shadow: 0 30px 60px -30px rgba(10, 15, 26, 0.25);
-      padding: clamp(1rem, 3vw, 2rem); max-width: 52rem; margin: 0 auto;
+      padding: clamp(1rem, 3vw, 1.75rem);
     }
     .bid-stage { display: none; }
+    .bid-stage:not(.bid-stage-idle) { max-width: 48rem; margin-inline: auto; }
     .bid-tool[data-state='idle'] .bid-stage-idle,
     .bid-tool[data-state='working'] .bid-stage-working,
     .bid-tool[data-state='error'] .bid-stage-error,

@@ -2,10 +2,11 @@
 import Layout from '../layouts/Layout.astro';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
+import Art from '../components/Art.astro';
 import { getBreeds } from '../lib/payload';
 import { getQuizQuestions, questionsForPetType, quizLength, QUIZ_API_URL } from '../lib/quiz';
 import { quizJsonLd, breadcrumbJsonLd } from '../lib/seo';
-import { Sparkles, ArrowRight, ArrowLeft, Check, PawPrint, Timer, Brain } from 'lucide-astro';
+import { ArrowRight, ArrowLeft, Check, PawPrint, Timer, Brain } from 'lucide-astro';
 
 const [breeds, questions] = await Promise.all([getBreeds(), getQuizQuestions()]);
 
@@ -47,12 +48,6 @@ const petCopy: Record<string, { emoji: string; label: string; blurb: string }> =
   <Nav activePage="quiz" />
 
   <main id="content" class="quiz-page">
-    <div class="quiz-bg" aria-hidden="true">
-      <div class="quiz-orb quiz-orb-a"></div>
-      <div class="quiz-orb quiz-orb-b"></div>
-      <div class="quiz-orb quiz-orb-c"></div>
-    </div>
-
     <div class="quiz-shell">
       <!-- ── Progress rail ─────────────────────────────── -->
       <div class="quiz-progress" id="quiz-progress" hidden>
@@ -66,11 +61,7 @@ const petCopy: Record<string, { emoji: string; label: string; blurb: string }> =
       <!-- ── Intro ─────────────────────────────────────── -->
       <section class="quiz-screen is-active" id="screen-intro">
         <div class="quiz-intro">
-          <div class="quiz-badge">
-            <Sparkles class="w-4 h-4" />
-            <span>AI breed matching · about 2 minutes</span>
-          </div>
-
+          <div class="quiz-intro-text">
           <h1 class="quiz-title">
             Which breed actually
             <span class="quiz-title-accent">fits your life?</span>
@@ -108,6 +99,8 @@ const petCopy: Record<string, { emoji: string; label: string; blurb: string }> =
             <span>You left a quiz half-finished.</span>
             <button type="button" id="quiz-resume-btn">Pick up where you left off</button>
           </div>
+          </div>
+          <Art name="quiz" priority sizes="(min-width: 900px) 340px, 190px" class="quiz-intro-dog" />
         </div>
       </section>
 
@@ -312,30 +305,7 @@ const petCopy: Record<string, { emoji: string; label: string; blurb: string }> =
     min-height: 100svh;
     padding: clamp(6.5rem, 12vh, 9rem) 1rem clamp(3rem, 8vh, 6rem);
     overflow: hidden;
-    background: linear-gradient(170deg, #FFFFFF 0%, #F2FDF8 45%, #E6FAEE 100%);
-  }
-
-  .quiz-bg {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: 0;
-  }
-
-  .quiz-orb {
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(90px);
-    opacity: 0.55;
-    animation: quizFloat 14s ease-in-out infinite;
-  }
-  .quiz-orb-a { width: 34rem; height: 34rem; top: -10rem; left: -12rem; background: rgba(98, 215, 170, 0.35); }
-  .quiz-orb-b { width: 28rem; height: 28rem; bottom: -8rem; right: -8rem; background: rgba(194, 240, 48, 0.28); animation-delay: -5s; }
-  .quiz-orb-c { width: 22rem; height: 22rem; top: 40%; left: 55%; background: rgba(32, 122, 91, 0.18); animation-delay: -9s; }
-
-  @keyframes quizFloat {
-    0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-    50% { transform: translate3d(0, -34px, 0) scale(1.06); }
+    background: var(--color-brand-200);
   }
 
   /* Static explainer below the quiz. */
@@ -452,24 +422,18 @@ const petCopy: Record<string, { emoji: string; label: string; blurb: string }> =
   }
 
   /* ─── Intro ───────────────────────────────────────── */
-  .quiz-intro { text-align: center; }
-
-  .quiz-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.5rem 1rem;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.7);
-    backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 255, 255, 0.8);
-    box-shadow: 0 4px 20px -8px rgba(10, 15, 26, 0.12);
-    color: var(--color-brand-700);
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    margin-bottom: 1.75rem;
+  .quiz-intro { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .quiz-intro-text { display: flex; flex-direction: column; align-items: center; }
+  .quiz-intro .quiz-intro-dog { width: 11.5rem; height: auto; margin-top: 1.75rem; }
+  /* The dog stands on the explainer card below. */
+  .quiz-page:has(#screen-intro.is-active) .quiz-about { margin-top: -2px; background: #fff; }
+  @media (min-width: 900px) {
+    .quiz-page:has(#screen-intro.is-active) :is(.quiz-shell, .quiz-about) { max-width: 62rem; }
+    .quiz-intro { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 3rem; text-align: left; }
+    .quiz-intro-text { align-items: flex-start; padding-bottom: 3.5rem; align-self: center; }
+    .quiz-intro .quiz-lede { margin-inline: 0; }
+    .quiz-intro .quiz-stats { justify-content: flex-start; }
+    .quiz-intro .quiz-intro-dog { width: clamp(17rem, 25vw, 21rem); margin: 0 1.5rem 0 0; flex-shrink: 0; }
   }
 
   .quiz-title {
@@ -484,10 +448,7 @@ const petCopy: Record<string, { emoji: string; label: string; blurb: string }> =
   }
   .quiz-title-accent {
     display: block;
-    background: linear-gradient(115deg, var(--color-brand-700), var(--color-brand-400) 55%, var(--color-accent-500));
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: var(--color-brand-700);
   }
 
   .quiz-lede {
@@ -1255,7 +1216,6 @@ const petCopy: Record<string, { emoji: string; label: string; blurb: string }> =
     .quiz-option,
     .quiz-q-emoji,
     .quiz-results,
-    .quiz-orb,
     .quiz-paw { animation: none !important; }
     .quiz-ring .quiz-ring-fg { animation: none; stroke-dashoffset: var(--quiz-offset); }
     .quiz-option:hover, .quiz-cta:hover, .quiz-runner:hover { transform: none; }

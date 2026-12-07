@@ -10,9 +10,10 @@
 
 import Layout from '../../layouts/Layout.astro';
 import Nav from '../../components/Nav.astro';
-import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import PageStage from '../../components/PageStage.astro';
 import NewsletterSignup from '../../components/NewsletterSignup.astro';
 import QuizPromo from '../../components/QuizPromo.astro';
+import ComparisonCover from '../../components/ComparisonCover.astro';
 import Footer from '../../components/Footer.astro';
 import { getBreeds, getComparisons, getMediaUrl, BREED_GROUP_LABELS, SIZE_LABELS, CRITERION_LABELS } from '../../lib/payload';
 import { responsiveImg } from '../../lib/responsive-image';
@@ -20,7 +21,7 @@ import type { Breed, Media } from '../../lib/payload';
 import { comparisonsListJsonLd } from '../../lib/seo';
 import { isNoindexed } from '../../lib/noindex';
 import { withoutRetired } from '../../lib/retired';
-import { Scale, ArrowUpRight, Search } from 'lucide-astro';
+import { ArrowUpRight, Search } from 'lucide-astro';
 
 const breeds = await getBreeds();
 // The index is the curated shelf: articles held back from search are not on it.
@@ -89,32 +90,21 @@ const breedData = breeds.map(b => ({
 >
   <Nav activePage="compare" />
 
-  <div class="pt-32 sm:pt-36">
-    <Breadcrumbs items={breadcrumbs} />
-  </div>
+  <main id="content" class="min-h-screen bg-surface">
+    <PageStage art="compare" tint="#cbe6ee" items={breadcrumbs} title="Compare Dog Breeds." artSizes="(min-width: 800px) 520px, 80vw" wide>
+      <p>
+        Pick any two or more breeds and see how they actually differ — shedding, energy, trainability,
+        and whether they'll tolerate apartment life. Every score is out of 10.
+      </p>
+      <p>
+        <a href="/data/breed-trait-rankings">See the highest- and lowest-scoring breeds on every trait</a>
+      </p>
+    </PageStage>
 
-  <main id="content" class="min-h-screen bg-surface noise">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
-
-      <!-- Header -->
-      <div class="mb-10 reveal">
-        <div class="inline-flex items-center gap-2 badge bg-brand-100 text-brand-800 mb-4">
-          <Scale class="w-3.5 h-3.5" /> Side-by-Side
-        </div>
-        <h1 class="display-heading display-fluid-lg text-ink mb-4">Compare Dog Breeds.</h1>
-        <p class="text-ink-muted text-base sm:text-lg max-w-2xl text-pretty">
-          Pick any two or more breeds and see how they actually differ — shedding, energy, trainability,
-          and whether they'll tolerate apartment life. Every score is out of 10.
-        </p>
-        <p class="mt-3 text-sm font-semibold">
-          <a href="/data/breed-trait-rankings" class="text-brand-700 hover:text-brand-900 transition-colors">
-            See the highest- and lowest-scoring breeds on every trait →
-          </a>
-        </p>
-      </div>
+    <div class="stage-follow max-w-6xl mx-auto px-4 sm:px-6 pb-8 sm:pb-12">
 
       <!-- Picker -->
-      <section class="glass-card rounded-3xl p-5 sm:p-8 mb-12 reveal">
+      <section class="relative z-10 bg-white rounded-3xl shadow-xl shadow-ink/10 p-5 sm:p-8 mb-12">
         <label for="breed-search" class="block text-sm font-bold text-ink mb-3">Add breeds to compare</label>
         <div class="relative mb-4">
           <Search class="w-4 h-4 text-ink-muted absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -148,22 +138,13 @@ const breedData = breeds.map(b => ({
 
           <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {comparisons.map((comparison) => {
-              const imgUrl = getMediaUrl(comparison.featuredImage as Media);
               const linked = (comparison.breeds || []).filter(b => typeof b !== 'string') as Breed[];
               return (
                 <a href={`/compare/${comparison.slug}`} class="card-hover group glass-card rounded-2xl overflow-hidden border-transparent hover:border-brand-200 flex flex-col">
-                  <div class="relative aspect-[16/10] bg-brand-50 overflow-hidden">
-                    {imgUrl ? (
-                      <img {...responsiveImg(imgUrl, '(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw')} alt={comparison.title} class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />
-                    ) : (
-                      <div class="w-full h-full bg-gradient-to-br from-brand-200/60 to-brand-50 flex items-center justify-center">
-                        <Scale class="w-10 h-10 text-brand-700/30" />
-                      </div>
-                    )}
-                  </div>
+                  <ComparisonCover comparison={comparison} />
                   <div class="p-5 flex flex-col flex-1">
                     {linked.length > 0 && (
-                      <p class="text-[11px] font-bold uppercase tracking-wide text-brand-700 mb-2">
+                      <p class="text-sm font-semibold text-brand-700 mb-2">
                         {linked.length} breeds compared
                       </p>
                     )}

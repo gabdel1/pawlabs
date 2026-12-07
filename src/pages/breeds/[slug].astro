@@ -184,7 +184,7 @@ const pageSchemas = faqJsonLd ? [jsonLd, faqJsonLd] : [jsonLd];
 >
   <Nav activePage="breeds" />
 
-  <div class="pt-32 sm:pt-36">
+  <div class="pt-32 sm:pt-36 max-w-6xl mx-auto px-2 sm:px-4">
     <Breadcrumbs items={breadcrumbs} />
   </div>
 
@@ -607,30 +607,3 @@ const pageSchemas = faqJsonLd ? [jsonLd, faqJsonLd] : [jsonLd];
 
   <Footer />
 </Layout>
-
-<style>
-  @reference "../../styles/global.css";
-
-  .breed-prose :global(h2) {
-    @apply font-display font-bold text-ink text-xl sm:text-2xl mt-8 mb-3;
-  }
-  .breed-prose :global(h3) {
-    @apply font-display font-bold text-ink text-lg mt-6 mb-2;
-  }
-  .breed-prose :global(p) {
-    @apply text-ink/85 text-[15px] leading-relaxed mb-4;
-  }
-  .breed-prose :global(strong) {
-    @apply font-bold text-ink;
-  }
-  .breed-prose :global(a) {
-    @apply text-brand-700 underline decoration-brand-300 underline-offset-2 hover:decoration-brand-600 transition-colors;
-  }
-  .breed-prose :global(ul), .breed-prose :global(ol) {
-    @apply pl-5 mb-4 space-y-1 text-ink/85 text-[15px];
-  }
-  .breed-prose :global(blockquote) {
-    @apply border-l-4 border-brand-300 pl-4 italic text-ink/70 my-4;
-  }
-</style>
-
