@@ -51,7 +51,7 @@ export const de: LocaleStrings = {
     colHuman: 'Menschenjahre',
     intro: [
       'Ein Hund erreicht im ersten Lebensjahr die Reife eines menschlichen Teenagers und im zweiten die eines jungen Erwachsenen. Deshalb entspricht das erste Jahr etwa 15 Menschenjahren und das zweite weiteren 9.',
-      'Danach zählt jedes Jahr je nach Größe unterschiedlich: etwa 4 Menschenjahre bei einem kleinen Hund und bis zu 6,5 bei einem sehr großen. Darum ist eine Deutsche Dogge mit 7 Jahren alt, ein Chihuahua noch nicht.',
+      'Danach zählt jedes Jahr je nach Größe unterschiedlich: etwa 4 Menschenjahre bei einem kleinen Hund und bis zu 7 bei einem sehr großen. Darum ist eine Deutsche Dogge mit 7 Jahren alt, ein Chihuahua noch nicht.',
     ],
     faqs: [
       { q: 'Warum stimmt die Regel „mal sieben“ nicht?', a: 'Weil Hunde nicht gleichmäßig altern. Sie reifen in den ersten zwei Jahren sehr schnell und danach langsamer, und dieses spätere Tempo hängt von der Größe ab. Ein einjähriger Hund kann sich bereits fortpflanzen, ein siebenjähriges Kind nicht.' },

@@ -51,7 +51,7 @@ export const it: LocaleStrings = {
     colHuman: 'Anni umani',
     intro: [
       'Un cane raggiunge la maturità di un adolescente umano nel suo primo anno e quella di un giovane adulto nel secondo. Per questo il primo anno equivale a circa 15 anni umani e il secondo a circa altri 9.',
-      'Da lì in poi ogni anno conta in modo diverso a seconda della taglia: circa 4 anni umani in un cane piccolo e fino a 6,5 in uno gigante. È il motivo per cui un alano a 7 anni è già anziano e un chihuahua no.',
+      'Da lì in poi ogni anno conta in modo diverso a seconda della taglia: circa 4 anni umani in un cane piccolo e fino a 7 in uno gigante. È il motivo per cui un alano a 7 anni è già anziano e un chihuahua no.',
     ],
     faqs: [
       { q: 'Perché moltiplicare per sette non funziona?', a: 'Perché i cani non invecchiano a un ritmo costante. Maturano molto in fretta nei primi due anni e poi più lentamente, e quel ritmo successivo dipende dalla taglia. Un cane di un anno può già riprodursi; un bambino di sette no.' },

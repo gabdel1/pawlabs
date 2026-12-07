@@ -7,7 +7,7 @@
  * veterinary reference points. A calculator that quietly drifts from them is
  * worse than no calculator, because people act on the numbers.
  */
-import { dogAgeToHuman, ageTable } from '../src/lib/tools/dog-age';
+import { SIZE_BANDS, dogAgeToHuman, ageTable } from '../src/lib/tools/dog-age';
 import { predictAdultWeight, monthsToWeeks, classForAdultWeight, breedGrowthChart, GROWTH_CLASSES } from '../src/lib/tools/puppy-weight';
 import { dailyCalories, profileFor } from '../src/lib/tools/calories';
 import { CHOCOLATE_TYPES, assessChocolate, ouncesForDose } from '../src/lib/tools/toxicity';
@@ -27,9 +27,11 @@ console.log('\nDog age (size-adjusted)');
 check('1-year medium = 15 human years', dogAgeToHuman(1, 'medium').humanYears, 15);
 check('2-year medium = 24', dogAgeToHuman(2, 'medium').humanYears, 24);
 check('10-year small (4/yr after 2)', dogAgeToHuman(10, 'small').humanYears, 56);
-check('10-year giant ages faster than small', dogAgeToHuman(10, 'giant').humanYears, 76);
-// The ages the page's FAQ gives: giant 5, large 7, medium 8, small 10.
-for (const [size, from] of [['giant', 5], ['large', 7], ['medium', 8], ['small', 10]] as const) {
+check('10-year giant ages faster than small', dogAgeToHuman(10, 'giant').humanYears, 80);
+// An average lifespan should come out at a similar human age whatever the size.
+for (const b of SIZE_BANDS) check(`${b.key}: average lifespan is about 75 human years`, dogAgeToHuman(b.averageLifespan, b.key).humanYears, 75, 5);
+// The ages the page's FAQ gives: giant 6, large 7, medium 8, small 10.
+for (const [size, from] of [['giant', 6], ['large', 7], ['medium', 8], ['small', 10]] as const) {
   check(`${size} is senior from ${from}`, dogAgeToHuman(from, size).stage, 'senior');
   check(`  ... and not just before`, dogAgeToHuman(from - 0.1, size).stage, 'mature');
 }

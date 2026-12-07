@@ -51,7 +51,7 @@ export const fr: LocaleStrings = {
     colHuman: 'Années humaines',
     intro: [
       "Un chien atteint la maturité d'un adolescent humain au cours de sa première année, et celle d'un jeune adulte au cours de la deuxième. La première année équivaut donc à environ 15 années humaines, et la deuxième à 9 de plus.",
-      "Ensuite, chaque année compte différemment selon la taille : environ 4 années humaines pour un petit chien et jusqu'à 6,5 pour un chien géant. C'est pourquoi un dogue allemand est âgé à 7 ans, et pas encore un chihuahua.",
+      "Ensuite, chaque année compte différemment selon la taille : environ 4 années humaines pour un petit chien et jusqu'à 7 pour un chien géant. C'est pourquoi un dogue allemand est âgé à 7 ans, et pas encore un chihuahua.",
     ],
     faqs: [
       { q: 'Pourquoi ne faut-il pas multiplier par sept ?', a: "Parce que les chiens ne vieillissent pas à un rythme constant. Ils mûrissent très vite pendant les deux premières années, puis plus lentement, et ce rythme dépend de la taille. Un chien d'un an peut déjà se reproduire ; un enfant de sept ans, non." },

@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-07 — Dog age calculator: lifespans and giant breeds
+
+- **Lifespan:** large and giant dogs were measured against 10 and 8 years. A 2023
+  study of 13 million US dogs gives 11.5 and 9.5, so the page told owners their
+  dog was further through its life than it is. All four sizes now use the study.
+- **Giant breeds, all languages:** 7 human years for each year after the second,
+  not 6.5, and senior from six, not five.
+- Small, medium and large conversions matched published guidance and are
+  unchanged. The page now links its sources and says the senior age is not agreed.
+
 ## 2026-12-07 — Pregnancy calculator: window, X-ray and temperature
 
 - **From a mating date, all languages:** the timeline said the window closed on

@@ -1,7 +1,7 @@
 ---
 import ToolPage from '../../components/ToolPage.astro';
 import { toolBySlug } from '../../lib/tools/registry';
-import { SIZE_BANDS, ageTable, bandFor, dogAgeToHuman } from '../../lib/tools/dog-age';
+import { SIZE_BANDS, ageTable, bandFor, dogAgeToHuman, progressText } from '../../lib/tools/dog-age';
 
 const tool = toolBySlug('dog-age-calculator')!;
 
@@ -22,17 +22,17 @@ const faqs = [
   {
     question: 'How is the first year calculated?',
     answer:
-      'The first year counts for roughly 15 human years and the second for about 9 more, so a two-year-old dog is around 24. After that each dog year adds between 4 and 6.5 human years depending on size. That front-loading reflects how fast dogs mature: a nine-month-old dog can reproduce.',
+      'The first year counts for roughly 15 human years and the second for about 9 more, so a two-year-old dog is around 24. After that each dog year adds between 4 and 7 human years depending on size. That front-loading reflects how fast dogs mature: a nine-month-old dog can reproduce.',
   },
   {
     question: 'What about the logarithmic formula I have seen?',
     answer:
-      'A 2020 study compared DNA methylation in Labrador Retrievers and humans and produced the formula <strong>human age = 16 × ln(dog age) + 31</strong>. It is a genuinely interesting result and tracks well in early life, but it was derived from one breed, so it does not account for size. The size-adjusted chart above is the more practical tool for most owners.',
+      'A 2020 study compared DNA methylation in Labrador Retrievers and humans and produced the formula <strong>human age = 16 × ln(dog age) + 31</strong>. It puts a one-year-old dog at about 31, twice the figure in the chart, and a twelve-year-old at about 70. It was based mostly on one breed, so it does not account for size. The size-adjusted chart above is the more practical tool for most owners.',
   },
   {
     question: 'When is my dog a senior?',
     answer:
-      'It depends on size rather than a fixed number. Giant breeds are usually considered senior from about five or six, large breeds from seven, medium from eight or nine, and small breeds from ten or eleven. Most vets recommend moving to twice-yearly check-ups at that point, because problems that develop between annual visits are easier to treat when caught early.',
+      'It depends on size rather than a fixed number. This calculator uses about six for giant breeds, seven for large, eight for medium and ten for small. There is no single agreed age: the American Veterinary Medical Association’s guide is earlier, at five to six for larger breeds and seven for small dogs, while many vets count the last quarter of a dog’s expected life. Most vets recommend moving to twice-yearly check-ups at that point, because problems that develop between annual visits are easier to treat when caught early.',
   },
 ];
 
@@ -79,9 +79,9 @@ const initialBand = bandFor('medium');
 
       <div class="life-track" id="life-track" style={`--at: ${Math.round(initial.lifeProgress * 100)}%`}>
         <div class="life-track-bar"><span class="life-track-dot"></span></div>
-        <div class="life-track-ends"><span>Born</span><span>Typical lifespan, <b id="age-lifespan">{initialBand.typicalLifespan.join('–')}</b> years</span></div>
+        <div class="life-track-ends"><span>Born</span><span>Average lifespan, <b id="age-lifespan">{initialBand.averageLifespan}</b> years</span></div>
       </div>
-      <p class="tool-sub"><b id="age-progress">{Math.round(initial.lifeProgress * 100)}%</b> of the way through a typical life for this size.</p>
+      <p class="tool-sub" id="age-progress">{progressText(3, 'medium')}</p>
     </div>
   </div>
 
@@ -119,8 +119,11 @@ const initialBand = bandFor('medium');
       </table>
     </div>
     <p class="tool-hint">
-      Figures are rounded. Individual dogs vary, and a well-kept dog of any size tends to sit at the
-      younger end of its band.
+      A rule of thumb, rounded; individual dogs vary. It follows the American Veterinary Medical Association guideline
+      <a href="https://www.akc.org/expert-advice/health/how-to-calculate-dog-years-to-human-years/" rel="noopener">quoted by the AKC</a>,
+      with <a href="https://www.petmd.com/dog/general-health/how-old-is-my-dog-in-human-years" rel="noopener">PetMD’s rates</a>
+      for other sizes. Average lifespans are from a
+      <a href="https://www.frontiersin.org/journals/veterinary-science/articles/10.3389/fvets.2023.1082102/full" rel="noopener">2023 study of 13 million US dogs</a>.
     </p>
 
     <h2 class="tool-h2">What changes at each stage</h2>
@@ -133,14 +136,13 @@ const initialBand = bandFor('medium');
     <h3 class="tool-h3">Adolescent, one to two</h3>
     <p>
       The stage that surprises people. The dog looks adult and behaves like a teenager: recall
-      regresses, training seems to evaporate, and confidence wobbles. Most dogs surrendered to
-      shelters are in this band. It passes.
+      regresses, training seems to evaporate, and confidence wobbles. It is also a common age for
+      dogs to be given up. It passes.
     </p>
     <h3 class="tool-h3">Adult</h3>
     <p>
-      The long, easy stretch. Weight is the thing to watch: dogs kept at a lean body condition live
-      meaningfully longer than their overweight littermates, and it is the single most controllable
-      factor an owner has.
+      The long, easy stretch. Weight is the thing to watch: in the study above, obese dogs lived about
+      a year and a half less than dogs at an ideal weight, and weight is something an owner can control.
     </p>
     <h3 class="tool-h3">Mature and senior</h3>
     <p>
@@ -151,7 +153,7 @@ const initialBand = bandFor('medium');
   </section>
 
   <script>
-    import { dogAgeToHuman, bandFor, type SizeKey } from '../../lib/tools/dog-age';
+    import { dogAgeToHuman, bandFor, progressText, type SizeKey } from '../../lib/tools/dog-age';
 
     const ageInput = document.getElementById('age-years') as HTMLInputElement;
     const slider = document.getElementById('age-slider') as HTMLInputElement;
@@ -173,10 +175,9 @@ const initialBand = bandFor('medium');
       el('age-human').textContent = String(result.humanYears);
       el('age-stage').textContent = result.stageLabel;
       el('age-note').textContent = result.stageNote;
-      el('age-lifespan').textContent = `${band.typicalLifespan[0]}–${band.typicalLifespan[1]}`;
-      const progress = `${Math.round(result.lifeProgress * 100)}%`;
-      el('age-progress').textContent = progress;
-      el('life-track').style.setProperty('--at', progress);
+      el('age-lifespan').textContent = String(band.averageLifespan);
+      el('age-progress').textContent = progressText(years, size);
+      el('life-track').style.setProperty('--at', `${Math.round(result.lifeProgress * 100)}%`);
     }
 
     ageInput.addEventListener('input', () => {

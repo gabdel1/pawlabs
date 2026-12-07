@@ -51,7 +51,7 @@ export const es: LocaleStrings = {
     colHuman: 'Años humanos',
     intro: [
       'Un perro alcanza la madurez de un adolescente humano en su primer año y la de un adulto joven en el segundo. Por eso el primer año equivale a unos 15 años humanos y el segundo a unos 9 más.',
-      'A partir de ahí, cada año cuenta distinto según el tamaño: unos 4 años humanos en un perro pequeño y hasta 6,5 en uno gigante. Es la razón por la que un gran danés es mayor a los 7 años y un chihuahua todavía no.',
+      'A partir de ahí, cada año cuenta distinto según el tamaño: unos 4 años humanos en un perro pequeño y hasta 7 en uno gigante. Es la razón por la que un gran danés es mayor a los 7 años y un chihuahua todavía no.',
     ],
     faqs: [
       { q: '¿Por qué no sirve multiplicar por siete?', a: 'Porque los perros no envejecen a un ritmo constante. Maduran muy deprisa en los dos primeros años y después más despacio, y ese ritmo posterior depende del tamaño. Un perro de un año ya puede reproducirse; un niño de siete, no.' },

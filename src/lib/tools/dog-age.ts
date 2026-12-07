@@ -6,9 +6,10 @@
  * sexual maturity, and it ignores that a Great Dane is geriatric at eight
  * while a Chihuahua is middle-aged.
  *
- * The model here is the one veterinary bodies publish: roughly 15 human years
- * for the first year, about 9 more for the second, and a per-year rate after
- * that which rises with adult size. Large dogs age faster at every stage after
+ * The American Veterinary Medical Association's guideline, as quoted by the AKC,
+ * is 15 human years for the first year, about 9 for the second and about 5 for
+ * each year after, for a medium dog. The rates for other sizes follow PetMD's
+ * vet-written ranges: small 4, large 5-6, giant 7-8. Large dogs age faster at every stage after
  * puberty — the reason a 10-year-old Great Dane and a 10-year-old Yorkshire
  * Terrier are not the same animal.
  *
@@ -26,17 +27,21 @@ export interface SizeBand {
   maxLb: number;
   /** Human years added per dog year after the second birthday. */
   yearlyRate: number;
-  /** Typical lifespan, for the life-stage read-out. */
-  typicalLifespan: [number, number];
+  /**
+   * Average life expectancy at birth in years, from 13 million US dogs (Montoya
+   * et al. 2023, Frontiers in Veterinary Science). Its size groups are close to
+   * these but not identical: it splits small and medium at 11 kg, not 9.
+   */
+  averageLifespan: number;
   /** Age in years from which this size is called senior. The page's FAQ quotes these. */
   seniorFrom: number;
 }
 
 export const SIZE_BANDS: SizeBand[] = [
-  { key: 'small', label: 'Small', weightRange: 'up to 20 lb', minLb: 0, maxLb: 20, yearlyRate: 4, typicalLifespan: [12, 16], seniorFrom: 10 },
-  { key: 'medium', label: 'Medium', weightRange: '21–50 lb', minLb: 21, maxLb: 50, yearlyRate: 5, typicalLifespan: [10, 14], seniorFrom: 8 },
-  { key: 'large', label: 'Large', weightRange: '51–100 lb', minLb: 51, maxLb: 100, yearlyRate: 5.5, typicalLifespan: [8, 12], seniorFrom: 7 },
-  { key: 'giant', label: 'Giant', weightRange: 'over 100 lb', minLb: 101, maxLb: 250, yearlyRate: 6.5, typicalLifespan: [6, 10], seniorFrom: 5 },
+  { key: 'small', label: 'Small', weightRange: 'up to 20 lb', minLb: 0, maxLb: 20, yearlyRate: 4, averageLifespan: 13.5, seniorFrom: 10 },
+  { key: 'medium', label: 'Medium', weightRange: '21–50 lb', minLb: 21, maxLb: 50, yearlyRate: 5, averageLifespan: 12.7, seniorFrom: 8 },
+  { key: 'large', label: 'Large', weightRange: '51–100 lb', minLb: 51, maxLb: 100, yearlyRate: 5.5, averageLifespan: 11.5, seniorFrom: 7 },
+  { key: 'giant', label: 'Giant', weightRange: 'over 100 lb', minLb: 101, maxLb: 250, yearlyRate: 7, averageLifespan: 9.5, seniorFrom: 6 },
 ];
 
 export function bandFor(key: SizeKey): SizeBand {
@@ -57,7 +62,7 @@ export interface AgeResult {
   stageLabel: string;
   /** What this stage means in practice. */
   stageNote: string;
-  /** Roughly how far through a typical lifespan, 0-1. */
+  /** Age as a share of the average lifespan for the size, 0-1. */
   lifeProgress: number;
 }
 
@@ -109,15 +114,22 @@ export function dogAgeToHuman(dogYears: number, size: SizeKey): AgeResult {
   }
 
   const stage = stageFor(age, band);
-  const avgLifespan = (band.typicalLifespan[0] + band.typicalLifespan[1]) / 2;
 
   return {
     humanYears: Math.round(human),
     stage,
     stageLabel: STAGE_LABELS[stage],
     stageNote: STAGE_NOTES[stage],
-    lifeProgress: Math.min(1, age / avgLifespan),
+    lifeProgress: Math.min(1, age / band.averageLifespan),
   };
+}
+
+/** An average is not a limit, so past it this stops counting. */
+export function progressText(dogYears: number, size: SizeKey): string {
+  const share = dogYears / bandFor(size).averageLifespan;
+  return share < 1
+    ? `${Math.round(share * 100)}% of the average lifespan for this size. Many dogs live longer.`
+    : 'Past the average lifespan for this size, as many dogs are.';
 }
 
 /**

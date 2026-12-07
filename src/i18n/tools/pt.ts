@@ -52,7 +52,7 @@ export const pt: LocaleStrings = {
     colHuman: 'Anos humanos',
     intro: [
       'O cachorro atinge a maturidade de um adolescente humano no primeiro ano de vida e a de um jovem adulto no segundo. Por isso o primeiro ano equivale a cerca de 15 anos humanos, e o segundo a mais 9.',
-      'Depois disso, cada ano conta de forma diferente conforme o porte: cerca de 4 anos humanos para um cão pequeno e até 6,5 para um gigante. É por isso que um dogue alemão já é idoso aos 7 anos e um chihuahua ainda não.',
+      'Depois disso, cada ano conta de forma diferente conforme o porte: cerca de 4 anos humanos para um cão pequeno e até 7 para um gigante. É por isso que um dogue alemão já é idoso aos 7 anos e um chihuahua ainda não.',
     ],
     faqs: [
       { q: 'Por que multiplicar por sete não funciona?', a: 'Porque os cães não envelhecem em ritmo constante. Amadurecem muito rápido nos dois primeiros anos e depois mais devagar, e esse ritmo depende do porte. Um cachorro de um ano já pode se reproduzir; uma criança de sete, não.' },
