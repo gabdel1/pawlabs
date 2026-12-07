@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-07 — Chocolate calculator: dark chocolate was understated
+
+- **Calculator, widget and all translations:** "Extra dark (70%+)" used 254
+  mg/oz. By the Merck Veterinary Manual's rule a 70% bar has 308 and an 85% bar
+  374, so doses came out too low. Dark chocolate is now chosen by cocoa
+  percentage in three groups, each using the top of its range.
+- **Cocoa mulch:** products vary more than tenfold, so it now uses the strongest
+  reported (845 mg/oz) instead of 267.
+- Milk, white, baking and cocoa powder matched Merck and are unchanged.
+- **Wording:** removed a wrong human half-life and "a phone call costs nothing"
+  (the poison lines charge). Vomiting may still be induced after a few hours.
+  Grapes: a few can be enough, not "a handful". `scripts/check-tools.ts` now
+  holds Merck's figures.
+
 ## 2026-12-07 — Puppy weights: corrected curves, and a chart for each breed
 
 - **Puppy weight calculator (all languages):** the old curves had puppies

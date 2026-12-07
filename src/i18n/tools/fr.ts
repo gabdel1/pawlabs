@@ -168,11 +168,12 @@ export const fr: LocaleStrings = {
     types: {
       white: { label: 'Chocolat blanc', note: 'Presque pas de théobromine. Le gras et le sucre peuvent tout de même provoquer des troubles digestifs ou, en grande quantité, une pancréatite.' },
       milk: { label: 'Chocolat au lait', note: 'Le cas le plus fréquent : tablettes, bonbons et la plupart des boîtes assorties.' },
-      dark: { label: 'Chocolat noir', note: 'Environ trois fois plus fort que le chocolat au lait.' },
-      'extra-dark': { label: 'Noir intense (70 % et plus)', note: 'Plus de cacao, donc proportionnellement plus de théobromine.' },
-      baking: { label: 'Chocolat à pâtisser (non sucré)', note: "L'une des formes les plus dangereuses. Un seul carré est une dose sérieuse pour un petit chien." },
+      dark: { label: 'Noir, jusqu’à 50 % de cacao', note: 'Plus de trois fois plus fort que le chocolat au lait. Si vous ne trouvez pas le pourcentage, choisissez 51–70 %.' },
+      'dark-70': { label: 'Noir, 51–70 % de cacao', note: 'Près de cinq fois plus fort que le chocolat au lait.' },
+      'extra-dark': { label: 'Noir, 71–85 % de cacao', note: 'Près de six fois plus fort que le chocolat au lait.' },
+      baking: { label: 'À pâtisser non sucré, ou plus de 85 %', note: "L'une des formes les plus dangereuses. Un seul carré est une dose sérieuse pour un petit chien." },
       'cocoa-powder': { label: 'Cacao en poudre', note: 'La forme courante la plus concentrée.' },
-      'cocoa-mulch': { label: 'Paillis de coques de cacao', note: 'Paillage de jardin fait de coques de cacao. Les chiens en mangent parce qu’il sent le chocolat.' },
+      'cocoa-mulch': { label: 'Paillis de coques de cacao', note: 'Paillage de jardin fait de coques de cacao. La teneur varie de plus de dix fois selon les produits ; le calcul retient la plus élevée publiée.' },
     },
     amountLabel: 'Quantité mangée (g)',
     amountHint: "Une tablette classique pèse 100 g. En cas de doute, estimez large.",
@@ -194,7 +195,7 @@ export const fr: LocaleStrings = {
       concerning: {
         headline: "Assez pour s'attendre à des troubles digestifs et de l'agitation",
         expected: "À partir d'environ 20 mg/kg, on observe des vomissements, de la diarrhée, une soif accrue et de l'agitation.",
-        action: "Appelez maintenant votre vétérinaire ou les urgences vétérinaires. Si le chocolat a été mangé dans l'heure ou les deux heures qui précèdent, il voudra peut-être le faire vomir, et cela doit se faire vite.",
+        action: "Appelez maintenant votre vétérinaire ou les urgences vétérinaires. Si le chocolat a été mangé au cours des dernières heures, il voudra peut-être faire vomir votre chien, et le plus tôt sera le mieux.",
         signs: ['Vomissements', 'Diarrhée', 'Soif excessive', 'Agitation ou hyperactivité', 'Halètement'],
       },
       serious: {
@@ -213,14 +214,14 @@ export const fr: LocaleStrings = {
     grapes: {
       title: 'Raisin et raisins secs : pas de calculateur',
       headline: "Toute quantité est traitée comme une urgence. Appelez votre vétérinaire maintenant.",
-      explanation: "On ne connaît aucune quantité sûre de raisin, de raisins secs, de sultanines ou de raisins de Corinthe pour le chien. La toxicité ne suit pas la quantité comme pour le chocolat : certains chiens en mangent beaucoup sans effet, d'autres développent une insuffisance rénale aiguë après une poignée. Comme rien ne permet de savoir à l'avance dans quel cas se trouve votre chien, la recommandation vétérinaire est de considérer toute ingestion comme potentiellement grave.",
+      explanation: "On ne connaît aucune quantité sûre de raisin, de raisins secs, de sultanines ou de raisins de Corinthe pour le chien. La toxicité ne suit pas la quantité comme pour le chocolat : certains chiens en mangent beaucoup sans effet, d'autres développent une insuffisance rénale aiguë après quelques grains. Comme rien ne permet de savoir à l'avance dans quel cas se trouve votre chien, la recommandation vétérinaire est de considérer toute ingestion comme potentiellement grave.",
       action: "Appelez immédiatement votre vétérinaire, quelle que soit la quantité. Si l'ingestion est récente, il voudra en général faire vomir le chien et le mettre sous perfusion, ce qui est bien plus efficace avant le début des lésions rénales.",
-      signs: ['Vomissements, souvent en quelques heures', 'Abattement, faiblesse ou calme inhabituel', "Perte d'appétit", "Boit ou urine plus que d'habitude, ou n'urine plus du tout", 'Douleurs abdominales'],
+      signs: ['Vomissements ou diarrhée, en général dans les 12 heures', 'Abattement, faiblesse ou calme inhabituel', "Perte d'appétit", "Boit ou urine plus que d'habitude, ou n'urine plus du tout", 'Douleurs abdominales'],
       timeline: "Les vomissements surviennent souvent en 6 à 12 heures. Les signes d'atteinte rénale peuvent mettre 24 à 72 heures à apparaître, et le traitement est alors beaucoup plus difficile. Un chien qui semble aller bien le soir même n'est pas tiré d'affaire.",
     },
     intro: [
       "La toxicité du chocolat dépend des méthylxanthines (théobromine et caféine) par kilo de poids. Les signes commencent en général vers 20 mg/kg, les effets cardiaques vers 40 mg/kg et les convulsions vers 60 mg/kg.",
-      "La teneur varie énormément d'un produit à l'autre : le cacao en poudre contient plusieurs centaines de fois plus de méthylxanthines que le chocolat blanc. Les chiffres sont des estimations moyennes, et personne ne peut évaluer précisément une boîte à moitié mangée. Prenez le résultat comme un repère et appelez votre vétérinaire.",
+      "La teneur varie énormément d'un produit à l'autre : le cacao en poudre contient plusieurs centaines de fois plus de méthylxanthines que le chocolat blanc. Les chiffres sont des estimations, et personne ne peut évaluer précisément une boîte à moitié mangée. Prenez le résultat comme un repère et appelez votre vétérinaire.",
     ],
     faqs: [
       { q: 'Mon chien a mangé du chocolat mais semble aller bien. Dois-je appeler ?', a: "Oui. Les signes mettent souvent 6 à 12 heures à apparaître, et le traitement est bien plus efficace avant. Faire vomir n'est possible que dans les premières heures : attendre, c'est renoncer à l'intervention la plus simple." },

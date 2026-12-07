@@ -68,7 +68,7 @@ for (const l of LOCALES) {
 const LB_PER_KG = 2.20462;
 const OZ_PER_G = 0.035274;
 const milk100gFor15kg = assessChocolate(15 * LB_PER_KG, 100 * OZ_PER_G, 'milk');
-const expected = (100 * OZ_PER_G * 64) / 15; // 58 mg theobromine + 6 mg caffeine per ounce
+const expected = (100 * OZ_PER_G * 64) / 15; // 64 mg theobromine + caffeine per ounce
 if (Math.abs(milk100gFor15kg.mgPerKg - expected) > 0.2) problems.push(`chocolate: 100 g milk for 15 kg gave ${milk100gFor15kg.mgPerKg} mg/kg, expected ${expected.toFixed(1)}`);
 if (assessChocolate(5 * LB_PER_KG, 100 * OZ_PER_G, 'dark').level !== 'critical') problems.push('chocolate: 100 g dark for a 5 kg dog should be critical');
 if (dogAgeToHuman(1, 'medium').humanYears !== 15) problems.push('age: a one-year-old should be 15');

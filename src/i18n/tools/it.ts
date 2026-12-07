@@ -168,11 +168,12 @@ export const it: LocaleStrings = {
     types: {
       white: { label: 'Cioccolato bianco', note: 'Contiene pochissima teobromina. Il grasso e lo zucchero possono comunque causare disturbi digestivi o, in grandi quantità, pancreatite.' },
       milk: { label: 'Cioccolato al latte', note: 'Il più comune: tavolette, cioccolatini e la maggior parte delle scatole assortite.' },
-      dark: { label: 'Cioccolato fondente', note: 'Circa tre volte più potente del cioccolato al latte.' },
-      'extra-dark': { label: 'Fondente extra (70 % o più)', note: 'Più cacao significa proporzionalmente più teobromina.' },
-      baking: { label: 'Cioccolato da pasticceria (senza zucchero)', note: 'Una delle forme più pericolose. Basta un solo quadratino per una dose seria in un cane piccolo.' },
+      dark: { label: 'Fondente, fino al 50% di cacao', note: 'Oltre tre volte più potente del cioccolato al latte. Se non trovi la percentuale, scegli 51–70%.' },
+      'dark-70': { label: 'Fondente, 51–70% di cacao', note: 'Quasi cinque volte più potente del cioccolato al latte.' },
+      'extra-dark': { label: 'Fondente, 71–85% di cacao', note: 'Quasi sei volte più potente del cioccolato al latte.' },
+      baking: { label: 'Da pasticceria senza zucchero, o oltre l’85%', note: 'Una delle forme più pericolose. Basta un solo quadratino per una dose seria in un cane piccolo.' },
       'cocoa-powder': { label: 'Cacao in polvere', note: 'La forma comune più concentrata.' },
-      'cocoa-mulch': { label: 'Pacciamatura di gusci di cacao', note: 'Pacciamatura da giardino fatta con i gusci delle fave di cacao. I cani la mangiano perché profuma di cioccolato.' },
+      'cocoa-mulch': { label: 'Pacciamatura di gusci di cacao', note: 'Pacciamatura da giardino fatta con i gusci delle fave di cacao. La concentrazione varia di oltre dieci volte da un prodotto all’altro, quindi il calcolo usa la più alta pubblicata.' },
     },
     amountLabel: 'Quantità mangiata (g)',
     amountHint: 'Una tavoletta normale pesa circa 100 g. Se non sei sicuro, stima per eccesso.',
@@ -194,7 +195,7 @@ export const it: LocaleStrings = {
       concerning: {
         headline: 'Abbastanza da aspettarsi disturbi digestivi e agitazione',
         expected: 'Le dosi da circa 20 mg/kg in su si associano a vomito, diarrea, più sete e agitazione.',
-        action: 'Chiama adesso il tuo veterinario o un pronto soccorso veterinario. Se l’ha mangiato nell’ultima ora o due, potrebbero volerlo far vomitare, e va fatto presto.',
+        action: 'Chiama adesso il tuo veterinario o un pronto soccorso veterinario. Se l’ha mangiato nelle ultime ore, potrebbero volerlo far vomitare, e prima è meglio è.',
         signs: ['Vomito', 'Diarrea', 'Sete eccessiva', 'Irrequietezza o iperattività', 'Ansimare'],
       },
       serious: {
@@ -213,14 +214,14 @@ export const it: LocaleStrings = {
     grapes: {
       title: 'Uva e uvetta: nessun calcolatore',
       headline: 'Qualsiasi quantità va trattata come un’emergenza. Chiama adesso il tuo veterinario.',
-      explanation: 'Non si conosce una quantità sicura di uva, uvetta, uva sultanina o uva passa di Corinto per i cani. La tossicità non dipende dalla quantità come per il cioccolato: alcuni cani ne mangiano molta senza effetti e altri vanno incontro a un’insufficienza renale acuta con una manciata. Dato che non si può sapere in anticipo come reagirà il tuo cane, l’indicazione veterinaria è trattare ogni ingestione come potenzialmente grave.',
+      explanation: 'Non si conosce una quantità sicura di uva, uvetta, uva sultanina o uva passa di Corinto per i cani. La tossicità non dipende dalla quantità come per il cioccolato: alcuni cani ne mangiano molta senza effetti e altri vanno incontro a un’insufficienza renale acuta con pochi acini. Dato che non si può sapere in anticipo come reagirà il tuo cane, l’indicazione veterinaria è trattare ogni ingestione come potenzialmente grave.',
       action: 'Chiama subito il tuo veterinario, qualunque sia la quantità. Se l’ha mangiata da poco, di solito vorranno farlo vomitare e mettergli una flebo, cosa che funziona molto meglio prima che inizi il danno ai reni.',
-      signs: ['Vomito, spesso entro poche ore', 'Letargia, debolezza o essere più tranquillo del solito', 'Perdita di appetito', 'Bere o urinare più del solito, oppure non urinare affatto', 'Dolore addominale'],
+      signs: ['Vomito o diarrea, di solito entro 12 ore', 'Letargia, debolezza o essere più tranquillo del solito', 'Perdita di appetito', 'Bere o urinare più del solito, oppure non urinare affatto', 'Dolore addominale'],
       timeline: 'Il vomito di solito compare entro 6–12 ore. I segni di danno renale possono tardare da 24 a 72 ore, e a quel punto il trattamento è molto più difficile. Che il cane sembri stare bene quella sera stessa non significa che sia fuori pericolo.',
     },
     intro: [
       'La tossicità del cioccolato dipende dalle metilxantine (teobromina e caffeina) per chilo di peso. I segni di solito iniziano da circa 20 mg/kg, gli effetti sul cuore verso i 40 mg/kg e le convulsioni verso i 60 mg/kg.',
-      'La concentrazione cambia moltissimo da un prodotto all’altro: il cacao in polvere contiene centinaia di volte più metilxantine del cioccolato bianco. I valori sono stime medie, e chi pesa a occhio una scatola mezza mangiata non può essere preciso. Prendi il risultato come una guida e chiama il veterinario.',
+      'La concentrazione cambia moltissimo da un prodotto all’altro: il cacao in polvere contiene centinaia di volte più metilxantine del cioccolato bianco. I valori sono stime, e chi pesa a occhio una scatola mezza mangiata non può essere preciso. Prendi il risultato come una guida e chiama il veterinario.',
     ],
     faqs: [
       { q: 'Il mio cane ha mangiato cioccolato ma sembra stare bene. Devo chiamare?', a: 'Sì. I sintomi di solito impiegano dalle 6 alle 12 ore a comparire e il trattamento funziona molto meglio prima che inizino. Far vomitare il cane è possibile solo nelle prime ore, quindi aspettare toglie di mezzo l’intervento più semplice.' },

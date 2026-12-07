@@ -17,7 +17,8 @@ const description =
 const CHART_WEIGHTS = [5, 10, 20, 30, 50, 70, 100];
 const CHART_TYPES = [
   { key: 'milk', label: 'Milk' },
-  { key: 'dark', label: 'Dark' },
+  { key: 'dark', label: 'Dark, 50%' },
+  { key: 'dark-70', label: 'Dark, 70%' },
   { key: 'baking', label: 'Baking' },
   { key: 'cocoa-powder', label: 'Cocoa powder' },
 ];
@@ -29,13 +30,14 @@ const grams = (oz: number) => {
   const g = oz * G_PER_OZ;
   return g < 100 ? Math.floor(g) : Math.floor(g / 5) * 5;
 };
+const perGram = (mgPerOz: number) => { const g = mgPerOz / G_PER_OZ; return g < 1 ? g.toFixed(2) : g.toFixed(1); };
 const example = { lb: 20, oz: ouncesForDose(20, 20, 'milk'), baking: ouncesForDose(20, 20, 'baking') };
 
 const faqs = [
   {
     question: 'How much chocolate is toxic to a dog?',
     answer:
-      'It depends on the type far more than the amount. Toxicity tracks methylxanthines — theobromine plus caffeine — per kilogram of body weight. Signs typically begin around 20 mg/kg, heart effects around 40 mg/kg, and seizures around 60 mg/kg. Because cocoa powder carries roughly a hundred times the theobromine of white chocolate, an ounce of one is trivial and an ounce of the other can be an emergency.',
+      'It depends on the type far more than the amount. Toxicity tracks methylxanthines — theobromine plus caffeine — per kilogram of body weight. Signs typically begin around 20 mg/kg, heart effects around 40 mg/kg, and seizures around 60 mg/kg. Cocoa powder is nearly thirteen times as strong as milk chocolate, and a 70% dark bar nearly five times, so the same ounce can mean a stomach upset or an emergency.',
   },
   {
     question: 'How much chocolate is dangerous for a 20 lb dog?',
@@ -45,17 +47,17 @@ const faqs = [
   {
     question: 'My dog ate chocolate but seems fine. Do I still need to call?',
     answer:
-      'Yes. Signs often take 6 to 12 hours to appear, and treatment works far better before they start than after. Decontamination is only an option in the first couple of hours, so waiting to see what happens removes the easiest intervention. A phone call costs nothing and takes five minutes.',
+      'Yes. Signs often take 6 to 12 hours to appear, and treatment works far better before they start than after. Making a dog vomit is most useful in the first couple of hours, though vets may still do it a few hours later, so waiting to see what happens can cost you the easiest treatment. Your own vet is the first call; the poison lines charge a fee.',
   },
   {
     question: 'How long does chocolate poisoning take to show?',
     answer:
-      'Usually 6 to 12 hours, though restlessness and vomiting can start sooner. Theobromine is cleared slowly by dogs — its half-life is around 17 hours — which is why effects last so long and why dogs sometimes need supportive care for a day or more.',
+      'Usually 6 to 12 hours, though signs can start within about 2. Theobromine is cleared slowly by dogs — its half-life is around 17 hours — so signs can last up to 72 hours in severe cases.',
   },
   {
     question: 'How many grapes are dangerous for a dog?',
     answer:
-      'There is no known safe number, and this is genuinely different from chocolate. Some dogs eat a large quantity with no effect; others develop acute kidney injury from a handful. Because nobody can tell in advance which kind of dog yours is, the veterinary advice is to treat every ingestion — grapes, raisins, sultanas or currants — as an emergency and phone straight away.',
+      'There is no known safe number, and this is genuinely different from chocolate. Some dogs eat a large quantity with no effect; others develop acute kidney injury from a few. The Merck Veterinary Manual warns that more than one grape or raisin per 10 lb (4.5 kg) of body weight may be enough. Because nobody can tell in advance which kind of dog yours is, the safest course is to treat every ingestion — grapes, raisins, sultanas or dried currants — as an emergency and phone straight away.',
   },
   {
     question: 'Should I make my dog vomit?',
@@ -181,8 +183,8 @@ const faqs = [
         <p class="tool-sub">
           Every other tool on this page gives you a number. This one deliberately does not. Grape
           toxicity does not scale with the amount eaten in any predictable way, so any tool that told
-          you "that much is fine" would be inventing a threshold that does not exist in the
-          literature. The honest output is the same for one grape as for a bag.
+          you "that much is fine" would be inventing a safe amount nobody has established. The honest
+          output is the same for one grape as for a bag.
         </p>
 
         <h3 class="tool-h3">What to do</h3>
@@ -200,8 +202,9 @@ const faqs = [
   <section class="tool-body tool-prose">
     <h2 class="tool-h2" id="chart">How much chocolate is toxic to dogs, by weight</h2>
     <p>
-      Find your dog's weight, then the kind of chocolate. "Dark" includes semi-sweet, and "baking"
-      means unsweetened; very dark bars (70% or more) fall between the two. If your dog is between two rows, use the
+      Find your dog's weight, then the kind of chocolate. For dark chocolate, go by the cocoa
+      percentage on the wrapper: up to 50% (and semi-sweet), 51–70%, or the "baking" column for anything
+      over 70%. If a dark bar shows no percentage, use 70%. "Baking" means unsweetened. If your dog is between two rows, use the
       lighter one. These are not safe limits: call your vet below them too, and sooner for a puppy,
       an older dog or one with a heart condition.
     </p>
@@ -225,7 +228,7 @@ const faqs = [
       </div>
     ))}
     <p class="tool-hint">
-      The doses and the chocolate strengths follow the
+      The doses, the chocolate strengths and the way to estimate a dark bar from its cocoa percentage follow the
       <a href="https://www.merckvetmanual.com/toxicology/food-hazards/chocolate-toxicosis-in-animals" rel="noopener">Merck Veterinary Manual</a>,
       which warns that severe signs and death can happen at lower doses than the usual lethal range.
       Amounts are rounded down.
@@ -234,8 +237,8 @@ const faqs = [
     <h2 class="tool-h2">Why the type of chocolate matters more than the amount</h2>
     <p>
       Dogs metabolise theobromine far more slowly than people do — its half-life in a dog is roughly
-      17 hours, against two or three in a human. It accumulates, which is why effects are both
-      stronger and longer-lasting, and why a dog may need supportive care for more than a day.
+      17 hours. That is why effects are both stronger and longer-lasting, and why a dog may need
+      supportive care for more than a day.
     </p>
     <p>
       The concentration varies enormously between products, and that variation swamps everything
@@ -243,13 +246,12 @@ const faqs = [
     </p>
     <div class="tool-table-wrap">
       <table class="tool-table">
-        <thead><tr><th>Type</th><th>Theobromine</th><th>Caffeine</th><th>Notes</th></tr></thead>
+        <thead><tr><th>Type</th><th>Theobromine + caffeine</th><th>Notes</th></tr></thead>
         <tbody>
           {CHOCOLATE_TYPES.map((t) => (
             <tr>
               <td><strong>{t.label}</strong></td>
-              <td>{t.theobromine} mg/oz</td>
-              <td>{t.caffeine} mg/oz</td>
+              <td>{Math.round(t.mgPerOz * 10) / 10} mg/oz<small style="display:block">{perGram(t.mgPerOz)} mg/g</small></td>
               <td>{t.note}</td>
             </tr>
           ))}
@@ -257,8 +259,8 @@ const faqs = [
       </table>
     </div>
     <p class="tool-hint">
-      Figures are mid-range estimates. Actual content varies between products and batches, which is
-      one more reason to treat the result as a guide and phone a vet rather than self-diagnose.
+      Each dark chocolate figure is for the top of its range, so a bar is not counted as weaker than it
+      is. Actual content still varies between products and batches, which is one more reason to treat the result as a guide and phone a vet rather than self-diagnose.
     </p>
 
     <h2 class="tool-h2">What the dose bands mean</h2>

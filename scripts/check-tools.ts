@@ -10,7 +10,7 @@
 import { dogAgeToHuman, ageTable } from '../src/lib/tools/dog-age';
 import { predictAdultWeight, monthsToWeeks, classForAdultWeight, breedGrowthChart, GROWTH_CLASSES } from '../src/lib/tools/puppy-weight';
 import { dailyCalories } from '../src/lib/tools/calories';
-import { assessChocolate, ouncesForDose } from '../src/lib/tools/toxicity';
+import { CHOCOLATE_TYPES, assessChocolate, ouncesForDose } from '../src/lib/tools/toxicity';
 import { convertUnit, G_PER_OZ, KG_PER_LB, prefersMetric } from '../src/lib/tools/units';
 import { calculatePregnancy } from '../src/lib/tools/whelping';
 
@@ -65,11 +65,18 @@ check('weight-loss profile carries a warning', dailyCalories(22, 'weight-loss').
 console.log('\nChocolate toxicity (methylxanthines mg/kg)');
 // The chart by weight must agree with the calculator, and never round up.
 for (const lb of [5, 10, 20, 30, 50, 70, 100]) {
-  for (const type of ['milk', 'dark', 'baking', 'cocoa-powder']) {
+  for (const type of ['milk', 'dark', 'dark-70', 'baking', 'cocoa-powder']) {
     const at = assessChocolate(lb, ouncesForDose(lb, 20, type), type).mgPerKg;
     if (at > 20 || at < 17) check(`chart: ${lb} lb, ${type} reaches 20 mg/kg`, at, 20, 0);
   }
 }
+// The Merck Veterinary Manual's own figures, mg per ounce.
+const mgPerOz = (key: string) => CHOCOLATE_TYPES.find((c) => c.key === key)!.mgPerOz;
+for (const [key, mg] of [['white', 1.1], ['milk', 64], ['baking', 440], ['cocoa-powder', 807]] as const) check(`Merck: ${key}`, mgPerOz(key), mg);
+// Its worked example: a 65% bar has 286 mg/oz. Groups use the top of their range, so never less.
+check('Merck: a 65% bar is not understated', mgPerOz('dark-70') >= 286 ? 'yes' : 'no', 'yes');
+check('70% cocoa = 308 mg/oz', mgPerOz('dark-70'), 308, 0.5);
+check('85% cocoa = 374 mg/oz', mgPerOz('extra-dark'), 374, 0.5);
 check('chart: 20 lb dog, milk chocolate', ouncesForDose(20, 20, 'milk'), 2.8);
 // 10 kg dog, 1 oz milk chocolate = 64 mg -> 6.4 mg/kg
 check('22 lb dog, 1 oz milk chocolate', assessChocolate(22, 1, 'milk').mgPerKg, 6.4, 0.1);

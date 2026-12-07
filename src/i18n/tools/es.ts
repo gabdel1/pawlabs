@@ -168,11 +168,12 @@ export const es: LocaleStrings = {
     types: {
       white: { label: 'Chocolate blanco', note: 'Apenas contiene teobromina. La grasa y el azúcar pueden causar igualmente malestar digestivo o, en grandes cantidades, pancreatitis.' },
       milk: { label: 'Chocolate con leche', note: 'El más habitual: tabletas, bombones y la mayoría de las cajas surtidas.' },
-      dark: { label: 'Chocolate negro', note: 'Unas tres veces más potente que el chocolate con leche.' },
-      'extra-dark': { label: 'Negro extra (70 % o más)', note: 'Más cacao significa proporcionalmente más teobromina.' },
-      baking: { label: 'Chocolate de repostería (sin azúcar)', note: 'Una de las formas más peligrosas. Una sola onza es una dosis seria para un perro pequeño.' },
+      dark: { label: 'Negro, hasta 50 % de cacao', note: 'Más de tres veces más potente que el chocolate con leche. Si no encuentras el porcentaje, elige 51–70 %.' },
+      'dark-70': { label: 'Negro, 51–70 % de cacao', note: 'Casi cinco veces más potente que el chocolate con leche.' },
+      'extra-dark': { label: 'Negro, 71–85 % de cacao', note: 'Casi seis veces más potente que el chocolate con leche.' },
+      baking: { label: 'De repostería sin azúcar, o más del 85 %', note: 'Una de las formas más peligrosas. Una sola onza es una dosis seria para un perro pequeño.' },
       'cocoa-powder': { label: 'Cacao en polvo', note: 'La forma común más concentrada.' },
-      'cocoa-mulch': { label: 'Mantillo de cáscara de cacao', note: 'Acolchado de jardín hecho con cáscaras de cacao. Los perros se lo comen porque huele a chocolate.' },
+      'cocoa-mulch': { label: 'Mantillo de cáscara de cacao', note: 'Acolchado de jardín hecho con cáscaras de cacao. La concentración varía más de diez veces entre productos, así que se usa la más alta publicada.' },
     },
     amountLabel: 'Cantidad que ha comido (g)',
     amountHint: 'Una tableta normal pesa unos 100 g. Si no estás seguro, calcula por lo alto.',
@@ -194,7 +195,7 @@ export const es: LocaleStrings = {
       concerning: {
         headline: 'Suficiente para esperar malestar digestivo e inquietud',
         expected: 'Las dosis a partir de unos 20 mg/kg se asocian a vómitos, diarrea, más sed y agitación.',
-        action: 'Llama ahora a tu veterinario o a urgencias veterinarias. Si lo ha comido en la última hora o dos, quizá quieran provocarle el vómito, y eso debe hacerse pronto.',
+        action: 'Llama ahora a tu veterinario o a urgencias veterinarias. Si lo ha comido en las últimas horas, quizá quieran provocarle el vómito, y cuanto antes mejor.',
         signs: ['Vómitos', 'Diarrea', 'Sed excesiva', 'Inquietud o hiperactividad', 'Jadeo'],
       },
       serious: {
@@ -213,14 +214,14 @@ export const es: LocaleStrings = {
     grapes: {
       title: 'Uvas y pasas: no hay calculadora',
       headline: 'Cualquier cantidad se trata como una urgencia. Llama ahora a tu veterinario.',
-      explanation: 'No se conoce una cantidad segura de uvas, pasas, sultanas o grosellas secas para los perros. La toxicidad no depende de la cantidad como en el chocolate: algunos perros comen muchas sin efecto y otros sufren un fallo renal agudo con un puñado. Como no se puede saber de antemano qué tipo de perro es el tuyo, la recomendación veterinaria es tratar toda ingestión como potencialmente grave.',
+      explanation: 'No se conoce una cantidad segura de uvas, pasas, sultanas o pasas de Corinto para los perros. La toxicidad no depende de la cantidad como en el chocolate: algunos perros comen muchas sin efecto y otros sufren un fallo renal agudo con unas pocas. Como no se puede saber de antemano qué tipo de perro es el tuyo, la recomendación veterinaria es tratar toda ingestión como potencialmente grave.',
       action: 'Llama de inmediato a tu veterinario, sea cual sea la cantidad. Si las ha comido hace poco, normalmente querrán provocarle el vómito y ponerle suero, algo que funciona mucho mejor antes de que empiece el daño renal.',
-      signs: ['Vómitos, a menudo en pocas horas', 'Letargo, debilidad o estar más callado de lo normal', 'Pérdida de apetito', 'Beber u orinar más de lo habitual, o no orinar nada', 'Dolor abdominal'],
+      signs: ['Vómitos o diarrea, normalmente en menos de 12 horas', 'Letargo, debilidad o estar más callado de lo normal', 'Pérdida de apetito', 'Beber u orinar más de lo habitual, o no orinar nada', 'Dolor abdominal'],
       timeline: 'Los vómitos suelen aparecer en 6–12 horas. Los signos de daño renal pueden tardar de 24 a 72 horas, y para entonces el tratamiento es mucho más difícil. Que el perro parezca estar bien esa misma noche no significa que esté fuera de peligro.',
     },
     intro: [
       'La toxicidad del chocolate depende de las metilxantinas (teobromina y cafeína) por kilo de peso. Los signos suelen empezar a partir de unos 20 mg/kg, los efectos cardíacos hacia los 40 mg/kg y las convulsiones hacia los 60 mg/kg.',
-      'La concentración cambia muchísimo de un producto a otro: el cacao en polvo tiene cientos de veces más metilxantinas que el chocolate blanco. Las cifras son estimaciones medias, y quien pesa a ojo una caja a medio comer no puede ser preciso. Toma el resultado como una guía y llama al veterinario.',
+      'La concentración cambia muchísimo de un producto a otro: el cacao en polvo tiene cientos de veces más metilxantinas que el chocolate blanco. Las cifras son estimaciones, y quien pesa a ojo una caja a medio comer no puede ser preciso. Toma el resultado como una guía y llama al veterinario.',
     ],
     faqs: [
       { q: 'Mi perro ha comido chocolate pero parece estar bien. ¿Tengo que llamar?', a: 'Sí. Los síntomas suelen tardar entre 6 y 12 horas en aparecer y el tratamiento funciona mucho mejor antes de que empiecen. Provocar el vómito solo es una opción en las primeras horas, así que esperar elimina la intervención más sencilla.' },

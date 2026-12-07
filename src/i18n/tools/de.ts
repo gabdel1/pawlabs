@@ -168,11 +168,12 @@ export const de: LocaleStrings = {
     types: {
       white: { label: 'Weiße Schokolade', note: 'Enthält kaum Theobromin. Fett und Zucker können trotzdem Magen-Darm-Beschwerden oder in großen Mengen eine Bauchspeicheldrüsenentzündung auslösen.' },
       milk: { label: 'Vollmilchschokolade', note: 'Der häufigste Fall: Tafeln, Pralinen und die meisten gemischten Schachteln.' },
-      dark: { label: 'Zartbitterschokolade', note: 'Etwa dreimal so stark wie Vollmilchschokolade.' },
-      'extra-dark': { label: 'Edelbitter (70 % und mehr)', note: 'Mehr Kakao bedeutet entsprechend mehr Theobromin.' },
-      baking: { label: 'Backschokolade (ungesüßt)', note: 'Eine der gefährlichsten Formen. Schon ein Stück ist für einen kleinen Hund eine ernste Dosis.' },
+      dark: { label: 'Zartbitter, bis 50 % Kakao', note: 'Mehr als dreimal so stark wie Vollmilchschokolade. Wenn Sie keine Prozentangabe finden, wählen Sie 51–70 %.' },
+      'dark-70': { label: 'Zartbitter, 51–70 % Kakao', note: 'Fast fünfmal so stark wie Vollmilchschokolade.' },
+      'extra-dark': { label: 'Edelbitter, 71–85 % Kakao', note: 'Fast sechsmal so stark wie Vollmilchschokolade.' },
+      baking: { label: 'Ungesüßt (Backen) oder über 85 %', note: 'Eine der gefährlichsten Formen. Schon ein Stück ist für einen kleinen Hund eine ernste Dosis.' },
       'cocoa-powder': { label: 'Kakaopulver', note: 'Die am höchsten konzentrierte gängige Form.' },
-      'cocoa-mulch': { label: 'Kakaoschalen-Mulch', note: 'Gartenmulch aus Kakaoschalen. Hunde fressen ihn, weil er nach Schokolade riecht.' },
+      'cocoa-mulch': { label: 'Kakaoschalen-Mulch', note: 'Gartenmulch aus Kakaoschalen. Der Gehalt schwankt je nach Produkt um mehr als das Zehnfache; gerechnet wird mit dem höchsten veröffentlichten Wert.' },
     },
     amountLabel: 'Gefressene Menge (g)',
     amountHint: 'Eine normale Tafel wiegt 100 g. Im Zweifel lieber zu hoch schätzen.',
@@ -194,7 +195,7 @@ export const de: LocaleStrings = {
       concerning: {
         headline: 'Genug, um Magen-Darm-Beschwerden und Unruhe zu erwarten',
         expected: 'Dosen ab etwa 20 mg/kg gehen mit Erbrechen, Durchfall, vermehrtem Durst und Unruhe einher.',
-        action: 'Rufen Sie jetzt Ihre Tierarztpraxis oder den Notdienst an. Wurde die Schokolade in den letzten ein bis zwei Stunden gefressen, wird man eventuell Erbrechen auslösen wollen – das muss schnell geschehen.',
+        action: 'Rufen Sie jetzt Ihre Tierarztpraxis oder den Notdienst an. Wurde die Schokolade in den letzten Stunden gefressen, wird man eventuell Erbrechen auslösen wollen – je früher, desto besser.',
         signs: ['Erbrechen', 'Durchfall', 'Starker Durst', 'Unruhe oder Überdrehtheit', 'Hecheln'],
       },
       serious: {
@@ -213,14 +214,14 @@ export const de: LocaleStrings = {
     grapes: {
       title: 'Weintrauben und Rosinen: kein Rechner',
       headline: 'Jede Menge gilt als Notfall. Rufen Sie jetzt Ihre Tierarztpraxis an.',
-      explanation: 'Für Weintrauben, Rosinen, Sultaninen und Korinthen ist bei Hunden keine sichere Menge bekannt. Anders als bei Schokolade hängt die Giftigkeit nicht verlässlich von der Menge ab: Manche Hunde fressen viele ohne Folgen, andere erleiden nach einer Handvoll ein akutes Nierenversagen. Weil sich vorher nicht sagen lässt, zu welcher Gruppe Ihr Hund gehört, lautet der tierärztliche Rat, jede Aufnahme als möglicherweise ernst zu behandeln.',
+      explanation: 'Für Weintrauben, Rosinen, Sultaninen und Korinthen ist bei Hunden keine sichere Menge bekannt. Anders als bei Schokolade hängt die Giftigkeit nicht verlässlich von der Menge ab: Manche Hunde fressen viele ohne Folgen, andere erleiden schon nach wenigen ein akutes Nierenversagen. Weil sich vorher nicht sagen lässt, zu welcher Gruppe Ihr Hund gehört, lautet der tierärztliche Rat, jede Aufnahme als möglicherweise ernst zu behandeln.',
       action: 'Rufen Sie sofort Ihre Tierarztpraxis an, unabhängig von der Menge. Liegt die Aufnahme noch nicht lange zurück, wird man meist Erbrechen auslösen und eine Infusion legen – das wirkt deutlich besser, bevor ein Nierenschaden beginnt.',
-      signs: ['Erbrechen, oft innerhalb weniger Stunden', 'Teilnahmslosigkeit, Schwäche oder ungewohnte Ruhe', 'Appetitlosigkeit', 'Mehr Trinken oder Urinieren als sonst – oder gar kein Urin', 'Bauchschmerzen'],
+      signs: ['Erbrechen oder Durchfall, meist innerhalb von 12 Stunden', 'Teilnahmslosigkeit, Schwäche oder ungewohnte Ruhe', 'Appetitlosigkeit', 'Mehr Trinken oder Urinieren als sonst – oder gar kein Urin', 'Bauchschmerzen'],
       timeline: 'Erbrechen tritt oft nach 6–12 Stunden auf. Anzeichen eines Nierenschadens können 24–72 Stunden auf sich warten lassen, und dann ist die Behandlung deutlich schwieriger. Ein Hund, der am selben Abend gesund wirkt, ist noch nicht außer Gefahr.',
     },
     intro: [
       'Die Giftigkeit von Schokolade richtet sich nach den Methylxanthinen (Theobromin und Koffein) pro Kilogramm Körpergewicht. Symptome beginnen meist ab etwa 20 mg/kg, Wirkungen auf das Herz ab etwa 40 mg/kg und Krampfanfälle ab etwa 60 mg/kg.',
-      'Der Gehalt schwankt enorm zwischen den Produkten: Kakaopulver enthält mehrere hundert Mal so viele Methylxanthine wie weiße Schokolade. Die Werte sind mittlere Schätzungen, und wer eine halb leere Schachtel nach Augenmaß bewertet, kann nicht genau sein. Nehmen Sie das Ergebnis als Orientierung und rufen Sie die Tierarztpraxis an.',
+      'Der Gehalt schwankt enorm zwischen den Produkten: Kakaopulver enthält mehrere hundert Mal so viele Methylxanthine wie weiße Schokolade. Die Werte sind Schätzungen, und wer eine halb leere Schachtel nach Augenmaß bewertet, kann nicht genau sein. Nehmen Sie das Ergebnis als Orientierung und rufen Sie die Tierarztpraxis an.',
     ],
     faqs: [
       { q: 'Mein Hund hat Schokolade gefressen, wirkt aber normal. Muss ich trotzdem anrufen?', a: 'Ja. Symptome zeigen sich oft erst nach 6 bis 12 Stunden, und die Behandlung wirkt viel besser, bevor sie beginnen. Erbrechen auszulösen ist nur in den ersten Stunden möglich – wer abwartet, verliert die einfachste Maßnahme.' },

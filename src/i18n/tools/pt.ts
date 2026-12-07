@@ -169,11 +169,12 @@ export const pt: LocaleStrings = {
     types: {
       white: { label: 'Chocolate branco', note: 'Quase não tem teobromina. A gordura e o açúcar ainda podem causar desconforto digestivo ou, em grande quantidade, pancreatite.' },
       milk: { label: 'Chocolate ao leite', note: 'O mais comum: barras, bombons e a maioria das caixas sortidas.' },
-      dark: { label: 'Chocolate meio amargo', note: 'Cerca de três vezes mais forte que o chocolate ao leite.' },
-      'extra-dark': { label: 'Amargo (70 % ou mais)', note: 'Mais cacau significa proporcionalmente mais teobromina.' },
-      baking: { label: 'Chocolate culinário (sem açúcar)', note: 'Uma das formas mais perigosas. Um único pedaço é uma dose séria para um cão pequeno.' },
+      dark: { label: 'Meio amargo, até 50% de cacau', note: 'Mais de três vezes mais forte que o chocolate ao leite. Se não encontrar a porcentagem, escolha 51–70%.' },
+      'dark-70': { label: 'Amargo, 51–70% de cacau', note: 'Quase cinco vezes mais forte que o chocolate ao leite.' },
+      'extra-dark': { label: 'Amargo, 71–85% de cacau', note: 'Quase seis vezes mais forte que o chocolate ao leite.' },
+      baking: { label: 'Culinário sem açúcar, ou mais de 85%', note: 'Uma das formas mais perigosas. Um único pedaço é uma dose séria para um cão pequeno.' },
       'cocoa-powder': { label: 'Cacau em pó', note: 'A forma comum mais concentrada.' },
-      'cocoa-mulch': { label: 'Cobertura de casca de cacau', note: 'Cobertura de jardim feita de cascas de cacau. Os cães comem porque tem cheiro de chocolate.' },
+      'cocoa-mulch': { label: 'Cobertura de casca de cacau', note: 'Cobertura de jardim feita de cascas de cacau. A concentração varia mais de dez vezes entre produtos, por isso o cálculo usa a mais alta já publicada.' },
     },
     amountLabel: 'Quantidade ingerida (g)',
     amountHint: 'Uma barra comum pesa cerca de 90 a 100 g. Na dúvida, estime para cima.',
@@ -195,7 +196,7 @@ export const pt: LocaleStrings = {
       concerning: {
         headline: 'O suficiente para esperar desconforto digestivo e inquietação',
         expected: 'Doses a partir de cerca de 20 mg/kg estão associadas a vômito, diarreia, mais sede e agitação.',
-        action: 'Ligue agora para o seu veterinário ou para um pronto-socorro veterinário. Se foi ingerido na última hora ou duas, talvez queiram induzir o vômito, e isso precisa ser feito logo.',
+        action: 'Ligue agora para o seu veterinário ou para um pronto-socorro veterinário. Se foi ingerido nas últimas horas, talvez queiram induzir o vômito, e quanto antes, melhor.',
         signs: ['Vômito', 'Diarreia', 'Sede excessiva', 'Inquietação ou hiperatividade', 'Respiração ofegante'],
       },
       serious: {
@@ -214,14 +215,14 @@ export const pt: LocaleStrings = {
     grapes: {
       title: 'Uvas e uvas-passas: sem calculadora',
       headline: 'Qualquer quantidade é tratada como emergência. Ligue agora para o seu veterinário.',
-      explanation: 'Não se conhece uma quantidade segura de uvas, uvas-passas, sultanas ou groselhas secas para cães. A toxicidade não acompanha a quantidade como no chocolate: alguns cães comem muitas sem efeito, e outros desenvolvem lesão renal aguda com um punhado. Como não dá para saber de antemão qual é o caso do seu cachorro, a orientação veterinária é tratar toda ingestão como potencialmente grave.',
+      explanation: 'Não se conhece uma quantidade segura de uvas, uvas-passas, sultanas ou passas de Corinto para cães. A toxicidade não acompanha a quantidade como no chocolate: alguns cães comem muitas sem efeito, e outros desenvolvem lesão renal aguda com poucas. Como não dá para saber de antemão qual é o caso do seu cachorro, a orientação veterinária é tratar toda ingestão como potencialmente grave.',
       action: 'Ligue imediatamente para o seu veterinário, seja qual for a quantidade. Se a ingestão foi recente, normalmente vão querer induzir o vômito e começar a fluidoterapia, o que funciona muito melhor antes de a lesão renal começar.',
-      signs: ['Vômito, muitas vezes em poucas horas', 'Letargia, fraqueza ou quietude fora do normal', 'Perda de apetite', 'Beber ou urinar mais do que o normal, ou não urinar nada', 'Dor abdominal'],
+      signs: ['Vômito ou diarreia, geralmente em até 12 horas', 'Letargia, fraqueza ou quietude fora do normal', 'Perda de apetite', 'Beber ou urinar mais do que o normal, ou não urinar nada', 'Dor abdominal'],
       timeline: 'O vômito costuma aparecer em 6 a 12 horas. Os sinais de lesão renal podem levar de 24 a 72 horas, e aí o tratamento é muito mais difícil. Um cachorro que parece bem na mesma noite não está fora de perigo.',
     },
     intro: [
       'A toxicidade do chocolate depende das metilxantinas (teobromina e cafeína) por quilo de peso. Os sinais costumam começar por volta de 20 mg/kg, os efeitos cardíacos por volta de 40 mg/kg e as convulsões por volta de 60 mg/kg.',
-      'A concentração varia enormemente de um produto para outro: o cacau em pó tem centenas de vezes mais metilxantinas do que o chocolate branco. Os números são estimativas médias, e ninguém consegue ser preciso ao avaliar no olho uma caixa pela metade. Use o resultado como referência e ligue para o veterinário.',
+      'A concentração varia enormemente de um produto para outro: o cacau em pó tem centenas de vezes mais metilxantinas do que o chocolate branco. Os números são estimativas, e ninguém consegue ser preciso ao avaliar no olho uma caixa pela metade. Use o resultado como referência e ligue para o veterinário.',
     ],
     faqs: [
       { q: 'Meu cachorro comeu chocolate, mas parece bem. Preciso ligar?', a: 'Sim. Os sinais costumam levar de 6 a 12 horas para aparecer, e o tratamento funciona muito melhor antes disso. Induzir o vômito só é uma opção nas primeiras horas, então esperar elimina a intervenção mais simples.' },

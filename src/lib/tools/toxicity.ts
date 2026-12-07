@@ -13,7 +13,7 @@
  *
  * Grapes and raisins are the opposite case. There is no established toxic
  * dose. Some dogs eat a bagful with no effect; others develop acute kidney
- * injury from a handful. The mechanism is still not settled. Any tool that
+ * injury from a few. The mechanism is still not settled. Any tool that
  * returns a "safe amount" for grapes is inventing one, so this does not
  * compute a dose at all — every grape ingestion routes straight to "call
  * someone now".
@@ -33,7 +33,7 @@ export const EMERGENCY_CONTACTS = [
     region: 'US',
     name: 'Pet Poison Helpline',
     phone: '(855) 764-7661',
-    note: 'Open 24/7. A consultation fee may apply.',
+    note: 'Open 24/7. A fee applies.',
     href: 'tel:+18557647661',
   },
   {
@@ -48,30 +48,38 @@ export const EMERGENCY_CONTACTS = [
 export interface ChocolateType {
   key: string;
   label: string;
-  /** Theobromine, mg per ounce. */
-  theobromine: number;
-  /** Caffeine, mg per ounce. */
-  caffeine: number;
+  /** Theobromine plus caffeine, mg per ounce. */
+  mgPerOz: number;
   note: string;
 }
 
 /**
  * Methylxanthine content by chocolate type, mg per ounce.
  *
- * The spread is the important part: cocoa powder carries well over a hundred
- * times the theobromine of white chocolate, so "ate chocolate" on its own says
- * almost nothing about risk. Published figures vary between sources and
- * between products; these sit mid-range, and the page says the result is an
- * estimate for that reason.
+ * Source: the Merck Veterinary Manual's table (page dated February 2026):
+ * white 1.1, milk 64, unsweetened 440, cocoa powder 807. It gives totals, not
+ * theobromine and caffeine apart, so neither does this.
+ *
+ * Dark chocolate goes by cocoa percentage, as Merck does for bars: 440 x the
+ * cocoa share. Each group uses the top of its range, so a bar is never counted
+ * as weaker than it is. (Merck's 150-160 for "semisweet and sweet dark" is
+ * about 36% cocoa; most dark bars sold today are well above that.)
+ *
+ * Cocoa mulch varies more than tenfold between products: 0.19% to 2.98%
+ * theobromine reported by the AVMA, 255 mg/oz in Merck's table. An owner
+ * cannot tell which they have, so this uses the top of the range.
  */
+const UNSWEETENED = 440;
+
 export const CHOCOLATE_TYPES: ChocolateType[] = [
-  { key: 'white', label: 'White chocolate', theobromine: 0.25, caffeine: 0.85, note: 'Barely any methylxanthine. The fat and sugar can still upset a stomach or, in large amounts, trigger pancreatitis.' },
-  { key: 'milk', label: 'Milk chocolate', theobromine: 58, caffeine: 6, note: 'The commonest culprit: chocolate bars, buttons, most filled boxes.' },
-  { key: 'dark', label: 'Dark or semi-sweet', theobromine: 150, caffeine: 22, note: 'Around three times the strength of milk chocolate.' },
-  { key: 'extra-dark', label: 'Extra dark (70%+)', theobromine: 228, caffeine: 26, note: 'Higher cocoa solids mean proportionally more theobromine.' },
-  { key: 'baking', label: 'Baking chocolate (unsweetened)', theobromine: 393, caffeine: 47, note: 'One of the most dangerous forms. A single square is a serious dose for a small dog.' },
-  { key: 'cocoa-powder', label: 'Cocoa powder', theobromine: 737, caffeine: 70, note: 'The most concentrated common form.' },
-  { key: 'cocoa-mulch', label: 'Cocoa bean mulch', theobromine: 255, caffeine: 12, note: 'Garden mulch made from cocoa shells. Dogs eat it because it smells of chocolate.' },
+  { key: 'white', label: 'White chocolate', mgPerOz: 1.1, note: 'Barely any theobromine or caffeine. The fat and sugar can still upset a stomach or, in large amounts, trigger pancreatitis.' },
+  { key: 'milk', label: 'Milk chocolate', mgPerOz: 64, note: 'The commonest culprit: chocolate bars, buttons, most filled boxes.' },
+  { key: 'dark', label: 'Dark or semi-sweet, up to 50% cocoa', mgPerOz: UNSWEETENED * 0.5, note: 'Over three times the strength of milk chocolate. If you cannot find the percentage, choose 51–70%.' },
+  { key: 'dark-70', label: 'Dark, 51–70% cocoa', mgPerOz: UNSWEETENED * 0.7, note: 'Nearly five times the strength of milk chocolate.' },
+  { key: 'extra-dark', label: 'Extra dark, 71–85% cocoa', mgPerOz: UNSWEETENED * 0.85, note: 'Nearly six times the strength of milk chocolate.' },
+  { key: 'baking', label: 'Baking (unsweetened), or 86%+', mgPerOz: UNSWEETENED, note: 'One of the most dangerous forms. A single square is a serious dose for a small dog.' },
+  { key: 'cocoa-powder', label: 'Cocoa powder', mgPerOz: 807, note: 'Nearly thirteen times the strength of milk chocolate.' },
+  { key: 'cocoa-mulch', label: 'Cocoa bean mulch', mgPerOz: 845, note: 'Garden mulch made from cocoa shells. Strength varies more than tenfold between products, so this assumes the strongest reported.' },
 ];
 
 export function chocolateType(key: string): ChocolateType {
@@ -138,7 +146,7 @@ const ACTIONS: Record<RiskLevel, string> = {
   monitor:
     'Phone your vet or a poison line and tell them the type, amount and your dog\'s weight. They may simply advise watching at home — but that is their call to make, not a calculator\'s.',
   concerning:
-    'Phone your vet or a poison line now. If it was eaten within the last hour or two, they may want to induce vomiting, which needs to happen quickly.',
+    'Phone your vet or a poison line now. If it was eaten within the last few hours, they may want to induce vomiting, and the sooner that happens the better.',
   serious:
     'Phone your vet now and tell them you are coming. Do not wait to see whether signs develop.',
   critical:
@@ -153,7 +161,7 @@ const ACTIONS: Record<RiskLevel, string> = {
 export function assessChocolate(weightLb: number, amountOz: number, typeKey: string): ChocolateAssessment {
   const type = chocolateType(typeKey);
   const kg = Math.max(0.5, weightLb) / 2.20462;
-  const totalMg = amountOz * (type.theobromine + type.caffeine);
+  const totalMg = amountOz * type.mgPerOz;
   const mgPerKg = totalMg / kg;
 
   const band = BANDS.find((b) => mgPerKg < b.max) ?? BANDS[BANDS.length - 1];
@@ -175,7 +183,7 @@ export function assessChocolate(weightLb: number, amountOz: number, typeKey: str
  */
 export function ouncesForDose(weightLb: number, mgPerKg: number, typeKey: string): number {
   const type = chocolateType(typeKey);
-  const oz = ((weightLb / 2.20462) * mgPerKg) / (type.theobromine + type.caffeine);
+  const oz = ((weightLb / 2.20462) * mgPerKg) / type.mgPerOz;
   const step = oz < 1 ? 100 : 10;
   return Math.floor(oz * step + 1e-9) / step;
 }
@@ -187,7 +195,9 @@ export function ouncesForDose(weightLb: number, mgPerKg: number, typeKey: string
  * exists. Toxicity appears idiosyncratic: some dogs are unaffected by large
  * quantities while others develop acute kidney injury after a few. Current
  * thinking points at tartaric acid, to which dogs seem unusually sensitive,
- * but sensitivity still varies between individuals.
+ * but sensitivity still varies between individuals. Merck's "more than one
+ * grape or raisin per 4.5 kg (10 lb) may pose a risk" is a warning level and is
+ * quoted as one; it is not a dose below which a dog is safe.
  *
  * The output is therefore the same whatever the amount: contact a vet now.
  */
@@ -203,11 +213,11 @@ export function assessGrapes(): GrapeAssessment {
   return {
     headline: 'Any amount is treated as an emergency. Phone your vet now.',
     explanation:
-      'There is no known safe quantity of grapes, raisins, sultanas or currants for dogs. Toxicity does not track the amount eaten the way chocolate does: some dogs eat a large number with no ill effect, while others develop acute kidney injury from a handful. Because there is no way to tell in advance which kind of dog yours is, the veterinary advice is to treat every ingestion as potentially serious.',
+      'There is no known safe quantity of grapes, raisins, sultanas or dried currants for dogs. Toxicity does not track the amount eaten the way chocolate does: some dogs eat a large number with no ill effect, while others develop acute kidney injury from a few. The Merck Veterinary Manual warns that more than one grape or raisin per 10 lb (4.5 kg) of body weight may be enough. Because there is no way to tell in advance which kind of dog yours is, the veterinary advice is to treat every ingestion as potentially serious.',
     action:
       'Phone your vet or a poison line immediately, whatever the amount. If it was eaten recently they will usually want to make your dog sick and start intravenous fluids — which works far better before kidney damage begins than after.',
     signs: [
-      'Vomiting, often within a few hours',
+      'Vomiting or diarrhoea, usually within 12 hours',
       'Lethargy, weakness or unusual quietness',
       'Loss of appetite',
       'Drinking or urinating more than usual — or producing no urine at all',
