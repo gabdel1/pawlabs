@@ -7,61 +7,123 @@
  */
 
 .tool-main {
+  /* Each page sets its own --tint and --accent (src/lib/tools/registry.ts). */
+  --tint: #cdefe0;
+  --accent: var(--color-brand-700);
   background: var(--color-surface, #f7f9f8);
   padding-bottom: 4rem;
 }
 
-.tool-hero {
-  max-width: 56rem;
+/* ── The stage: a block of the tool's colour, with its dog ── */
+
+.tool-stage {
+  /* How far the calculator is pulled up into the colour. The dog stands on
+     that same line, which is what makes it look sat on the card. */
+  --overlap: 5rem;
+  background: var(--tint);
+  padding: 1.25rem 1rem var(--overlap);
+}
+/* Clears the fixed nav on the English pages; translated pages have none. */
+.tool-stage-nav { padding-top: 7.25rem; }
+
+.tool-stage-inner {
+  max-width: 68rem;
   margin: 0 auto;
-  padding: 1.25rem 1rem 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
 }
+.tool-stage-crumbs > nav { padding-inline: 0; }
+.tool-stage-crumbs :is(ol, a, svg) { color: var(--color-ink-light); }
 
-.tool-intro {
-  text-align: center;
-  max-width: 44rem;
-  margin: 0 auto 2rem;
-}
-
-.tool-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.4rem 0.9rem;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--badge, #26996f) 12%, white);
-  color: var(--badge, #26996f);
-  font-size: 0.78rem;
-  font-weight: 800;
-  margin-bottom: 1rem;
-}
+.tool-intro { padding: 1.5rem 0 1.25rem; }
 
 .tool-title {
   font-family: var(--font-display);
   font-weight: 800;
-  letter-spacing: -0.03em;
-  font-size: clamp(2rem, 5.5vw, 3.3rem);
-  line-height: 1.05;
+  letter-spacing: -0.035em;
+  font-size: clamp(2.1rem, 5.4vw, 3.9rem);
+  line-height: 1.02;
   color: var(--color-ink);
-  margin-bottom: 0.9rem;
+  margin-bottom: 1rem;
   text-wrap: balance;
 }
 
 .tool-lede {
-  color: var(--color-ink-muted);
-  font-size: clamp(0.98rem, 2vw, 1.1rem);
-  line-height: 1.65;
+  color: var(--color-ink-light);
+  font-size: clamp(1rem, 1.6vw, 1.15rem);
+  line-height: 1.6;
+  max-width: 34rem;
   text-wrap: pretty;
+}
+
+.tool-stage-art {
+  justify-self: end;
+  align-self: end;
+  width: auto;
+  height: 9.5rem;
+  max-width: 78%;
+  object-fit: contain;
+  object-position: bottom;
+  margin-inline-end: 1.5rem;
+  margin-bottom: -2px;
+  pointer-events: none;
+}
+/* Someone on this page may be in a hurry: on a phone the numbers come first. */
+.tool-stage-art.is-chocolate { display: none; }
+
+.tool-hero {
+  position: relative;
+  max-width: 70rem;
+  margin: -5rem auto 0;
+  padding: 0 1rem;
+}
+
+@media (min-width: 800px) {
+  .tool-stage-inner {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 2.5rem;
+  }
+  .tool-stage-crumbs { grid-column: 1 / -1; }
+  .tool-intro { padding: 2rem 0 3rem; align-self: center; }
+  .tool-stage-art,
+  .tool-stage-art.is-chocolate {
+    display: block;
+    height: clamp(17rem, 27vw, 22rem);
+    max-width: 27rem;
+    margin-inline-end: 2.5rem;
+  }
 }
 
 /* ── The calculator card ─────────────────────────────── */
 
 .tool-card-shell {
   background: #fff;
-  border: 1px solid rgba(10, 15, 26, 0.07);
   border-radius: 1.75rem;
   box-shadow: 0 30px 60px -30px rgba(10, 15, 26, 0.25);
-  padding: clamp(1.1rem, 3vw, 2rem);
+  padding: clamp(1.1rem, 2.6vw, 1.75rem);
+}
+
+/* Question on one side, answer on the other, so changing a value never means
+   scrolling to find out what it did. One column on phones. */
+.tool-split { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+.tool-split[hidden] { display: none; }
+
+@media (min-width: 900px) {
+  .tool-split {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: 2rem;
+    align-items: start;
+  }
+  .tool-split > * { grid-column: 1 / -1; }
+  .tool-split > .tool-fields {
+    grid-column: 1;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.6rem;
+    padding: 0.5rem 0 0.5rem 0.25rem;
+    position: sticky;
+    top: 7rem;
+  }
+  .tool-split > .tool-result { grid-column: 2; }
 }
 
 .tool-fields {
@@ -79,14 +141,14 @@
 
 .tool-field > label,
 .tool-legend {
-  font-size: 0.82rem;
-  font-weight: 800;
+  font-size: 0.95rem;
+  font-weight: 700;
   color: var(--color-ink);
   letter-spacing: 0.01em;
 }
 
 .tool-hint {
-  font-size: 0.76rem;
+  font-size: 0.82rem;
   color: var(--color-ink-muted);
   line-height: 1.45;
 }
@@ -94,11 +156,12 @@
 .tool-input,
 .tool-select {
   width: 100%;
-  border: 1.5px solid rgba(10, 15, 26, 0.15);
+  min-height: 3.25rem;
+  border: 1.5px solid #8590a3;
   border-radius: 0.9rem;
   padding: 0.75rem 0.9rem;
   font-family: var(--font-sans);
-  font-size: 1rem;
+  font-size: 1.1rem;
   font-weight: 600;
   color: var(--color-ink);
   background: #fff;
@@ -108,8 +171,8 @@
 .tool-input:focus,
 .tool-select:focus {
   outline: none;
-  border-color: var(--color-brand-500);
-  box-shadow: 0 0 0 4px rgba(58, 191, 142, 0.16);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 28%, white);
 }
 
 .tool-input-group {
@@ -118,22 +181,60 @@
 }
 
 .tool-input-group .tool-input {
-  border-top-right-radius: 0;
-  border-bottom-right-radius: 0;
+  flex: 1;
+  min-width: 0;
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
 }
 
 .tool-unit {
   display: inline-flex;
   align-items: center;
-  padding: 0 0.85rem;
-  border: 1.5px solid rgba(10, 15, 26, 0.15);
-  border-left: none;
-  border-radius: 0 0.9rem 0.9rem 0;
+  padding: 0 0.95rem;
+  border: 1.5px solid #8590a3;
+  border-inline-start: none;
+  border-start-end-radius: 0.9rem;
+  border-end-end-radius: 0.9rem;
   background: rgba(10, 15, 26, 0.03);
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   font-weight: 700;
   color: var(--color-ink-muted);
   white-space: nowrap;
+}
+
+/* lb | kg, on the end of a number field. */
+.tool-units {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.25rem;
+  border: 1.5px solid #8590a3;
+  border-inline-start: none;
+  border-start-end-radius: 0.9rem;
+  border-end-end-radius: 0.9rem;
+  background: rgba(10, 15, 26, 0.05);
+}
+.tool-units label { position: relative; display: flex; align-self: stretch; cursor: pointer; }
+.tool-units input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.tool-units span {
+  display: grid;
+  place-items: center;
+  min-width: 2.75rem;
+  border-radius: 0.65rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--color-ink-light);
+}
+.tool-units input:checked + span { background: #fff; color: var(--color-ink); box-shadow: 0 1px 4px rgba(10, 15, 26, 0.2); }
+.tool-units input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 1px; }
+
+/* Slider under a number field: quick to play with, the field for precision. */
+.tool-range {
+  width: 100%;
+  height: 2rem;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
 }
 
 /* Segmented control, for size bands and similar short choices. */
@@ -142,6 +243,9 @@
   flex-wrap: wrap;
   gap: 0.4rem;
 }
+
+.tool-segments-2, .tool-segments-3 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 420px) { .tool-segments-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 .tool-segment {
   flex: 1 1 auto;
@@ -157,22 +261,22 @@
 .tool-segment span {
   display: block;
   text-align: center;
-  padding: 0.6rem 0.75rem;
+  padding: 0.65rem 0.5rem;
   border-radius: 0.8rem;
-  border: 1.5px solid rgba(10, 15, 26, 0.12);
-  font-size: 0.85rem;
+  border: 1.5px solid rgba(10, 15, 26, 0.18);
+  font-size: 0.92rem;
   font-weight: 700;
   color: var(--color-ink-light);
   cursor: pointer;
-  transition: all 0.18s ease;
-  white-space: nowrap;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
 }
+.tool-segment:hover span { border-color: var(--color-ink); }
 
 .tool-segment small {
   display: block;
-  font-size: 0.7rem;
-  font-weight: 600;
-  opacity: 0.7;
+  font-size: 0.78rem;
+  font-weight: 500;
+  opacity: 0.85;
 }
 
 .tool-segment input:checked + span {
@@ -189,22 +293,18 @@
 /* ── Results ─────────────────────────────────────────── */
 
 .tool-result {
-  margin-top: 1.5rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid rgba(10, 15, 26, 0.08);
-  animation: tool-in 0.3s ease both;
+  min-width: 0;
+  padding: clamp(1.15rem, 2.6vw, 2rem);
+  border-radius: 1.35rem;
+  background: color-mix(in srgb, var(--tint) 45%, white);
 }
-
-@keyframes tool-in {
-  from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: none; }
-}
+.tool-result .tool-sub:first-child { margin-top: 0; }
 
 .tool-headline {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(1.5rem, 4vw, 2.1rem);
-  line-height: 1.15;
+  font-size: clamp(1.15rem, 2.4vw, 1.45rem);
+  line-height: 1.25;
   color: var(--color-ink);
   letter-spacing: -0.02em;
 }
@@ -212,14 +312,18 @@
 .tool-big {
   font-family: var(--font-display);
   font-weight: 900;
-  font-size: clamp(2.6rem, 9vw, 4.2rem);
+  font-size: clamp(3.4rem, 9vw, 5.75rem);
   line-height: 1;
-  color: var(--color-brand-700);
-  letter-spacing: -0.04em;
+  color: var(--accent);
+  letter-spacing: -0.045em;
+  margin: 0.15rem 0 0.4rem;
+  overflow-wrap: anywhere;
 }
+/* Dates are longer than a number. */
+.tool-big-date { font-size: clamp(2.1rem, 5.2vw, 3.4rem); line-height: 1.05; }
 
 .tool-sub {
-  color: var(--color-ink-muted);
+  color: var(--color-ink-light);
   font-size: 0.95rem;
   line-height: 1.6;
   margin-top: 0.5rem;
@@ -228,21 +332,22 @@
 .tool-stats {
   display: grid;
   gap: 0.75rem;
-  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
   margin-top: 1.25rem;
 }
 
+/* Four stats as two pairs, not three and a leftover. */
+.tool-stats:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
 .tool-stat {
-  background: rgba(10, 15, 26, 0.03);
+  background: #fff;
   border-radius: 1rem;
   padding: 0.85rem 1rem;
 }
 
 .tool-stat dt {
-  font-size: 0.72rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  font-size: 0.84rem;
+  font-weight: 600;
   color: var(--color-ink-muted);
   margin-bottom: 0.25rem;
 }
@@ -257,11 +362,120 @@
 .tool-stat small {
   display: block;
   font-family: var(--font-sans);
-  font-size: 0.74rem;
-  font-weight: 600;
+  font-size: 0.8rem;
+  font-weight: 500;
   color: var(--color-ink-muted);
   margin-top: 0.15rem;
 }
+
+/* How far along: a life, or a pregnancy. Set --at to a percentage. */
+.life-track { margin: 1.5rem 0 0.75rem; }
+.life-track-bar {
+  position: relative;
+  height: 0.9rem;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--accent) var(--at), #fff var(--at));
+}
+[dir="rtl"] .life-track-bar { background: linear-gradient(to left, var(--accent) var(--at), #fff var(--at)); }
+.life-track-dot {
+  position: absolute;
+  top: 50%;
+  inset-inline-start: clamp(0.7rem, var(--at), calc(100% - 0.7rem));
+  width: 1.7rem;
+  height: 1.7rem;
+  margin-inline-start: -0.85rem;
+  border-radius: 50%;
+  background: #fff;
+  border: 0.4rem solid var(--accent);
+  transform: translateY(-50%);
+  box-shadow: 0 3px 10px rgba(10, 15, 26, 0.25);
+}
+.life-track-ends {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.75rem;
+  font-size: 0.84rem;
+  color: var(--color-ink-light);
+}
+
+/* Growth curve on the puppy calculator. */
+.growth-chart { display: block; width: 100%; height: 230px; margin-top: 1.25rem; background: #fff; border-radius: 1rem; }
+.gc-grid { stroke: rgba(10, 15, 26, 0.09); }
+.gc-tick { font-size: 12px; fill: var(--color-ink-muted); }
+.gc-band { fill: var(--tint); }
+.gc-line { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.gc-now { stroke: var(--color-ink); stroke-width: 1.5; stroke-dasharray: 3 4; }
+.gc-dot { fill: #fff; stroke: var(--color-ink); stroke-width: 4; }
+.gc-label { font-size: 14px; font-weight: 700; fill: var(--color-ink); }
+
+.tool-more { margin-top: 1.1rem; }
+.tool-more summary { cursor: pointer; font-weight: 700; font-size: 0.92rem; color: var(--accent); padding: 0.4rem 0; }
+
+/* One bowl per meal on the food calculator. */
+.bowls { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.25rem 0 0; padding: 0; list-style: none; }
+.bowls li {
+  flex: 0 1 9rem;
+  min-width: 6.5rem;
+  padding: 1.15rem 0.5rem 0.75rem;
+  text-align: center;
+  color: #fff;
+  background: var(--accent);
+  border-radius: 0.5rem 0.5rem 2.2rem 2.2rem;
+  /* The kibble showing over the rim. */
+  position: relative;
+  margin-top: 0.75rem;
+}
+.bowls li::before {
+  content: '';
+  position: absolute;
+  inset: -0.6rem 0.6rem auto;
+  height: 0.6rem;
+  border-radius: 999px 999px 0 0;
+  background: #d9a441;
+}
+.bowls b { display: block; font-family: var(--font-display); font-size: 1.2rem; line-height: 1.2; }
+.bowls small { font-size: 0.82rem; }
+
+/* Where the dose falls, on the chocolate calculator. */
+.dose-scale { margin: 1.5rem 0 0.5rem; }
+.dose-scale-bar { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; }
+.dose-scale-bar i { height: 0.9rem; }
+.dose-scale-bar i:nth-child(1) { background: #f0cf95; border-radius: 999px 0 0 999px; }
+.dose-scale-bar i:nth-child(2) { background: #ea9d4e; }
+.dose-scale-bar i:nth-child(3) { background: #d65f35; }
+.dose-scale-bar i:nth-child(4) { background: #9c2222; border-radius: 0 999px 999px 0; }
+.dose-scale-pin {
+  position: absolute;
+  left: var(--at, 2%);
+  top: 50%;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 50%;
+  background: #fff;
+  border: 0.4rem solid var(--color-ink);
+  transform: translate(-50%, -50%);
+  box-shadow: 0 3px 10px rgba(10, 15, 26, 0.3);
+  transition: left 0.25s ease;
+}
+.dose-scale ol { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; margin: 0.8rem 0 0; padding: 0; list-style: none; font-size: 0.82rem; font-weight: 700; line-height: 1.25; color: var(--color-ink); }
+.dose-scale small { display: block; font-size: 0.78rem; font-weight: 500; color: var(--color-ink-light); }
+
+.tool-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.9rem;
+  margin-top: 0.75rem;
+  padding: 0.6rem 1.2rem;
+  border-radius: 999px;
+  background: var(--color-ink);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+.tool-action:hover { background: var(--accent); }
 
 /* Risk levels, shared by the toxicity tool and any future warning states. */
 .tool-alert {
@@ -283,7 +497,8 @@
 
 .tool-alert p { font-size: 0.92rem; line-height: 1.6; }
 
-.tool-alert-monitor { background: #f0fbff; border-color: #9fd8e8; color: #12556a; }
+/* Amber, not blue or green: the lowest level still says to phone. */
+.tool-alert-monitor { background: #fffaf0; border-color: #ecd9ae; color: #6b4a0c; }
 .tool-alert-concerning { background: #fff7e9; border-color: #f0cf95; color: #7a4f08; }
 .tool-alert-serious { background: #fff1e8; border-color: #f2b48a; color: #8a3a11; }
 .tool-alert-critical { background: #fff0f0; border-color: #e79a9a; color: #8c2020; }
@@ -292,15 +507,15 @@
   display: grid;
   gap: 0.6rem;
   margin-top: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
 }
 
 .tool-emergency a {
   display: flex;
-  align-items: baseline;
+  flex-direction: column;
   justify-content: space-between;
-  gap: 0.75rem;
-  flex-wrap: wrap;
-  padding: 0.8rem 1rem;
+  gap: 0.35rem;
+  padding: 0.9rem 1.1rem;
   border-radius: 0.9rem;
   background: var(--color-ink);
   color: #fff;
@@ -310,18 +525,18 @@
 }
 
 .tool-emergency a:hover { transform: translateY(-1px); }
-.tool-emergency strong { font-family: var(--font-display); font-size: 1.05rem; }
-.tool-emergency small { opacity: 0.7; font-weight: 600; font-size: 0.74rem; }
+.tool-emergency strong { font-family: var(--font-display); font-size: 1.35rem; }
+.tool-emergency small { color: rgba(255, 255, 255, 0.85); font-weight: 500; font-size: 0.82rem; }
 
 /* Simple bar chart, used by the growth and age tools. */
 .tool-bars { display: grid; gap: 0.45rem; margin-top: 1rem; }
 .tool-bar-row { display: grid; grid-template-columns: 4.5rem 1fr 3.5rem; gap: 0.6rem; align-items: center; font-size: 0.82rem; }
 .tool-bar-track { height: 0.55rem; border-radius: 999px; background: rgba(10, 15, 26, 0.07); overflow: hidden; }
-.tool-bar-fill { height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--color-brand-600), var(--color-brand-400)); }
+.tool-bar-fill { height: 100%; border-radius: inherit; background: var(--accent); }
 .tool-bar-row b { font-family: var(--font-display); text-align: right; }
 
 /* Timeline, used by the pregnancy tool. */
-.tool-timeline { display: grid; gap: 0.5rem; margin-top: 1.25rem; }
+.tool-timeline { display: grid; gap: 0.6rem; margin-top: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
 .tool-milestone {
   display: grid;
   grid-template-columns: 5.5rem 1fr;
@@ -331,9 +546,10 @@
   border: 1px solid rgba(10, 15, 26, 0.07);
   background: #fff;
 }
-.tool-milestone.is-past { opacity: 0.55; }
-.tool-milestone.is-vet { border-color: var(--color-brand-300); background: var(--color-brand-50); }
-.tool-milestone-day { font-family: var(--font-display); font-weight: 800; font-size: 0.85rem; color: var(--color-brand-700); }
+.tool-milestone.is-past { background: transparent; }
+.tool-milestone.is-past h4 { color: var(--color-ink-muted); }
+.tool-milestone.is-vet { border-color: var(--accent); }
+.tool-milestone-day { font-family: var(--font-display); font-weight: 800; font-size: 0.85rem; color: var(--accent); }
 .tool-milestone-day small { display: block; font-family: var(--font-sans); font-weight: 600; font-size: 0.72rem; color: var(--color-ink-muted); }
 .tool-milestone h4 { font-family: var(--font-display); font-weight: 800; font-size: 0.95rem; color: var(--color-ink); margin-bottom: 0.15rem; }
 .tool-milestone p { font-size: 0.85rem; color: var(--color-ink-muted); line-height: 1.55; }
@@ -342,9 +558,9 @@
   margin-left: 0.4rem;
   padding: 0.1rem 0.45rem;
   border-radius: 999px;
-  background: var(--color-brand-600);
+  background: var(--accent);
   color: #fff;
-  font-size: 0.64rem;
+  font-size: 0.75rem;
   font-weight: 800;
   vertical-align: middle;
 }
@@ -398,8 +614,9 @@
 
 .tool-table-wrap { overflow-x: auto; margin: 1rem 0; }
 .tool-table { width: 100%; border-collapse: collapse; min-width: 30rem; }
+.tool-result .tool-table { min-width: 0; }
 .tool-table th, .tool-table td { padding: 0.65rem 0.8rem; text-align: left; font-size: 0.88rem; border-bottom: 1px solid rgba(10, 15, 26, 0.07); }
-.tool-table th { font-family: var(--font-display); font-weight: 800; font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-ink-muted); background: rgba(10, 15, 26, 0.02); }
+.tool-table th { font-family: var(--font-display); font-weight: 700; font-size: 0.86rem; color: var(--color-ink-light); background: rgba(10, 15, 26, 0.02); }
 .tool-table td { color: var(--color-ink-light); }
 .tool-table tbody tr:hover { background: rgba(10, 15, 26, 0.02); }
 
@@ -411,47 +628,16 @@
 .tool-faq-item[open] summary::after { transform: rotate(45deg); }
 .tool-faq-item p { margin-top: 0.65rem; color: var(--color-ink-muted); line-height: 1.65; font-size: 0.92rem; }
 
-/* ── Tool cards, on the hub and the "more tools" strips ── */
+/* ── Grid for ToolCard.astro, which carries its own styles ── */
 
 .tool-grid {
   display: grid;
   gap: 0.9rem;
-  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
-}
-
-.tool-card {
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-  padding: 1.25rem;
-  border-radius: 1.4rem;
-  background: #fff;
-  border: 1px solid rgba(10, 15, 26, 0.07);
-  text-decoration: none;
-  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.tool-card:hover {
-  transform: translateY(-2px);
-  border-color: color-mix(in srgb, var(--accent, #26996f) 45%, white);
-  box-shadow: 0 18px 36px -24px rgba(10, 15, 26, 0.4);
-}
-
-.tool-card-emoji { font-size: 1.6rem; line-height: 1; margin-bottom: 0.35rem; }
-.tool-card-name { font-family: var(--font-display); font-weight: 800; color: var(--color-ink); font-size: 1.02rem; }
-.tool-card-blurb { font-size: 0.85rem; color: var(--color-ink-muted); line-height: 1.5; flex: 1; }
-.tool-card-go {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  margin-top: 0.6rem;
-  font-size: 0.82rem;
-  font-weight: 800;
-  color: var(--accent, var(--color-brand-700));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tool-result, .tool-card, .tool-emergency a { animation: none !important; transition: none !important; }
+  .tool-emergency a, .dose-scale-pin { transition: none !important; }
 }
 
 /* Links to the translated versions of a calculator. */
@@ -467,3 +653,15 @@
 }
 .tool-languages a { color: var(--color-brand-700); font-weight: 600; }
 .tool-languages a:hover { text-decoration: underline; }
+
+/* The hub: two wide cards, then three. */
+.tool-hub { display: grid; gap: 1rem; }
+@media (min-width: 640px) {
+  .tool-hub { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .tool-hub .tc { grid-column: span 2; }
+  .tool-hub .tc-large { grid-column: span 6; }
+}
+@media (min-width: 1000px) { .tool-hub .tc-large { grid-column: span 3; } }
+.tool-promises { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem 1.75rem; margin: 1.75rem 0 0; padding: 0; list-style: none; font-size: 0.95rem; color: var(--color-ink-light); }
+.tool-promises li { display: flex; align-items: center; gap: 0.45rem; }
+.tool-promises svg { color: var(--color-brand-700); }

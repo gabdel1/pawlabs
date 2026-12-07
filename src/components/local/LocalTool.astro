@@ -31,7 +31,7 @@ const t = locale[toolKey] as any;
 const data = JSON.stringify({ key: toolKey, lang: locale.htmlLang, rtl: locale.dir === 'rtl', t }).replace(/</g, '\\u003c');
 ---
 
-<div class="tool-card-shell" data-local-tool={toolKey}>
+<div class="tool-card-shell tool-split" data-local-tool={toolKey}>
   {toolKey === 'age' && (
     <>
       <div class="tool-fields">
@@ -51,6 +51,8 @@ const data = JSON.stringify({ key: toolKey, lang: locale.htmlLang, rtl: locale.d
         <p class="tool-big" id="lt-human">—</p>
         <h3 class="tool-h3">{t.stageLabel}: <span id="lt-stage"></span></h3>
         <p class="tool-sub" id="lt-stage-note"></p>
+      </div>
+      <div>
         <h3 class="tool-h3">{t.tableTitle}</h3>
         <div class="tool-table-wrap">
           <table class="tool-table">
@@ -197,12 +199,14 @@ const data = JSON.stringify({ key: toolKey, lang: locale.htmlLang, rtl: locale.d
       </div>
       <div class="tool-result" aria-live="polite">
         <p class="tool-sub">{t.due}</p>
-        <p class="tool-big" id="lt-due">—</p>
+        <p class="tool-big tool-big-date" id="lt-due">—</p>
         <dl class="tool-stats">
           <div class="tool-stat"><dt>{t.window}</dt><dd id="lt-window" style="font-size:1rem">—</dd></div>
           <div class="tool-stat"><dt>{t.dayOf}</dt><dd id="lt-day">—</dd></div>
           <div class="tool-stat"><dt>{t.daysToGo}</dt><dd id="lt-left">—</dd></div>
         </dl>
+      </div>
+      <div>
         <h3 class="tool-h3">{t.timelineTitle}</h3>
         <div class="tool-timeline" id="lt-timeline"></div>
       </div>

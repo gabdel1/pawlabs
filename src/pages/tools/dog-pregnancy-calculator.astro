@@ -2,7 +2,7 @@
 import ToolPage from '../../components/ToolPage.astro';
 import { toolBySlug } from '../../lib/tools/registry';
 import { BASES, WHELPING_RED_FLAGS } from '../../lib/tools/whelping';
-import { AlertTriangle } from 'lucide-astro';
+import { AlertTriangle, CalendarPlus } from 'lucide-astro';
 
 const tool = toolBySlug('dog-pregnancy-calculator')!;
 
@@ -44,7 +44,7 @@ const faqs = [
 ---
 
 <ToolPage tool={tool} description={description} faqs={faqs}>
-  <div slot="tool" class="tool-card-shell">
+  <div slot="tool" class="tool-card-shell tool-split">
     <div class="tool-fields">
       <div class="tool-field">
         <label for="preg-date">Date of the event</label>
@@ -61,10 +61,19 @@ const faqs = [
       </div>
     </div>
 
-    <div class="tool-result" id="preg-result" aria-live="polite">
-      <p class="tool-sub">Puppies due around</p>
-      <p class="tool-big" id="preg-due">—</p>
-      <p class="tool-headline" id="preg-window">—</p>
+    <div class="tool-result" id="preg-result">
+      <div aria-live="polite" aria-atomic="true">
+        <p class="tool-sub">Puppies due around</p>
+        <p class="tool-big tool-big-date" id="preg-due">—</p>
+        <p class="tool-headline" id="preg-window">—</p>
+      </div>
+
+      <div class="life-track" id="preg-track" style="--at: 0%">
+        <div class="life-track-bar"><span class="life-track-dot"></span></div>
+        <div class="life-track-ends"><span>Day 0</span><span id="preg-track-end">Due date</span></div>
+      </div>
+
+      <button type="button" class="tool-action" id="preg-calendar"><CalendarPlus class="w-4 h-4" /> Add the dates to your calendar</button>
 
       <dl class="tool-stats">
         <div class="tool-stat"><dt>Day of pregnancy</dt><dd id="preg-day">—</dd><small id="preg-trimester">—</small></div>
@@ -72,6 +81,9 @@ const faqs = [
         <div class="tool-stat"><dt>Next milestone</dt><dd id="preg-next" style="font-size:1rem">—</dd><small id="preg-next-when">—</small></div>
       </dl>
 
+    </div>
+
+    <div>
       <h3 class="tool-h3">Week by week</h3>
       <div class="tool-timeline" id="preg-timeline"></div>
     </div>
@@ -125,7 +137,7 @@ const faqs = [
   </section>
 
   <script>
-    import { calculatePregnancy, basisFor, type DateBasis } from '../../lib/tools/whelping';
+    import { calculatePregnancy, basisFor, type DateBasis, type PregnancyResult } from '../../lib/tools/whelping';
 
     const el = (id: string) => document.getElementById(id)!;
     const dateInput = el('preg-date') as HTMLInputElement;
@@ -142,6 +154,8 @@ const faqs = [
     const fmtShort = (d: Date) =>
       d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
 
+    let current: PregnancyResult | null = null;
+
     function update() {
       if (!dateInput.value) return;
       const [y, m, d] = dateInput.value.split('-').map(Number);
@@ -151,6 +165,11 @@ const faqs = [
       el('preg-basis-note').textContent = basisFor(basis).description;
 
       const result = calculatePregnancy(start, basis);
+      current = result;
+      const elapsed = (Date.now() - start.getTime()) / 86_400_000;
+      const total = basisFor(basis).days;
+      el('preg-track').style.setProperty('--at', `${Math.max(0, Math.min(100, (elapsed / total) * 100))}%`);
+      el('preg-track-end').textContent = `Due, day ${total}`;
 
       el('preg-due').textContent = fmt(result.dueDate);
       el('preg-window').textContent = `Whelping window: ${fmtShort(result.windowStart)} to ${fmtShort(result.windowEnd)}`;
@@ -192,6 +211,40 @@ const faqs = [
         timeline.append(row);
       }
     }
+
+    // An .ics file, which every calendar app opens. Built here: the dates never
+    // leave the visitor's device.
+    el('preg-calendar').addEventListener('click', () => {
+      if (!current) return;
+      const day = (d: Date) => d.toISOString().slice(0, 10).replaceAll('-', '');
+      const escape = (text: string) => text.replace(/([\\,;])/g, '\\$1');
+      // Lines over 75 bytes must be folded; 60 characters leaves room for accents.
+      const fold = (line: string) => line.match(/.{1,60}/gu)!.join('\r\n ');
+      const stamp = `${new Date().toISOString().slice(0, 19).replace(/[-:]/g, '')}Z`;
+      const events = current.milestones
+        .filter((ms) => ms.day > 0)
+        .flatMap((ms) => {
+          const next = new Date(ms.date);
+          next.setUTCDate(next.getUTCDate() + 1);
+          return [
+            'BEGIN:VEVENT',
+            `UID:whelping-${day(ms.date)}-${ms.day}@pawlabs.org`,
+            `DTSTAMP:${stamp}`,
+            `DTSTART;VALUE=DATE:${day(ms.date)}`,
+            `DTEND;VALUE=DATE:${day(next)}`,
+            fold(`SUMMARY:${escape(`Day ${ms.day}: ${ms.title}${ms.vet ? ' (vet)' : ''}`)}`),
+            fold(`DESCRIPTION:${escape(ms.detail)}`),
+            'END:VEVENT',
+          ];
+        });
+      const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//PawLabs//Whelping dates//EN', ...events, 'END:VCALENDAR', ''].join('\r\n');
+      const url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' }));
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'whelping-dates.ics';
+      link.click();
+      window.setTimeout(() => URL.revokeObjectURL(url), 5000);
+    });
 
     dateInput.addEventListener('input', update);
     basisSelect.addEventListener('change', update);

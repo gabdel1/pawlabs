@@ -1,7 +1,7 @@
 ---
 import ToolPage from '../../components/ToolPage.astro';
 import { toolBySlug } from '../../lib/tools/registry';
-import { SIZE_BANDS, ageTable } from '../../lib/tools/dog-age';
+import { SIZE_BANDS, ageTable, bandFor, dogAgeToHuman } from '../../lib/tools/dog-age';
 
 const tool = toolBySlug('dog-age-calculator')!;
 
@@ -38,26 +38,30 @@ const faqs = [
 
 // Rendered server-side so the page has a real table even before any interaction.
 const defaultTable = ageTable('medium');
+// The same goes for the answer itself: what the script shows for the defaults.
+const initial = dogAgeToHuman(3, 'medium');
+const initialBand = bandFor('medium');
 ---
 
 <ToolPage tool={tool} description={description} faqs={faqs}>
-  <div slot="tool" class="tool-card-shell">
+  <div slot="tool" class="tool-card-shell tool-split">
     <div class="tool-fields">
       <div class="tool-field">
         <label for="age-years">How old is your dog?</label>
         <div class="tool-input-group">
-          <input class="tool-input" type="number" id="age-years" min="0" max="30" step="0.1" value="3" inputmode="decimal" />
+          <input class="tool-input" type="number" id="age-years" min="0" max="30" step="0.1" value="3" inputmode="decimal" autocomplete="off" />
           <span class="tool-unit">years</span>
         </div>
-        <span class="tool-hint">Decimals are fine — 0.5 is six months.</span>
+        <input class="tool-range" type="range" id="age-slider" min="0" max="20" step="0.5" value="3" aria-label="Age in years" autocomplete="off" />
+        <span class="tool-hint">Decimals are fine: 0.5 is six months.</span>
       </div>
 
       <div class="tool-field">
         <span class="tool-legend" id="size-legend">Adult size</span>
-        <div class="tool-segments" role="radiogroup" aria-labelledby="size-legend">
+        <div class="tool-segments tool-segments-2" role="radiogroup" aria-labelledby="size-legend">
           {SIZE_BANDS.map((band, i) => (
             <label class="tool-segment">
-              <input type="radio" name="size" value={band.key} checked={i === 1} />
+              <input type="radio" name="size" value={band.key} checked={i === 1} autocomplete="off" />
               <span>{band.label}<small>{band.weightRange}</small></span>
             </label>
           ))}
@@ -65,17 +69,19 @@ const defaultTable = ageTable('medium');
       </div>
     </div>
 
-    <div class="tool-result" id="age-result" aria-live="polite">
-      <p class="tool-sub">In human years, your dog is about</p>
-      <p class="tool-big" id="age-human">39</p>
-      <p class="tool-headline" id="age-stage">Adult</p>
-      <p class="tool-sub" id="age-note"></p>
+    <div class="tool-result" id="age-result">
+      <div aria-live="polite" aria-atomic="true">
+        <p class="tool-sub">In human years, your dog is about</p>
+        <p class="tool-big" id="age-human">{initial.humanYears}</p>
+        <p class="tool-headline" id="age-stage">{initial.stageLabel}</p>
+      </div>
+      <p class="tool-sub" id="age-note">{initial.stageNote}</p>
 
-      <dl class="tool-stats">
-        <div class="tool-stat"><dt>Life stage</dt><dd id="age-stage-short">Adult</dd></div>
-        <div class="tool-stat"><dt>Typical lifespan</dt><dd id="age-lifespan">10–14</dd><small>years for this size</small></div>
-        <div class="tool-stat"><dt>Roughly</dt><dd id="age-progress">30%</dd><small>through a typical life</small></div>
-      </dl>
+      <div class="life-track" id="life-track" style={`--at: ${Math.round(initial.lifeProgress * 100)}%`}>
+        <div class="life-track-bar"><span class="life-track-dot"></span></div>
+        <div class="life-track-ends"><span>Born</span><span>Typical lifespan, <b id="age-lifespan">{initialBand.typicalLifespan.join('–')}</b> years</span></div>
+      </div>
+      <p class="tool-sub"><b id="age-progress">{Math.round(initial.lifeProgress * 100)}%</b> of the way through a typical life for this size.</p>
     </div>
   </div>
 
@@ -148,6 +154,7 @@ const defaultTable = ageTable('medium');
     import { dogAgeToHuman, bandFor, type SizeKey } from '../../lib/tools/dog-age';
 
     const ageInput = document.getElementById('age-years') as HTMLInputElement;
+    const slider = document.getElementById('age-slider') as HTMLInputElement;
     const el = (id: string) => document.getElementById(id)!;
 
     function selectedSize(): SizeKey {
@@ -164,14 +171,22 @@ const defaultTable = ageTable('medium');
       const result = dogAgeToHuman(years, size);
 
       el('age-human').textContent = String(result.humanYears);
-      el('age-stage').textContent = `${result.stageLabel} — about ${result.humanYears} in human terms`;
+      el('age-stage').textContent = result.stageLabel;
       el('age-note').textContent = result.stageNote;
-      el('age-stage-short').textContent = result.stageLabel;
       el('age-lifespan').textContent = `${band.typicalLifespan[0]}–${band.typicalLifespan[1]}`;
-      el('age-progress').textContent = `${Math.round(result.lifeProgress * 100)}%`;
+      const progress = `${Math.round(result.lifeProgress * 100)}%`;
+      el('age-progress').textContent = progress;
+      el('life-track').style.setProperty('--at', progress);
     }
 
-    ageInput.addEventListener('input', update);
+    ageInput.addEventListener('input', () => {
+      slider.value = ageInput.value;
+      update();
+    });
+    slider.addEventListener('input', () => {
+      ageInput.value = slider.value;
+      update();
+    });
     document.querySelectorAll('input[name="size"]').forEach((r) => r.addEventListener('change', update));
     update();
   </script>

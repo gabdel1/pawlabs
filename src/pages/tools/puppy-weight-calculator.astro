@@ -1,5 +1,6 @@
 ---
 import ToolPage from '../../components/ToolPage.astro';
+import UnitSwitch from '../../components/UnitSwitch.astro';
 import { toolBySlug } from '../../lib/tools/registry';
 import { GROWTH_CLASSES } from '../../lib/tools/puppy-weight';
 
@@ -38,56 +39,60 @@ const faqs = [
 ---
 
 <ToolPage tool={tool} description={description} faqs={faqs}>
-  <div slot="tool" class="tool-card-shell">
+  <div slot="tool" class="tool-card-shell tool-split">
     <div class="tool-fields">
       <div class="tool-field">
         <label for="pup-weight">Current weight</label>
         <div class="tool-input-group">
-          <input class="tool-input" type="number" id="pup-weight" min="0.5" max="200" step="0.1" value="20" inputmode="decimal" />
-          <span class="tool-unit" id="pup-weight-unit">lb</span>
+          <input class="tool-input" type="number" id="pup-weight" min="0.5" max="200" step="0.1" value="34" inputmode="decimal" autocomplete="off" />
+          <UnitSwitch name="pup-unit" label="Weight unit" imperial="lb" metric="kg" />
         </div>
-        <span class="tool-hint">
-          <label style="font-weight:600"><input type="checkbox" id="pup-kg" /> use kilograms</label>
-        </span>
       </div>
 
       <div class="tool-field">
         <label for="pup-age">Current age</label>
         <div class="tool-input-group">
-          <input class="tool-input" type="number" id="pup-age" min="4" max="96" step="1" value="16" inputmode="numeric" />
+          <input class="tool-input" type="number" id="pup-age" min="4" max="96" step="1" value="16" inputmode="numeric" autocomplete="off" />
           <span class="tool-unit">weeks</span>
         </div>
+        <input class="tool-range" type="range" id="pup-age-slider" min="4" max="96" step="1" value="16" aria-label="Age in weeks" autocomplete="off" />
         <span class="tool-hint" id="pup-age-months">That is about 3.7 months.</span>
       </div>
-    </div>
 
-    <div class="tool-field" style="margin-top:1rem">
-      <span class="tool-legend" id="pup-class-legend">Expected adult size</span>
-      <div class="tool-segments" role="radiogroup" aria-labelledby="pup-class-legend">
-        {GROWTH_CLASSES.map((c, i) => (
-          <label class="tool-segment">
-            <input type="radio" name="growth" value={c.key} checked={i === 3} />
-            <span>{c.label}<small>{c.adultRange[0]}–{c.adultRange[1]} lb</small></span>
-          </label>
-        ))}
+      <div class="tool-field">
+        <span class="tool-legend" id="pup-class-legend">Expected adult size</span>
+        <div class="tool-segments tool-segments-3" role="radiogroup" aria-labelledby="pup-class-legend">
+          {GROWTH_CLASSES.map((c, i) => (
+            <label class="tool-segment">
+              <input type="radio" name="growth" value={c.key} checked={i === 3} autocomplete="off" />
+              <span>{c.label}<small data-lb={c.adultRange.join(',')}>{c.adultRange[0]}–{c.adultRange[1]} lb</small></span>
+            </label>
+          ))}
+        </div>
+        <span class="tool-hint" id="pup-class-note">{GROWTH_CLASSES[3].description}</span>
       </div>
-      <span class="tool-hint" id="pup-class-note">{GROWTH_CLASSES[3].description}</span>
     </div>
 
-    <div class="tool-result" id="pup-result" aria-live="polite">
-      <p class="tool-sub">Estimated adult weight</p>
-      <p class="tool-big" id="pup-adult">70 lb</p>
-      <p class="tool-headline" id="pup-range">Likely between 57 and 83 lb</p>
+    <div class="tool-result" id="pup-result">
+      <div aria-live="polite" aria-atomic="true">
+        <p class="tool-sub">Estimated adult weight</p>
+        <p class="tool-big" id="pup-adult">68 lb</p>
+        <p class="tool-headline" id="pup-range">Likely between 56 and 80 lb</p>
+      </div>
       <p class="tool-sub" id="pup-confidence"></p>
+
+      <svg class="growth-chart" id="pup-chart" role="img" aria-label="Projected growth curve"></svg>
 
       <dl class="tool-stats">
         <div class="tool-stat"><dt>Already grown</dt><dd id="pup-percent">50%</dd><small>of adult weight</small></div>
         <div class="tool-stat"><dt>Still growing for</dt><dd id="pup-remaining">56</dd><small>more weeks</small></div>
-        <div class="tool-stat"><dt>Left to gain</dt><dd id="pup-togain">35 lb</dd><small>from today</small></div>
+        <div class="tool-stat"><dt>Left to gain</dt><dd id="pup-togain">34 lb</dd><small>from today</small></div>
       </dl>
 
-      <h3 class="tool-h3">What the rest of the growth looks like</h3>
-      <div class="tool-bars" id="pup-bars"></div>
+      <details class="tool-more">
+        <summary>See the curve as numbers</summary>
+        <div class="tool-bars" id="pup-bars"></div>
+      </details>
     </div>
   </div>
 
@@ -148,34 +153,85 @@ const faqs = [
   </section>
 
   <script>
-    import { predictAdultWeight, growthClass, GROWTH_CLASSES, type GrowthClass } from '../../lib/tools/puppy-weight';
+    import { predictAdultWeight, growthClass, type GrowthClass, type WeightPrediction } from '../../lib/tools/puppy-weight';
+    import { bindUnitSwitch, KG_PER_LB } from '../../lib/tools/units';
 
     const el = (id: string) => document.getElementById(id)!;
     const weightInput = el('pup-weight') as HTMLInputElement;
     const ageInput = el('pup-age') as HTMLInputElement;
-    const kgToggle = el('pup-kg') as HTMLInputElement;
+    const ageSlider = el('pup-age-slider') as HTMLInputElement;
+    const chart = el('pup-chart');
 
-    const LB_PER_KG = 2.20462;
+    const selectedClass = () =>
+      (document.querySelector<HTMLInputElement>('input[name="growth"]:checked')?.value ?? 'large') as GrowthClass;
+    const ageLabel = (weeks: number) =>
+      weeks >= 52 ? `${(weeks / 52.14).toFixed(1).replace('.0', '')} yr` : `${Math.round(weeks / 4.345)} mo`;
 
-    function selectedClass(): GrowthClass {
-      const checked = document.querySelector<HTMLInputElement>('input[name="growth"]:checked');
-      return (checked?.value ?? 'large') as GrowthClass;
+    /** Drawn at the size it is shown, so its lettering stays readable on a phone. */
+    function drawChart(r: WeightPrediction, cls: GrowthClass, weeks: number, currentLb: number, show: (lb: number) => number, unit: string) {
+      const W = chart.clientWidth || 480;
+      const H = 230;
+      const m = { top: 16, right: 12, bottom: 26, left: 40 };
+      const def = growthClass(cls);
+      const endWeek = Math.max(def.matureWeeks, weeks) + 4;
+      const top = r.rangeLb[1] * 1.08;
+      const x = (w: number) => m.left + ((w - 4) / (endWeek - 4)) * (W - m.left - m.right);
+      const y = (lb: number) => H - m.bottom - (lb / top) * (H - m.top - m.bottom);
+
+      const low = r.rangeLb[0] / r.adultLb;
+      const high = r.rangeLb[1] / r.adultLb;
+      const curve: [number, number][] = [...def.curve.map(([w, f]): [number, number] => [w, f * r.adultLb]), [endWeek, r.adultLb]];
+      const line = (points: [number, number][]) => points.map(([w, lb]) => `${x(w).toFixed(1)},${y(lb).toFixed(1)}`).join(' L');
+      // The uncertainty is about the future, so the band starts at today.
+      const ahead: [number, number][] = [[weeks, currentLb], ...curve.filter(([w]) => w > weeks)];
+      const spread = (k: number) => ahead.map(([w, lb], i): [number, number] => [w, i === 0 ? lb : lb * k]);
+      const band = `M${line(spread(high))} L${line(spread(low).reverse())} Z`;
+
+      const monthStep = endWeek > 80 ? 6 : endWeek > 50 ? 3 : 2;
+      const xTicks = [];
+      for (let mo = monthStep; mo * 4.345 < endWeek; mo += monthStep) xTicks.push(mo);
+      const shownTop = show(top);
+      const yStep = [1, 2, 5, 10, 20, 50].find((n) => shownTop / n <= 5) ?? 100;
+      const yTicks = [];
+      for (let v = 0; v <= shownTop; v += yStep) yTicks.push(v);
+      const perShown = top / shownTop;
+
+      chart.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      chart.setAttribute('height', String(H));
+      chart.setAttribute(
+        'aria-label',
+        `Projected growth: ${Math.round(show(currentLb))} ${unit} now, rising to about ${Math.round(show(r.adultLb))} ${unit} at ${ageLabel(def.matureWeeks)}.`,
+      );
+      const todayLeft = x(weeks) > W * 0.6;
+      // Numbers only, all computed above: nothing typed by the visitor reaches this markup.
+      chart.innerHTML = `
+        ${yTicks.map((v) => `<line class="gc-grid" x1="${m.left}" x2="${W - m.right}" y1="${y(v * perShown)}" y2="${y(v * perShown)}"/><text class="gc-tick" x="${m.left - 8}" y="${y(v * perShown) + 4}" text-anchor="end">${v}</text>`).join('')}
+        ${xTicks.map((mo) => `<text class="gc-tick" x="${x(mo * 4.345)}" y="${H - 6}" text-anchor="middle">${mo} mo</text>`).join('')}
+        <path class="gc-band" d="${band}"/>
+        <path class="gc-line" d="M${line(curve)}"/>
+        <line class="gc-now" x1="${x(weeks)}" x2="${x(weeks)}" y1="${y(currentLb)}" y2="${H - m.bottom}"/>
+        <circle class="gc-dot" cx="${x(weeks)}" cy="${y(currentLb)}" r="7"/>
+        <text class="gc-label" x="${x(weeks) + (todayLeft ? -12 : 12)}" y="${y(currentLb) + 18}" text-anchor="${todayLeft ? 'end' : 'start'}">Today</text>`;
     }
 
     function update() {
-      const useKg = kgToggle.checked;
+      const useKg = units.metric();
       const unit = useKg ? 'kg' : 'lb';
-      el('pup-weight-unit').textContent = unit;
+      const show = (lb: number) => (useKg ? lb * KG_PER_LB : lb);
+      const fmt = (lb: number) => `${Math.round(show(lb) * 10) / 10} ${unit}`;
+
+      document.querySelectorAll<HTMLElement>('[data-lb]').forEach((range) => {
+        const [from, to] = range.dataset.lb!.split(',').map((lb) => Math.round(show(Number(lb))));
+        range.textContent = `${from}–${to} ${unit}`;
+      });
 
       const entered = Number(weightInput.value);
       const weeks = Number(ageInput.value);
-      if (!Number.isFinite(entered) || !Number.isFinite(weeks) || entered <= 0) return;
+      if (!Number.isFinite(entered) || !Number.isFinite(weeks) || entered <= 0 || weeks < 4) return;
 
-      const lb = useKg ? entered * LB_PER_KG : entered;
+      const lb = useKg ? entered / KG_PER_LB : entered;
       const cls = selectedClass();
       const result = predictAdultWeight(lb, weeks, cls);
-      const show = (value: number) => (useKg ? value / LB_PER_KG : value);
-      const fmt = (value: number) => `${Math.round(show(value) * 10) / 10} ${unit}`;
 
       el('pup-age-months').textContent = `That is about ${(weeks / 4.345).toFixed(1)} months.`;
       el('pup-class-note').textContent = growthClass(cls).description;
@@ -186,21 +242,20 @@ const faqs = [
       el('pup-percent').textContent = `${result.percentGrown}%`;
       el('pup-remaining').textContent = String(result.weeksRemaining);
       el('pup-togain').textContent = fmt(Math.max(0, result.adultLb - lb));
+      drawChart(result, cls, weeks, lb, show, unit);
 
-      // Projection bars, so the reader sees the shape of what is left.
       const bars = el('pup-bars');
       bars.replaceChildren();
-      const max = result.adultLb;
       for (const point of result.projection.slice(0, 8)) {
         const row = document.createElement('div');
         row.className = 'tool-bar-row';
         const label = document.createElement('span');
-        label.textContent = point.weeks >= 52 ? `${(point.weeks / 4.345 / 12).toFixed(1)} yr` : `${Math.round(point.weeks / 4.345)} mo`;
+        label.textContent = ageLabel(point.weeks);
         const track = document.createElement('div');
         track.className = 'tool-bar-track';
         const fill = document.createElement('div');
         fill.className = 'tool-bar-fill';
-        fill.style.width = `${Math.min(100, (point.lb / max) * 100)}%`;
+        fill.style.width = `${Math.min(100, (point.lb / result.adultLb) * 100)}%`;
         track.append(fill);
         const value = document.createElement('b');
         value.textContent = fmt(point.lb);
@@ -209,19 +264,24 @@ const faqs = [
       }
     }
 
-    // Toggling the unit converts what is already typed. Without this, a 35 lb
-    // puppy silently becomes a 35 kg one the moment the box is ticked.
-    kgToggle.addEventListener('change', () => {
-      const current = Number(weightInput.value);
-      if (Number.isFinite(current) && current > 0) {
-        weightInput.value = String(
-          Math.round((kgToggle.checked ? current / LB_PER_KG : current * LB_PER_KG) * 10) / 10,
-        );
-      }
+    const units = bindUnitSwitch(weightInput, 'pup-unit', KG_PER_LB, 1, update);
+    weightInput.addEventListener('input', update);
+    ageInput.addEventListener('input', () => {
+      ageSlider.value = ageInput.value;
+      update();
     });
-
-    [weightInput, ageInput, kgToggle].forEach((i) => i.addEventListener('input', update));
+    ageSlider.addEventListener('input', () => {
+      ageInput.value = ageSlider.value;
+      update();
+    });
     document.querySelectorAll('input[name="growth"]').forEach((r) => r.addEventListener('change', update));
+
+    let drawnAt = 0;
+    new ResizeObserver(() => {
+      if (chart.clientWidth === drawnAt) return;
+      drawnAt = chart.clientWidth;
+      update();
+    }).observe(chart);
     update();
   </script>
 </ToolPage>

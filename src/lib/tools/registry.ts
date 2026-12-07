@@ -20,6 +20,10 @@ export interface ToolDef {
   emoji: string;
   /** Brand accent for the card and badge. */
   accent: string;
+  /** Pale version of the accent: the panel behind the tool's picture. */
+  tint: string;
+  /** Its picture, a name in src/lib/site-art.json. */
+  art: string;
   /** Shows the veterinary disclaimer and marks the tool as health-related. */
   medical?: boolean;
   /** Highlighted first on the hub page. */
@@ -39,7 +43,9 @@ export const TOOLS: ToolDef[] = [
     cardBlurb: 'Dog years to human years, adjusted for size — because a Great Dane and a Chihuahua do not age alike.',
     badge: 'Age converter',
     emoji: '🎂',
-    accent: '#26996F',
+    accent: '#1C6B50',
+    tint: '#CDEFE0',
+    art: 'age',
   },
   {
     slug: 'puppy-weight-calculator',
@@ -52,6 +58,8 @@ export const TOOLS: ToolDef[] = [
     badge: 'Growth predictor',
     emoji: '📏',
     accent: '#1A758D',
+    tint: '#CBE6EE',
+    art: 'puppy',
   },
   {
     slug: 'dog-food-calculator',
@@ -63,7 +71,9 @@ export const TOOLS: ToolDef[] = [
     cardBlurb: 'Daily calories from the standard veterinary formula, converted into cups and meals.',
     badge: 'Feeding calculator',
     emoji: '🥣',
-    accent: '#9C6611',
+    accent: '#86550B',
+    tint: '#F8E3B8',
+    art: 'food',
     medical: true,
     featured: true,
   },
@@ -78,6 +88,8 @@ export const TOOLS: ToolDef[] = [
     badge: 'Emergency checker',
     emoji: '🚨',
     accent: '#A23B3B',
+    tint: '#F8D8D0',
+    art: 'chocolate',
     medical: true,
     featured: true,
   },
@@ -92,6 +104,8 @@ export const TOOLS: ToolDef[] = [
     badge: 'Whelping planner',
     emoji: '🍼',
     accent: '#7A4E8C',
+    tint: '#E6D8EF',
+    art: 'pregnancy',
     medical: true,
   },
 ];

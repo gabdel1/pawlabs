@@ -1,5 +1,6 @@
 ---
 import ToolPage from '../../components/ToolPage.astro';
+import UnitSwitch from '../../components/UnitSwitch.astro';
 import { toolBySlug } from '../../lib/tools/registry';
 import { CHOCOLATE_TYPES, EMERGENCY_CONTACTS, OTHER_HAZARDS, assessGrapes } from '../../lib/tools/toxicity';
 import { Phone, AlertTriangle } from 'lucide-astro';
@@ -72,27 +73,26 @@ const faqs = [
     </div>
 
     <div class="tool-card-shell" style="margin-top:1rem">
-      <div class="tool-segments" role="tablist" style="margin-bottom:1.25rem">
+      <div class="tool-segments" role="radiogroup" aria-label="What was eaten" style="margin-bottom:1.5rem">
         <label class="tool-segment">
           <input type="radio" name="poison" value="chocolate" checked />
-          <span>🍫 Chocolate</span>
+          <span>Chocolate</span>
         </label>
         <label class="tool-segment">
           <input type="radio" name="poison" value="grapes" />
-          <span>🍇 Grapes &amp; raisins</span>
+          <span>Grapes &amp; raisins</span>
         </label>
       </div>
 
       <!-- Chocolate -->
-      <div id="panel-chocolate">
+      <div id="panel-chocolate" class="tool-split">
         <div class="tool-fields">
           <div class="tool-field">
             <label for="tox-weight">Your dog's weight</label>
             <div class="tool-input-group">
               <input class="tool-input" type="number" id="tox-weight" min="1" max="250" step="0.5" value="30" inputmode="decimal" />
-              <span class="tool-unit" id="tox-weight-unit">lb</span>
+              <UnitSwitch name="tox-weight-unit" label="Weight unit" imperial="lb" metric="kg" />
             </div>
-            <span class="tool-hint"><label style="font-weight:600"><input type="checkbox" id="tox-kg" /> use kilograms</label></span>
           </div>
 
           <div class="tool-field">
@@ -106,20 +106,29 @@ const faqs = [
           <div class="tool-field">
             <label for="tox-amount">How much was eaten</label>
             <div class="tool-input-group">
-              <input class="tool-input" type="number" id="tox-amount" min="0.1" max="200" step="0.1" value="2" inputmode="decimal" />
-              <span class="tool-unit" id="tox-amount-unit">oz</span>
+              <input class="tool-input" type="number" id="tox-amount" min="0.1" max="5000" step="0.1" value="2" inputmode="decimal" />
+              <UnitSwitch name="tox-amount-unit" label="Amount unit" imperial="oz" metric="g" />
             </div>
-            <span class="tool-hint">
-              <label style="font-weight:600"><input type="checkbox" id="tox-grams" /> use grams</label>
-              — a standard bar is about 1.5 oz (43 g). If unsure, estimate high.
-            </span>
+            <span class="tool-hint">A standard bar is about 1.5 oz (43 g). If unsure, estimate high.</span>
           </div>
         </div>
 
-        <div class="tool-result" id="tox-result" aria-live="polite">
-          <div class="tool-alert" id="tox-alert">
+        <div class="tool-result" id="tox-result">
+          <div class="tool-alert" id="tox-alert" aria-live="polite" aria-atomic="true">
             <p class="tool-alert-title" id="tox-headline"></p>
             <p id="tox-expected"></p>
+          </div>
+
+          <!-- Four equal steps of 20 mg/kg. The lowest is not green and does not say
+               "safe": this tool never tells anyone their dog is fine. -->
+          <div class="dose-scale" id="tox-scale" aria-hidden="true">
+            <div class="dose-scale-bar"><i></i><i></i><i></i><i></i><span class="dose-scale-pin"></span></div>
+            <ol>
+              <li>Call anyway<small>under 20</small></li>
+              <li>Stomach signs<small>20–40</small></li>
+              <li>Heart effects<small>40–60</small></li>
+              <li>Seizure risk<small>60+ mg/kg</small></li>
+            </ol>
           </div>
 
           <dl class="tool-stats">
@@ -229,29 +238,22 @@ const faqs = [
   </section>
 
   <script>
-    import { assessChocolate, chocolateType, CHOCOLATE_TYPES } from '../../lib/tools/toxicity';
+    import { assessChocolate, chocolateType } from '../../lib/tools/toxicity';
+    import { bindUnitSwitch, G_PER_OZ, KG_PER_LB } from '../../lib/tools/units';
 
     const el = (id: string) => document.getElementById(id)!;
     const weightInput = el('tox-weight') as HTMLInputElement;
-    const kgToggle = el('tox-kg') as HTMLInputElement;
     const amountInput = el('tox-amount') as HTMLInputElement;
-    const gramsToggle = el('tox-grams') as HTMLInputElement;
     const typeSelect = el('tox-type') as HTMLSelectElement;
     const alertBox = el('tox-alert');
 
-    const LB_PER_KG = 2.20462;
-    const OZ_PER_G = 0.035274;
-
     function update() {
-      el('tox-weight-unit').textContent = kgToggle.checked ? 'kg' : 'lb';
-      el('tox-amount-unit').textContent = gramsToggle.checked ? 'g' : 'oz';
-
       const enteredWeight = Number(weightInput.value);
       const enteredAmount = Number(amountInput.value);
       if (!Number.isFinite(enteredWeight) || !Number.isFinite(enteredAmount) || enteredWeight <= 0 || enteredAmount <= 0) return;
 
-      const lb = kgToggle.checked ? enteredWeight * LB_PER_KG : enteredWeight;
-      const oz = gramsToggle.checked ? enteredAmount * OZ_PER_G : enteredAmount;
+      const lb = weightUnit.metric() ? enteredWeight / KG_PER_LB : enteredWeight;
+      const oz = amountUnit.metric() ? enteredAmount / G_PER_OZ : enteredAmount;
       const type = typeSelect.value;
 
       el('tox-type-note').textContent = chocolateType(type).note;
@@ -259,6 +261,9 @@ const faqs = [
       const result = assessChocolate(lb, oz, type);
 
       alertBox.className = `tool-alert tool-alert-${result.level}`;
+      const scale = el('tox-scale');
+      scale.dataset.level = result.level;
+      scale.style.setProperty('--at', `${Math.min(98, Math.max(2, (result.mgPerKg / 80) * 100))}%`);
       el('tox-headline').textContent = result.headline;
       el('tox-expected').textContent = result.expected;
       // A trace dose rounds to 0.0, and "0 mg/kg" reads as "nothing happened".
@@ -281,21 +286,13 @@ const faqs = [
       }
     }
 
-    // Convert what is typed when the unit changes. This matters more here than
-    // anywhere else on the site: silently reading 30 lb as 30 kg would more than
-    // double the assumed body weight and understate the dose by the same factor.
-    function convertOnToggle(input: HTMLInputElement, toggle: HTMLInputElement, factor: number) {
-      toggle.addEventListener('change', () => {
-        const current = Number(input.value);
-        if (Number.isFinite(current) && current > 0) {
-          input.value = String(Math.round((toggle.checked ? current * factor : current / factor) * 100) / 100);
-        }
-      });
-    }
-    convertOnToggle(weightInput, kgToggle, 1 / LB_PER_KG);
-    convertOnToggle(amountInput, gramsToggle, 1 / OZ_PER_G);
+    // Reading 30 lb as 30 kg would more than double the assumed weight and
+    // understate the dose by the same factor, so the switches convert what is
+    // typed before anything is worked out. See src/lib/tools/units.ts.
+    const weightUnit = bindUnitSwitch(weightInput, 'tox-weight-unit', KG_PER_LB, 1, update);
+    const amountUnit = bindUnitSwitch(amountInput, 'tox-amount-unit', G_PER_OZ, 1, update);
 
-    [weightInput, amountInput, kgToggle, gramsToggle].forEach((i) => i.addEventListener('input', update));
+    [weightInput, amountInput].forEach((i) => i.addEventListener('input', update));
     typeSelect.addEventListener('change', update);
 
     // Panel switching

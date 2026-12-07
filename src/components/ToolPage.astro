@@ -19,7 +19,9 @@ import { TOOLS, type ToolDef } from '../lib/tools/registry';
 import { toolJsonLd } from '../lib/seo';
 import { alternatesFor, localPath, LOCALES, toolKeyForEnglishSlug } from '../i18n/tools';
 import '../styles/tools.css';
-import { ArrowRight, Stethoscope } from 'lucide-astro';
+import { Stethoscope } from 'lucide-astro';
+import Art from './Art.astro';
+import ToolCard from './ToolCard.astro';
 import DonateNudge from './DonateNudge.astro';
 
 interface Props {
@@ -55,18 +57,21 @@ const breadcrumbs = [
 >
   <Nav activePage="tools" />
 
-  <div class="pt-32 sm:pt-36">
-    <Breadcrumbs items={breadcrumbs} />
-  </div>
-
-  <main class="tool-main noise">
-    <section class="tool-hero">
-      <div class="tool-intro">
-        <span class="tool-badge" style={`--badge: ${tool.accent}`}>{tool.emoji} {tool.badge}</span>
-        <h1 class="tool-title">{tool.h1}</h1>
-        <p class="tool-lede">{tool.lede}</p>
+  <main id="content" class="tool-main" style={`--tint: ${tool.tint}; --accent: ${tool.accent}`}>
+    <!-- The dog sits on the top edge of the calculator, so this block's bottom
+         edge and the card's top edge have to stay the same line. -->
+    <header class="tool-stage tool-stage-nav">
+      <div class="tool-stage-inner">
+        <div class="tool-stage-crumbs"><Breadcrumbs items={breadcrumbs} /></div>
+        <div class="tool-intro">
+          <h1 class="tool-title">{tool.h1}</h1>
+          <p class="tool-lede">{tool.lede}</p>
+        </div>
+        <Art name={tool.art} priority sizes="(min-width: 800px) 340px, 170px" class:list={['tool-stage-art', `is-${tool.art}`]} />
       </div>
+    </header>
 
+    <section class="tool-hero" aria-label={tool.shortName}>
       <!-- The calculator itself -->
       <slot name="tool" />
 
@@ -81,7 +86,7 @@ const breadcrumbs = [
       )}
     </section>
 
-    <DonateNudge source={`tool-${tool.slug}`} class="mt-2 mb-8" />
+    <DonateNudge source={`tool-${tool.slug}`} class="mt-6 mb-8 px-4" />
 
     <!-- Everything the page says beyond the calculator -->
     <div class="tool-body">
@@ -114,14 +119,7 @@ const breadcrumbs = [
     <section class="tool-section">
       <h2 class="tool-h2">More tools</h2>
       <div class="tool-grid">
-        {related.map((t) => (
-          <a href={`/tools/${t.slug}`} class="tool-card" style={`--accent: ${t.accent}`}>
-            <span class="tool-card-emoji">{t.emoji}</span>
-            <span class="tool-card-name">{t.shortName}</span>
-            <span class="tool-card-blurb">{t.cardBlurb}</span>
-            <span class="tool-card-go">Open <ArrowRight class="w-3.5 h-3.5" /></span>
-          </a>
-        ))}
+        {related.map((t) => <ToolCard tool={t} />)}
       </div>
     </section>
   </main>

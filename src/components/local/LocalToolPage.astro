@@ -11,6 +11,8 @@ import Layout from '../../layouts/Layout.astro';
 import Logo from '../Logo.astro';
 import Breadcrumbs from '../Breadcrumbs.astro';
 import LocalTool from './LocalTool.astro';
+import Art from '../Art.astro';
+import ToolCard from '../ToolCard.astro';
 import { toolBySlug } from '../../lib/tools/registry';
 import { SITE_URL } from '../../lib/seo';
 import { alternatesFor, ENGLISH_SLUG, localPath, LOCALES, TOOL_KEYS, type LocaleStrings, type ToolKey } from '../../i18n/tools';
@@ -87,18 +89,19 @@ const ARTICLES_HEADING: Record<string, string> = { it: 'Articoli in italiano' };
     <a href={`/tools/${english.slug}`} hreflang="en" lang="en" class="lt-english">English</a>
   </header>
 
-  <div class="lt-crumbs">
-    <Breadcrumbs items={[{ label: c.home, href: '/' }, { label: t.short }]} />
-  </div>
-
-  <main class="tool-main noise lt-main">
-    <section class="tool-hero">
-      <div class="tool-intro">
-        <span class="tool-badge" style={`--badge: ${english.accent}`}>{english.emoji} {t.short}</span>
-        <h1 class="tool-title">{t.h1}</h1>
-        <p class="tool-lede">{t.lede}</p>
+  <main id="content" class="tool-main lt-main" style={`--tint: ${english.tint}; --accent: ${english.accent}`}>
+    <header class="tool-stage">
+      <div class="tool-stage-inner">
+        <div class="tool-stage-crumbs"><Breadcrumbs items={[{ label: c.home, href: '/' }, { label: t.short }]} /></div>
+        <div class="tool-intro">
+          <h1 class="tool-title">{t.h1}</h1>
+          <p class="tool-lede">{t.lede}</p>
+        </div>
+        <Art name={english.art} priority sizes="(min-width: 800px) 340px, 170px" class:list={['tool-stage-art', `is-${english.art}`]} />
       </div>
+    </header>
 
+    <section class="tool-hero" aria-label={t.short}>
       <LocalTool locale={locale} toolKey={toolKey} />
 
       {english.medical && (
@@ -135,13 +138,7 @@ const ARTICLES_HEADING: Record<string, string> = { it: 'Articoli in italiano' };
       <div class="tool-grid">
         {others.map((k) => {
           const def = toolBySlug(ENGLISH_SLUG[k])!;
-          return (
-            <a href={localPath(locale, k)} class="tool-card" style={`--accent: ${def.accent}`}>
-              <span class="tool-card-emoji">{def.emoji}</span>
-              <span class="tool-card-name">{locale[k].short}</span>
-              <span class="tool-card-blurb">{locale[k].h1}</span>
-            </a>
-          );
+          return <ToolCard tool={def} href={localPath(locale, k)} name={locale[k].short} blurb={locale[k].h1} cta="" />;
         })}
       </div>
     </section>
@@ -174,7 +171,7 @@ const ARTICLES_HEADING: Record<string, string> = { it: 'Articoli in italiano' };
 
 <style is:global>
   .lt-header {
-    max-width: 64rem; margin: 0 auto; padding: 1.25rem 1rem 0;
+    max-width: 72rem; margin: 0 auto; padding: 1.1rem 1rem;
     display: flex; align-items: center; justify-content: space-between; gap: 1rem;
   }
   .lt-english {
@@ -184,9 +181,6 @@ const ARTICLES_HEADING: Record<string, string> = { it: 'Articoli in italiano' };
   .lt-english:hover { border-color: var(--color-brand-500); }
   .lt-articles { display: grid; gap: 0.6rem; }
   .lt-articles a { color: var(--color-brand-700); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
-  .lt-crumbs { max-width: 64rem; margin: 0 auto; padding: 1.25rem 1rem 0; }
-  /* The English pages clear a fixed nav; these have none. */
-  .lt-main { padding-top: 1rem; }
   .lt-footer {
     max-width: 64rem; margin: 0 auto; padding: 2rem 1rem 3rem;
     font-size: 0.85rem; color: var(--color-ink-muted); text-align: center;

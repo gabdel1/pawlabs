@@ -1,0 +1,19 @@
+---
+/**
+ * Two-way unit switch that sits on the end of a number field.
+ * Behaviour is bindUnitSwitch() in src/lib/tools/units.ts.
+ */
+interface Props {
+  name: string;
+  /** What is being measured, for screen readers: "Weight unit". */
+  label: string;
+  imperial: string;
+  metric: string;
+}
+const { name, label, imperial, metric } = Astro.props;
+---
+
+<span class="tool-units" role="radiogroup" aria-label={label}>
+  <label><input type="radio" name={name} value="imperial" checked autocomplete="off" /><span>{imperial}</span></label>
+  <label><input type="radio" name={name} value="metric" autocomplete="off" /><span>{metric}</span></label>
+</span>

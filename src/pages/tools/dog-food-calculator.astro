@@ -1,5 +1,6 @@
 ---
 import ToolPage from '../../components/ToolPage.astro';
+import UnitSwitch from '../../components/UnitSwitch.astro';
 import { toolBySlug } from '../../lib/tools/registry';
 import { PROFILES, BODY_CONDITION } from '../../lib/tools/calories';
 
@@ -43,18 +44,15 @@ const faqs = [
 ---
 
 <ToolPage tool={tool} description={description} faqs={faqs}>
-  <div slot="tool" class="tool-card-shell">
+  <div slot="tool" class="tool-card-shell tool-split">
     <div class="tool-fields">
       <div class="tool-field">
         <label for="food-weight">Your dog's weight</label>
         <div class="tool-input-group">
           <input class="tool-input" type="number" id="food-weight" min="1" max="250" step="0.5" value="45" inputmode="decimal" />
-          <span class="tool-unit" id="food-weight-unit">lb</span>
+          <UnitSwitch name="food-unit" label="Weight unit" imperial="lb" metric="kg" />
         </div>
-        <span class="tool-hint">
-          <label style="font-weight:600"><input type="checkbox" id="food-kg" /> use kilograms</label>
-          <span id="food-weight-note"></span>
-        </span>
+        <span class="tool-hint" id="food-weight-note"></span>
       </div>
 
       <div class="tool-field">
@@ -75,10 +73,13 @@ const faqs = [
       </div>
     </div>
 
-    <div class="tool-result" id="food-result" aria-live="polite">
+    <div class="tool-result" id="food-result">
+      <div aria-live="polite" aria-atomic="true">
       <p class="tool-sub">Feed about</p>
       <p class="tool-big" id="food-kcal">1,030 kcal</p>
       <p class="tool-headline" id="food-cups">roughly 2.7 cups a day, split into 2 meals</p>
+      </div>
+      <ul class="bowls" id="food-bowls" aria-hidden="true"></ul>
       <p class="tool-sub" id="food-permeal"></p>
 
       <dl class="tool-stats">
@@ -154,11 +155,11 @@ const faqs = [
   </section>
 
   <script>
-    import { dailyCalories, profileFor, LB_PER_KG } from '../../lib/tools/calories';
+    import { dailyCalories, profileFor } from '../../lib/tools/calories';
+    import { bindUnitSwitch, KG_PER_LB } from '../../lib/tools/units';
 
     const el = (id: string) => document.getElementById(id)!;
     const weightInput = el('food-weight') as HTMLInputElement;
-    const kgToggle = el('food-kg') as HTMLInputElement;
     const profileSelect = el('food-profile') as HTMLSelectElement;
     const densityInput = el('food-density') as HTMLInputElement;
     const warning = el('food-warning');
@@ -166,12 +167,9 @@ const faqs = [
     const n = (value: number) => value.toLocaleString('en-US');
 
     function update() {
-      const useKg = kgToggle.checked;
-      el('food-weight-unit').textContent = useKg ? 'kg' : 'lb';
-
       const entered = Number(weightInput.value);
       if (!Number.isFinite(entered) || entered <= 0) return;
-      const lb = useKg ? entered * LB_PER_KG : entered;
+      const lb = units.metric() ? entered / KG_PER_LB : entered;
 
       const profileKey = profileSelect.value;
       const profile = profileFor(profileKey);
@@ -180,7 +178,7 @@ const faqs = [
 
       el('food-profile-note').textContent = profile.description;
       el('food-weight-note').textContent =
-        profileKey === 'weight-loss' ? ' Enter the target weight, not the current one.' : '';
+        profileKey === 'weight-loss' ? 'Enter the target weight, not the current one.' : '';
 
       el('food-kcal').textContent = `${n(result.mer)} kcal`;
       el('food-cups').textContent = result.cupsPerDay
@@ -189,6 +187,19 @@ const faqs = [
       el('food-permeal').textContent = result.cupsPerMeal
         ? `That is about ${result.cupsPerMeal} cups per meal. Weighing is more accurate than scooping — a cup of dry food varies with kibble size.`
         : 'Enter the calories per cup from your food’s label to convert this into cups.';
+
+      // One bowl per meal, so "split into 3" is something you can see.
+      el('food-bowls').replaceChildren(
+        ...Array.from({ length: result.mealsPerDay }, (_, i) => {
+          const bowl = document.createElement('li');
+          const amount = document.createElement('b');
+          amount.textContent = result.cupsPerMeal ? `${result.cupsPerMeal} cups` : `${n(Math.round(result.mer / result.mealsPerDay))} kcal`;
+          const name = document.createElement('small');
+          name.textContent = `Meal ${i + 1}`;
+          bowl.append(amount, name);
+          return bowl;
+        }),
+      );
 
       el('food-rer').textContent = n(result.rer);
       el('food-range').textContent = `${n(result.range[0])}–${n(result.range[1])}`;
@@ -203,17 +214,8 @@ const faqs = [
       }
     }
 
-    // Converts the typed value rather than reinterpreting it.
-    kgToggle.addEventListener('change', () => {
-      const current = Number(weightInput.value);
-      if (Number.isFinite(current) && current > 0) {
-        weightInput.value = String(
-          Math.round((kgToggle.checked ? current / LB_PER_KG : current * LB_PER_KG) * 10) / 10,
-        );
-      }
-    });
-
-    [weightInput, kgToggle, densityInput].forEach((i) => i.addEventListener('input', update));
+    const units = bindUnitSwitch(weightInput, 'food-unit', KG_PER_LB, 1, update);
+    [weightInput, densityInput].forEach((i) => i.addEventListener('input', update));
     profileSelect.addEventListener('change', update);
     update();
   </script>

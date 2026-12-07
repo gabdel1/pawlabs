@@ -1,0 +1,87 @@
+---
+/**
+ * A calculator's card: its colour, its dog, its name.
+ * Used on the homepage, the tools hub, and the "more tools" strips.
+ */
+import Art from './Art.astro';
+import { ArrowRight } from 'lucide-astro';
+import type { ToolDef } from '../lib/tools/registry';
+
+interface Props {
+  tool: ToolDef;
+  href?: string;
+  /** Translated name and blurb, on the pages that need them. */
+  name?: string;
+  blurb?: string;
+  /** Wider card with a bigger picture, for the first row of a grid. */
+  large?: boolean;
+  /** The "Open" line; pass an empty string to leave it out. */
+  cta?: string;
+  heading?: 'h2' | 'h3';
+}
+
+const {
+  tool,
+  href = `/tools/${tool.slug}`,
+  name = tool.shortName,
+  blurb = tool.cardBlurb,
+  large = false,
+  cta = 'Open',
+  heading: Heading = 'h3',
+} = Astro.props;
+---
+
+<a href={href} class:list={['tc', large && 'tc-large']} style={`--tint: ${tool.tint}; --accent: ${tool.accent}`}>
+  <span class="tc-text">
+    <Heading class="tc-name">{name}</Heading>
+    <span class="tc-blurb">{blurb}</span>
+    {cta && <span class="tc-go">{cta} <ArrowRight class="w-4 h-4" /></span>}
+  </span>
+  <Art name={tool.art} sizes={large ? '(min-width: 640px) 260px, 45vw' : '(min-width: 640px) 190px, 40vw'} class="tc-art" />
+</a>
+
+<style is:global>
+  .tc {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    gap: 0.25rem;
+    min-height: 11rem;
+    overflow: hidden;
+    border-radius: 1.75rem;
+    background: var(--tint);
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+  .tc-text { display: flex; flex-direction: column; align-items: flex-start; gap: 0.4rem; flex: 1 1 58%; padding: 1.4rem 0 1.4rem 1.4rem; }
+  [dir="rtl"] .tc-text { padding: 1.4rem 1.4rem 1.4rem 0; }
+  .tc-name { font-family: var(--font-display); font-weight: 800; font-size: 1.3rem; line-height: 1.12; letter-spacing: -0.02em; text-wrap: balance; }
+  .tc-blurb { font-size: 0.93rem; line-height: 1.45; color: var(--color-ink-light); text-wrap: pretty; }
+  .tc-go { display: inline-flex; align-items: center; gap: 0.35rem; margin-top: 0.2rem; font-size: 0.93rem; font-weight: 700; color: var(--accent); }
+  .tc-go svg { transition: transform 0.25s ease; }
+  .tc-art {
+    align-self: flex-end;
+    width: auto;
+    height: 9.5rem;
+    max-width: 42%;
+    margin-inline-end: 0.75rem;
+    object-fit: contain;
+    object-position: bottom;
+    transform-origin: bottom center;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .tc:hover .tc-art, .tc:focus-visible .tc-art { transform: scale(1.06); }
+  .tc:hover .tc-go svg { transform: translateX(4px); }
+
+  @media (min-width: 640px) {
+    .tc { flex-direction: column; min-height: 20rem; }
+    .tc-text, [dir="rtl"] .tc-text { flex: 0 1 auto; padding: 1.4rem 1.4rem 0; }
+    .tc-art { height: 11rem; max-width: 85%; margin-inline-end: 1rem; }
+    .tc-large { flex-direction: row; align-items: stretch; min-height: 20rem; }
+    .tc-large .tc-text { flex: 1 1 50%; justify-content: center; padding: 2rem 0 2rem 2rem; }
+    [dir="rtl"] .tc-large .tc-text { padding: 2rem 2rem 2rem 0; }
+    .tc-large .tc-name { font-size: clamp(1.5rem, 2.4vw, 2rem); }
+    .tc-large .tc-blurb { font-size: 1rem; }
+    .tc-large .tc-art { height: 17.5rem; max-width: 52%; margin-inline-end: 1.5rem; }
+  }
+</style>

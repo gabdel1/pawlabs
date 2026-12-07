@@ -14,7 +14,9 @@ import QuizPromo from '../../components/QuizPromo.astro';
 import { TOOLS } from '../../lib/tools/registry';
 import { SITE_URL } from '../../lib/seo';
 import '../../styles/tools.css';
-import { ArrowRight, Wrench, ShieldCheck, Zap } from 'lucide-astro';
+import ToolCard from '../../components/ToolCard.astro';
+import Art from '../../components/Art.astro';
+import { Calculator, ShieldCheck, Zap } from 'lucide-astro';
 
 const breadcrumbs = [{ label: 'Home', href: '/' }, { label: 'Tools' }];
 
@@ -50,36 +52,30 @@ const itemList = JSON.stringify({
 >
   <Nav activePage="tools" />
 
-  <div class="pt-32 sm:pt-36">
-    <Breadcrumbs items={breadcrumbs} />
-  </div>
+  <main id="content" class="tool-main" style="--tint: #e4f5ad; --accent: var(--color-brand-800)">
+    <header class="tool-stage tool-stage-nav">
+      <div class="tool-stage-inner">
+        <div class="tool-stage-crumbs"><Breadcrumbs items={breadcrumbs} /></div>
+        <div class="tool-intro">
+          <h1 class="tool-title">Dog calculators that do the arithmetic properly</h1>
+          <p class="tool-lede">
+            Five things owners actually need to work out, done with the formulas vets use rather than
+            the rules of thumb that get repeated online. Free, instant, and nothing is stored.
+          </p>
+        </div>
+        <Art name="group-hound" priority sizes="(min-width: 800px) 300px, 130px" class="tool-stage-art" />
+      </div>
+    </header>
 
-  <main class="tool-main noise">
-    <section class="tool-hero">
-      <div class="tool-intro">
-        <span class="tool-badge"><Wrench class="w-4 h-4" /> Free tools</span>
-        <h1 class="tool-title">Dog calculators that do the arithmetic properly</h1>
-        <p class="tool-lede">
-          Five things owners actually need to work out, done with the formulas vets use rather than
-          the rules of thumb that get repeated online. Free, instant, and nothing is stored.
-        </p>
+    <section class="tool-hero" aria-label="Calculators">
+      <div class="tool-hub">
+        {TOOLS.map((t, i) => <ToolCard tool={t} large={i < 2} heading="h2" />)}
       </div>
 
-      <div class="tool-grid" style="max-width:56rem;margin:0 auto">
-        {TOOLS.map((t) => (
-          <a href={`/tools/${t.slug}`} class="tool-card" style={`--accent: ${t.accent}`}>
-            <span class="tool-card-emoji">{t.emoji}</span>
-            <span class="tool-card-name">{t.shortName}</span>
-            <span class="tool-card-blurb">{t.cardBlurb}</span>
-            <span class="tool-card-go">Open <ArrowRight class="w-3.5 h-3.5" /></span>
-          </a>
-        ))}
-      </div>
-
-      <ul class="tool-medical" style="list-style:none;gap:1.5rem;justify-content:center;flex-wrap:wrap;background:transparent">
-        <li style="display:flex;gap:0.4rem;align-items:center"><Zap class="w-4 h-4" /> Instant, no signup</li>
-        <li style="display:flex;gap:0.4rem;align-items:center"><ShieldCheck class="w-4 h-4" /> Nothing you enter is stored</li>
-        <li style="display:flex;gap:0.4rem;align-items:center">🧮 Shows the formula, not just the answer</li>
+      <ul class="tool-promises">
+        <li><Zap class="w-4 h-4" /> Instant, no signup</li>
+        <li><ShieldCheck class="w-4 h-4" /> Nothing you enter is stored</li>
+        <li><Calculator class="w-4 h-4" /> Shows the formula, not just the answer</li>
       </ul>
     </section>
 
