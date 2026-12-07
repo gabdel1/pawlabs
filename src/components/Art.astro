@@ -1,0 +1,42 @@
+---
+/**
+ * One of the site's studio cut-outs: a dog on a transparent background.
+ *
+ * Files and sizes come from scripts/build-site-art.ts. Width and height are
+ * always set, so nothing moves when the picture arrives.
+ *
+ * `alt` defaults to empty because most of these sit beside a heading that
+ * already says what the card is. Pass one where the picture adds information.
+ */
+import art from '../lib/site-art.json';
+
+interface Props {
+  name: string;
+  /** The width it is shown at, as a `sizes` value. */
+  sizes: string;
+  alt?: string;
+  /** Above the fold: load at once, ahead of other images. */
+  priority?: boolean;
+  class?: string;
+  style?: string;
+}
+
+const { name, sizes, alt = '', priority = false, class: className, style } = Astro.props;
+const piece = (art as Record<string, { width: number; height: number; widths: number[] }>)[name];
+if (!piece) throw new Error(`No site art called "${name}". See scripts/build-site-art.ts.`);
+const url = (w: number) => `/art/${name}-${w}.webp`;
+---
+
+<img
+  src={url(piece.widths[1])}
+  srcset={piece.widths.map((w) => `${url(w)} ${w}w`).join(', ')}
+  sizes={sizes}
+  width={piece.width}
+  height={piece.height}
+  alt={alt}
+  loading={priority ? 'eager' : 'lazy'}
+  fetchpriority={priority ? 'high' : undefined}
+  decoding="async"
+  class={className}
+  style={style}
+/>

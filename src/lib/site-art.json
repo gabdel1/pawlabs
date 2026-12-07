@@ -1,0 +1,190 @@
+{
+  "age": {
+    "width": 1929,
+    "height": 2025,
+    "widths": [
+      240,
+      480,
+      800
+    ]
+  },
+  "chocolate": {
+    "width": 1974,
+    "height": 1980,
+    "widths": [
+      240,
+      480,
+      800
+    ]
+  },
+  "christmas": {
+    "width": 1952,
+    "height": 1947,
+    "widths": [
+      240,
+      480,
+      800
+    ]
+  },
+  "compare": {
+    "width": 2470,
+    "height": 1430,
+    "widths": [
+      240,
+      480,
+      800
+    ]
+  },
+  "food": {
+    "width": 1207,
+    "height": 2022,
+    "widths": [
+      240,
+      480,
+      800
+    ]
+  },
+  "group-herding": {
+    "width": 1772,
+    "height": 1953,
+    "widths": [
+      240,
+      480,
+      800
+    ]
+  },
+  "group-hound": {
+    "width": 1631,
+    "height": 1971,
+    "widths": [
+      240,
+      480,
+      800
+    ]
+  },
+  "group-non-sporting": {
+    "width": 1571,
+    "height": 1915,
+    "widths": [
+      240,
+      480,
+      800
+    ]
+  },
+  "group-sporting": {
+    "width": 1406,
+    "height": 2009,
+    "widths": [
+      240,
+      480,
+      800
+    ]
+  },
+  "group-terrier": {
+    "width": 1541,
+    "height": 1999,
+    "widths": [
+      240,
+      480,
+      800
+    ]
+  },
+  "group-toy": {
+    "width": 1960,
+    "height": 2003,
+    "widths": [
+      240,
+      480,
+      800
+    ]
+  },
+  "group-working": {
+    "width": 1855,
+    "height": 1992,
+    "widths": [
+      240,
+      480,
+      800
+    ]
+  },
+  "identify": {
+    "width": 1018,
+    "height": 2009,
+    "widths": [
+      240,
+      480,
+      800
+    ]
+  },
+  "lineup": {
+    "width": 2677,
+    "height": 1482,
+    "widths": [
+      640,
+      1024,
+      1600
+    ]
+  },
+  "pregnancy": {
+    "width": 2319,
+    "height": 1695,
+    "widths": [
+      240,
+      480,
+      800
+    ]
+  },
+  "puppy": {
+    "width": 993,
+    "height": 2021,
+    "widths": [
+      240,
+      480,
+      800
+    ]
+  },
+  "quiz": {
+    "width": 1163,
+    "height": 2029,
+    "widths": [
+      240,
+      480,
+      800
+    ]
+  },
+  "size-giant": {
+    "width": 1013,
+    "height": 904,
+    "widths": [
+      240,
+      480,
+      800
+    ]
+  },
+  "size-large": {
+    "width": 888,
+    "height": 636,
+    "widths": [
+      240,
+      480,
+      800
+    ]
+  },
+  "size-medium": {
+    "width": 646,
+    "height": 552,
+    "widths": [
+      240,
+      480,
+      646
+    ]
+  },
+  "size-small": {
+    "width": 348,
+    "height": 330,
+    "widths": [
+      240,
+      348
+    ]
+  }
+}
