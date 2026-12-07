@@ -1,20 +1,23 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Nav from '../components/Nav.astro';
+import ComparisonCover from '../components/ComparisonCover.astro';
 import Footer from '../components/Footer.astro';
 import NewsletterSignup from '../components/NewsletterSignup.astro';
 import QuizPromo from '../components/QuizPromo.astro';
 import BreedIdPromo from '../components/BreedIdPromo.astro';
 import BreedIdQuick from '../components/BreedIdQuick.astro';
 import { withoutRetired } from '../lib/retired';
+import ToolCard from '../components/ToolCard.astro';
+import Art from '../components/Art.astro';
+import art from '../lib/site-art.json';
 import { TOOLS } from '../lib/tools/registry';
 import { getBreeds, getComparisons, getMediaUrl, BREED_GROUP_LABELS, SIZE_LABELS } from '../lib/payload';
 import { responsiveImg } from '../lib/responsive-image';
 import type { Media } from '../lib/payload';
 import { websiteJsonLd, organizationJsonLd } from '../lib/seo';
 import {
-  Ruler, Search, ChevronRight, Star, ArrowUpRight, Sparkles, Scale,
-  BookOpen, HeartPulse, ScrollText, PawPrint,
+  ArrowUpRight, Sparkles, Scale, BookOpen, HeartPulse, ScrollText,
 } from 'lucide-astro';
 
 const breeds = await getBreeds();
@@ -90,8 +93,18 @@ const sizeBands = SIZE_ORDER
   .filter(s => sizeCounts.has(s))
   .map(key => ({ key, count: sizeCounts.get(key)!, label: SIZE_LABELS[key] ?? key }));
 
-const heroBreed = featuredBreeds[0] ?? breeds[0];
-const heroImage = heroBreed ? getMediaUrl(heroBreed.image as Media) : null;
+const pieces = art as Record<string, { width: number; height: number }>;
+
+/** Panel colour behind each group's portrait. */
+const GROUP_TINT: Record<string, string> = {
+  working: '#CBE6EE',
+  sporting: '#F8E3B8',
+  herding: '#CDEFE0',
+  terrier: '#F8D8D0',
+  toy: '#E6D8EF',
+  hound: '#E4F5AD',
+  'non-sporting': '#DDE3EC',
+};
 
 const methodology = [
   { icon: ScrollText, title: 'Kennel Club Standards', desc: 'Every profile starts from recognised breed standards, not marketing copy.' },
@@ -111,116 +124,52 @@ const methodology = [
 >
   <Nav />
 
-  <!-- Hero -->
-  <section class="relative min-h-[85svh] sm:min-h-[90svh] flex items-center pt-28 sm:pt-32 pb-16 sm:pb-20 overflow-hidden noise">
-    <div class="absolute inset-0 bg-surface -z-20"></div>
-    <div class="absolute inset-0 hero-gradient -z-10 opacity-80"></div>
-
-    <div class="glow-orb w-[300px] sm:w-[600px] h-[300px] sm:h-[600px] bg-brand-300/20 top-[-100px] left-[-200px] animate-orb"></div>
-    <div class="glow-orb w-[250px] sm:w-[500px] h-[250px] sm:h-[500px] bg-accent-400/10 bottom-[100px] right-[-100px] animate-orb" style="animation-delay: -5s;"></div>
-
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 w-full relative z-10">
-      <div class="grid lg:grid-cols-12 gap-8 lg:gap-8 items-center">
-
-        <div class="lg:col-span-7 reveal">
-          <div class="inline-flex items-center gap-2.5 glass-pill rounded-full px-4 py-2 mb-6 sm:mb-8 scale-reveal reveal-delay-1 border !border-white/40">
-            <Sparkles class="w-4 h-4 text-brand-600" />
-            <span class="text-ink-light text-xs font-bold tracking-widest uppercase">{breeds.length} Breeds Profiled</span>
-          </div>
-
-          <h1 class="display-heading display-fluid-xl tracking-tight text-ink mb-6 sm:mb-8 leading-[1.05] text-balance">
-            The Dog Breed
-            <span class="block text-transparent bg-clip-text bg-gradient-to-r from-brand-700 to-brand-400">Encyclopedia.</span>
-          </h1>
-
-          <p class="text-base sm:text-lg md:text-xl text-ink-muted max-w-xl mb-8 sm:mb-12 leading-relaxed font-medium text-pretty reveal-delay-2">
-            Every breed, scored on the fourteen traits that actually shape daily life together.
-            Got a dog already? Upload a photo and see which breeds it looks like.
-          </p>
-
-          <div class="flex flex-col sm:flex-row gap-4 sm:gap-5 reveal-delay-3">
-            {/* The identifier leads: it is the tool people use most once they
-                find it, and the only one whose result is about their own dog. */}
-            <BreedIdQuick variant="button" source="home-hero" label="What breed is my dog?" />
-            <a href="/quiz" class="group inline-flex items-center justify-center gap-3 bg-white/50 backdrop-blur-md border border-white/60 text-ink font-bold py-4 px-8 sm:px-10 rounded-full text-base transition-all duration-300 hover:bg-white/80">
-              <Sparkles class="w-5 h-5 text-brand-600" /> Find My Breed
-            </a>
-          </div>
-          <p class="mt-5 text-sm font-semibold reveal-delay-3">
-            <a href="/breeds" class="inline-flex items-center gap-1.5 text-ink-muted hover:text-ink transition-colors">
-              <PawPrint class="w-4 h-4" /> Or browse all {breeds.length} breeds
-            </a>
-          </p>
-        </div>
-
-        <!-- Hero Visual -->
-        <div class="lg:col-span-5 relative reveal reveal-delay-4">
-          <div class="relative w-full aspect-[4/5] max-w-[280px] sm:max-w-none mx-auto rounded-[2rem] sm:rounded-[2.5rem] overflow-hidden glass-card p-3 sm:p-4 border border-white/60 shadow-2xl shadow-brand-900/10 sm:transform sm:rotate-2 sm:hover:rotate-0 transition-transform duration-700">
-            <div class="w-full h-full rounded-[1.5rem] sm:rounded-[2rem] bg-brand-100 overflow-hidden relative">
-              {heroImage ? (
-                <img {...responsiveImg(heroImage, '(min-width: 1024px) 480px, (min-width: 640px) 90vw, 280px')} fetchpriority="high" alt={heroBreed?.name ?? 'Dog breed'} class="w-full h-full object-cover scale-105 hover:scale-100 transition-transform duration-1000" />
-              ) : (
-                <div class="w-full h-full bg-gradient-to-br from-brand-200/60 to-brand-50"></div>
-              )}
-              <div class="absolute inset-0 bg-gradient-to-t from-brand-900/50 to-transparent"></div>
-
-              <div class="absolute bottom-4 sm:bottom-6 left-4 sm:left-6 right-4 sm:right-6 glass-pill p-4 sm:p-5 rounded-xl sm:rounded-2xl flex items-center justify-between">
-                <div class="flex flex-col">
-                  <span class="text-xs font-bold text-ink-light uppercase tracking-wider mb-1">Breeds Profiled</span>
-                  <div class="flex items-center gap-2">
-                    <span class="text-xl sm:text-2xl font-bold font-display text-ink">{breeds.length}</span>
-                    <span class="text-brand-600 flex"><Star class="w-4 h-4 fill-current"/><Star class="w-4 h-4 fill-current"/><Star class="w-4 h-4 fill-current"/></span>
-                  </div>
-                </div>
-                <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white flex items-center justify-center shadow-lg">
-                  <PawPrint class="w-4 h-4 sm:w-5 sm:h-5 text-brand-600" />
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+  <main id="content">
+  <!-- Hero. No entrance animation: this is what the visitor came to read. -->
+  <section class="home-hero">
+    <div class="home-hero-text">
+      <h1>The Dog Breed Encyclopedia.</h1>
+      <p>
+        {breeds.length} breeds, each scored on the fourteen traits that shape daily life together.
+        Got a dog already? Upload a photo and see which breeds it looks like.
+      </p>
+      <div class="home-hero-actions">
+        {/* The identifier leads: it is the tool people use most once they
+            find it, and the only one whose result is about their own dog. */}
+        <BreedIdQuick variant="button" tone="lime" source="home-hero" label="What breed is my dog?" />
+        <a href="/quiz" class="home-hero-second"><Sparkles class="w-5 h-5" /> Find my breed</a>
       </div>
+      <a href="/breeds" class="home-hero-browse">Or browse all {breeds.length} breeds</a>
     </div>
+    <Art name="lineup" priority sizes="(min-width: 1000px) 940px, (min-width: 640px) 92vw, 150vw" class="home-hero-dogs" alt="Seven dogs side by side, from a Chihuahua to a Great Dane" />
   </section>
 
   <!-- The two ways in: identify the dog you have, or find the one you want -->
-  <section class="bg-white pt-14 sm:pt-20 pb-4 sm:pb-8">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6">
-      <BreedIdPromo variant="banner" source="home" class="reveal" />
-      <QuizPromo variant="hero" breedCount={breeds.length} source="home-hero" class="mt-6 reveal" />
+  <section class="bg-white pt-20 sm:pt-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid gap-12 lg:gap-6 lg:grid-cols-2">
+      <BreedIdPromo variant="banner" source="home" />
+      <QuizPromo variant="hero" breedCount={breeds.length} source="home-hero" />
     </div>
   </section>
 
   <!-- Calculators. Short, practical answers — the reason most people arrive. -->
-  <section class="bg-white pt-12 sm:pt-16 pb-4 sm:pb-8">
+  <section class="bg-white pt-20 sm:pt-28 pb-20 sm:pb-28">
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
-      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-7 reveal">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8 sm:mb-10">
         <div>
-          <h2 class="display-heading text-2xl sm:text-3xl text-ink mb-2">Free dog calculators</h2>
-          <p class="text-ink-muted text-sm sm:text-base max-w-2xl">
-            The arithmetic owners actually need, done with the formulas vets use — not the rules of
-            thumb that get repeated online. Instant, and nothing you type is stored.
+          <h2 class="display-heading display-fluid-lg text-ink mb-3">Free dog calculators.</h2>
+          <p class="text-ink-muted text-base sm:text-lg max-w-2xl text-pretty">
+            The arithmetic owners actually need, done with the formulas vets use. Instant, and
+            nothing you type is stored.
           </p>
         </div>
-        <a href="/tools" class="shrink-0 inline-flex items-center gap-1.5 text-sm font-bold text-brand-700 hover:text-brand-900 transition-colors">
+        <a href="/tools" class="shrink-0 inline-flex items-center gap-1.5 font-bold text-brand-700 hover:text-brand-900 transition-colors">
           All calculators <ArrowUpRight class="w-4 h-4" />
         </a>
       </div>
 
-      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 reveal reveal-delay-1">
-        {TOOLS.map((tool) => (
-          <a
-            href={`/tools/${tool.slug}?from=home`}
-            class="group flex flex-col gap-1.5 p-5 rounded-2xl bg-surface border border-ink/[0.07] hover:border-brand-300 hover:-translate-y-0.5 transition-all"
-          >
-            <span class="text-2xl leading-none mb-1">{tool.emoji}</span>
-            <span class="font-display font-extrabold text-ink group-hover:text-brand-700 transition-colors">{tool.shortName}</span>
-            <span class="text-sm text-ink-muted leading-relaxed flex-1">{tool.cardBlurb}</span>
-            <span class="mt-1.5 inline-flex items-center gap-1 text-xs font-bold text-brand-700">
-              Open <ArrowUpRight class="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />
-            </span>
-          </a>
-        ))}
+      <div class="home-tools">
+        {TOOLS.map((tool, i) => <ToolCard tool={tool} href={`/tools/${tool.slug}?from=home`} large={i < 2} />)}
       </div>
     </div>
   </section>
@@ -229,11 +178,8 @@ const methodology = [
   {featuredBreeds.length > 0 && (
     <section class="bg-white py-20 sm:py-28 border-t border-surface">
       <div class="max-w-7xl mx-auto px-4 sm:px-6">
-        <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-5 sm:gap-6 mb-10 sm:mb-14 reveal">
+        <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-5 sm:gap-6 mb-10 sm:mb-14">
           <div class="max-w-2xl">
-            <div class="inline-flex items-center gap-2 badge bg-brand-100 text-brand-800 mb-4">
-              <Star class="w-3.5 h-3.5 fill-current" /> Featured Breeds
-            </div>
             <h2 class="display-heading display-fluid-lg text-ink mb-3 sm:mb-4">Meet 5 Standout Breeds.</h2>
             <p class="text-ink-muted text-base sm:text-lg text-pretty">We rotate five featured breeds on every visit so you can quickly compare personality, adaptability, and care intensity at a glance.</p>
           </div>
@@ -247,7 +193,7 @@ const methodology = [
           </div>
         </div>
 
-        <div id="featured-breeds-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 sm:gap-5">
+        <div id="featured-breeds-grid" class="home-swipe grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 sm:gap-5">
           {featuredBreeds.map((breed, i) => {
             const imageUrl = getMediaUrl(breed.image as Media);
             const groupLabel = breed.breedGroup ? BREED_GROUP_LABELS[breed.breedGroup] ?? breed.breedGroup : null;
@@ -273,12 +219,12 @@ const methodology = [
                   )}
                   <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent px-3 pb-3 pt-10">
                     <h3 class="font-display font-bold text-white text-base truncate">{breed.name}</h3>
-                    {groupLabel && <p class="text-[11px] font-medium text-white/80 uppercase tracking-wide">{groupLabel}</p>}
+                    {groupLabel && <p class="text-xs font-medium text-white/90">{groupLabel}</p>}
                   </div>
                 </div>
 
                 <div class="p-3.5 space-y-3">
-                  <div class="flex flex-wrap gap-1.5 text-[10px] font-bold uppercase tracking-wide">
+                  <div class="flex flex-wrap gap-1.5 text-xs font-semibold">
                     {sizeLabel && <span class="px-2 py-0.5 rounded-full bg-ink/5 text-ink/70">{sizeLabel}</span>}
                     {lifespan && <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">{lifespan}</span>}
                   </div>
@@ -290,7 +236,7 @@ const methodology = [
                       const color = val >= 7 ? 'bg-emerald-500' : val >= 4 ? 'bg-amber-500' : 'bg-rose-500';
                       return (
                         <div>
-                          <div class="flex items-center justify-between text-[10px] font-bold text-ink/70 mb-0.5">
+                          <div class="flex items-center justify-between text-xs font-semibold text-ink/75 mb-0.5">
                             <span class="truncate">{t.label}</span>
                             <span class="tabular-nums text-ink/90">{val}</span>
                           </div>
@@ -302,7 +248,7 @@ const methodology = [
                     })}
                   </div>
 
-                  <div class="flex items-center justify-between pt-2 border-t border-ink/5 text-[11px]">
+                  <div class="flex items-center justify-between pt-2 border-t border-ink/5 text-xs">
                     <span class="text-ink-muted font-medium">{weight ? `${weight}` : 'Weight varies'}</span>
                     <span class="font-bold text-brand-700">Index {avgScore.toFixed(1)}/10</span>
                   </div>
@@ -316,7 +262,7 @@ const methodology = [
           })}
         </div>
 
-        <div class="mt-8 text-center reveal reveal-delay-2">
+        <div class="mt-8 text-center">
           <a href="/breeds" class="inline-flex items-center gap-2 text-brand-700 font-bold hover:text-brand-900 transition-colors">
             Explore all breeds
             <ArrowUpRight class="w-4 h-4" />
@@ -328,42 +274,51 @@ const methodology = [
 
   <!-- Browse by Group -->
   {breedGroups.length > 0 && (
-    <section id="groups" class="bg-surface py-20 sm:py-32 relative noise">
+    <section id="groups" class="bg-surface py-20 sm:py-28">
       <div class="max-w-7xl mx-auto px-4 sm:px-6">
-        <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 sm:mb-16 gap-4 sm:gap-6 reveal">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 sm:mb-12 gap-4 sm:gap-6">
           <div class="max-w-2xl">
-            <div class="inline-flex items-center gap-2 badge bg-brand-100 text-brand-800 mb-4 sm:mb-6">
-              <Search class="w-3.5 h-3.5" /> Explore
-            </div>
             <h2 class="display-heading display-fluid-lg text-ink mb-3 sm:mb-4">Browse by Group.</h2>
-            <p class="text-ink-muted text-base sm:text-lg text-balance">Herders, hounds, terriers and the rest — each group shares the work it was bred to do, and the temperament that came with it.</p>
+            <p class="text-ink-muted text-base sm:text-lg text-pretty">Herders, hounds, terriers and the rest — each group shares the work it was bred to do, and the temperament that came with it.</p>
           </div>
-          <a href="/breeds" class="inline-flex items-center gap-2 text-brand-700 font-bold hover:text-brand-900 transition-colors group">
-            View All Breeds
-            <ArrowUpRight class="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+          <a href="/breeds" class="inline-flex items-center gap-2 text-brand-700 font-bold hover:text-brand-900 transition-colors shrink-0">
+            View all breeds <ArrowUpRight class="w-4 h-4" />
           </a>
         </div>
 
-        <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-5">
-          {breedGroups.map((group, i) => {
-            const isLarge = i === 0 || i === 3;
-            return (
-              <a
-                href={`/breeds?group=${group.key}`}
-                class={`card-hover group glass-card rounded-2xl sm:rounded-3xl p-5 sm:p-8 relative overflow-hidden reveal reveal-delay-${Math.min((i % 4) + 1, 6)} ${isLarge ? 'sm:col-span-2' : ''}`}
-              >
-                <div class="flex items-start justify-between mb-4 sm:mb-8">
-                  <div class="icon-layer w-10 h-10 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl bg-brand-50 flex items-center justify-center text-brand-700 transition-all duration-300">
-                    <PawPrint class="w-5 h-5 sm:w-7 sm:h-7" />
-                  </div>
-                  <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-surface-raised border border-brand-100 flex items-center justify-center text-ink-muted group-hover:bg-brand-600 group-hover:text-white transition-colors duration-300">
-                    <ArrowUpRight class="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-                  </div>
-                </div>
-                <h3 class="font-display font-bold text-ink text-base sm:text-xl group-hover:text-brand-700 transition-colors mb-1 sm:mb-2">{group.label}</h3>
-                <p class="text-xs sm:text-sm text-ink-muted">{group.count} breed{group.count === 1 ? '' : 's'}</p>
+        <div class="home-groups">
+          {breedGroups.map((group) => (
+            <a href={`/breeds?group=${group.key}`} class="home-group" style={`--tint: ${GROUP_TINT[group.key] ?? '#CDEFE0'}`}>
+              <span class="home-group-text">
+                <h3>{group.label}</h3>
+                <span>{group.count} breed{group.count === 1 ? '' : 's'}</span>
+              </span>
+              {pieces[`group-${group.key}`] && <Art name={`group-${group.key}`} sizes="(min-width: 1024px) 260px, 45vw" />}
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
 
-                <div class="absolute -right-20 -bottom-20 w-40 h-40 bg-brand-200/40 rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+  <!-- Browse by Size. The four dogs are drawn to one scale, so the picture is
+       the answer; heights come from the artwork itself. -->
+  {sizeBands.length > 0 && (
+    <section class="bg-white py-20 sm:py-28">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6">
+        <h2 class="display-heading display-fluid-lg text-ink mb-3">How Much Dog?</h2>
+        <p class="text-ink-muted text-base sm:text-lg max-w-2xl text-pretty">Size drives more than you'd think — exercise load, food bills, and whether a flat is fair on them.</p>
+
+        <div class="home-sizes">
+          {sizeBands.map((band) => {
+            const piece = pieces[`size-${band.key}`];
+            return (
+              <a href={`/breeds?size=${band.key}`} class="home-size">
+                {piece && <Art name={`size-${band.key}`} sizes="(min-width: 1024px) 380px, 45vw" style={`--w: ${piece.width}`} />}
+                <span class="home-size-label">
+                  <h3>{band.label}</h3>
+                  <span>{band.count} breed{band.count === 1 ? '' : 's'}</span>
+                </span>
               </a>
             );
           })}
@@ -372,68 +327,29 @@ const methodology = [
     </section>
   )}
 
-  <!-- Browse by Size -->
-  {sizeBands.length > 0 && (
-    <section class="bg-white py-16 sm:py-24 border-t border-surface">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6">
-        <div class="mb-8 sm:mb-12 reveal">
-          <div class="inline-flex items-center gap-2 badge bg-accent-100 text-accent-700 mb-4">
-            <Ruler class="w-3.5 h-3.5" /> By Size
-          </div>
-          <h2 class="display-heading display-fluid-lg text-ink mb-3">How Much Dog?</h2>
-          <p class="text-ink-muted text-base sm:text-lg max-w-2xl text-pretty">Size drives more than you'd think — exercise load, food bills, and whether a flat is fair on them.</p>
-        </div>
-
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
-          {sizeBands.map((band, i) => (
-            <a href={`/breeds?size=${band.key}`} class={`card-hover group glass-card rounded-2xl p-5 sm:p-7 flex items-center justify-between reveal reveal-delay-${i + 1}`}>
-              <div>
-                <h3 class="font-display font-bold text-ink text-base sm:text-xl group-hover:text-brand-700 transition-colors mb-1">{band.label}</h3>
-                <p class="text-xs sm:text-sm text-ink-muted">{band.count} breed{band.count === 1 ? '' : 's'}</p>
-              </div>
-              <ChevronRight class="w-5 h-5 text-ink-muted group-hover:text-brand-600 group-hover:translate-x-0.5 transition-all" />
-            </a>
-          ))}
-        </div>
-      </div>
-    </section>
-  )}
-
   <!-- Comparisons -->
   {comparisons.length > 0 && (
-    <section class="bg-surface py-20 sm:py-28 border-t border-surface noise">
+    <section class="bg-surface py-20 sm:py-28">
       <div class="max-w-7xl mx-auto px-4 sm:px-6">
-        <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-5 mb-10 sm:mb-14 reveal">
-          <div class="max-w-2xl">
-            <div class="inline-flex items-center gap-2 badge bg-brand-100 text-brand-800 mb-4">
-              <Scale class="w-3.5 h-3.5" /> Head-to-Head
-            </div>
+        <div class="home-versus">
+          <div>
             <h2 class="display-heading display-fluid-lg text-ink mb-3 sm:mb-4">Breed vs Breed.</h2>
-            <p class="text-ink-muted text-base sm:text-lg text-pretty">Torn between two? These break down how they really differ day to day — and who each one suits.</p>
+            <p class="text-ink-light text-base sm:text-lg text-pretty mb-5">Torn between two? These break down how they really differ day to day — and who each one suits.</p>
+            <a href="/compare" class="inline-flex items-center gap-2 rounded-full bg-ink text-white font-bold px-6 py-3.5 hover:bg-brand-800 transition-colors">
+              Compare any two breeds <ArrowUpRight class="w-4 h-4" />
+            </a>
           </div>
-          <a href="/compare" class="inline-flex items-center gap-2 text-brand-700 font-bold hover:text-brand-900 transition-colors group">
-            Compare any two breeds
-            <ArrowUpRight class="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-          </a>
+          <Art name="compare" sizes="(min-width: 800px) 520px, 85vw" />
         </div>
 
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="home-swipe grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
           {featuredComparisons.map((comparison) => {
-            const imgUrl = getMediaUrl(comparison.featuredImage as Media);
             const count = (comparison.breeds || []).length;
             return (
               <a href={`/compare/${comparison.slug}`} class="card-hover group glass-card rounded-2xl overflow-hidden border-transparent hover:border-brand-200 flex flex-col">
-                <div class="relative aspect-[16/10] bg-brand-50 overflow-hidden">
-                  {imgUrl ? (
-                    <img {...responsiveImg(imgUrl, '(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw')} alt={comparison.title} class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />
-                  ) : (
-                    <div class="w-full h-full bg-gradient-to-br from-brand-200/60 to-brand-50 flex items-center justify-center">
-                      <Scale class="w-10 h-10 text-brand-700/30" />
-                    </div>
-                  )}
-                </div>
+                <ComparisonCover comparison={comparison} />
                 <div class="p-5 flex flex-col flex-1">
-                  <p class="text-[11px] font-bold uppercase tracking-wide text-brand-700 mb-2">
+                  <p class="text-sm font-semibold text-brand-700 mb-2">
                     {count > 0 && <span>{count} breeds compared</span>}
                     {count > 0 && publishedOn(comparison) && <span class="text-ink-muted/70"> · </span>}
                     {publishedOn(comparison) && (
@@ -454,26 +370,24 @@ const methodology = [
   )}
 
   <!-- Methodology -->
-  <section class="bg-ink py-20 sm:py-32 relative overflow-hidden">
-    <div class="absolute top-0 right-0 w-[400px] sm:w-[800px] h-[400px] sm:h-[800px] bg-brand-900/40 rounded-full blur-[120px] pointer-events-none -translate-y-1/2 translate-x-1/3"></div>
-    <div class="absolute bottom-0 left-0 w-[300px] sm:w-[600px] h-[300px] sm:h-[600px] bg-accent-900/10 rounded-full blur-[100px] pointer-events-none translate-y-1/2 -translate-x-1/2"></div>
+  <section class="bg-brand-900 py-20 sm:py-28">
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
-      <div class="text-center mb-12 sm:mb-20 reveal">
+      <div class="text-center mb-12 sm:mb-20">
         <h2 class="display-heading display-fluid-lg text-white mb-4 sm:mb-6">How We Profile a Breed.</h2>
-        <p class="text-ink-muted max-w-2xl mx-auto text-base sm:text-lg text-balance opacity-80">No breed is right for everyone. Our profiles are built to tell you which one is right for you — including when the answer is neither.</p>
+        <p class="text-white/80 max-w-2xl mx-auto text-base sm:text-lg text-balance">No breed is right for everyone. Our profiles are built to tell you which one is right for you — including when the answer is neither.</p>
       </div>
 
-      <div class="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 md:gap-8">
-        {methodology.map((point, i) => {
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
+        {methodology.map((point) => {
           const IconComponent = point.icon;
           return (
-            <div class={`glass-card-dark rounded-2xl sm:rounded-3xl p-5 sm:p-8 card-hover reveal reveal-delay-${i + 1}`}>
-              <div class="w-10 h-10 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl bg-white/10 flex items-center justify-center text-accent-400 mb-4 sm:mb-6 border border-white/5">
-                <IconComponent class="w-5 h-5 sm:w-6 sm:h-6" />
+            <div>
+              <div class="text-accent-300 mb-4">
+                <IconComponent class="w-8 h-8" />
               </div>
               <h3 class="font-display font-bold text-white mb-2 sm:mb-3 text-base sm:text-xl">{point.title}</h3>
-              <p class="text-xs sm:text-sm text-ink-muted leading-relaxed opacity-90">{point.desc}</p>
+              <p class="text-sm text-white/75 leading-relaxed">{point.desc}</p>
             </div>
           );
         })}
@@ -483,7 +397,7 @@ const methodology = [
 
   <!-- Newsletter -->
   <section class="bg-white py-16 sm:py-24 border-t border-surface">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 reveal">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
       <NewsletterSignup variant="banner" source="homepage" />
     </div>
   </section>
@@ -493,7 +407,7 @@ const methodology = [
   {moreComparisons.length > 0 && (
     <section class="bg-white py-14 sm:py-20 border-t border-surface">
       <div class="max-w-5xl mx-auto px-4 sm:px-6">
-        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-7 reveal">
+        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 mb-7">
           <div>
             <h2 class="display-heading text-2xl sm:text-3xl text-ink mb-1.5">Latest comparisons</h2>
             <p class="text-ink-muted text-sm sm:text-base font-medium">
@@ -506,7 +420,7 @@ const methodology = [
           </a>
         </div>
 
-        <ul class="divide-y divide-ink/5 border-t border-ink/5 reveal reveal-delay-1">
+        <ul class="divide-y divide-ink/5 border-t border-ink/5">
           {moreComparisons.map((comparison) => (
             <li>
               <a
@@ -536,19 +450,16 @@ const methodology = [
 
   <!-- Closing CTA -->
   <section class="relative py-20 sm:py-32 overflow-hidden subtle-bg-glow border-t border-surface">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center reveal">
-      <div class="inline-flex items-center justify-center w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-brand-100 text-brand-700 mb-6 sm:mb-8 border border-white shadow-xl shadow-brand-200/50">
-        <Sparkles class="w-8 h-8 sm:w-10 sm:h-10" />
-      </div>
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
       <h2 class="display-heading display-fluid-lg text-ink mb-6 sm:mb-8 text-balance">
-        Still Scrolling? <span class="gradient-text">Let Us Narrow It Down.</span>
+        Still Scrolling? <span class="text-brand-700">Let Us Narrow It Down.</span>
       </h2>
       <p class="text-ink-muted text-base sm:text-xl mb-8 sm:mb-12 max-w-2xl mx-auto font-medium text-pretty">
         Ten questions about your home, your week and your household — then three breeds picked from all {breeds.length},
         with an honest note on what each one would cost you.
       </p>
       <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
-        <a href="/quiz" class="btn-primary inline-flex items-center justify-center gap-3 bg-brand-600 text-white font-bold py-4 px-8 sm:px-10 rounded-full text-base sm:text-lg transition-all duration-300 hover:shadow-2xl hover:shadow-brand-600/30">
+        <a href="/quiz" class="btn-primary inline-flex items-center justify-center gap-3 bg-ink text-white font-bold py-4 px-8 sm:px-10 rounded-full text-base sm:text-lg transition-all duration-300 hover:shadow-2xl hover:shadow-brand-600/30">
           Take the Breed Quiz <ArrowUpRight class="w-5 h-5" />
         </a>
         <a href="/compare" class="inline-flex items-center justify-center gap-3 bg-white/60 backdrop-blur-md border border-white/70 text-ink font-bold py-4 px-8 rounded-full text-base transition-all duration-300 hover:bg-white">
@@ -557,6 +468,8 @@ const methodology = [
       </div>
     </div>
   </section>
+
+  </main>
 
   <Footer note="Breed profiles are researched from kennel club standards and expert veterinary resources." />
 
@@ -600,3 +513,98 @@ const methodology = [
     });
   </script>
 </Layout>
+
+<style is:global>
+  .home-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: hidden;
+    padding: 8.25rem 1rem 0;
+    background: var(--color-brand-900);
+    color: #fff;
+    text-align: center;
+  }
+  .home-hero-text { display: flex; flex-direction: column; align-items: center; }
+  .home-hero h1 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(2.9rem, 6.6vw, 5.75rem);
+    line-height: 0.98;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+  }
+  .home-hero p { max-width: 38rem; margin: 1.25rem 0 1.75rem; font-size: clamp(1.05rem, 1.5vw, 1.2rem); line-height: 1.55; color: rgba(255, 255, 255, 0.86); text-wrap: balance; }
+  .home-hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
+  .home-hero-second {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
+    padding: 1rem 2rem; border-radius: 999px; border: 1.5px solid rgba(255, 255, 255, 0.5);
+    font-weight: 700; transition: background 0.2s ease, color 0.2s ease;
+  }
+  .home-hero-second:hover { background: #fff; color: var(--color-brand-900); }
+  .home-hero-browse { margin-top: 1rem; padding: 0.35rem; font-weight: 600; font-size: 0.95rem; color: rgba(255, 255, 255, 0.86); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(255, 255, 255, 0.4); }
+  .home-hero-browse:hover { color: #fff; text-decoration-color: currentColor; }
+  .home-hero :focus-visible { outline-color: var(--color-accent-300); }
+  /* Wider than a phone on purpose: the outer dogs run off the edges. */
+  .home-hero-dogs { width: 150vw; max-width: none; height: auto; margin: 1.75rem 0 -2px; }
+  @media (min-width: 640px) { .home-hero-dogs { width: min(92vw, 58.75rem, 92svh); min-width: 38rem; margin-top: 1rem; } }
+
+  .home-tools { display: grid; gap: 1rem; }
+  @media (min-width: 640px) {
+    .home-tools { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.25rem; }
+    .home-tools .tc { grid-column: span 2; }
+    .home-tools .tc-large { grid-column: span 6; }
+  }
+  @media (min-width: 1000px) { .home-tools .tc-large { grid-column: span 3; } }
+
+  /* On a phone these rows swipe sideways; stacked, they were most of the page. */
+  @media (max-width: 639px) {
+    .home-swipe {
+      grid-auto-flow: column; grid-auto-columns: 78%; overflow-x: auto;
+      scroll-snap-type: x mandatory; scroll-padding-inline: 1rem;
+      margin-inline: -1rem; padding: 0.25rem 1rem 1rem;
+    }
+    .home-swipe > * { scroll-snap-align: start; }
+  }
+
+  .home-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+  .home-group {
+    position: relative; display: flex; flex-direction: column; justify-content: space-between;
+    min-height: 13.5rem; overflow: hidden; border-radius: 1.5rem; background: var(--tint); color: var(--color-ink);
+  }
+  .home-group:first-child { grid-column: span 2; }
+  .home-group-text { padding: 1.1rem 1.1rem 0; font-size: 0.95rem; color: var(--color-ink-light); }
+  .home-group h3 { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.15rem, 2vw, 1.5rem); line-height: 1.1; letter-spacing: -0.02em; color: var(--color-ink); margin-bottom: 0.2rem; }
+  .home-group img { align-self: flex-end; width: auto; height: 9.5rem; max-width: 92%; object-fit: contain; object-position: bottom right; transform-origin: bottom; transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
+  .home-group:hover img { transform: scale(1.05); }
+  @media (min-width: 1024px) {
+    .home-groups { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; }
+    .home-group { min-height: 20rem; border-radius: 1.75rem; }
+    .home-group-text { padding: 1.5rem 1.5rem 0; }
+    .home-group img { height: 14rem; margin-inline-end: 0.75rem; }
+    .home-group:first-child { flex-direction: row; }
+    .home-group:first-child h3 { font-size: 2rem; }
+    .home-group:first-child img { height: 18.5rem; max-width: 60%; }
+  }
+
+  /* One pixel of artwork is the same length for all four dogs. */
+  .home-sizes { --unit: 0.167px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 0; margin-top: 2rem; }
+  .home-size { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; color: var(--color-ink); }
+  .home-size img { width: calc(var(--w) * var(--unit)); height: auto; margin-bottom: -2px; transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1); transform-origin: bottom; }
+  .home-size:hover img { transform: scale(1.05); }
+  .home-size-label { align-self: stretch; padding-top: 0.9rem; border-top: 3px solid var(--color-ink); text-align: center; font-size: 0.95rem; color: var(--color-ink-muted); }
+  .home-size h3 { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.2rem, 2vw, 1.6rem); line-height: 1.15; color: var(--color-ink); }
+  .home-size:hover h3 { color: var(--color-brand-700); }
+  @media (min-width: 800px) {
+    .home-sizes { --unit: min(0.027vw, 0.365px); grid-template-columns: 3fr 4fr 5fr 6fr; }
+  }
+
+  .home-versus { display: grid; align-items: end; gap: 1.5rem; margin-bottom: 2rem; padding: 2rem 1.5rem 0; border-radius: 2rem; background: #cbe6ee; }
+  .home-versus img { justify-self: center; width: 100%; max-width: 33rem; height: auto; }
+  @media (min-width: 800px) {
+    .home-versus { grid-template-columns: 1fr 1fr; margin-top: 4rem; margin-bottom: 2.5rem; padding: 0 3rem; }
+    .home-versus > div { align-self: center; padding: 3rem 0; }
+    /* The Weimaraner stands taller than its panel. */
+    .home-versus img { margin-top: -4rem; }
+  }
+</style>

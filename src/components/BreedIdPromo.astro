@@ -9,6 +9,7 @@
  * Plain anchors, so every placement is also a crawlable internal link to the
  * tool — which is the other half of why these exist.
  */
+import Art from './Art.astro';
 import { ScanSearch, ArrowRight, ShieldCheck } from 'lucide-astro';
 
 interface Props {
@@ -29,31 +30,24 @@ const {
 } = Astro.props;
 
 const href = source ? `/what-breed-is-my-dog?from=${encodeURIComponent(source)}` : '/what-breed-is-my-dog';
+import '../styles/promo.css';
 ---
 
 {variant === 'banner' ? (
-  <a
-    href={href}
-    class:list={[
-      'group relative flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-8 rounded-3xl p-6 sm:p-9',
-      'bg-brand-50 border border-brand-200 hover:border-brand-400 transition-colors overflow-hidden',
-      className,
-    ]}
-  >
-    <span class="shrink-0 grid place-items-center w-16 h-16 rounded-2xl bg-white text-brand-600 shadow-[0_12px_28px_-14px_rgba(38,153,111,0.6)]">
-      <ScanSearch class="w-8 h-8" />
-    </span>
-    <span class="flex-1 min-w-0">
-      <span class="block font-display font-extrabold text-ink text-2xl sm:text-3xl tracking-tight mb-1.5">{heading}</span>
-      <span class="block text-ink-muted text-sm sm:text-base leading-relaxed max-w-2xl">{subtitle}</span>
-      <span class="mt-2.5 inline-flex items-center gap-1.5 text-xs font-bold text-brand-800">
-        <ShieldCheck class="w-3.5 h-3.5" /> Photos are not stored
+  <div class:list={['promo', className]}>
+    <a href={href} class="promo-panel promo-id">
+      <span class="promo-text">
+        <span class="promo-title">{heading}</span>
+        <span class="promo-sub">{subtitle}</span>
+        <span class="promo-btn">Identify my dog <ArrowRight class="w-4 h-4" /></span>
+        <span class="promo-note"><ShieldCheck class="w-4 h-4" /> Photos are not stored</span>
       </span>
-    </span>
-    <span class="shrink-0 inline-flex items-center justify-center gap-2 rounded-full bg-ink text-white font-display font-bold px-6 py-3.5 transition-transform group-hover:-translate-y-0.5">
-      Identify my dog <ArrowRight class="w-4 h-4" />
-    </span>
-  </a>
+      <span class="promo-art">
+        <Art name="identify" sizes="200px" />
+        <span class="promo-finder" aria-hidden="true"></span>
+      </span>
+    </a>
+  </div>
 ) : (
   <a
     href={href}

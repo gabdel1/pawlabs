@@ -17,6 +17,8 @@ import { Camera, ShieldCheck } from 'lucide-astro';
 
 interface Props {
   variant?: 'button' | 'strip';
+  /** Button colour: ink on light pages, lime on the dark homepage hero. */
+  tone?: 'ink' | 'lime';
   /** Appended to the link so we can see which placement converts. */
   source: string;
   label?: string;
@@ -26,6 +28,7 @@ interface Props {
 
 const {
   variant = 'button',
+  tone = 'ink',
   source,
   label = 'What breed is my dog?',
   heading = 'What breed is your dog?',
@@ -41,12 +44,13 @@ const href = `/what-breed-is-my-dog?from=${encodeURIComponent(source)}`;
     data-bidq
     data-source={source}
     class:list={[
-      'group btn-primary bg-ink text-white font-bold py-4 px-8 sm:px-10 rounded-full text-base transition-all duration-300',
+      tone === 'lime' ? 'bg-accent-300 text-ink' : 'bg-ink text-white',
+      'group btn-primary font-bold py-4 px-8 sm:px-10 rounded-full text-base transition-all duration-300',
       'hover:-translate-y-1 hover:shadow-2xl hover:shadow-ink/20 inline-flex items-center justify-center gap-3',
       className,
     ]}
   >
-    <Camera class="w-5 h-5 text-accent-300" />
+    <Camera class:list={['w-5 h-5', tone === 'ink' && 'text-accent-300']} />
     <span data-bidq-label>{label}</span>
   </a>
 ) : (

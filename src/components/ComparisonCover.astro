@@ -1,0 +1,38 @@
+---
+/**
+ * The picture on a comparison card: its own image if it has one, otherwise
+ * the breeds being compared, side by side.
+ */
+import { getMediaUrl, type Breed, type Comparison, type Media } from '../lib/payload';
+import { responsiveImg } from '../lib/responsive-image';
+
+interface Props {
+  comparison: Comparison;
+}
+
+const { comparison } = Astro.props;
+const own = getMediaUrl(comparison.featuredImage as Media);
+const pictured = own
+  ? []
+  : ((comparison.breeds || []).filter((b) => typeof b !== 'string') as Breed[])
+      .map((b) => ({ name: b.name, url: getMediaUrl(b.image as Media) }))
+      .filter((b) => b.url)
+      .slice(0, 3);
+---
+
+<div class="relative aspect-[16/10] overflow-hidden bg-brand-100">
+  {own ? (
+    <img {...responsiveImg(own, '(min-width: 1024px) 380px, (min-width: 640px) 50vw, 78vw')} alt={comparison.title} class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />
+  ) : (
+    <div class="flex h-full gap-1 bg-white">
+      {pictured.map((b) => (
+        <div class="flex-1 min-w-0 overflow-hidden bg-brand-100">
+          <img {...responsiveImg(b.url!, '(min-width: 1024px) 300px, 50vw')} alt={b.name} class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />
+        </div>
+      ))}
+    </div>
+  )}
+  {pictured.length === 2 && (
+    <span aria-hidden="true" class="absolute inset-0 m-auto grid place-items-center w-11 h-11 rounded-full bg-accent-300 text-ink font-display font-extrabold ring-4 ring-white">vs</span>
+  )}
+</div>
