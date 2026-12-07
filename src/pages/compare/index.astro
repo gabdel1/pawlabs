@@ -254,7 +254,7 @@ const breedData = breeds.map(b => ({
       rows.forEach(breed => {
         const tr = document.createElement('tr');
         const cells = [
-          `<th scope="row"><a class="breed-link" href="/breeds/${breed.slug}"></a></th>`,
+          `<th scope="row"><a class="breed-link"></a></th>`,
           `<td>${breed.size}</td>`,
           `<td>${breed.weight}</td>`,
           `<td>${breed.lifespan}</td>`,
@@ -264,7 +264,10 @@ const breedData = breeds.map(b => ({
           }),
         ];
         tr.innerHTML = cells.join('');
-        tr.querySelector('.breed-link').textContent = breed.name;
+        // Set here, not in the template above: crawlers read that as a real link.
+        const link = tr.querySelector('.breed-link');
+        link.href = '/breeds/' + breed.slug;
+        link.textContent = breed.name;
         tbody.appendChild(tr);
       });
 
