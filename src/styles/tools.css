@@ -14,84 +14,11 @@
   padding-bottom: 4rem;
 }
 
-/* ── The stage: a block of the tool's colour, with its dog ── */
-
-.tool-stage {
-  /* How far the calculator is pulled up into the colour. The dog stands on
-     that same line, which is what makes it look sat on the card. */
-  --overlap: 5rem;
-  background: var(--tint);
-  padding: 1.25rem 1rem var(--overlap);
-}
-/* Clears the fixed nav on the English pages; translated pages have none. */
-.tool-stage-nav { padding-top: 7.25rem; }
-
-.tool-stage-inner {
-  max-width: 68rem;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-}
-.tool-stage-crumbs > nav { padding-inline: 0; }
-.tool-stage-crumbs :is(ol, a, svg) { color: var(--color-ink-light); }
-
-.tool-intro { padding: 1.5rem 0 1.25rem; }
-
-.tool-title {
-  font-family: var(--font-display);
-  font-weight: 800;
-  letter-spacing: -0.035em;
-  font-size: clamp(2.1rem, 5.4vw, 3.9rem);
-  line-height: 1.02;
-  color: var(--color-ink);
-  margin-bottom: 1rem;
-  text-wrap: balance;
-}
-
-.tool-lede {
-  color: var(--color-ink-light);
-  font-size: clamp(1rem, 1.6vw, 1.15rem);
-  line-height: 1.6;
-  max-width: 34rem;
-  text-wrap: pretty;
-}
-
-.tool-stage-art {
-  justify-self: end;
-  align-self: end;
-  width: auto;
-  height: 9.5rem;
-  max-width: 78%;
-  object-fit: contain;
-  object-position: bottom;
-  margin-inline-end: 1.5rem;
-  margin-bottom: -2px;
-  pointer-events: none;
-}
-/* Someone on this page may be in a hurry: on a phone the numbers come first. */
-.tool-stage-art.is-chocolate { display: none; }
-
 .tool-hero {
   position: relative;
   max-width: 70rem;
   margin: -5rem auto 0;
   padding: 0 1rem;
-}
-
-@media (min-width: 800px) {
-  .tool-stage-inner {
-    grid-template-columns: minmax(0, 1fr) auto;
-    column-gap: 2.5rem;
-  }
-  .tool-stage-crumbs { grid-column: 1 / -1; }
-  .tool-intro { padding: 2rem 0 3rem; align-self: center; }
-  .tool-stage-art,
-  .tool-stage-art.is-chocolate {
-    display: block;
-    height: clamp(17rem, 27vw, 22rem);
-    max-width: 27rem;
-    margin-inline-end: 2.5rem;
-  }
 }
 
 /* ── The calculator card ─────────────────────────────── */

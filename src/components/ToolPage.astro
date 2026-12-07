@@ -14,13 +14,12 @@
 import Layout from '../layouts/Layout.astro';
 import Nav from './Nav.astro';
 import Footer from './Footer.astro';
-import Breadcrumbs from './Breadcrumbs.astro';
 import { TOOLS, type ToolDef } from '../lib/tools/registry';
 import { toolJsonLd } from '../lib/seo';
 import { alternatesFor, localPath, LOCALES, toolKeyForEnglishSlug } from '../i18n/tools';
 import '../styles/tools.css';
 import { Stethoscope } from 'lucide-astro';
-import Art from './Art.astro';
+import PageStage from './PageStage.astro';
 import ToolCard from './ToolCard.astro';
 import DonateNudge from './DonateNudge.astro';
 
@@ -58,18 +57,7 @@ const breadcrumbs = [
   <Nav activePage="tools" />
 
   <main id="content" class="tool-main" style={`--tint: ${tool.tint}; --accent: ${tool.accent}`}>
-    <!-- The dog sits on the top edge of the calculator, so this block's bottom
-         edge and the card's top edge have to stay the same line. -->
-    <header class="tool-stage tool-stage-nav">
-      <div class="tool-stage-inner">
-        <div class="tool-stage-crumbs"><Breadcrumbs items={breadcrumbs} /></div>
-        <div class="tool-intro">
-          <h1 class="tool-title">{tool.h1}</h1>
-          <p class="tool-lede">{tool.lede}</p>
-        </div>
-        <Art name={tool.art} priority sizes="(min-width: 800px) 340px, 170px" class:list={['tool-stage-art', `is-${tool.art}`]} />
-      </div>
-    </header>
+    <PageStage art={tool.art} tint={tool.tint} title={tool.h1} items={breadcrumbs}><p>{tool.lede}</p></PageStage>
 
     <section class="tool-hero" aria-label={tool.shortName}>
       <!-- The calculator itself -->

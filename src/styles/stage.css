@@ -1,0 +1,86 @@
+/**
+ * The stage: a block of colour with a page's title and its dog.
+ * Markup in src/components/PageStage.astro.
+ */
+.stage {
+  /* How far the calculator is pulled up into the colour. The dog stands on
+     that same line, which is what makes it look sat on the card. */
+  --overlap: 5rem;
+  background: var(--tint, #cdefe0);
+  padding: 1.25rem 1rem var(--overlap);
+}
+/* Clears the fixed nav on the English pages; translated pages have none. */
+.stage-nav { padding-top: 7.25rem; }
+
+.stage-inner {
+  max-width: var(--stage-width, 68rem);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.stage-crumbs > nav { padding-inline: 0; }
+.stage-crumbs :is(ol, a, svg) { color: var(--color-ink-light); }
+
+.stage-text { padding: 1.5rem 0 1.25rem; }
+
+.stage-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  font-size: clamp(2.1rem, 5.4vw, 3.9rem);
+  line-height: 1.02;
+  color: var(--color-ink);
+  margin-bottom: 1rem;
+  text-wrap: balance;
+}
+
+.stage-lede > * + * { margin-top: 0.75rem; }
+.stage-lede a { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.stage-lede {
+  color: var(--color-ink-light);
+  font-size: clamp(1rem, 1.6vw, 1.15rem);
+  line-height: 1.6;
+  max-width: 34rem;
+  text-wrap: pretty;
+}
+
+.stage-art {
+  justify-self: end;
+  align-self: end;
+  width: auto;
+  height: 9.5rem;
+  max-width: 78%;
+  object-fit: contain;
+  object-position: bottom;
+  margin-inline-end: 1.5rem;
+  margin-bottom: -2px;
+  pointer-events: none;
+}
+/* Someone on this page may be in a hurry: on a phone the numbers come first. */
+.stage-art.is-chocolate { display: none; }
+
+@media (min-width: 800px) {
+  .stage-inner {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 2.5rem;
+  }
+  .stage-crumbs { grid-column: 1 / -1; }
+  .stage-text { padding: 2rem 0 3rem; align-self: center; }
+  .stage-art,
+  .stage-art.is-chocolate {
+    display: block;
+    height: clamp(17rem, 27vw, 22rem);
+    max-width: 27rem;
+    margin-inline-end: 2.5rem;
+  }
+}
+
+/* What follows the stage is pulled up into its colour by the same overlap. */
+.stage-follow { position: relative; margin-top: -5rem; }
+
+/* Landscape pictures: shown by width. */
+@media (min-width: 800px) {
+  .stage-wide .stage-art { width: clamp(22rem, 42vw, 33rem); height: auto; max-width: none; margin-inline-end: 1rem; }
+}
+
+.stage-flush { --overlap: 0rem; }

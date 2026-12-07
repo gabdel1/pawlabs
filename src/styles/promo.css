@@ -1,0 +1,68 @@
+/**
+ * The two big calls to action: photo identifier and breed quiz.
+ *
+ * They appear in wide pages and narrow article columns alike, so they lay
+ * themselves out by the space they are given (container queries), not by the
+ * width of the screen.
+ */
+.promo { container-type: inline-size; display: flex; }
+
+.promo-panel {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  border-radius: 1.75rem;
+  text-decoration: none;
+}
+.promo-id { background: var(--color-brand-200); color: var(--color-ink); }
+.promo-quiz { background: var(--color-brand-800); color: #fff; }
+
+.promo-text { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; flex: 1 1 62%; min-width: 0; padding: 1.5rem 0 1.5rem 1.4rem; }
+.promo-title { font-family: var(--font-display); font-weight: 800; font-size: 1.55rem; line-height: 1.08; letter-spacing: -0.025em; text-wrap: balance; }
+.promo-sub { margin-top: 0.6rem; font-size: 0.97rem; line-height: 1.5; text-wrap: pretty; }
+.promo-id .promo-sub { color: var(--color-ink-light); }
+.promo-quiz .promo-sub { color: rgba(255, 255, 255, 0.88); }
+.promo-btn {
+  display: inline-flex; align-items: center; gap: 0.5rem; min-height: 3rem;
+  margin-top: 1.2rem; padding: 0.7rem 1.35rem; border-radius: 999px;
+  font-family: var(--font-display); font-weight: 700; white-space: nowrap;
+  transition: transform 0.2s ease;
+}
+.promo-id .promo-btn { background: var(--color-ink); color: #fff; }
+.promo-quiz .promo-btn { background: var(--color-accent-300); color: var(--color-ink); }
+.promo-btn svg { transition: transform 0.2s ease; }
+.promo-panel:hover .promo-btn svg { transform: translateX(3px); }
+.promo-note { display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 0.8rem; font-size: 0.88rem; font-weight: 500; }
+.promo-quiz .promo-note { color: rgba(255, 255, 255, 0.82); }
+
+.promo-art { position: relative; flex: 0 0 auto; align-self: flex-end; width: 31cqi; max-width: 8.5rem; margin-inline-end: 0.9rem; }
+.promo-art img { display: block; width: 100%; height: auto; }
+
+/* Viewfinder corners round the face of the dog being identified. */
+.promo-finder {
+  --c: var(--color-ink);
+  --l: 22%;
+  --t: 3px;
+  position: absolute;
+  inset: -3% -6% 57%;
+  background:
+    linear-gradient(var(--c) 0 0) 0 0 / var(--l) var(--t), linear-gradient(var(--c) 0 0) 0 0 / var(--t) var(--l),
+    linear-gradient(var(--c) 0 0) 100% 0 / var(--l) var(--t), linear-gradient(var(--c) 0 0) 100% 0 / var(--t) var(--l),
+    linear-gradient(var(--c) 0 0) 0 100% / var(--l) var(--t), linear-gradient(var(--c) 0 0) 0 100% / var(--t) var(--l),
+    linear-gradient(var(--c) 0 0) 100% 100% / var(--l) var(--t), linear-gradient(var(--c) 0 0) 100% 100% / var(--t) var(--l);
+  background-repeat: no-repeat;
+}
+
+@container (min-width: 30rem) {
+  .promo-text { padding: 2.25rem 0 2.25rem 2.25rem; }
+  .promo-title { font-size: clamp(1.8rem, 5.4cqi, 2.6rem); }
+  .promo-sub { font-size: 1.05rem; max-width: 34rem; }
+  /* Taller than the panel, so the dog's head breaks out of the top. */
+  .promo-panel { gap: 2rem; }
+  .promo-art { width: 11.5rem; max-width: none; margin: -2.5rem 1.75rem 0 0; }
+}
+@container (min-width: 52rem) {
+  .promo-text { padding-left: 3rem; }
+  .promo-art { width: 13rem; margin-right: 4rem; }
+}

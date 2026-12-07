@@ -9,13 +9,12 @@
 import Layout from '../../layouts/Layout.astro';
 import Nav from '../../components/Nav.astro';
 import Footer from '../../components/Footer.astro';
-import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import QuizPromo from '../../components/QuizPromo.astro';
 import { TOOLS } from '../../lib/tools/registry';
 import { SITE_URL } from '../../lib/seo';
 import '../../styles/tools.css';
 import ToolCard from '../../components/ToolCard.astro';
-import Art from '../../components/Art.astro';
+import PageStage from '../../components/PageStage.astro';
 import { Calculator, ShieldCheck, Zap } from 'lucide-astro';
 
 const breadcrumbs = [{ label: 'Home', href: '/' }, { label: 'Tools' }];
@@ -53,19 +52,12 @@ const itemList = JSON.stringify({
   <Nav activePage="tools" />
 
   <main id="content" class="tool-main" style="--tint: #e4f5ad; --accent: var(--color-brand-800)">
-    <header class="tool-stage tool-stage-nav">
-      <div class="tool-stage-inner">
-        <div class="tool-stage-crumbs"><Breadcrumbs items={breadcrumbs} /></div>
-        <div class="tool-intro">
-          <h1 class="tool-title">Dog calculators that do the arithmetic properly</h1>
-          <p class="tool-lede">
-            Five things owners actually need to work out, done with the formulas vets use rather than
-            the rules of thumb that get repeated online. Free, instant, and nothing is stored.
-          </p>
-        </div>
-        <Art name="group-hound" priority sizes="(min-width: 800px) 300px, 130px" class="tool-stage-art" />
-      </div>
-    </header>
+    <PageStage art="group-hound" tint="#e4f5ad" title="Dog calculators that do the arithmetic properly" items={breadcrumbs}>
+      <p>
+        Five things owners actually need to work out, done with the formulas vets use rather than
+        the rules of thumb that get repeated online. Free, instant, and nothing is stored.
+      </p>
+    </PageStage>
 
     <section class="tool-hero" aria-label="Calculators">
       <div class="tool-hub">

@@ -1,0 +1,42 @@
+---
+/**
+ * The top of a page: breadcrumbs, title, a line or two, and a dog standing on
+ * the edge of whatever comes next.
+ *
+ * The stage's bottom edge and the next block's top edge have to be the same
+ * line for that to work, so wrap what follows in `.stage-follow` (the
+ * calculators' `.tool-hero` does the same job).
+ */
+import Art from './Art.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+import '../styles/stage.css';
+
+interface Props {
+  art: string;
+  tint: string;
+  title: string;
+  items: { label: string; href?: string }[];
+  /** For a landscape picture. */
+  wide?: boolean;
+  artSizes?: string;
+  /** Ends the colour at the dog's feet, for pages whose next block is narrower than the stage. */
+  flush?: boolean;
+  /** Match the width of the content below. */
+  width?: string;
+  /** Leaves room for the fixed site navigation. */
+  nav?: boolean;
+}
+
+const { art, tint, title, items, wide = false, artSizes = '(min-width: 800px) 340px, 170px', nav = true, flush = false, width } = Astro.props;
+---
+
+<header class:list={['stage', nav && 'stage-nav', wide && 'stage-wide', flush && 'stage-flush']} style={`--tint: ${tint}${width ? `; --stage-width: ${width}` : ''}`}>
+  <div class="stage-inner">
+    <div class="stage-crumbs"><Breadcrumbs items={items} /></div>
+    <div class="stage-text">
+      <h1 class="stage-title">{title}</h1>
+      <div class="stage-lede"><slot /></div>
+    </div>
+    <Art name={art} priority sizes={artSizes} class={`stage-art is-${art}`} />
+  </div>
+</header>

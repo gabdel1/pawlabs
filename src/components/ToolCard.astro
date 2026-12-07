@@ -57,7 +57,7 @@ const {
   [dir="rtl"] .tc-text { padding: 1.4rem 1.4rem 1.4rem 0; }
   .tc-name { font-family: var(--font-display); font-weight: 800; font-size: 1.3rem; line-height: 1.12; letter-spacing: -0.02em; text-wrap: balance; }
   .tc-blurb { font-size: 0.93rem; line-height: 1.45; color: var(--color-ink-light); text-wrap: pretty; }
-  .tc-go { display: inline-flex; align-items: center; gap: 0.35rem; margin-top: 0.2rem; font-size: 0.93rem; font-weight: 700; color: var(--accent); }
+  .tc-go { display: inline-flex; align-items: center; gap: 0.35rem; margin-top: 0.2rem; font-size: 0.93rem; font-weight: 700; color: color-mix(in srgb, var(--accent) 80%, black); }
   .tc-go svg { transition: transform 0.25s ease; }
   .tc-art {
     align-self: flex-end;
@@ -74,9 +74,9 @@ const {
   .tc:hover .tc-go svg { transform: translateX(4px); }
 
   @media (min-width: 640px) {
-    .tc { flex-direction: column; min-height: 20rem; }
+    .tc { flex-direction: column; min-height: 21.5rem; }
     .tc-text, [dir="rtl"] .tc-text { flex: 0 1 auto; padding: 1.4rem 1.4rem 0; }
-    .tc-art { height: 11rem; max-width: 85%; margin-inline-end: 1rem; }
+    .tc-art { height: 12.5rem; max-width: 85%; margin-inline-end: 1rem; }
     .tc-large { flex-direction: row; align-items: stretch; min-height: 20rem; }
     .tc-large .tc-text { flex: 1 1 50%; justify-content: center; padding: 2rem 0 2rem 2rem; }
     [dir="rtl"] .tc-large .tc-text { padding: 2rem 2rem 2rem 0; }

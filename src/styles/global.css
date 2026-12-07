@@ -138,6 +138,9 @@ body {
     0 1px 2px rgba(10, 15, 26, 0.02);
 }
 
+/* The nav passes over dark panels and photographs, so it needs more body. */
+.nav-pill { background: rgba(255, 255, 255, 0.93); }
+
 .glass-card {
   background: rgba(255, 255, 255, 0.95);
   backdrop-filter: blur(32px) saturate(180%);
@@ -311,6 +314,32 @@ body {
 }
 .animate-orb {
   animation: floatOrb 10s ease-in-out infinite;
+}
+
+/* Article text: breed profiles and the guides. */
+.breed-prose h2 {
+  @apply font-display font-bold text-ink text-xl sm:text-2xl mt-8 mb-3;
+}
+.breed-prose-top > :first-child { margin-top: 0; }
+.breed-prose h3 {
+  @apply font-display font-bold text-ink text-lg mt-6 mb-2;
+}
+.breed-prose p {
+  @apply text-ink/85 text-[15px] leading-relaxed mb-4;
+}
+.breed-prose strong {
+  @apply font-bold text-ink;
+}
+.breed-prose a {
+  @apply text-brand-700 underline decoration-brand-300 underline-offset-2 hover:decoration-brand-600 transition-colors;
+}
+.breed-prose ul { list-style: disc; }
+.breed-prose ol { list-style: decimal; }
+.breed-prose ul, .breed-prose ol {
+  @apply pl-5 mb-4 space-y-1 text-ink/85 text-[15px];
+}
+.breed-prose blockquote {
+  @apply border-l-4 border-brand-300 pl-4 italic text-ink/70 my-4;
 }
 
 /* Prose/Review Overrides */

@@ -11,6 +11,7 @@ import { dogAgeToHuman, ageTable } from '../src/lib/tools/dog-age';
 import { predictAdultWeight, monthsToWeeks } from '../src/lib/tools/puppy-weight';
 import { dailyCalories } from '../src/lib/tools/calories';
 import { assessChocolate } from '../src/lib/tools/toxicity';
+import { convertUnit, G_PER_OZ, KG_PER_LB, prefersMetric } from '../src/lib/tools/units';
 import { calculatePregnancy } from '../src/lib/tools/whelping';
 
 let failures = 0;
@@ -77,6 +78,13 @@ check('  ... first trimester', preg.trimester!, 1);
 check('X-ray milestone at day 45', preg.milestones.find((m) => m.title.includes('X-ray'))!.day, 45);
 const lh = calculatePregnancy(start, 'lh-surge', new Date(Date.UTC(2026, 0, 20)));
 check('LH surge = 65 days', lh.dueDate.toISOString().slice(0, 10), '2026-03-07');
+
+console.log('\nUnits');
+check('30 lb = 13.6 kg', convertUnit(30, true, KG_PER_LB, 1), 13.6);
+check('  ... and back', convertUnit(13.6, false, KG_PER_LB, 1), 30);
+check('2 oz = 56.7 g', convertUnit(2, true, G_PER_OZ, 1), 56.7);
+check('US visitors start in pounds', prefersMetric('en-US') ? 'kg' : 'lb', 'lb');
+check('UK visitors start in kilograms', prefersMetric('en-GB') ? 'kg' : 'lb', 'kg');
 
 console.log(`\n${failures === 0 ? 'All checks passed.' : `${failures} FAILED`}\n`);
 process.exit(failures === 0 ? 0 : 1);

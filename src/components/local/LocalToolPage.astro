@@ -9,9 +9,8 @@
  */
 import Layout from '../../layouts/Layout.astro';
 import Logo from '../Logo.astro';
-import Breadcrumbs from '../Breadcrumbs.astro';
 import LocalTool from './LocalTool.astro';
-import Art from '../Art.astro';
+import PageStage from '../PageStage.astro';
 import ToolCard from '../ToolCard.astro';
 import { toolBySlug } from '../../lib/tools/registry';
 import { SITE_URL } from '../../lib/seo';
@@ -90,16 +89,7 @@ const ARTICLES_HEADING: Record<string, string> = { it: 'Articoli in italiano' };
   </header>
 
   <main id="content" class="tool-main lt-main" style={`--tint: ${english.tint}; --accent: ${english.accent}`}>
-    <header class="tool-stage">
-      <div class="tool-stage-inner">
-        <div class="tool-stage-crumbs"><Breadcrumbs items={[{ label: c.home, href: '/' }, { label: t.short }]} /></div>
-        <div class="tool-intro">
-          <h1 class="tool-title">{t.h1}</h1>
-          <p class="tool-lede">{t.lede}</p>
-        </div>
-        <Art name={english.art} priority sizes="(min-width: 800px) 340px, 170px" class:list={['tool-stage-art', `is-${english.art}`]} />
-      </div>
-    </header>
+    <PageStage art={english.art} tint={english.tint} title={t.h1} items={[{ label: c.home, href: '/' }, { label: t.short }]} nav={false}><p>{t.lede}</p></PageStage>
 
     <section class="tool-hero" aria-label={t.short}>
       <LocalTool locale={locale} toolKey={toolKey} />
