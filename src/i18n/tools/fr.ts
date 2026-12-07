@@ -56,7 +56,7 @@ export const fr: LocaleStrings = {
     faqs: [
       { q: 'Pourquoi ne faut-il pas multiplier par sept ?', a: "Parce que les chiens ne vieillissent pas à un rythme constant. Ils mûrissent très vite pendant les deux premières années, puis plus lentement, et ce rythme dépend de la taille. Un chien d'un an peut déjà se reproduire ; un enfant de sept ans, non." },
       { q: 'Les grands chiens vieillissent-ils plus vite ?', a: "Oui. Les races grandes et géantes vivent moins longtemps et deviennent seniors plusieurs années avant les petites." },
-      { q: 'À quel âge un chien est-il senior ?', a: "Cela dépend de la taille. À titre indicatif, lorsqu'il a dépassé un peu plus de la moitié de l'espérance de vie typique de son gabarit. On conseille alors en général deux visites vétérinaires par an." },
+      { q: 'À quel âge un chien est-il senior ?', a: "Cela dépend de la taille. À titre indicatif, lorsqu'il a atteint environ les deux tiers de l'espérance de vie typique de son gabarit. On conseille alors en général deux visites vétérinaires par an." },
     ],
   },
 

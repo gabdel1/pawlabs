@@ -28,13 +28,15 @@ export interface SizeBand {
   yearlyRate: number;
   /** Typical lifespan, for the life-stage read-out. */
   typicalLifespan: [number, number];
+  /** Age in years from which this size is called senior. The page's FAQ quotes these. */
+  seniorFrom: number;
 }
 
 export const SIZE_BANDS: SizeBand[] = [
-  { key: 'small', label: 'Small', weightRange: 'up to 20 lb', minLb: 0, maxLb: 20, yearlyRate: 4, typicalLifespan: [12, 16] },
-  { key: 'medium', label: 'Medium', weightRange: '21–50 lb', minLb: 21, maxLb: 50, yearlyRate: 5, typicalLifespan: [10, 14] },
-  { key: 'large', label: 'Large', weightRange: '51–100 lb', minLb: 51, maxLb: 100, yearlyRate: 5.5, typicalLifespan: [8, 12] },
-  { key: 'giant', label: 'Giant', weightRange: 'over 100 lb', minLb: 101, maxLb: 250, yearlyRate: 6.5, typicalLifespan: [6, 10] },
+  { key: 'small', label: 'Small', weightRange: 'up to 20 lb', minLb: 0, maxLb: 20, yearlyRate: 4, typicalLifespan: [12, 16], seniorFrom: 10 },
+  { key: 'medium', label: 'Medium', weightRange: '21–50 lb', minLb: 21, maxLb: 50, yearlyRate: 5, typicalLifespan: [10, 14], seniorFrom: 8 },
+  { key: 'large', label: 'Large', weightRange: '51–100 lb', minLb: 51, maxLb: 100, yearlyRate: 5.5, typicalLifespan: [8, 12], seniorFrom: 7 },
+  { key: 'giant', label: 'Giant', weightRange: 'over 100 lb', minLb: 101, maxLb: 250, yearlyRate: 6.5, typicalLifespan: [6, 10], seniorFrom: 5 },
 ];
 
 export function bandFor(key: SizeKey): SizeBand {
@@ -80,12 +82,11 @@ const STAGE_LABELS: Record<LifeStage, string> = {
  * before a small one, which is the whole point of doing this by size.
  */
 function stageFor(dogYears: number, band: SizeBand): LifeStage {
-  const seniorStart = band.typicalLifespan[0] * 0.6;
-  const matureStart = seniorStart * 0.6;
+  const matureStart = band.seniorFrom * 0.6;
   if (dogYears < 1) return 'puppy';
   if (dogYears < 2) return 'adolescent';
   if (dogYears < matureStart) return 'adult';
-  if (dogYears < seniorStart) return 'mature';
+  if (dogYears < band.seniorFrom) return 'mature';
   return 'senior';
 }
 

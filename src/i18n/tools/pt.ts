@@ -57,7 +57,7 @@ export const pt: LocaleStrings = {
     faqs: [
       { q: 'Por que multiplicar por sete não funciona?', a: 'Porque os cães não envelhecem em ritmo constante. Amadurecem muito rápido nos dois primeiros anos e depois mais devagar, e esse ritmo depende do porte. Um cachorro de um ano já pode se reproduzir; uma criança de sete, não.' },
       { q: 'Cães grandes envelhecem mais rápido?', a: 'Sim. As raças grandes e gigantes vivem menos e chegam à fase idosa vários anos antes das pequenas.' },
-      { q: 'Quando um cachorro é considerado idoso?', a: 'Depende do porte. Como referência, quando ele já passou um pouco da metade da expectativa de vida típica do seu porte. A partir daí costumam ser recomendadas duas consultas veterinárias por ano.' },
+      { q: 'Quando um cachorro é considerado idoso?', a: 'Depende do porte. Como referência, quando ele já viveu cerca de dois terços da expectativa de vida típica do seu porte. A partir daí costumam ser recomendadas duas consultas veterinárias por ano.' },
     ],
   },
 

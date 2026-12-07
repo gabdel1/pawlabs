@@ -15,6 +15,11 @@
   chocolate calculator worked out a 30 lb dog as 30 kg, showing 4.3 mg/kg instead
   of 9.4, until another field changed. The puppy and food calculators had the
   same fault. `src/lib/tools/units.ts` now converts before recalculating.
+- **Age calculator, senior ages:** senior now starts at 5 for giant, 7 for large,
+  8 for medium and 10 for small dogs, as the page's FAQ says. It used to be 60% of
+  the shortest typical lifespan (3.6, 4.8, 6 and 7.2). "Mature adult" still starts
+  at 60% of the senior age, so it moved later too. The translated FAQs now say
+  about two-thirds of a typical lifespan instead of a little over half.
 - **Fixed, phone menu:** the menu button only worked on the homepage and the
   breed pages. Its script now ships with the nav.
 - **Fixed, guides:** the two guides had no heading, paragraph or list styling,

@@ -56,7 +56,7 @@ export const it: LocaleStrings = {
     faqs: [
       { q: 'Perché moltiplicare per sette non funziona?', a: 'Perché i cani non invecchiano a un ritmo costante. Maturano molto in fretta nei primi due anni e poi più lentamente, e quel ritmo successivo dipende dalla taglia. Un cane di un anno può già riprodursi; un bambino di sette no.' },
       { q: 'I cani grandi invecchiano più in fretta?', a: 'Sì. Le razze grandi e giganti vivono meno e arrivano alla fase anziana diversi anni prima di quelle piccole.' },
-      { q: 'Quando un cane si considera anziano?', a: 'Dipende dalla taglia. Come indicazione, quando ha superato da poco la metà dell’aspettativa di vita tipica della sua taglia. Da lì in poi di solito si consigliano due visite veterinarie all’anno.' },
+      { q: 'Quando un cane si considera anziano?', a: 'Dipende dalla taglia. Come indicazione, quando ha raggiunto circa i due terzi dell’aspettativa di vita tipica della sua taglia. Da lì in poi di solito si consigliano due visite veterinarie all’anno.' },
     ],
   },
 

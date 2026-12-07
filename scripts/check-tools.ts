@@ -28,7 +28,11 @@ check('1-year medium = 15 human years', dogAgeToHuman(1, 'medium').humanYears, 1
 check('2-year medium = 24', dogAgeToHuman(2, 'medium').humanYears, 24);
 check('10-year small (4/yr after 2)', dogAgeToHuman(10, 'small').humanYears, 56);
 check('10-year giant ages faster than small', dogAgeToHuman(10, 'giant').humanYears, 76);
-check('giant is senior at 6', dogAgeToHuman(6, 'giant').stage, 'senior');
+// The ages the page's FAQ gives: giant 5, large 7, medium 8, small 10.
+for (const [size, from] of [['giant', 5], ['large', 7], ['medium', 8], ['small', 10]] as const) {
+  check(`${size} is senior from ${from}`, dogAgeToHuman(from, size).stage, 'senior');
+  check(`  ... and not just before`, dogAgeToHuman(from - 0.1, size).stage, 'mature');
+}
 check('small at 6 is mature, not yet senior', dogAgeToHuman(6, 'small').stage, 'mature');
 check('small is still adult at 4', dogAgeToHuman(4, 'small').stage, 'adult');
 check('6-month puppy stage', dogAgeToHuman(0.5, 'medium').stage, 'puppy');

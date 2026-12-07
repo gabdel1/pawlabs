@@ -56,7 +56,7 @@ export const es: LocaleStrings = {
     faqs: [
       { q: '¿Por qué no sirve multiplicar por siete?', a: 'Porque los perros no envejecen a un ritmo constante. Maduran muy deprisa en los dos primeros años y después más despacio, y ese ritmo posterior depende del tamaño. Un perro de un año ya puede reproducirse; un niño de siete, no.' },
       { q: '¿Los perros grandes envejecen más rápido?', a: 'Sí. Las razas grandes y gigantes viven menos y llegan a la etapa sénior varios años antes que las pequeñas.' },
-      { q: '¿Cuándo se considera sénior a un perro?', a: 'Depende del tamaño. Como orientación, cuando ha recorrido algo más de la mitad de la esperanza de vida típica de su tamaño. A partir de ahí suelen recomendarse dos revisiones veterinarias al año.' },
+      { q: '¿Cuándo se considera sénior a un perro?', a: 'Depende del tamaño. Como orientación, cuando ha recorrido unos dos tercios de la esperanza de vida típica de su tamaño. A partir de ahí suelen recomendarse dos revisiones veterinarias al año.' },
     ],
   },
 

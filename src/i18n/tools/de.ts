@@ -56,7 +56,7 @@ export const de: LocaleStrings = {
     faqs: [
       { q: 'Warum stimmt die Regel „mal sieben“ nicht?', a: 'Weil Hunde nicht gleichmäßig altern. Sie reifen in den ersten zwei Jahren sehr schnell und danach langsamer, und dieses spätere Tempo hängt von der Größe ab. Ein einjähriger Hund kann sich bereits fortpflanzen, ein siebenjähriges Kind nicht.' },
       { q: 'Altern große Hunde schneller?', a: 'Ja. Große und sehr große Rassen leben kürzer und erreichen das Seniorenalter mehrere Jahre früher als kleine.' },
-      { q: 'Ab wann gilt ein Hund als Senior?', a: 'Das hängt von der Größe ab. Als Richtwert: wenn er etwas mehr als die Hälfte der typischen Lebenserwartung seiner Größe hinter sich hat. Ab dann werden meist zwei Tierarztkontrollen pro Jahr empfohlen.' },
+      { q: 'Ab wann gilt ein Hund als Senior?', a: 'Das hängt von der Größe ab. Als Richtwert: wenn er etwa zwei Drittel der typischen Lebenserwartung seiner Größe hinter sich hat. Ab dann werden meist zwei Tierarztkontrollen pro Jahr empfohlen.' },
     ],
   },
 
