@@ -350,7 +350,7 @@ const data = JSON.stringify({ key: toolKey, lang: locale.htmlLang, rtl: locale.d
       $('lt-day').textContent = r.dayOfPregnancy === null ? '—' : num(r.dayOfPregnancy);
       $('lt-left').textContent = r.daysRemaining === null ? '—' : num(r.daysRemaining);
       $('lt-timeline').replaceChildren(
-        ...r.milestones.map((ms, i) => {
+        ...r.milestones.map((ms) => {
           const row = document.createElement('div');
           row.className = `tool-milestone${ms.past ? ' is-past' : ''}${ms.vet ? ' is-vet' : ''}`;
           const day = document.createElement('div');
@@ -361,7 +361,7 @@ const data = JSON.stringify({ key: toolKey, lang: locale.htmlLang, rtl: locale.d
           day.append(when);
           const body = document.createElement('div');
           const h4 = document.createElement('h4');
-          h4.textContent = t.milestones[i].title;
+          h4.textContent = t.milestones[ms.index].title;
           if (ms.vet) {
             const tag = document.createElement('span');
             tag.className = 'tool-vet-tag';
@@ -369,7 +369,7 @@ const data = JSON.stringify({ key: toolKey, lang: locale.htmlLang, rtl: locale.d
             h4.append(tag);
           }
           const p = document.createElement('p');
-          p.textContent = t.milestones[i].detail;
+          p.textContent = t.milestones[ms.index].detail;
           body.append(h4, p);
           row.append(day, body);
           return row;

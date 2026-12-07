@@ -100,13 +100,20 @@ console.log('\nPregnancy');
 const start = new Date(Date.UTC(2026, 0, 1));
 const preg = calculatePregnancy(start, 'mating', new Date(Date.UTC(2026, 0, 20)));
 check('63 days from mating', preg.dueDate.toISOString().slice(0, 10), '2026-03-05');
-check('window opens day 58', preg.windowStart.toISOString().slice(0, 10), '2026-02-28');
-check('window closes day 68', preg.windowEnd.toISOString().slice(0, 10), '2026-03-10');
+check('from mating, window opens day 56', preg.windowStart.toISOString().slice(0, 10), '2026-02-26');
+check('  ... and closes day 70', preg.windowEnd.toISOString().slice(0, 10), '2026-03-12');
 check('day 19 of pregnancy', preg.dayOfPregnancy!, 19);
 check('  ... first trimester', preg.trimester!, 1);
-check('X-ray milestone at day 45', preg.milestones.find((m) => m.title.includes('X-ray'))!.day, 45);
+check('X-ray to count puppies at day 55', preg.milestones.find((m) => m.title.includes('X-ray'))!.day, 55);
 const lh = calculatePregnancy(start, 'lh-surge', new Date(Date.UTC(2026, 0, 20)));
 check('LH surge = 65 days', lh.dueDate.toISOString().slice(0, 10), '2026-03-07');
+// The timeline once told owners to call at day 65 while the window ran to day 68.
+for (const basis of ['mating', 'ovulation', 'lh-surge'] as const) {
+  const p = calculatePregnancy(start, basis);
+  const dayOf = (title: string) => p.milestones.find((m) => m.title === title)!.date.getTime();
+  check(`${basis}: timeline agrees with the window`, dayOf('Whelping window opens') === p.windowStart.getTime() && dayOf('Whelping window closes') === p.windowEnd.getTime() && dayOf('Due date') === p.dueDate.getTime() ? 'yes' : 'no', 'yes');
+  check('  ... and is in date order', p.milestones.every((m, i) => i === 0 || m.day >= p.milestones[i - 1].day) ? 'yes' : 'no', 'yes');
+}
 
 console.log('\nUnits');
 check('30 lb = 13.6 kg', convertUnit(30, true, KG_PER_LB, 1), 13.6);

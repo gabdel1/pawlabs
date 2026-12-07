@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026-12-07 — Pregnancy calculator: window, X-ray and temperature
+
+- **From a mating date, all languages:** the timeline said the window closed on
+  day 65 while the dates above it ran to day 68. The window is now 63 ± 7 days
+  (Cornell; Merck calls more than 70 prolonged), and the timeline always follows
+  it.
+- **X-ray to count puppies:** day 55, not 45. Skeletons show from about 45 but
+  Merck advises later for the count.
+- **Temperature drop:** below 99°F (37.2°C), not 100°F, which is within the
+  normal range. Measuring now starts five days before the window opens.
+- **Wording:** "puppies from day 58 are generally viable" is gone, as no source
+  supported it; early labour means calling the vet. Also corrected: implantation
+  day, relaxin test, length of stage one, placentas; large-breed puppy food is
+  unsuitable.
+
 ## 2026-12-07 — Food calculator: pregnant and nursing dogs
 
 - **Calculator, all languages:** the last three weeks of pregnancy used 1.8
