@@ -26,8 +26,9 @@
   because those rules were scoped to breed profiles.
 - **Fonts:** each weight was a separate copy of the same variable font, so a page
   downloaded it up to eleven times. There is now one file per family and subset;
-  a calculator page is about half its former weight. The old per-weight files are
-  still in `public/fonts` and nothing uses them.
+  a calculator page is about half its former weight. The 22 old
+  per-weight files are gone, and `fonts.css` is linked with a version (`?v=2`) so
+  browsers holding the old copy do not go looking for them.
 - **Share cards:** redrawn with the same dogs. `scripts/generate-og-images.ts`
   now needs `CHROME_BIN` when a card has to be drawn; the cards are committed, so
   a normal build does not.
