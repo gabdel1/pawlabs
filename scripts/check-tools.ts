@@ -10,7 +10,7 @@
 import { dogAgeToHuman, ageTable } from '../src/lib/tools/dog-age';
 import { predictAdultWeight, monthsToWeeks } from '../src/lib/tools/puppy-weight';
 import { dailyCalories } from '../src/lib/tools/calories';
-import { assessChocolate } from '../src/lib/tools/toxicity';
+import { assessChocolate, ouncesForDose } from '../src/lib/tools/toxicity';
 import { convertUnit, G_PER_OZ, KG_PER_LB, prefersMetric } from '../src/lib/tools/units';
 import { calculatePregnancy } from '../src/lib/tools/whelping';
 
@@ -59,6 +59,14 @@ check('puppies fed more often', dailyCalories(22, 'puppy-young').mealsPerDay, 4)
 check('weight-loss profile carries a warning', dailyCalories(22, 'weight-loss').warning ? 'yes' : 'no', 'yes');
 
 console.log('\nChocolate toxicity (methylxanthines mg/kg)');
+// The chart by weight must agree with the calculator, and never round up.
+for (const lb of [5, 10, 20, 30, 50, 70, 100]) {
+  for (const type of ['milk', 'dark', 'baking', 'cocoa-powder']) {
+    const at = assessChocolate(lb, ouncesForDose(lb, 20, type), type).mgPerKg;
+    if (at > 20 || at < 17) check(`chart: ${lb} lb, ${type} reaches 20 mg/kg`, at, 20, 0);
+  }
+}
+check('chart: 20 lb dog, milk chocolate', ouncesForDose(20, 20, 'milk'), 2.8);
 // 10 kg dog, 1 oz milk chocolate = 64 mg -> 6.4 mg/kg
 check('22 lb dog, 1 oz milk chocolate', assessChocolate(22, 1, 'milk').mgPerKg, 6.4, 0.1);
 check('  ... lands in the lowest band', assessChocolate(22, 1, 'milk').level, 'monitor');

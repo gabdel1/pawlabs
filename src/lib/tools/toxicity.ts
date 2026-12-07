@@ -170,6 +170,17 @@ export function assessChocolate(weightLb: number, amountOz: number, typeKey: str
 }
 
 /**
+ * The amount of one chocolate type that reaches a given dose, in ounces.
+ * Rounded down, so the chart never names a larger amount than the sum gives.
+ */
+export function ouncesForDose(weightLb: number, mgPerKg: number, typeKey: string): number {
+  const type = chocolateType(typeKey);
+  const oz = ((weightLb / 2.20462) * mgPerKg) / (type.theobromine + type.caffeine);
+  const step = oz < 1 ? 100 : 10;
+  return Math.floor(oz * step + 1e-9) / step;
+}
+
+/**
  * Grapes and raisins.
  *
  * No dose is calculated, because no reliable dose-response relationship

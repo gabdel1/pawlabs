@@ -545,6 +545,12 @@
 .tool-table th, .tool-table td { padding: 0.65rem 0.8rem; text-align: left; font-size: 0.88rem; border-bottom: 1px solid rgba(10, 15, 26, 0.07); }
 .tool-table th { font-family: var(--font-display); font-weight: 700; font-size: 0.86rem; color: var(--color-ink-light); background: rgba(10, 15, 26, 0.02); }
 .tool-table td { color: var(--color-ink-light); }
+/* Chocolate by weight. Fits a phone without scrolling: the strongest kinds are
+   the last columns, and must not be the ones off-screen. */
+.dose-chart { min-width: 0; table-layout: fixed; margin-bottom: 1.75rem; }
+.dose-chart caption { text-align: left; font-weight: 700; line-height: 1.45; padding: 0.5rem 0; color: var(--color-ink); }
+.dose-chart small { display: block; font-size: 0.8rem; font-weight: 500; color: var(--color-ink-muted); }
+@media (max-width: 520px) { .dose-chart th, .dose-chart td { padding: 0.55rem 0.35rem; } }
 .tool-table tbody tr:hover { background: rgba(10, 15, 26, 0.02); }
 
 .tool-faq { display: grid; gap: 0.55rem; }

@@ -2,20 +2,45 @@
 import ToolPage from '../../components/ToolPage.astro';
 import UnitSwitch from '../../components/UnitSwitch.astro';
 import { toolBySlug } from '../../lib/tools/registry';
-import { CHOCOLATE_TYPES, EMERGENCY_CONTACTS, OTHER_HAZARDS, assessGrapes } from '../../lib/tools/toxicity';
+import { CHOCOLATE_TYPES, EMERGENCY_CONTACTS, OTHER_HAZARDS, assessGrapes, ouncesForDose } from '../../lib/tools/toxicity';
+import { G_PER_OZ, KG_PER_LB } from '../../lib/tools/units';
 import { Phone, AlertTriangle } from 'lucide-astro';
 
 const tool = toolBySlug('dog-chocolate-toxicity-calculator')!;
 const grapes = assessGrapes();
 
 const description =
-  'Work out how much chocolate is dangerous for your dog from the type, the amount and their weight — plus what to do about grapes and raisins, where no safe amount exists. Poison-control numbers included.';
+  'Enter your dog’s weight and the chocolate they ate to see how serious the dose is. With a chart by weight, poison-line numbers, and grape and raisin advice.';
+
+// The chart: where signs start, and where seizures are reported, for the
+// weights people search for. Same figures as the calculator.
+const CHART_WEIGHTS = [5, 10, 20, 30, 50, 70, 100];
+const CHART_TYPES = [
+  { key: 'milk', label: 'Milk' },
+  { key: 'dark', label: 'Dark' },
+  { key: 'baking', label: 'Baking' },
+  { key: 'cocoa-powder', label: 'Cocoa powder' },
+];
+const charts = [
+  { dose: 20, caption: 'Amount at which vomiting, thirst and restlessness can begin (20 mg/kg)' },
+  { dose: 60, caption: 'Amount at which seizures are reported (60 mg/kg)' },
+];
+const grams = (oz: number) => {
+  const g = oz * G_PER_OZ;
+  return g < 100 ? Math.floor(g) : Math.floor(g / 5) * 5;
+};
+const example = { lb: 20, oz: ouncesForDose(20, 20, 'milk'), baking: ouncesForDose(20, 20, 'baking') };
 
 const faqs = [
   {
     question: 'How much chocolate is toxic to a dog?',
     answer:
       'It depends on the type far more than the amount. Toxicity tracks methylxanthines — theobromine plus caffeine — per kilogram of body weight. Signs typically begin around 20 mg/kg, heart effects around 40 mg/kg, and seizures around 60 mg/kg. Because cocoa powder carries roughly a hundred times the theobromine of white chocolate, an ounce of one is trivial and an ounce of the other can be an emergency.',
+  },
+  {
+    question: 'How much chocolate is dangerous for a 20 lb dog?',
+    answer:
+      `For a ${example.lb} lb (9 kg) dog, signs of poisoning can begin after about ${example.oz} oz of milk chocolate, but after only about ${example.baking} oz of unsweetened baking chocolate. The chart on this page gives the amounts for dogs from 5 to 100 lb. Phone your vet whatever the amount: products vary, and some dogs react to less.`,
   },
   {
     question: 'My dog ate chocolate but seems fine. Do I still need to call?',
@@ -45,7 +70,7 @@ const faqs = [
 ];
 ---
 
-<ToolPage tool={tool} description={description} faqs={faqs}>
+<ToolPage tool={tool} metaTitle="Dog Chocolate Toxicity Calculator by Weight | PawLabs" description={description} faqs={faqs}>
   <div slot="tool">
     <!-- Emergency numbers come before the calculator, deliberately. Someone
          whose dog just ate a box of chocolates should not have to fill in a
@@ -173,6 +198,39 @@ const faqs = [
   </div>
 
   <section class="tool-body tool-prose">
+    <h2 class="tool-h2" id="chart">How much chocolate is toxic to dogs, by weight</h2>
+    <p>
+      Find your dog's weight, then the kind of chocolate. "Dark" includes semi-sweet, and "baking"
+      means unsweetened; very dark bars (70% or more) fall between the two. If your dog is between two rows, use the
+      lighter one. These are not safe limits: call your vet below them too, and sooner for a puppy,
+      an older dog or one with a heart condition.
+    </p>
+    {charts.map((chart) => (
+      <div class="tool-table-wrap">
+        <table class="tool-table dose-chart">
+          <caption>{chart.caption}</caption>
+          <thead><tr><th scope="col">Dog</th>{CHART_TYPES.map((t) => <th scope="col">{t.label}</th>)}</tr></thead>
+          <tbody>
+            {CHART_WEIGHTS.map((lb) => (
+              <tr>
+                <th scope="row">{lb} lb<small>{Math.round(lb * KG_PER_LB)} kg</small></th>
+                {CHART_TYPES.map((t) => {
+                  const oz = ouncesForDose(lb, chart.dose, t.key);
+                  return <td>{oz} oz<small>{grams(oz)} g</small></td>;
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    ))}
+    <p class="tool-hint">
+      The doses and the chocolate strengths follow the
+      <a href="https://www.merckvetmanual.com/toxicology/food-hazards/chocolate-toxicosis-in-animals" rel="noopener">Merck Veterinary Manual</a>,
+      which warns that severe signs and death can happen at lower doses than the usual lethal range.
+      Amounts are rounded down.
+    </p>
+
     <h2 class="tool-h2">Why the type of chocolate matters more than the amount</h2>
     <p>
       Dogs metabolise theobromine far more slowly than people do — its half-life in a dog is roughly
