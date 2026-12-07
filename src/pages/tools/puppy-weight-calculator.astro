@@ -2,9 +2,11 @@
 import ToolPage from '../../components/ToolPage.astro';
 import UnitSwitch from '../../components/UnitSwitch.astro';
 import { toolBySlug } from '../../lib/tools/registry';
-import { GROWTH_CLASSES } from '../../lib/tools/puppy-weight';
+import { GROWTH_CLASSES, breedGrowthChart, fractionAt } from '../../lib/tools/puppy-weight';
+import { getBreeds } from '../../lib/payload';
 
 const tool = toolBySlug('puppy-weight-calculator')!;
+const charted = (await getBreeds()).filter((b) => breedGrowthChart(b.weightMin, b.weightMax)).sort((a, b) => a.name.localeCompare(b.name));
 
 const description =
   'Enter your puppy’s age and weight to see its predicted adult size, with a realistic range and how far to trust it at that age. Free, no signup.';
@@ -13,12 +15,12 @@ const faqs = [
   {
     question: 'How accurate is a puppy weight calculator?',
     answer:
-      'Accurate enough to buy a crate, not accurate enough to argue with. For a purebred puppy past four months the estimate is usually within about 10%. Under twelve weeks it is rough — at that age a puppy is only a fifth to a third of its adult weight, so a small error now multiplies. For mixed breeds of unknown parentage it is a guess, though usually a better one than eyeballing it.',
+      'Accurate enough to buy a crate, not accurate enough to argue with. It uses growth curves from a study of about 50,000 healthy dogs, but your puppy may grow faster or slower than the middle of the curve. Under twelve weeks it is rough: an eight-week-old puppy is only about 15 to 30% of its adult weight, so a small error now multiplies. It gets steadily better from six months. For mixed breeds of unknown parentage it is a guess, though usually a better one than eyeballing it.',
   },
   {
     question: 'When do puppies stop growing?',
     answer:
-      'It depends almost entirely on size. Toy breeds are finished around nine or ten months. Small and medium breeds are essentially done by a year. Large breeds keep filling out until about eighteen months, and giant breeds can take two years — they stop growing taller well before they stop putting on mass across the chest and shoulders.',
+      'It depends on size, but less than people think. Most dogs of every size have about 95% of their adult weight by their first birthday. Toy breeds finish at about a year, small and medium breeds at 15 or 16 months, and large breeds at about 17. Giant breeds take around 18 months, and some keep filling out until they are two.',
   },
   {
     question: 'Can I tell adult size from paw size?',
@@ -63,7 +65,7 @@ const faqs = [
         <span class="tool-legend" id="pup-class-legend">Expected adult size</span>
         <div class="tool-segments tool-segments-3" role="radiogroup" aria-labelledby="pup-class-legend">
           {GROWTH_CLASSES.map((c, i) => (
-            <label class="tool-segment">
+            <label class="tool-segment" id={`size-${c.key}`}>
               <input type="radio" name="growth" value={c.key} checked={i === 3} autocomplete="off" />
               <span>{c.label}<small data-lb={c.adultRange.join(',')}>{c.adultRange[0]}–{c.adultRange[1]} lb</small></span>
             </label>
@@ -76,17 +78,17 @@ const faqs = [
     <div class="tool-result" id="pup-result">
       <div aria-live="polite" aria-atomic="true">
         <p class="tool-sub">Estimated adult weight</p>
-        <p class="tool-big" id="pup-adult">68 lb</p>
-        <p class="tool-headline" id="pup-range">Likely between 56 and 80 lb</p>
+        <p class="tool-big" id="pup-adult">79.1 lb</p>
+        <p class="tool-headline" id="pup-range">Likely between 65 and 93 lb</p>
       </div>
       <p class="tool-sub" id="pup-confidence"></p>
 
       <svg class="growth-chart" id="pup-chart" role="img" aria-label="Projected growth curve"></svg>
 
       <dl class="tool-stats">
-        <div class="tool-stat"><dt>Already grown</dt><dd id="pup-percent">50%</dd><small>of adult weight</small></div>
-        <div class="tool-stat"><dt>Still growing for</dt><dd id="pup-remaining">56</dd><small>more weeks</small></div>
-        <div class="tool-stat"><dt>Left to gain</dt><dd id="pup-togain">34 lb</dd><small>from today</small></div>
+        <div class="tool-stat"><dt>Already grown</dt><dd id="pup-percent">43%</dd><small>of adult weight</small></div>
+        <div class="tool-stat"><dt>Still growing for</dt><dd id="pup-remaining">59</dd><small>more weeks</small></div>
+        <div class="tool-stat"><dt>Left to gain</dt><dd id="pup-togain">45.1 lb</dd><small>from today</small></div>
       </dl>
 
       <details class="tool-more">
@@ -100,14 +102,19 @@ const faqs = [
     <h2 class="tool-h2">How the estimate works</h2>
     <p>
       Puppies reach a fairly consistent proportion of their adult weight at a given age — and that
-      proportion depends on how big they will eventually be. A toy breed is half-grown at twelve
-      weeks. A Great Dane at twelve weeks is under a third of its adult weight, because it has
-      another year and a half of growing to do.
+      proportion depends on how big they will eventually be. At twelve weeks a toy breed has
+      reached about 43% of its adult weight. A Great Dane has reached about 27%.
     </p>
     <p>
       So the calculation is a division: your puppy's weight today, divided by the fraction of adult
       weight typical for that age and size class. The range shown either side of it widens for
       younger puppies, because that is where the uncertainty genuinely is.
+    </p>
+    <p>
+      The fractions come from the WALTHAM puppy growth charts, which are based on about 50,000
+      healthy dogs (<a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0182064" rel="noopener">Salt
+      and colleagues, 2017</a>). We use the middle curve, averaged across males and females. The
+      charts start at twelve weeks, so anything younger is our own extension of the curve.
     </p>
 
     <h2 class="tool-h2">Rough milestones by size class</h2>
@@ -118,10 +125,7 @@ const faqs = [
         </thead>
         <tbody>
           {GROWTH_CLASSES.map((c) => {
-            const at = (w: number) => {
-              const pt = c.curve.find(([week]) => week >= w) ?? c.curve[c.curve.length - 1];
-              return `${Math.round(pt[1] * 100)}%`;
-            };
+            const at = (w: number) => `${Math.round(fractionAt(c, w) * 100)}%`;
             return (
               <tr>
                 <td><strong>{c.label}</strong><br /><small>{c.description}</small></td>
@@ -150,10 +154,19 @@ const faqs = [
       <strong>Growth is not smooth.</strong> Puppies grow in bursts, often alongside a few days of
       extra sleeping and eating. A flat fortnight followed by a jump is normal.
     </p>
+
+    <h2 class="tool-h2" id="by-breed">Puppy weight charts by breed</h2>
+    <p>Typical weights from 8 weeks to adult for {charted.length} breeds, from the same growth curves.</p>
+    <details class="tool-more">
+      <summary>Show all {charted.length} breeds</summary>
+      <ul class="breed-chart-links">
+        {charted.map((b) => <li><a href={`/breeds/${b.slug}#puppy-weight`}>{b.name}</a></li>)}
+      </ul>
+    </details>
   </section>
 
   <script>
-    import { predictAdultWeight, growthClass, type GrowthClass, type WeightPrediction } from '../../lib/tools/puppy-weight';
+    import { predictAdultWeight, growthClass, fractionAt, type GrowthClass, type WeightPrediction } from '../../lib/tools/puppy-weight';
     import { bindUnitSwitch, KG_PER_LB } from '../../lib/tools/units';
 
     const el = (id: string) => document.getElementById(id)!;
@@ -238,7 +251,12 @@ const faqs = [
 
       el('pup-adult').textContent = fmt(result.adultLb);
       el('pup-range').textContent = `Likely between ${Math.round(show(result.rangeLb[0]))} and ${Math.round(show(result.rangeLb[1]))} ${unit}`;
-      el('pup-confidence').textContent = result.confidenceNote;
+      // A curve for the wrong size gives the wrong answer, so say when the two disagree.
+      const [from, to] = growthClass(cls).adultRange;
+      const misfit = result.adultLb > to * 1.2 ? 'above' : result.adultLb < from * 0.8 ? 'below' : null;
+      el('pup-confidence').textContent = misfit
+        ? `That is well ${misfit} the size you picked. Try the next size ${misfit === 'above' ? 'up' : 'down'} for a better estimate.`
+        : result.confidenceNote;
       el('pup-percent').textContent = `${result.percentGrown}%`;
       el('pup-remaining').textContent = String(result.weeksRemaining);
       el('pup-togain').textContent = fmt(Math.max(0, result.adultLb - lb));
@@ -275,6 +293,16 @@ const faqs = [
       update();
     });
     document.querySelectorAll('input[name="growth"]').forEach((r) => r.addEventListener('change', update));
+
+    // Breed pages link to their size class, e.g. #size-small.
+    const linkedInput = [...document.querySelectorAll<HTMLInputElement>('input[name="growth"]')].find((i) => `#size-${i.value}` === location.hash);
+    if (linkedInput) {
+      linkedInput.checked = true;
+      // The default 34 lb only makes sense for a large puppy.
+      const def = growthClass(selectedClass());
+      const middle = (def.adultRange[0] + def.adultRange[1]) / 2;
+      weightInput.value = String(Math.round(middle * fractionAt(def, Number(ageInput.value))));
+    }
 
     let drawnAt = 0;
     new ResizeObserver(() => {

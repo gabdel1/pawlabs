@@ -88,11 +88,11 @@ export const es: LocaleStrings = {
       good: 'Ya ha hecho casi todo el crecimiento, así que esta estimación es fiable.',
     },
     intro: [
-      'Los perros pequeños terminan de crecer hacia los 10 meses; los gigantes pueden tardar casi dos años. Por eso la misma edad significa cosas distintas: a las 16 semanas un toy ha alcanzado unos dos tercios de su peso adulto y un gigante, menos de la mitad.',
+      'Los perros toy terminan de crecer hacia el año; los gigantes necesitan alrededor de año y medio, y a veces más. Por eso la misma edad significa cosas distintas: a las 16 semanas un toy ha alcanzado algo más de la mitad de su peso adulto y un gigante, cerca del 40 %.',
       'El resultado es una estimación con un margen de error que se muestra siempre. En un cachorro mestizo, elige el tamaño de los padres si lo conoces; si no, el veterinario puede orientarte.',
     ],
     faqs: [
-      { q: '¿A qué edad deja de crecer un cachorro?', a: 'Depende del tamaño: un toy hacia los 9–10 meses, un perro mediano alrededor del año, uno grande hacia los 16–18 meses y uno gigante puede seguir creciendo hasta los dos años.' },
+      { q: '¿A qué edad deja de crecer un cachorro?', a: 'Depende del tamaño: un toy hacia el año, uno pequeño o mediano hacia los 15–16 meses, uno grande hacia los 17 y uno gigante hacia los 18, aunque algunos siguen ganando cuerpo hasta los dos años. Al cumplir un año, casi todos tienen ya cerca del 95 % de su peso adulto.' },
       { q: '¿Es fiable la calculadora en cachorros muy jóvenes?', a: 'Menos. Antes de las 12 semanas el margen es de alrededor de un 25 % por arriba y por abajo. Hacia los ocho meses baja a menos del 10 %.' },
       { q: '¿El tamaño de las patas indica cuánto crecerá?', a: 'Es una pista poco fiable. El peso a una edad conocida y el tamaño de los padres predicen mucho mejor el peso adulto.' },
     ],

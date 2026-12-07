@@ -8,14 +8,14 @@
  * worse than no calculator, because people act on the numbers.
  */
 import { dogAgeToHuman, ageTable } from '../src/lib/tools/dog-age';
-import { predictAdultWeight, monthsToWeeks } from '../src/lib/tools/puppy-weight';
+import { predictAdultWeight, monthsToWeeks, classForAdultWeight, breedGrowthChart, GROWTH_CLASSES } from '../src/lib/tools/puppy-weight';
 import { dailyCalories } from '../src/lib/tools/calories';
 import { assessChocolate, ouncesForDose } from '../src/lib/tools/toxicity';
 import { convertUnit, G_PER_OZ, KG_PER_LB, prefersMetric } from '../src/lib/tools/units';
 import { calculatePregnancy } from '../src/lib/tools/whelping';
 
 let failures = 0;
-function check(label: string, actual: number | string, expected: number | string, tolerance = 0) {
+function check(label: string, actual: number | string | boolean | null, expected: number | string | boolean | null, tolerance = 0) {
   const ok = typeof actual === 'number' && typeof expected === 'number'
     ? Math.abs(actual - expected) <= tolerance
     : actual === expected;
@@ -39,12 +39,16 @@ check('6-month puppy stage', dogAgeToHuman(0.5, 'medium').stage, 'puppy');
 check('age table rows', ageTable('large').length, 16);
 
 console.log('\nPuppy adult weight');
-// A Labrador pup at 16 weeks is about half its adult weight.
-check('large pup 35 lb at 16 wks -> ~70 lb', predictAdultWeight(35, 16, 'large').adultLb, 70, 1);
-check('  ... percent grown = 50%', predictAdultWeight(35, 16, 'large').percentGrown, 50);
-// Toy breeds are half-grown by 12 weeks.
-check('toy pup 3 lb at 12 wks -> ~6 lb', predictAdultWeight(3, 12, 'toy').adultLb, 6, 0.3);
-check('giant pup grows for ~2 years', predictAdultWeight(30, 16, 'giant').weeksRemaining, 80);
+// Fractions read from the WALTHAM charts (Salt et al. 2017), male and female averaged.
+check('large pup 30 lb at 16 wks -> ~70 lb', predictAdultWeight(30, 16, 'large').adultLb, 70, 1);
+check('  ... percent grown = 43%', predictAdultWeight(30, 16, 'large').percentGrown, 43);
+check('toy pup 3 lb at 12 wks -> ~7 lb', predictAdultWeight(3, 12, 'toy').adultLb, 7, 0.3);
+check('giant pup grows for ~18 months', predictAdultWeight(30, 16, 'giant').weeksRemaining, 64);
+check('weights between classes: 12.5 lb is toy', classForAdultWeight(12.5).key, 'toy');
+check('  ... 100.5 lb is large', classForAdultWeight(100.5).key, 'large');
+check('curves never fall and end at 1', GROWTH_CLASSES.every((c) => c.curve.every(([, f], i) => i === 0 || f >= c.curve[i - 1][1]) && c.curve.at(-1)![0] === c.matureWeeks && c.curve.at(-1)![1] === 1), true);
+check('breed chart ends at the adult range', breedGrowthChart(20, 30)!.rows.at(-1)!.lb.join('-'), '20-30');
+check('no chart for a breed with several sizes', breedGrowthChart(6, 70), null);
 check('young pup flagged low confidence', predictAdultWeight(5, 8, 'medium').confidence, 'low');
 check('older pup flagged good', predictAdultWeight(50, 30, 'large').confidence, 'good');
 

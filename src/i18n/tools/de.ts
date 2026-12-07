@@ -88,11 +88,11 @@ export const de: LocaleStrings = {
       good: 'Das meiste Wachstum ist geschafft, diese Schätzung ist daher verlässlich.',
     },
     intro: [
-      'Kleine Hunde sind mit etwa 10 Monaten ausgewachsen, sehr große brauchen fast zwei Jahre. Dasselbe Alter bedeutet deshalb Unterschiedliches: Mit 16 Wochen hat ein Zwerghund etwa zwei Drittel seines Endgewichts erreicht, ein sehr großer Hund weniger als die Hälfte.',
+      'Zwerghunde sind mit etwa einem Jahr ausgewachsen, sehr große Hunde brauchen rund anderthalb Jahre, manche länger. Dasselbe Alter bedeutet deshalb Unterschiedliches: Mit 16 Wochen hat ein Zwerghund gut die Hälfte seines Endgewichts erreicht, ein sehr großer Hund knapp 40 %.',
       'Das Ergebnis ist eine Schätzung mit einer Spanne, die immer mit angezeigt wird. Wählen Sie bei einem Mischling die Größe der Eltern, wenn Sie sie kennen; sonst kann die Tierarztpraxis einschätzen, wohin es geht.',
     ],
     faqs: [
-      { q: 'Wann ist ein Welpe ausgewachsen?', a: 'Je nach Größe: ein Zwerghund mit etwa 9–10 Monaten, ein mittelgroßer Hund mit rund einem Jahr, ein großer mit 16–18 Monaten, und ein sehr großer kann bis zu zwei Jahre wachsen.' },
+      { q: 'Wann ist ein Welpe ausgewachsen?', a: 'Je nach Größe: ein Zwerghund mit etwa einem Jahr, ein kleiner oder mittelgroßer Hund mit 15–16 Monaten, ein großer mit etwa 17 und ein sehr großer mit etwa 18 Monaten; manche legen noch bis zum Alter von zwei Jahren an Masse zu. Am ersten Geburtstag haben die meisten Hunde schon rund 95 % ihres Endgewichts.' },
       { q: 'Ist der Rechner bei sehr jungen Welpen zuverlässig?', a: 'Weniger. Vor der 12. Woche liegt die Spanne bei etwa 25 % nach oben und unten. Mit etwa acht Monaten sinkt sie auf unter 10 %.' },
       { q: 'Zeigt die Pfotengröße, wie groß der Hund wird?', a: 'Sie ist ein unzuverlässiger Hinweis. Das Gewicht in einem bekannten Alter und die Größe der Eltern sagen das Endgewicht deutlich besser voraus.' },
     ],

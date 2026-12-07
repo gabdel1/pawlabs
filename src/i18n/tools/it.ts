@@ -88,11 +88,11 @@ export const it: LocaleStrings = {
       good: 'Ha già fatto quasi tutta la crescita, quindi questa stima è affidabile.',
     },
     intro: [
-      'I cani piccoli finiscono di crescere verso i 10 mesi; quelli giganti possono metterci quasi due anni. Per questo la stessa età significa cose diverse: a 16 settimane un toy ha raggiunto circa due terzi del peso adulto, un gigante meno della metà.',
+      'I cani toy finiscono di crescere verso l’anno; quelli giganti ci mettono circa un anno e mezzo, a volte di più. Per questo la stessa età significa cose diverse: a 16 settimane un toy ha raggiunto poco più della metà del peso adulto, un gigante circa il 40 %.',
       'Il risultato è una stima con un margine di errore, che viene sempre mostrato. Per un cucciolo meticcio scegli la taglia dei genitori se la conosci; altrimenti il veterinario può aiutarti a orientarti.',
     ],
     faqs: [
-      { q: 'A che età un cucciolo smette di crescere?', a: 'Dipende dalla taglia: un toy verso i 9–10 mesi, un cane di taglia media intorno all’anno, uno grande verso i 16–18 mesi e uno gigante può continuare a crescere fino ai due anni.' },
+      { q: 'A che età un cucciolo smette di crescere?', a: 'Dipende dalla taglia: un toy verso l’anno, un cane di taglia piccola o media verso i 15–16 mesi, uno grande verso i 17 e uno gigante verso i 18, anche se alcuni continuano a irrobustirsi fino ai due anni. Al primo compleanno quasi tutti hanno già circa il 95 % del peso adulto.' },
       { q: 'Il calcolatore è affidabile con cuccioli molto giovani?', a: 'Meno. Prima delle 12 settimane il margine è di circa il 25 % in più o in meno. Verso gli otto mesi scende sotto il 10 %.' },
       { q: 'Le zampe grandi dicono quanto crescerà?', a: 'Sono un indizio poco affidabile. Il peso a un’età nota e la taglia dei genitori prevedono molto meglio il peso adulto.' },
     ],

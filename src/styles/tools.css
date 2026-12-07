@@ -598,3 +598,10 @@
 .tool-promises { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem 1.75rem; margin: 1.75rem 0 0; padding: 0; list-style: none; font-size: 0.95rem; color: var(--color-ink-light); }
 .tool-promises li { display: flex; align-items: center; gap: 0.45rem; }
 .tool-promises svg { color: var(--color-brand-700); }
+
+/* Puppy weight charts: links to every breed's chart. */
+.tool-prose ul.breed-chart-links { margin: 0.5rem 0 0; columns: 3 8.5rem; column-gap: 1.5rem; }
+.tool-prose ul.breed-chart-links, .breed-chart-links li { list-style: none; padding: 0; }
+.breed-chart-links li { margin: 0; break-inside: avoid; }
+.breed-chart-links a { display: inline-block; padding: 0.3rem 0; }
+[id^='size-'] { scroll-margin-top: 45vh; }

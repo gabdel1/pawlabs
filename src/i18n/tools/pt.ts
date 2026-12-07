@@ -89,11 +89,11 @@ export const pt: LocaleStrings = {
       good: 'A maior parte do crescimento já aconteceu, então esta estimativa é confiável.',
     },
     intro: [
-      'Cães pequenos terminam de crescer por volta dos 10 meses; os gigantes podem levar quase dois anos. Por isso a mesma idade significa coisas diferentes: com 16 semanas, um cão toy já atingiu cerca de dois terços do peso adulto, e um gigante, menos da metade.',
+      'Cães toy terminam de crescer por volta de um ano; os gigantes levam cerca de um ano e meio, às vezes mais. Por isso a mesma idade significa coisas diferentes: com 16 semanas, um cão toy já atingiu pouco mais da metade do peso adulto, e um gigante, cerca de 40 %.',
       'O resultado é uma estimativa, sempre acompanhada da margem de erro. Para um filhote sem raça definida, escolha o porte dos pais, se souber; caso contrário, o veterinário pode orientar.',
     ],
     faqs: [
-      { q: 'Com que idade o filhote para de crescer?', a: 'Depende do porte: um toy por volta dos 9–10 meses, um cão médio por volta de um ano, um grande entre 16 e 18 meses, e um gigante pode crescer até os dois anos.' },
+      { q: 'Com que idade o filhote para de crescer?', a: 'Depende do porte: um toy por volta de um ano, um cão pequeno ou médio aos 15–16 meses, um grande por volta dos 17 e um gigante por volta dos 18, embora alguns ainda encorpem até os dois anos. Ao completar um ano, a maioria dos cães já tem cerca de 95 % do peso adulto.' },
       { q: 'A calculadora é confiável para filhotes muito novos?', a: 'Menos. Antes das 12 semanas a margem é de cerca de 25 % para mais ou para menos. Por volta dos oito meses, cai para menos de 10 %.' },
       { q: 'O tamanho das patas indica o tamanho adulto?', a: 'É uma pista pouco confiável. O peso em uma idade conhecida e o porte dos pais preveem muito melhor o peso adulto.' },
     ],

@@ -88,11 +88,11 @@ export const fr: LocaleStrings = {
       good: "L'essentiel de la croissance est fait : cette estimation est fiable.",
     },
     intro: [
-      "Les petits chiens ont fini leur croissance vers 10 mois ; les géants peuvent mettre près de deux ans. Le même âge ne veut donc pas dire la même chose : à 16 semaines, un chien toy a atteint environ les deux tiers de son poids adulte, un chien géant moins de la moitié.",
+      "Les chiens toy ont fini leur croissance vers un an ; les géants mettent environ un an et demi, parfois plus. Le même âge ne veut donc pas dire la même chose : à 16 semaines, un chien toy a atteint un peu plus de la moitié de son poids adulte, un chien géant près de 40 %.",
       "Le résultat est une estimation, toujours accompagnée de sa marge d'erreur. Pour un chiot croisé, choisissez la taille des parents si vous la connaissez ; sinon, votre vétérinaire peut vous orienter.",
     ],
     faqs: [
-      { q: 'À quel âge un chiot arrête-t-il de grandir ?', a: "Cela dépend de la taille : vers 9–10 mois pour un toy, environ un an pour un chien moyen, 16–18 mois pour un grand chien, et jusqu'à deux ans pour un géant." },
+      { q: 'À quel âge un chiot arrête-t-il de grandir ?', a: "Cela dépend de la taille : vers un an pour un toy, 15–16 mois pour un petit chien ou un chien moyen, environ 17 mois pour un grand et 18 mois pour un géant, même si certains s'étoffent encore jusqu'à deux ans. À un an, la plupart des chiens ont déjà atteint environ 95 % de leur poids adulte." },
       { q: 'Le calculateur est-il fiable pour un très jeune chiot ?', a: "Moins. Avant 12 semaines, la marge est d'environ 25 % en plus ou en moins. Vers huit mois, elle descend sous les 10 %." },
       { q: 'La taille des pattes indique-t-elle la taille adulte ?', a: "C'est un indice peu fiable. Le poids à un âge connu et la taille des parents prédisent bien mieux le poids adulte." },
     ],
