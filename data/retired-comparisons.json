@@ -1,6 +1,6 @@
 {
-  "updated": "2026-11-30",
-  "note": "Curated retirement list. Pages redirect to a topically related roundup where one exists, otherwise stay reachable with noindex. Nothing is deleted from the CMS. Also carries duplicate-angle articles produced by the planner bug fixed in 605f321; each redirects to the original it duplicated. On 2026-11-30 two look-alike head-to-heads were restored and rewritten (Cavalier King Charles Spaniel vs English Toy Spaniel, Smooth vs Wire Fox Terrier; American Water Spaniel vs Boykin Spaniel followed the same day): look-alike pairs turned out to be the comparisons that earn search clicks and Copilot citations, and the group roundups they redirected to did not answer the question.",
+  "updated": "2026-12-07",
+  "note": "Curated retirement list. Pages redirect to a topically related roundup where one exists, otherwise stay reachable with noindex. Nothing is deleted from the CMS. Also carries duplicate-angle articles produced by the planner bug fixed in 605f321; each redirects to the original it duplicated. On 2026-11-30 two look-alike head-to-heads were restored and rewritten (Cavalier King Charles Spaniel vs English Toy Spaniel, Smooth vs Wire Fox Terrier; American Water Spaniel vs Boykin Spaniel followed the same day): look-alike pairs turned out to be the comparisons that earn search clicks and Copilot citations, and the group roundups they redirected to did not answer the question. On 2026-12-07 the two busy-professionals roundups were folded into a rewritten full-time-workers page, and the second travel roundup into the first.",
   "monitorOnly": [
     "anatolian-shepherd-dog-vs-bernese-mountain-dog-comparison"
   ],
@@ -307,6 +307,48 @@
       "redirectTo": "/compare/lowest-shedding-dogs-for-allergy-sufferers",
       "why": "five of its six breeds are on the allergy page it redirects to; its Bichon Frise section is merged there",
       "breeds": []
+    },
+    {
+      "slug": "best-dogs-busy-professionals-long-hours",
+      "title": "Best Dogs for Busy Professionals With Long Hours",
+      "redirectTo": "/compare/best-dogs-for-full-time-workers",
+      "why": "same reader as the full-time-workers page, which now covers long and unpredictable hours",
+      "breeds": [
+        "basset-hound",
+        "boston-terrier",
+        "cavalier-king-charles-spaniel",
+        "chihuahua",
+        "french-bulldog",
+        "pug"
+      ]
+    },
+    {
+      "slug": "best-dogs-for-busy-professionals",
+      "title": "Dogs for Busy Professionals Who Can't Stick to a Routine",
+      "redirectTo": "/compare/best-dogs-for-full-time-workers",
+      "why": "same reader as the full-time-workers page, which now covers long and unpredictable hours",
+      "breeds": [
+        "boston-terrier",
+        "bulldog",
+        "coton-de-tulear",
+        "french-bulldog",
+        "shiba-inu",
+        "xoloitzcuintli"
+      ]
+    },
+    {
+      "slug": "best-dogs-for-people-who-travel-2",
+      "title": "Best Dogs for Frequent Travelers Who Need Adaptable Companions",
+      "redirectTo": "/compare/best-dogs-for-people-who-travel",
+      "why": "duplicate angle: the same travel question answered with sporting breeds",
+      "breeds": [
+        "clumber-spaniel",
+        "cocker-spaniel",
+        "english-setter",
+        "english-springer-spaniel",
+        "flat-coated-retriever",
+        "vizsla"
+      ]
     }
   ]
 }
