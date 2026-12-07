@@ -36,6 +36,8 @@ const LOOKALIKES: { slugs: [string, string]; tell: string }[] = [
   { slugs: ['siberian-husky', 'alaskan-malamute'], tell: 'Look at the eyes and the bulk. A Husky is lean and may have blue eyes, or one of each colour. A Malamute is far heavier, with a broad head, and its eyes should be brown.' },
   { slugs: ['belgian-malinois', 'german-shepherd-dog'], tell: 'Look at the back and the coat. A Malinois is square, with a level back and short fawn hair tipped with black. A German Shepherd is longer, slopes towards the tail, and has a thicker coat, often with a black saddle.' },
   { slugs: ['boston-terrier', 'french-bulldog'], tell: 'Look at the ears and legs. A Frenchie has wide, round-tipped bat ears and a low, heavy body. A Boston has pointed ears, longer legs and tuxedo markings.' },
+  { slugs: ['cardigan-welsh-corgi', 'pembroke-welsh-corgi'], tell: 'Look at the tail. A Cardigan has a long, bushy one. A Pembroke usually has almost none, because it is docked or naturally short, but where docking is banned many keep a full tail. Then check the coat: brindle and blue merle are Cardigan colours, not Pembroke ones.' },
+  { slugs: ['cavalier-king-charles-spaniel', 'english-toy-spaniel'], tell: 'Look at the nose from the side. A Cavalier has a short but clear muzzle and a nearly flat top to its head. An English Toy Spaniel has a flat face, with the nose set back between the eyes, and a high, domed head.' },
   { slugs: ['australian-shepherd', 'border-collie'], tell: 'Look at the tail and the build. Many Aussies have a short, bobbed tail and a sturdier body. A Border Collie is lighter, with a long tail carried low.' },
   { slugs: ['bernese-mountain-dog', 'great-swiss-mountain-dog'], tell: 'Look at the coat. The colours are the same, but a Bernese has long, silky hair and a Greater Swiss has a short, close coat.' },
   { slugs: ['collie', 'shetland-sheepdog'], tell: 'Look at the size. A Sheltie has the same long coat and narrow face, but stands 13 to 16 inches tall, where a Collie reaches 22 to 26.' },
@@ -61,8 +63,6 @@ const lookalikes = LOOKALIKES.map(({ slugs, tell }) => {
 
 // Pairs with an article but no photos that show the difference well enough.
 const MORE_PAIRS: [string, string][] = [
-  ['cardigan-welsh-corgi', 'pembroke-welsh-corgi'],
-  ['cavalier-king-charles-spaniel', 'english-toy-spaniel'],
   ['australian-shepherd', 'miniature-american-shepherd'],
   ['flat-coated-retriever', 'golden-retriever'],
   ['smooth-fox-terrier', 'wire-fox-terrier'],

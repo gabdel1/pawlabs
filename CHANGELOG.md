@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-07 — New Cardigan Corgi and English Toy Spaniel photos
+
+- The old Cardigan photo hid the tail and the old English Toy Spaniel had a
+  Cavalier's muzzle. Both are replaced (`cardigan-welsh-corgi.jpg`,
+  `english-toy-spaniel.jpg`), with their share and Pinterest images redone. The
+  old files stay in the CMS, so existing links to them still work.
+- **Photo identifier:** Cardigan/Pembroke and Cavalier/English Toy Spaniel move
+  from the text links to the photo pairs, which makes ten.
+
 ## 2026-12-07 — One page for working owners; look-alikes; chocolate by weight
 
 - **Full-time workers:** rewritten as "Best Dogs for Full-Time Workers and Busy
