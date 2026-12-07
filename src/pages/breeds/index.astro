@@ -79,7 +79,7 @@ function traitTextColor(val: number): string {
 >
   <Nav activePage="breeds" />
 
-  <main class="min-h-screen bg-surface noise pt-32 sm:pt-36">
+  <main id="content" class="min-h-screen bg-surface noise pt-32 sm:pt-36">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
       <div class="mb-8 sm:mb-12 reveal">
         <Breadcrumbs items={breadcrumbs} />
@@ -581,23 +581,4 @@ function traitTextColor(val: number): string {
 
   applyFilters();
 
-  // Mobile menu
-  const hamburger = document.getElementById('hamburger-btn');
-  const overlay = document.getElementById('mobile-overlay');
-  const drawer = document.getElementById('mobile-drawer');
-  const drawerClose = document.getElementById('drawer-close');
-
-  function openDrawer() {
-    overlay?.classList.add('open');
-    drawer?.classList.add('open');
-    hamburger?.setAttribute('aria-expanded', 'true');
-  }
-  function closeDrawer() {
-    overlay?.classList.remove('open');
-    drawer?.classList.remove('open');
-    hamburger?.setAttribute('aria-expanded', 'false');
-  }
-  hamburger?.addEventListener('click', openDrawer);
-  overlay?.addEventListener('click', closeDrawer);
-  drawerClose?.addEventListener('click', closeDrawer);
 </script>

@@ -242,7 +242,7 @@ const socialTitle = ogTitle ?? pageTitle;
 
     <!-- Additional SEO & Performance -->
     <meta name="generator" content={Astro.generator} />
-    <meta name="theme-color" content="#1A535C" />
+    <meta name="theme-color" content="#18503E" />
     <meta name="author" content="PawLabs" />
     <meta name="publisher" content="PawLabs" />
     <meta name="geo.region" content="US" />
@@ -255,6 +255,8 @@ const socialTitle = ogTitle ?? pageTitle;
     ))}
   </head>
   <body class="antialiased">
+    {/* English pages only: the translated ones have no navigation to skip. */}
+    {lang.startsWith('en') && <a href="#content" class="skip-link">Skip to content</a>}
     <slot />
   </body>
 </html>

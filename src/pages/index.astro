@@ -560,33 +560,9 @@ const methodology = [
 
   <Footer note="Breed profiles are researched from kennel club standards and expert veterinary resources." />
 
-  <!-- Mobile Nav + Featured Shuffle -->
+  <!-- Featured shuffle -->
   <script is:inline>
     document.addEventListener('DOMContentLoaded', () => {
-      const btn = document.getElementById('hamburger-btn');
-      const overlay = document.getElementById('mobile-overlay');
-      const drawer = document.getElementById('mobile-drawer');
-      const closeBtn = document.getElementById('drawer-close');
-
-      if (btn && overlay && drawer) {
-        const openDrawer = () => {
-          overlay.classList.add('open');
-          drawer.classList.add('open');
-          btn.setAttribute('aria-expanded', 'true');
-          document.body.style.overflow = 'hidden';
-        };
-        const closeDrawer = () => {
-          overlay.classList.remove('open');
-          drawer.classList.remove('open');
-          btn.setAttribute('aria-expanded', 'false');
-          document.body.style.overflow = '';
-        };
-
-        btn.addEventListener('click', openDrawer);
-        overlay.addEventListener('click', closeDrawer);
-        if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
-      }
-
       const featuredBreedCards = Array.from(document.querySelectorAll('.featured-breed-card'));
       const shuffleFeaturedBreedsBtn = document.getElementById('shuffle-featured-breeds');
       const featuredBreedStatus = document.getElementById('featured-breed-status');

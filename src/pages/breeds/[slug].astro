@@ -188,7 +188,7 @@ const pageSchemas = faqJsonLd ? [jsonLd, faqJsonLd] : [jsonLd];
     <Breadcrumbs items={breadcrumbs} />
   </div>
 
-  <main class="min-h-screen bg-surface noise">
+  <main id="content" class="min-h-screen bg-surface noise">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
 
       <!-- Hero / Header Card -->
@@ -634,24 +634,3 @@ const pageSchemas = faqJsonLd ? [jsonLd, faqJsonLd] : [jsonLd];
   }
 </style>
 
-<script>
-  // Mobile menu
-  const hamburger = document.getElementById('hamburger-btn');
-  const overlay = document.getElementById('mobile-overlay');
-  const drawer = document.getElementById('mobile-drawer');
-  const drawerClose = document.getElementById('drawer-close');
-
-  function openDrawer() {
-    overlay?.classList.add('open');
-    drawer?.classList.add('open');
-    hamburger?.setAttribute('aria-expanded', 'true');
-  }
-  function closeDrawer() {
-    overlay?.classList.remove('open');
-    drawer?.classList.remove('open');
-    hamburger?.setAttribute('aria-expanded', 'false');
-  }
-  hamburger?.addEventListener('click', openDrawer);
-  overlay?.addEventListener('click', closeDrawer);
-  drawerClose?.addEventListener('click', closeDrawer);
-</script>
