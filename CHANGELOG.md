@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-07 — Cardigan vs Pembroke corgi, rewritten
+
+- The page was shown 179 times in 28 days at about position 26, for searches
+  asking how the two differ. It barely said. It now opens with the answer, both
+  photos and a table from the AKC standards: tail, ears, size, colours, feet.
+- Shorter, about 1,000 words instead of 1,860. Claims about what "owners
+  describe" and exact time differences are gone, as no source supported them.
+- New search title and description. The address is unchanged.
+- `docs/growth/indexing-queue.md` updated from Search Console: 13 breeds are now
+  indexed, 4 joined, and 11 that Google has just visited are set aside.
+
 ## 2026-12-07 — Dog age calculator: lifespans and giant breeds
 
 - **Lifespan:** large and giant dogs were measured against 10 and 8 years. A 2023

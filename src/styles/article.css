@@ -34,6 +34,13 @@
   .article-content ol { list-style: decimal; }
   .article-content strong { color: #122028; font-weight: 700; }
   .article-content a { color: #0c6076; text-decoration: underline; }
+  .article-content .table-scroll { overflow-x: auto; margin-bottom: 1.5rem; }
+  .article-content table { width: 100%; border-collapse: collapse; font-size: 0.95rem; line-height: 1.5; color: #41565f; }
+  .article-content th, .article-content td { text-align: left; vertical-align: top; padding: 0.65rem 0.75rem; border-bottom: 1px solid rgba(18, 32, 40, 0.1); }
+  .article-content th { color: #122028; font-weight: 700; }
+  .article-content .photo-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.5rem 0; }
+  .article-content .photo-pair img { width: 100%; height: auto; border-radius: 1rem; }
+  .article-content figcaption { font-size: 0.85rem; color: #41565f; margin-top: 0.5rem; }
 
   .verdict-block {
     background: linear-gradient(135deg, #122028, #1b3742);
@@ -64,4 +71,7 @@
   @media (max-width: 640px) {
     .article-content h2 { font-size: 1.35rem; }
     .article-content h3 { font-size: 1.08rem; }
+    .article-content table { font-size: 0.85rem; }
+    .article-content th, .article-content td { padding: 0.5rem 0.4rem; }
+    .article-content .photo-pair { gap: 0.6rem; }
   }

@@ -450,6 +450,12 @@ const COMPARISON_SEO_OVERRIDES: Record<string, { title?: string; description?: s
       'Golden Retriever, Labrador and Collie rank top three on kid tolerance, ' +
       'low startle response and reliable recall. Six breeds ranked, with the drawbacks.',
   },
+  'cardigan-welsh-corgi-vs-pembroke-welsh-corgi': {
+    title: 'Cardigan vs Pembroke Welsh Corgi: Differences | PawLabs',
+    description:
+      'A Cardigan has a long, bushy tail; a Pembroke usually has almost none. See how the two ' +
+      'corgis differ in size, ears, colour, energy and barking.',
+  },
 };
 
 /**
