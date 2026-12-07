@@ -29,6 +29,8 @@ const API = process.env.PAYLOAD_API_URL || 'http://127.0.0.1:3000/api';
 const WIDTH = 1200;
 const HEIGHT = 630;
 const PHOTO_W = 470;
+/** Long dogs whose nose the automatic crop cuts off. */
+const CENTRED = new Set(['cardigan-welsh-corgi']);
 
 /** Point fontconfig at the vendored font before sharp loads librsvg. */
 function configureFonts(): string {
@@ -200,7 +202,7 @@ async function renderCard(breed: Breed): Promise<'written' | 'skipped'> {
 
   if (photo) {
     const panel = await sharp(photo)
-      .resize(PHOTO_W, HEIGHT - 120, { fit: 'cover', position: 'attention' })
+      .resize(PHOTO_W, HEIGHT - 120, { fit: 'cover', position: CENTRED.has(breed.slug) ? 'centre' : 'attention' })
       .composite([{ input: roundedMask(PHOTO_W, HEIGHT - 120, 36), blend: 'dest-in' }])
       .png()
       .toBuffer();
