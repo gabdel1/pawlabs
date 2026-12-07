@@ -1,5 +1,28 @@
 # Changelog
 
+## 2026-12-07 — Studio dogs: a redesign of the site and the calculators
+
+- **Artwork:** 21 studio cut-outs of dogs (made with Higgsfield, `gpt_image_2_6`,
+  transparent background) replace the emoji and stock gradients. The masters are
+  in `/var/backups/pawlabs/site-art`; `scripts/build-site-art.ts` trims them and
+  writes the web sizes to `public/art`. `Art.astro` shows one, `PageStage.astro`
+  is the coloured page header with a dog standing on the block below it.
+- **Calculators:** answer beside the questions, and a picture of each answer: a
+  life track, a growth curve, a bowl per meal, a dose scale, a pregnancy track
+  with a calendar download. Pounds or kilograms are chosen by the browser's
+  region. The translated pages share the new layout.
+- **Fixed, wrong dose after changing units:** ticking "use kilograms" on the
+  chocolate calculator worked out a 30 lb dog as 30 kg, showing 4.3 mg/kg instead
+  of 9.4, until another field changed. The puppy and food calculators had the
+  same fault. `src/lib/tools/units.ts` now converts before recalculating.
+- **Fixed, phone menu:** the menu button only worked on the homepage and the
+  breed pages. Its script now ships with the nav.
+- **Fixed, guides:** the two guides had no heading, paragraph or list styling,
+  because those rules were scoped to breed profiles.
+- **Share cards:** redrawn with the same dogs. `scripts/generate-og-images.ts`
+  now needs `CHROME_BIN` when a card has to be drawn; the cards are committed, so
+  a normal build does not.
+
 ## 2026-11-30 — Two roundups in Italian; stray subdomains; long headings
 
 - **Italian:** Bing's AI Performance report showed Copilot citing the English
