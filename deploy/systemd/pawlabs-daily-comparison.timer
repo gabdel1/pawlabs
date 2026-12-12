@@ -1,0 +1,21 @@
+[Unit]
+Description=PawLabs — new breed comparison on Monday, Wednesday and Friday
+
+[Timer]
+# Daily again since 2026-11-30.
+#
+# From September to November 2026 this ran twice a week (Tue, Sat): an ads
+# reviewer had read an article a day as a content mill. Since then the queue
+# has been cut to look-alike head-to-heads gated on search demand, and those
+# are the pages Google indexes and people click, so the owner chose to publish
+# the queued ones daily. To go back: OnCalendar=Tue,Sat *-*-* 04:17:00
+#
+# 04:17 rather than the hour, so it does not collide with everything else.
+OnCalendar=Mon,Wed,Fri *-*-* 04:17:00
+# If the box was off at 04:17, run once it is back.
+Persistent=true
+RandomizedDelaySec=600
+Unit=pawlabs-daily-comparison.service
+
+[Install]
+WantedBy=timers.target

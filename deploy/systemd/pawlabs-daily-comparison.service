@@ -1,0 +1,15 @@
+[Unit]
+Description=PawLabs — generate and publish one breed comparison, then rebuild the site
+After=network-online.target pawlabs-cms.service
+Wants=network-online.target
+Requires=pawlabs-cms.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/srv/pet
+ExecStart=/srv/pet/scripts/daily-comparison.sh
+# Generation ~30s + build ~60s; well inside this, but do not hang forever.
+TimeoutStartSec=900
+Nice=10
+StandardOutput=journal
+StandardError=journal

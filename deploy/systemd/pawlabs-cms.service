@@ -1,0 +1,16 @@
+[Unit]
+Description=PawLabs CMS (Payload + Next.js)
+After=postgresql.service
+Requires=postgresql.service
+
+[Service]
+Type=simple
+WorkingDirectory=/srv/pet/cms
+Environment=NODE_ENV=production
+Environment=NODE_OPTIONS=--no-deprecation
+ExecStart=/usr/bin/npx next start -H 127.0.0.1 -p 3000
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
