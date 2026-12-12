@@ -33,7 +33,7 @@ log() { printf '%s  %s\n' "$(date -Is)" "$*" | tee -a "$LOG"; }
 # Email the outcome (scripts/notify.sh; needs ALERT_EMAIL in cms/.env).
 # Exit 0 with a published comparison sends a short success note; any other
 # non-zero exit sends the failure and the last lines of the log.
-RUN_START_LINE=$(wc -l <"$LOG" 2>/dev/null || echo 0)
+RUN_START_LINE=$( { wc -l <"$LOG"; } 2>/dev/null || echo 0)
 PUBLISHED_TITLE=""
 on_exit() {
   local rc=$?
