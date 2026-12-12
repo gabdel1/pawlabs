@@ -1,0 +1,14 @@
+[Unit]
+Description=PawLabs — nightly database and image backup with a restore test
+After=postgresql.service
+Requires=postgresql.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=/srv/pet
+ExecStart=/srv/pet/scripts/backup.sh
+TimeoutStartSec=1800
+Nice=10
+IOSchedulingClass=idle
+StandardOutput=journal
+StandardError=journal

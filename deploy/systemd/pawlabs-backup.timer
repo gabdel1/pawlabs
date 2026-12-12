@@ -1,0 +1,11 @@
+[Unit]
+Description=PawLabs — nightly backup, before the comparison job
+
+[Timer]
+OnCalendar=*-*-* 03:40:00
+Persistent=true
+RandomizedDelaySec=300
+Unit=pawlabs-backup.service
+
+[Install]
+WantedBy=timers.target
