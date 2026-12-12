@@ -1,5 +1,22 @@
 # Changelog
 
+## 2026-12-12 — Server safety: CMS closed, nightly backups, safer publishing
+
+- **CMS closed to the internet.** It answered on the server's public address at
+  port 3000, around nginx, which let anyone fake the address the photo identifier
+  limits by. It now listens on 127.0.0.1 only, and the firewall allows only SSH,
+  HTTP and HTTPS.
+- **Nightly backups.** `scripts/backup.sh` (timer at 03:40 UTC) dumps the database,
+  proves each dump restores, archives the images weekly, keeps 14 days, and copies
+  them off the server once storage keys are in `cms/.env`. Until now every backup
+  was made by hand and kept on the same disk.
+- **Safer nightly job.** It now runs all six deploy checks, not one, keeps the
+  previous build for `scripts/rollback-site.sh`, and emails each publish or failure
+  (`scripts/notify.sh`, once `ALERT_EMAIL` is set).
+- **Three comparisons a week**, not seven: Monday, Wednesday and Friday. The time
+  goes to the breed profiles Google skips, in the order in
+  `docs/growth/profile-upgrades.md`.
+
 ## 2026-12-07 — Cardigan Welsh Corgi height
 
 - The profile said 10 to 12 inches. The AKC standard gives 10.5 to 12.5, as the

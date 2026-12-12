@@ -325,13 +325,20 @@ cd /srv/pet && npm run build
 
 ## Comparison Automation
 
-One comparison article a day, published and live without anyone touching it.
+Three comparison articles a week, published and live without anyone touching it.
 
-`pawlabs-daily-comparison.timer` fires **every day at 04:17** (plus up to
-10 minutes of jitter), runs `scripts/daily-comparison.sh`, which asks the CMS for the
-best remaining subject, writes and publishes the article, then rebuilds the static site.
-It ran twice a week from September to November 2026 (see the ads review below) and went
-back to daily on 2026-11-30, once the queue held only look-alike head-to-heads.
+`pawlabs-daily-comparison.timer` fires on **Monday, Wednesday and Friday at 04:17**
+(plus up to 10 minutes of jitter), runs `scripts/daily-comparison.sh`, which asks the
+CMS for the best remaining subject, writes and publishes the article, then rebuilds the
+static site. It ran twice a week from September to November 2026 (see the ads review
+below), daily from 2026-11-30, and three times a week from 2026-12-12, so that time goes
+into the breed profiles Google is not indexing (`docs/growth/profile-upgrades.md`).
+
+Before the new build goes live it must pass the same checks as a manual deploy:
+`seo-verify`, `check-structured-data`, `check-links`, `check-trait-csv`,
+`check-translations` and `check-tools`. The build it replaces is kept in `dist-prev`;
+`scripts/rollback-site.sh` swaps the two back. Each run that publishes, and each run that
+fails, sends an email through `scripts/notify.sh` (see Operations below).
 
 ### What it will and will not write
 
@@ -380,12 +387,68 @@ set `map_hash_bucket_size` first, since nginx rejects a duplicate declaration.
 | `tail -f /srv/pet/.daily-comparison.log` | The script's own log |
 | `sudo systemctl disable --now pawlabs-daily-comparison.timer` | Turn the whole thing off |
 | `./scripts/daily-comparison.sh` | Run by hand, same behaviour |
+| `./scripts/rollback-site.sh` | Put the previous build back live (run again to undo) |
 
 Set `COMPARISON_STATUS=draft` to have it stage articles for review instead of publishing:
 
 ```bash
 sudo systemctl edit pawlabs-daily-comparison.service   # add: Environment=COMPARISON_STATUS=draft
 ```
+
+Copies of all PawLabs systemd units live in `deploy/systemd/`. After changing one there,
+copy it to `/etc/systemd/system/` and run `sudo systemctl daemon-reload`.
+
+---
+
+## Operations: backups, alerts, firewall
+
+### Backups
+
+`pawlabs-backup.timer` runs `scripts/backup.sh` every night at 03:40 UTC, before the
+comparison job. It dumps the database to `/var/backups/pawlabs/nightly/`, restores the
+dump into a scratch database to prove it loads (breed and comparison counts must match
+the live ones), archives `cms/media` once a week, keeps 14 days of dumps and the two
+newest image archives, and warns when the disk is over 85% full.
+
+Off-site copies start once these are set in `cms/.env` (any S3-compatible storage:
+Linode Object Storage, Backblaze B2, Cloudflare R2, AWS S3). Give the key access to that
+one bucket only, and add a lifecycle rule on the bucket to expire objects after 30 days:
+
+```
+BACKUP_S3_ENDPOINT=https://us-east-1.linodeobjects.com
+BACKUP_S3_REGION=us-east-1
+BACKUP_S3_BUCKET=
+BACKUP_S3_ACCESS_KEY=
+BACKUP_S3_SECRET_KEY=
+```
+
+| Command | Description |
+|---|---|
+| `sudo systemctl start pawlabs-backup.service` | Back up now |
+| `journalctl -u pawlabs-backup -n 30 --no-pager` | Result of recent backups |
+| `ls -lh /var/backups/pawlabs/nightly/` | What is kept on this server |
+
+Restore the database from a dump (stop the CMS first; this replaces all content):
+
+```bash
+sudo systemctl stop pawlabs-cms
+pg_restore --clean --if-exists --no-owner -d "$DATABASE_URI" /var/backups/pawlabs/nightly/db-<stamp>.dump
+sudo systemctl start pawlabs-cms
+```
+
+### Alerts
+
+`scripts/notify.sh "<subject>" <file|->` sends an email through Brevo's transactional
+API. It needs `ALERT_EMAIL` in `cms/.env` (and `ALERT_FROM` if that address is not a
+verified sender in Brevo). Without them it prints a line and sends nothing; it never
+makes the caller fail.
+
+### Network
+
+The CMS listens on `127.0.0.1:3000` only; the public reaches it through nginx
+(`/api`, `/admin`, `/_next`, `/media`). The firewall (`ufw`) denies all incoming
+traffic except SSH (22), HTTP (80) and HTTPS (443). `sudo ufw status verbose` shows the
+rules.
 
 ### The content plan
 

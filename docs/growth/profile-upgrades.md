@@ -1,0 +1,58 @@
+# Breed profile upgrades
+
+Written 2026-12-12. Google has crawled 125 of the 201 breed profiles and chosen not
+to index them (`indexing-queue.md`). Every one of the 20 below was last edited on
+2026-10-25, before the calculators and the corgi comparison were checked against
+published sources, and those checks found real errors (the Cardigan was an inch
+short). Indexing requests alone have not been enough, so the nightly job now writes
+three comparisons a week instead of seven, and that time goes here.
+
+Work down the table. A profile is done when every step below is true; put the date
+in the last column and add a line to `CHANGELOG.md`.
+
+## What an upgrade means
+
+1. **Numbers from a source.** Height and weight from the AKC standard (or the Kennel
+   Club or FCI one where the AKC is silent); lifespan from a published study where one
+   covers the breed, otherwise the breed club. Fix the CMS fields, the article and
+   `src/data/faqs/<slug>.json` together, so they agree.
+2. **Nothing unsupported.** Remove claims no source backs: what "owners report",
+   exact exercise minutes, health percentages without a study. `scan-first-person`
+   already blocks first-person experience.
+3. **Answer the search first.** Check the page's queries in Search Console and the
+   look-alike breeds people confuse it with; the opening paragraph should answer the
+   most common one.
+4. **Sources at the end**, linked, as on the corgi comparison.
+5. **Rebuild and check** with the deploy recipe in `COMMANDS.md`, then leave the URL
+   for the daily indexing-request task. Do not request indexing from here.
+
+## Order
+
+Highest search interest first, using the seed scores in `data/search-demand.json`
+(an estimate, not measured volume), then alphabetically.
+
+| # | Profile | Interest | Upgraded |
+|---|---|---|---|
+| 1 | [cairn-terrier](https://pawlabs.org/breeds/cairn-terrier) | 95 | |
+| 2 | [chesapeake-bay-retriever](https://pawlabs.org/breeds/chesapeake-bay-retriever) | 95 | |
+| 3 | [collie](https://pawlabs.org/breeds/collie) | 95 | |
+| 4 | [akita](https://pawlabs.org/breeds/akita) | 85 | |
+| 5 | [beagle](https://pawlabs.org/breeds/beagle) | 85 | |
+| 6 | [border-collie](https://pawlabs.org/breeds/border-collie) | 85 | |
+| 7 | [boston-terrier](https://pawlabs.org/breeds/boston-terrier) | 85 | |
+| 8 | [boxer](https://pawlabs.org/breeds/boxer) | 85 | |
+| 9 | [bulldog](https://pawlabs.org/breeds/bulldog) | 85 | |
+| 10 | [chihuahua](https://pawlabs.org/breeds/chihuahua) | 85 | |
+| 11 | [doberman-pinscher](https://pawlabs.org/breeds/doberman-pinscher) | 85 | |
+| 12 | [french-bulldog](https://pawlabs.org/breeds/french-bulldog) | 85 | |
+| 13 | [german-shepherd-dog](https://pawlabs.org/breeds/german-shepherd-dog) | 85 | |
+| 14 | [golden-retriever](https://pawlabs.org/breeds/golden-retriever) | 85 | |
+| 15 | [great-dane](https://pawlabs.org/breeds/great-dane) | 85 | |
+| 16 | [havanese](https://pawlabs.org/breeds/havanese) | 85 | |
+| 17 | [mastiff](https://pawlabs.org/breeds/mastiff) | 85 | |
+| 18 | [miniature-schnauzer](https://pawlabs.org/breeds/miniature-schnauzer) | 85 | |
+| 19 | [pembroke-welsh-corgi](https://pawlabs.org/breeds/pembroke-welsh-corgi) | 85 | |
+| 20 | [pomeranian](https://pawlabs.org/breeds/pomeranian) | 85 | |
+
+When these are done, take the next ones from `indexing-queue.md` in the same order,
+and compare the indexed count in Search Console with the 205 pages of 2026-12-07.
