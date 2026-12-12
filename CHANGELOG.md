@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026-12-12 — Chesapeake Bay Retriever profile, checked against sources
+
+- Second profile from `docs/growth/profile-upgrades.md`, rewritten from the AKC and
+  Kennel Club standards, the AKC breed page and history, the American Chesapeake
+  Club health statement, the Merck Veterinary Manual and a 2024 UK lifespan study.
+- The figures on the page were already right; the text was not. Removed claims no
+  source supports: "an hour or two" of exercise, "3 to 4 cups" of food, a puppy
+  taking "hours" to learn sit, a dog opening a gate "after watching once".
+- **History:** the old text had the AKC recognising the breed in 1878 and the
+  founding dogs crossed with "local hounds". The AKC's own pages give 1878 and
+  1888, and its history says coonhounds were "very likely" one contributor; the
+  page now says exactly that.
+- New: the coat and colour rules from both standards, the four health tests the
+  breed club asks for, the UK median lifespan (11.6 years, small sample), and the
+  Maryland state dog. All eleven FAQ answers rewritten.
+
 ## 2026-12-12 — Cairn Terrier profile, checked against sources
 
 - The first profile from `docs/growth/profile-upgrades.md`. Rewritten from the AKC

@@ -5,21 +5,22 @@
   "model": "grok-4.20-0309-non-reasoning",
   "note": "Reviewed answer text. Edit freely — this file is the source of truth and is not regenerated on build.",
   "quick": {
-    "sheds": "Moderately, year-round",
-    "hypoallergenic": "No — double coat",
-    "barks": "Moderately, when protective"
+    "sheds": "Moderately; weekly brushing",
+    "hypoallergenic": "No",
+    "barks": "Moderately"
   },
   "answers": {
-    "children": "Chesapeake Bay Retrievers are moderately good with children when raised with them. Their large powerful build and determined nature mean they can overwhelm smaller children during play, yet their protective loyalty leads them to moderate strength around older kids they know well, reflecting the independent working style developed for harsh waterfowl retrieval.",
-    "other-pets": "Chesapeake Bay Retrievers can get along with other pets if introduced carefully. Their protective temperament and history as determined hunters of waterfowl can create wariness toward strange animals, while same-sex tension sometimes appears because of their independent and stubborn streak.",
-    "exercise": "Chesapeake Bay Retrievers need two hours of vigorous daily exercise. Long swims, muddy trail runs or intense retrieving games suit their unmatched stamina and natural swimming ability, while unmet high exercise demands from their waterfowl hunting background quickly lead to destructive behavior.",
-    "shedding": "Yes, Chesapeake Bay Retrievers shed moderately year-round with heavier seasonal shedding. Their short double coat is water-repellent and dense, trapping loose hair that clings to furniture and clothing, while the rugged texture reflects the breed's development for icy Chesapeake Bay conditions.",
-    "hypoallergenic": "The Chesapeake Bay Retriever has a short double coat that sheds moderately and spreads dander around the house. Its water-repellent outer layer traps debris from harsh bay conditions, which then scatters indoors after a hunt. No breed is genuinely hypoallergenic and the Chessie is not among those usually suggested to allergy sufferers.",
-    "training": "Chesapeake Bay Retrievers are moderately easy to train. Their high intelligence and work ethic respond well to consistent handlers, yet the stubborn independent streak bred for retrieving without constant direction can make them slow to obey commands they find pointless.",
-    "lifespan": "Chesapeake Bay Retrievers live 10-13 years. The powerful, heavy-boned frame built for breaking ice and hauling birds is sturdy, but it is a lot of dog to carry into old age, and the working drive rarely fades before the joints do. Keeping one lean matters more here than in a lighter gundog.",
-    "size": "Chesapeake Bay Retrievers reach 55-80 lb and stand 21-26 in tall. Their substantial muscular build feels solid and powerful in the home, reflecting the heavy-boned proportions needed for swimming through rough waves while retrieving dozens of waterfowl in a single hunt.",
-    "barking": "Chesapeake Bay Retrievers bark moderately. Their protective instinct leads them to alert at strangers or unusual activity around the family, while their intelligent and determined nature as waterfowl retrievers keeps unnecessary noise low once the perceived threat is assessed. (PawLabs barking score: 5/10)",
-    "apartment": "Chesapeake Bay Retrievers are a poor fit for apartments. This is a dog bred to work alone in freezing water for hours, and the stamina that made that possible does not switch off indoors. Add a wary streak towards strangers and the shared corridors of a block become a daily problem rather than an occasional one.",
-    "first-time": "Chesapeake Bay Retrievers are not ideal for first-time owners. Their stubborn independent streak and high exercise demands from a background retrieving waterfowl in harsh conditions require an experienced handler who can earn the deep loyalty without allowing destructive behavior when the work ethic is unmet."
-  }
+    "children": "Chesapeake Bay Retrievers can live with children, but the AKC rates them 3 out of 5 for young children. They are large, strong dogs, up to 80 lb, and protective of their family. Supervise play with small children and teach them to respect the dog's space. (PawLabs child-friendly score: 6/10)",
+    "other-pets": "Chesapeake Bay Retrievers rate 3 out of 5 with other dogs on the AKC's scale, so introductions need care and early socialisation helps. They were bred to find and retrieve ducks, so supervise them around pet birds and other small animals, especially at first.",
+    "exercise": "A Chesapeake Bay Retriever needs a lot of exercise. The AKC rates its energy 4 out of 5 and says these dogs \"really need a job and plenty of exercise\"; hiking, running, hunting and swimming suit them. No reliable source gives a number of hours, but plan for daily exercise with retrieving, ideally in water.",
+    "shedding": "Yes, Chesapeake Bay Retrievers shed moderately: the AKC rates shedding 3 out of 5. The short, wavy, oily double coat needs a good brushing about once a week to keep dead hair off the floor, and otherwise little grooming or bathing.",
+    "hypoallergenic": "No, the Chesapeake Bay Retriever is not hypoallergenic. It sheds moderately, and allergies come from proteins in skin flakes and saliva, not from hair alone. Neither the AKC nor the American Chesapeake Club calls it hypoallergenic. (PawLabs shedding score: 6/10)",
+    "training": "Chesapeake Bay Retrievers are very trainable: the AKC rates them 5 out of 5. It also says they have a mind of their own and can tenaciously pursue their own path, so training needs to be consistent and give the dog a job to do.",
+    "lifespan": "Chesapeake Bay Retrievers live about 10 to 13 years, according to the AKC. A 2024 study of UK dogs found a median of 11.6 years, from a small sample of 168 dogs. The breed club asks breeders to test for hip and elbow dysplasia, eye disease, exercise-induced collapse and degenerative myelopathy.",
+    "size": "The Chesapeake Bay Retriever is a large dog. The AKC standard asks for males of 23 to 26 inches and 65 to 80 lb, and females of 21 to 24 inches and 55 to 70 lb. The Kennel Club gives the same heights and no weight.",
+    "barking": "Chesapeake Bay Retrievers bark a moderate amount: the AKC rates them 3 out of 5. They are protective, rated 4 out of 5, so expect them to alert you when strangers come to the door or the gate. (PawLabs barking score: 5/10)",
+    "apartment": "A Chesapeake Bay Retriever is hard to keep well in an apartment. Neither the AKC nor the breed club discusses apartments, but the AKC describes a large, high-energy dog that needs a job and plenty of exercise, which is easier to give with outdoor space and water nearby.",
+    "first-time": "A Chesapeake Bay Retriever is a demanding first dog. The AKC rates it highly trainable but says it has a mind of its own, needs a job and plenty of exercise, and is protective and reserved with strangers. A first-time owner should be ready for consistent training and early socialisation."
+  },
+  "revised": "2026-12-12: rewritten against the AKC and Kennel Club standards, the AKC breed page, the American Chesapeake Club health statement and McMillan et al. 2024. See the sources at the end of the profile."
 }
