@@ -1,5 +1,23 @@
 # Changelog
 
+## 2026-12-12 — Cairn Terrier profile, checked against sources
+
+- The first profile from `docs/growth/profile-upgrades.md`. Rewritten from the AKC
+  and Kennel Club standards, the AKC breed page, the Cairn Terrier Club of America
+  and a 2024 UK lifespan study. Sources are listed at the end of the page.
+- **Height:** the AKC standard gives 9.5 to 10 inches, not 9 to 10. The page now
+  also gives the Kennel Club's larger figures, 11 to 12 inches and 14 to 16 lb.
+- **Lifespan:** 13 to 15 years (AKC), not 12 to 15; the study's median is 14.
+- **Energy:** 6/10, not 8, matching the AKC's 3 of 5 and "moderate" exercise.
+- Removed unsourced figures: "45 minutes to an hour" of exercise, "1 to 1.5 cups"
+  of food a day, and lifetime vet bills of "a few thousand".
+- The FAQ answers agreed with each other no better than the article (shedding was
+  "lightly" in one place and "moderately" in another). All eleven are rewritten.
+- Answers what people search for: hypoallergenic, shedding, the tail, and how to
+  tell a Cairn from a Westie.
+- New `scripts/apply-breed-rewrite.ts` puts a reviewed draft from
+  `data/rewrites/breeds/` into the CMS, refusing if the breed was edited since.
+
 ## 2026-12-12 — Server safety: CMS closed, nightly backups, safer publishing
 
 - **CMS closed to the internet.** It answered on the server's public address at
