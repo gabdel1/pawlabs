@@ -30,6 +30,25 @@ STATUS="${COMPARISON_STATUS:-published}"
 
 log() { printf '%s  %s\n' "$(date -Is)" "$*" | tee -a "$LOG"; }
 
+# Email the outcome (scripts/notify.sh; needs ALERT_EMAIL in cms/.env).
+# Exit 0 with a published comparison sends a short success note; any other
+# non-zero exit sends the failure and the last lines of the log.
+RUN_START_LINE=$(wc -l <"$LOG" 2>/dev/null || echo 0)
+PUBLISHED_TITLE=""
+on_exit() {
+  local rc=$?
+  local tail_txt
+  tail_txt=$(tail -n +"$((RUN_START_LINE + 1))" "$LOG" 2>/dev/null | grep -vE '^\s*$' | tail -40)
+  if [[ $rc -ne 0 ]]; then
+    printf 'The nightly comparison job stopped with exit code %s.\n\nThe live site was not swapped unless the log says so.\n\nLast lines of %s:\n\n%s\n' \
+      "$rc" "$LOG" "$tail_txt" | "$ROOT/scripts/notify.sh" "PawLabs nightly job FAILED (exit $rc)" - >>"$LOG" 2>&1
+  elif [[ -n "$PUBLISHED_TITLE" ]]; then
+    printf 'Published and live: %s\n\n%s\n' "$PUBLISHED_TITLE" "$tail_txt" \
+      | "$ROOT/scripts/notify.sh" "PawLabs: new comparison live" - >>"$LOG" 2>&1
+  fi
+}
+trap on_exit EXIT
+
 cd "$ROOT" || { log "FATAL: cannot cd to $ROOT"; exit 3; }
 
 # ── Preconditions ────────────────────────────────────────────────────────
@@ -95,6 +114,7 @@ print(f"    breeds: {names}")
 print(f"    why:    {reason}")
 print(f"    took:   {took}s · {left} left in plan")
 ')
+  PUBLISHED_TITLE=$(echo "$SUMMARY" | head -1)
   log "generated:"
   echo "$SUMMARY" | tee -a "$LOG"
 else
@@ -116,7 +136,9 @@ fi
 
 STAGING="$ROOT/dist-next"
 PREVIOUS="$ROOT/dist-prev"
-rm -rf "$STAGING" "$PREVIOUS"
+# dist-prev is kept after the swap so scripts/rollback-site.sh can put it
+# back in seconds. Only the staging folder is cleared here.
+rm -rf "$STAGING"
 
 log "building into $STAGING"
 if ! npx astro build --outDir "$STAGING" >>"$LOG" 2>&1; then
@@ -132,17 +154,28 @@ if [[ ! -f "$STAGING/index.html" ]] || [[ ! -f "$STAGING/sitemap-index.xml" ]]; 
 fi
 
 log "verifying the build"
-if ! npx tsx scripts/seo-verify.ts --dist="$STAGING" >>"$LOG" 2>&1; then
-  log "FAILED: SEO verification failed (see log above) — live site left untouched"
-  rm -rf "$STAGING"
-  exit 2
-fi
+# The same checks a manual deploy runs (see COMMANDS.md). Any failure keeps
+# the current site live.
+for CHECK in "seo-verify.ts --dist=$STAGING" \
+             "check-structured-data.ts --dist=$STAGING" \
+             "check-links.ts --dist=$STAGING" \
+             "check-trait-csv.ts --dist=$STAGING" \
+             "check-translations.ts" \
+             "check-tools.ts"; do
+  # shellcheck disable=SC2086
+  if ! npx tsx scripts/$CHECK >>"$LOG" 2>&1; then
+    log "FAILED: ${CHECK%% *} failed (see log above) — live site left untouched"
+    rm -rf "$STAGING"
+    exit 2
+  fi
+done
 
 PAGES=$(find "$STAGING" -name index.html | wc -l)
 log "build produced $PAGES pages — swapping in"
 
-mv "$ROOT/dist" "$PREVIOUS" && mv "$STAGING" "$ROOT/dist"
 rm -rf "$PREVIOUS"
+mv "$ROOT/dist" "$PREVIOUS" && mv "$STAGING" "$ROOT/dist"
+log "previous build kept in $PREVIOUS (undo with scripts/rollback-site.sh)"
 
 # Tell Bing and Yandex what changed. Google ignores IndexNow, and a failure
 # here must never fail a deploy that has already succeeded.
