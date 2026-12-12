@@ -34,7 +34,7 @@ Highest search interest first, using the seed scores in `data/search-demand.json
 | # | Profile | Interest | Upgraded |
 |---|---|---|---|
 | 1 | [cairn-terrier](https://pawlabs.org/breeds/cairn-terrier) | 95 | 2026-12-12 |
-| 2 | [chesapeake-bay-retriever](https://pawlabs.org/breeds/chesapeake-bay-retriever) | 95 | |
+| 2 | [chesapeake-bay-retriever](https://pawlabs.org/breeds/chesapeake-bay-retriever) | 95 | 2026-12-12 |
 | 3 | [collie](https://pawlabs.org/breeds/collie) | 95 | |
 | 4 | [akita](https://pawlabs.org/breeds/akita) | 85 | |
 | 5 | [beagle](https://pawlabs.org/breeds/beagle) | 85 | |
