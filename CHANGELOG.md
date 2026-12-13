@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-13 — French Bulldog profile, checked against sources
+
+- Twelfth profile from `docs/growth/profile-upgrades.md`, rewritten from the AKC and
+  Kennel Club standards, the AKC breed page, the French Bull Dog Club of America, the
+  OFA, the University of Cambridge BOAS research, UFAW, Merck and a 2024 UK lifespan study.
+- **Barking:** 3/10 → 2/10 (AKC 1 of 5).
+- New: breathing problems (BOAS) and the Kennel Club/Cambridge grading scheme, heat and
+  water safety, spine and hemivertebrae, slipping kneecaps, CHIC tests, and the UK
+  median lifespan of 9.8 years. Removed an unsupported claim about apartments.
+
 ## 2026-12-13 — Doberman Pinscher profile, checked against sources
 
 - Eleventh profile from `docs/growth/profile-upgrades.md`, rewritten from the AKC and
