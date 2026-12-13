@@ -40,7 +40,7 @@ Highest search interest first, using the seed scores in `data/search-demand.json
 | 5 | [beagle](https://pawlabs.org/breeds/beagle) | 85 | 2026-12-13 |
 | 6 | [border-collie](https://pawlabs.org/breeds/border-collie) | 85 | 2026-12-13 |
 | 7 | [boston-terrier](https://pawlabs.org/breeds/boston-terrier) | 85 | 2026-12-13 |
-| 8 | [boxer](https://pawlabs.org/breeds/boxer) | 85 | |
+| 8 | [boxer](https://pawlabs.org/breeds/boxer) | 85 | 2026-12-13 |
 | 9 | [bulldog](https://pawlabs.org/breeds/bulldog) | 85 | |
 | 10 | [chihuahua](https://pawlabs.org/breeds/chihuahua) | 85 | |
 | 11 | [doberman-pinscher](https://pawlabs.org/breeds/doberman-pinscher) | 85 | |
