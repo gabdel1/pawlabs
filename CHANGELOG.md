@@ -1,5 +1,21 @@
 # Changelog
 
+## 2026-12-13 — Akita profile, checked against sources
+
+- Fourth profile from `docs/growth/profile-upgrades.md`, rewritten from the AKC
+  standard (2022), the AKC breed pages for the Akita and the Japanese Akitainu, both
+  Kennel Club standards, the Akita Club of America, the Merck Veterinary Manual, a
+  PubMed abstract on uveodermatologic syndrome and a 2024 UK lifespan study.
+- **Other dogs:** now leads with the AKC's 1 of 5 and the club's advice: same-sex
+  aggression that may appear only at maturity, no two same-sex Akitas, no dog parks.
+- **Apartments:** the AKC says a well-exercised Akita can do well in a relatively
+  small home; the old article said they were not ideal for apartments.
+- **Shedding:** 7/10 → 6/10, matching the AKC's 3 of 5 (same mapping as the Collie).
+- New: the Akita / American Akita / Japanese Akitainu naming, food guarding, the
+  club's health tests and concerns (bloat signs, sebaceous adenitis, VKH-like
+  syndrome), UK median lifespan 11.4 years. Removed unsourced claims (samurai,
+  "one hour" of exercise, cups of food, "intelligence 7/10" in the FAQ).
+
 ## 2026-12-13 — Collie profile, checked against sources
 
 - Third profile from `docs/growth/profile-upgrades.md`, rewritten from the AKC and
