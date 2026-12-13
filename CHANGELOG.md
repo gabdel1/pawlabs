@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-13 — Pembroke Welsh Corgi profile, checked against sources
+
+- Nineteenth profile from `docs/growth/profile-upgrades.md`, rewritten from the AKC and
+  Kennel Club standards and breed pages, the Pembroke Welsh Corgi Club of America, the
+  OFA, Merck, Cornell, Coates et al. 2007, Brown et al. 2017 and a 2024 UK lifespan study.
+- **Weight:** 24–30 lb → 20–30 lb (the UK standard gives 20–24 lb for bitches).
+  Lifespan stays 12–15 years (breed club); the page also gives the AKC's 12–13 and the
+  UK median of 13.2.
+- New: herding and heel-nipping, heavy shedding, degenerative myelopathy (with OFA DNA
+  results), hip dysplasia, IVDD, von Willebrand disease, CHIC tests, and the history
+  from the 1107 Flemish weavers to Queen Elizabeth II.
+
 ## 2026-12-13 — Miniature Schnauzer profile, checked against sources
 
 - Eighteenth profile from `docs/growth/profile-upgrades.md`, rewritten from the AKC and
