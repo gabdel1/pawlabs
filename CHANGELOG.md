@@ -1,5 +1,26 @@
 # Changelog
 
+## 2026-12-13 — Beagle profile, checked against sources
+
+- Fifth profile from `docs/growth/profile-upgrades.md`, rewritten from the AKC
+  standard (2024), the AKC breed page, the Kennel Club standard, the National Beagle
+  Club of America, Cornell, the Merck Veterinary Manual, PubMed abstracts, the USDA
+  and a 2024 UK lifespan study.
+- **Shedding first:** Search Console shows the page's searches are mostly about
+  shedding, so a "Do Beagles shed?" section now comes second.
+- **Lifespan:** 12–15 → 10–15 years, matching the AKC.
+- **Sizes:** explains the AKC's 13-inch and 15-inch varieties and their weights.
+  The site's 13–15 in / 20–30 lb figures (the larger variety) are unchanged; no
+  source gives a minimum for the smaller one.
+- **Fixed contradictions:** the old FAQ said Beagles are not easy to train and not a
+  first dog; the AKC rates trainability 3 of 5 and the page now explains the real
+  challenges (nose, voice, time alone).
+- New: the breed club's health tests (including MLS), its four-to-five-hours-alone
+  guidance, five-foot fences, obesity risk, UK median lifespan 12.5 years, USDA
+  detector Beagles. Removed unsourced claims (Honeywood, "one to two hours", cups of
+  food, glaucoma).
+- Corrected the Collie entry below: the AKC rates the Beagle 4 of 5 for barking, not 5.
+
 ## 2026-12-13 — Akita profile, checked against sources
 
 - Fourth profile from `docs/growth/profile-upgrades.md`, rewritten from the AKC
@@ -24,7 +45,8 @@
   Cornell and a 2024 UK lifespan study.
 - **Barking:** the old answer said Collies "do not bark a lot". The AKC rates them
   5 of 5, the top of its scale. Barking score 5/10 → 8/10, level with the Shetland
-  Sheepdog and Beagle, which the AKC also rates 5.
+  Sheepdog and Beagle on this site. (Corrected 2026-12-13: this entry first said the
+  AKC also rates the Beagle 5; it rates it 4.)
 - **Shedding:** 8/10 → 6/10, matching the AKC's 3 of 5; the quick answer said
   "heavily". Collies shed in bursts, which the page now explains.
 - **First-time owners:** the article recommended Collies to them and the FAQ said
