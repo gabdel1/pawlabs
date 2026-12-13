@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-13 — Pomeranian profile, checked against sources
+
+- Twentieth and last profile from `docs/growth/profile-upgrades.md`, rewritten from the
+  AKC and Kennel Club standards, breed pages and Breed Watch, the American Pomeranian
+  Club, the OFA, Cornell, Merck, O'Neill et al. 2016 and a 2024 UK lifespan study.
+- **Shedding:** 6/10 → 4/10 (AKC 2 of 5; the Kennel Club just says it sheds).
+  **Barking:** 8/10 → 7/10 (AKC 4 of 5).
+- New: safety for a 3–7 lb dog (fences, birds of prey, jumping off furniture), weekly
+  grooming, housetraining, slipping kneecaps (odds ratio 6.5; 29.1% of OFA results),
+  collapsing windpipe, alopecia X, thyroid, low blood sugar in puppies, CHIC tests,
+  Breed Watch category 2, Queen Victoria's role, and the UK median of 12.2 years.
+
 ## 2026-12-13 — Pembroke Welsh Corgi profile, checked against sources
 
 - Nineteenth profile from `docs/growth/profile-upgrades.md`, rewritten from the AKC and
