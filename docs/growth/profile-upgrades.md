@@ -49,7 +49,7 @@ Highest search interest first, using the seed scores in `data/search-demand.json
 | 14 | [golden-retriever](https://pawlabs.org/breeds/golden-retriever) | 85 | 2026-12-13 |
 | 15 | [great-dane](https://pawlabs.org/breeds/great-dane) | 85 | 2026-12-13 |
 | 16 | [havanese](https://pawlabs.org/breeds/havanese) | 85 | 2026-12-13 |
-| 17 | [mastiff](https://pawlabs.org/breeds/mastiff) | 85 | |
+| 17 | [mastiff](https://pawlabs.org/breeds/mastiff) | 85 | 2026-12-13 |
 | 18 | [miniature-schnauzer](https://pawlabs.org/breeds/miniature-schnauzer) | 85 | |
 | 19 | [pembroke-welsh-corgi](https://pawlabs.org/breeds/pembroke-welsh-corgi) | 85 | |
 | 20 | [pomeranian](https://pawlabs.org/breeds/pomeranian) | 85 | |
