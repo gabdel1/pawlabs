@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-13 — Mastiff profile, checked against sources
+
+- Seventeenth profile from `docs/growth/profile-upgrades.md`, rewritten from the AKC and
+  Kennel Club standards, breed pages and Breed Watch, the Mastiff Club of America and its
+  2025 health statement, the OFA, Merck and a 2024 UK lifespan study.
+- **Height:** 27–30 in → 27.5–36 in. 30 and 27½ are the AKC's minimums, with no upper
+  limit; the breed club says up to 36 in for exceptionally tall dogs.
+  **Barking:** 3/10 → 2/10 (AKC 1 of 5).
+- New: puppy exercise limits, drool, sensitivity in training, the club's test list,
+  cystinuria, bloat, Breed Watch category 3, near-extinction in Britain after WWII, and
+  the UK median lifespan of 9.0 years.
+
 ## 2026-12-13 — Havanese profile, checked against sources
 
 - Sixteenth profile from `docs/growth/profile-upgrades.md`, rewritten from the AKC and
@@ -9,7 +21,7 @@
   Barking stays 6/10: the AKC scores 4 of 5 but says Havanese usually keep it to a minimum.
 - New: daily grooming, time alone, the AKC's mixed messages on allergies, bowed forelegs,
   Legg-Calvé-Perthes disease, cataracts, CHIC tests, the 1959 Cuban exodus and the
-  Goodales' 11 foundation dogs, and the UK median of 14.5 years (from only 56 deaths).
+  the Goodales' six dogs plus five more, and the UK median of 14.5 years (from only 56 deaths).
 
 ## 2026-12-13 — Great Dane profile, checked against sources
 
