@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-13 — Boston Terrier profile, checked against sources
+
+- Seventh profile from `docs/growth/profile-upgrades.md`, rewritten from the AKC and
+  Kennel Club standards, the AKC breed page, the Boston Terrier Club of America, Kennel
+  Club BOAS research and its grading scheme, a 14-breed BOAS study (PLOS One), the Merck
+  Veterinary Manual, a PubMed abstract on HSF4 cataract and a 2024 UK lifespan study.
+- **Height:** 15–17 in → 10–12 in, the AKC breed page's figure. Neither breed standard
+  gives a height (Bostons are shown by weight class), and no other source gave 15–17.
+- **Barking:** 5/10 → 3/10, matching the AKC's 2 of 5 (same mapping as the Akita).
+- New: weight classes and required white markings, BOAS figures (Kennel Club study and
+  the breed club's 2024 grading results), eye care and the HSF4 cataract test, the
+  club's four recommended health checks, UK median lifespan 11.8 years. Removed
+  unsourced claims ("cataract surgery around age 8", allergies, 20–30-minute walks).
+
 ## 2026-12-13 — Border Collie profile, checked against sources
 
 - Sixth profile from `docs/growth/profile-upgrades.md`, rewritten from the AKC
