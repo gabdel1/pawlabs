@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-13 — Doberman Pinscher profile, checked against sources
+
+- Eleventh profile from `docs/growth/profile-upgrades.md`, rewritten from the AKC and
+  Kennel Club standards, the AKC breed page, the Doberman Pinscher Club of America, the
+  OFA, Merck, Cornell, Wess et al. 2010 and a 2024 UK lifespan study.
+- **Lifespan:** 10–13 → 10–12 years (AKC). **Barking:** 6/10 → 5/10 (AKC 3 of 5).
+  **Shedding:** 5/10 → 7/10 (AKC 4 of 5, same mapping as the Border Collie's barking).
+- New: DCM (Merck: up to 20% sudden death; 58.2% cumulative prevalence in Wess 2010),
+  the club's yearly Holter/echo advice and its caution on PDK4/TTN DNA tests, vWD,
+  wobbler syndrome, CHIC tests, US vs UK ears/tails/colours, the club's warnings on
+  babies and long hours alone. UK median lifespan 11.2 years.
+
 ## 2026-12-13 — Chihuahua profile, checked against sources
 
 - Tenth profile from `docs/growth/profile-upgrades.md`, rewritten from the AKC and
