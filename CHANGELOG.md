@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-13 — Miniature Schnauzer profile, checked against sources
+
+- Eighteenth profile from `docs/growth/profile-upgrades.md`, rewritten from the AKC and
+  Kennel Club standards and breed pages, the American Miniature Schnauzer Club and its
+  2024 health statement, Merck, three PubMed studies and a 2024 UK lifespan study.
+- **Barking:** 7/10 → 8/10 (AKC 5 of 5). Shedding stays 3/10: the AKC scores 3 of 5
+  but says the breed sheds very little, and the Kennel Club says it doesn't shed.
+- New: colours (white accepted in the UK, not by the AKC), prey drive, clipping every
+  5–8 weeks, the AKC allergy list, pancreatitis, high blood fats, calcium oxalate stones,
+  sick sinus syndrome, diabetes risk, the club's tests and the UK median of 13.3 years.
+
 ## 2026-12-13 — Mastiff profile, checked against sources
 
 - Seventeenth profile from `docs/growth/profile-upgrades.md`, rewritten from the AKC and
