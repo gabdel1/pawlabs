@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-13 — Golden Retriever profile, checked against sources
+
+- Fourteenth profile from `docs/growth/profile-upgrades.md`, rewritten from the AKC and
+  Kennel Club standards and breed pages, the Golden Retriever Club of America, the OFA,
+  Merck, the Golden Retriever Lifetime Study and a 2024 UK lifespan study.
+- **Barking:** 4/10 → 2/10 (AKC 1 of 5).
+- New: cancer as the main health concern (70% of the first 352 deaths in the Lifetime
+  Study; the club's 1998 survey), heart (SAS) and eye disease, CHIC tests and the UK median.
+
 ## 2026-12-13 — German Shepherd Dog profile, checked against sources
 
 - Thirteenth profile from `docs/growth/profile-upgrades.md`, rewritten from the AKC and
