@@ -1,5 +1,24 @@
 # Changelog
 
+## 2026-12-13 — Border Collie profile, checked against sources
+
+- Sixth profile from `docs/growth/profile-upgrades.md`, rewritten from the AKC
+  standard (2015), the AKC breed and history pages, the Kennel Club standard, the
+  Border Collie Society of America, the United States Border Collie Club, the
+  International Sheep Dog Society, PubMed abstracts, WSU, Minnesota, Cornell and a
+  2024 UK lifespan study.
+- **Barking:** the old answer said Border Collies "do not bark excessively". The
+  AKC rates them 4 of 5. Barking score 5/10 → 7/10.
+- **History:** the old text said the ISDS "formalized their recognition" in 1906
+  and traced the breed to Roman dogs. It now says what the sources do: the ISDS
+  keeps a working stud book, AKC recognition came in 1995, and some working-dog
+  groups still oppose it.
+- New: AKC and UK heights, rough and smooth coats, the herding-children caution
+  (AKC: best with older children), the parent club's DNA tests and untestable
+  conditions (epilepsy, lymphoma, Border Collie collapse), MDR1 under 5% (vs 70% in
+  Collies), UK median lifespan 13.1 years. Removed unsourced claims ("two hours",
+  10-mile hikes, cups of food, bloat, "surgery by age 8").
+
 ## 2026-12-13 — Beagle profile, checked against sources
 
 - Fifth profile from `docs/growth/profile-upgrades.md`, rewritten from the AKC
