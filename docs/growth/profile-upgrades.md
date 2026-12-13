@@ -51,7 +51,7 @@ Highest search interest first, using the seed scores in `data/search-demand.json
 | 16 | [havanese](https://pawlabs.org/breeds/havanese) | 85 | 2026-12-13 |
 | 17 | [mastiff](https://pawlabs.org/breeds/mastiff) | 85 | 2026-12-13 |
 | 18 | [miniature-schnauzer](https://pawlabs.org/breeds/miniature-schnauzer) | 85 | 2026-12-13 |
-| 19 | [pembroke-welsh-corgi](https://pawlabs.org/breeds/pembroke-welsh-corgi) | 85 | |
+| 19 | [pembroke-welsh-corgi](https://pawlabs.org/breeds/pembroke-welsh-corgi) | 85 | 2026-12-13 |
 | 20 | [pomeranian](https://pawlabs.org/breeds/pomeranian) | 85 | |
 
 When these are done, take the next ones from `indexing-queue.md` in the same order,
