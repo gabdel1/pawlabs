@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-13 — Havanese profile, checked against sources
+
+- Sixteenth profile from `docs/growth/profile-upgrades.md`, rewritten from the AKC and
+  Kennel Club standards and breed pages, the Havanese Club of America, the OFA, Merck,
+  two PubMed studies of skeletal defects and a 2024 UK lifespan study.
+- **Height:** 8–11 in → 8.5–11.5 in (AKC standard's acceptable range).
+  Barking stays 6/10: the AKC scores 4 of 5 but says Havanese usually keep it to a minimum.
+- New: daily grooming, time alone, the AKC's mixed messages on allergies, bowed forelegs,
+  Legg-Calvé-Perthes disease, cataracts, CHIC tests, the 1959 Cuban exodus and the
+  Goodales' 11 foundation dogs, and the UK median of 14.5 years (from only 56 deaths).
+
 ## 2026-12-13 — Great Dane profile, checked against sources
 
 - Fifteenth profile from `docs/growth/profile-upgrades.md`, rewritten from the AKC and
