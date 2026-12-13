@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-13 — Chihuahua profile, checked against sources
+
+- Tenth profile from `docs/growth/profile-upgrades.md`, rewritten from the AKC and
+  Kennel Club standards, the AKC breed page, the Chihuahua Club of America, two UK
+  VetCompass studies, VCA and a 2024 UK lifespan study. Scores already matched the AKC.
+- **Lifespan kept at 12–16 years**, not the AKC's 14–16: UK data show a median of 11.8
+  (McMillan 2024) and a median age at death of 8.2 (O'Neill 2020); the page explains.
+- New: the AKC's 1-of-5 rating with young children, teacup labels (breed club),
+  dental disease as the most common disorder, molera and hydrocephalus, patellar
+  luxation odds. FAQ "hypoallergenic" quick answer corrected to "No".
+
 ## 2026-12-13 — Bulldog profile, checked against sources
 
 - Ninth profile from `docs/growth/profile-upgrades.md`, rewritten from the AKC and
