@@ -1,5 +1,23 @@
 # Changelog
 
+## 2026-12-13 — Collie profile, checked against sources
+
+- Third profile from `docs/growth/profile-upgrades.md`, rewritten from the AKC and
+  both Kennel Club standards (Rough and Smooth), the AKC breed page, the Collie Club
+  of America, Washington State University on MDR1, the Merck Veterinary Manual,
+  Cornell and a 2024 UK lifespan study.
+- **Barking:** the old answer said Collies "do not bark a lot". The AKC rates them
+  5 of 5, the top of its scale. Barking score 5/10 → 8/10, level with the Shetland
+  Sheepdog and Beagle, which the AKC also rates 5.
+- **Shedding:** 8/10 → 6/10, matching the AKC's 3 of 5; the quick answer said
+  "heavily". Collies shed in bursts, which the page now explains.
+- **First-time owners:** the article recommended Collies to them and the FAQ said
+  no. Now one answer, from the AKC's ratings.
+- New: Rough and Smooth explained; the US and UK size difference; the MDR1 drug
+  sensitivity (about three in four US Collies, per WSU), including where the club
+  and WSU disagree on ivermectin; the club's health tests; UK median lifespan 13.3
+  years. Removed unsourced figures (exercise hours, cups of food, bath intervals).
+
 ## 2026-12-12 — Chesapeake Bay Retriever profile, checked against sources
 
 - Second profile from `docs/growth/profile-upgrades.md`, rewritten from the AKC and
