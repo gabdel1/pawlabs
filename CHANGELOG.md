@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-13 — Bulldog profile, checked against sources
+
+- Ninth profile from `docs/growth/profile-upgrades.md`, rewritten from the AKC and
+  Kennel Club standards, the AKC and Kennel Club breed pages and Breed Watch, the
+  Bulldog Club of America, Cambridge BOAS research, three UK VetCompass/RVC studies and
+  a 2024 UK lifespan study. Size, lifespan and scores already matched the AKC.
+- New: BOAS and Cambridge grading, heat (about 14× the odds of heat-related illness of
+  Labradors), water and stairs, skin folds and cherry eye (2022 UK study of 2,662 dogs),
+  caesarean rate (>80%), Breed Watch category 3 concerns, BCA and KC health tests,
+  UK median lifespan 9.8 years. Removed unsourced and dismissive wording.
+
 ## 2026-12-13 — Boxer profile, checked against sources
 
 - Eighth profile from `docs/growth/profile-upgrades.md`, rewritten from the AKC and
