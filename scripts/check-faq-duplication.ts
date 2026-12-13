@@ -23,7 +23,8 @@ const MAX_PAGES = arg('max') || 2;
 const MIN_WORDS = arg('words') || 8;
 const verbose = args.includes('--verbose');
 
-const DIST = path.resolve(process.cwd(), 'dist/breeds');
+const distArg = args.find((a) => a.startsWith('--dist='))?.split('=')[1];
+const DIST = path.resolve(process.cwd(), distArg || 'dist', 'breeds');
 
 const decode = (s: string) =>
   s
