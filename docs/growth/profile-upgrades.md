@@ -45,7 +45,7 @@ Highest search interest first, using the seed scores in `data/search-demand.json
 | 10 | [chihuahua](https://pawlabs.org/breeds/chihuahua) | 85 | 2026-12-13 |
 | 11 | [doberman-pinscher](https://pawlabs.org/breeds/doberman-pinscher) | 85 | 2026-12-13 |
 | 12 | [french-bulldog](https://pawlabs.org/breeds/french-bulldog) | 85 | 2026-12-13 |
-| 13 | [german-shepherd-dog](https://pawlabs.org/breeds/german-shepherd-dog) | 85 | |
+| 13 | [german-shepherd-dog](https://pawlabs.org/breeds/german-shepherd-dog) | 85 | 2026-12-13 |
 | 14 | [golden-retriever](https://pawlabs.org/breeds/golden-retriever) | 85 | |
 | 15 | [great-dane](https://pawlabs.org/breeds/great-dane) | 85 | |
 | 16 | [havanese](https://pawlabs.org/breeds/havanese) | 85 | |
