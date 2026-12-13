@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-13 — Boxer profile, checked against sources
+
+- Eighth profile from `docs/growth/profile-upgrades.md`, rewritten from the AKC and
+  Kennel Club standards, the AKC breed page, the American Boxer Club, the Merck
+  Veterinary Manual, the American College of Veterinary Surgeons, a PubMed abstract on
+  corneal ulcers and a 2024 UK lifespan study.
+- **Shedding:** 5/10 → 4/10, matching the AKC's 2 of 5 (same mapping as the Boston).
+- New: US and UK sizes, white Boxers (20–25% of births, 18% deaf, per the breed club),
+  same-sex caution with other dogs, heat and cold sensitivity, the club's health
+  screening (hips, thyroid, Doppler for aortic stenosis, yearly Holter for ARVC, DM
+  DNA test), cancer and mast cell tumours, UK median lifespan 11.3 years. Removed
+  unsourced claims ("at least an hour", bloat, "devastatingly common" cancer wording).
+
 ## 2026-12-13 — Boston Terrier profile, checked against sources
 
 - Seventh profile from `docs/growth/profile-upgrades.md`, rewritten from the AKC and
