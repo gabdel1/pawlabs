@@ -3,13 +3,15 @@
 ## 2026-12-13 — Great Dane profile, checked against sources
 
 - Fifteenth profile from `docs/growth/profile-upgrades.md`, rewritten from the AKC and
-  Kennel Club standards and breed pages, the Great Dane Club of America, the OFA, the
-  American College of Veterinary Surgeons, Cornell, Ward et al. 2003 on preventive
+  Kennel Club standards and breed pages, the OFA, the American College of Veterinary
+  Surgeons, Cornell, Ward et al. 2003 on preventive
   gastropexy, and a 2024 UK lifespan study.
 - **Barking:** 4/10 → 5/10 (AKC 3 of 5).
 - New: bloat (GDV) as the AKC's "number-one killer of Danes" and preventive gastropexy,
   dilated cardiomyopathy, bone cancer, puppy growth, CHIC tests and the UK median of
   10.6 years. Removed unsupported claims about stairs, costs and lifespans under 10.
+- Rewords the allergy sentence in the German Shepherd and Golden Retriever FAQs, which
+  repeated the French Bulldog's word for word and failed the duplication check.
 
 ## 2026-12-13 — Golden Retriever profile, checked against sources
 
