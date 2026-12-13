@@ -52,7 +52,7 @@ Highest search interest first, using the seed scores in `data/search-demand.json
 | 17 | [mastiff](https://pawlabs.org/breeds/mastiff) | 85 | 2026-12-13 |
 | 18 | [miniature-schnauzer](https://pawlabs.org/breeds/miniature-schnauzer) | 85 | 2026-12-13 |
 | 19 | [pembroke-welsh-corgi](https://pawlabs.org/breeds/pembroke-welsh-corgi) | 85 | 2026-12-13 |
-| 20 | [pomeranian](https://pawlabs.org/breeds/pomeranian) | 85 | |
+| 20 | [pomeranian](https://pawlabs.org/breeds/pomeranian) | 85 | 2026-12-13 |
 
 When these are done, take the next ones from `indexing-queue.md` in the same order,
 and compare the indexed count in Search Console with the 205 pages of 2026-12-07.
