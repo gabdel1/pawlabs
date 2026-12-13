@@ -37,7 +37,7 @@ Highest search interest first, using the seed scores in `data/search-demand.json
 | 2 | [chesapeake-bay-retriever](https://pawlabs.org/breeds/chesapeake-bay-retriever) | 95 | 2026-12-12 |
 | 3 | [collie](https://pawlabs.org/breeds/collie) | 95 | 2026-12-13 |
 | 4 | [akita](https://pawlabs.org/breeds/akita) | 85 | 2026-12-13 |
-| 5 | [beagle](https://pawlabs.org/breeds/beagle) | 85 | |
+| 5 | [beagle](https://pawlabs.org/breeds/beagle) | 85 | 2026-12-13 |
 | 6 | [border-collie](https://pawlabs.org/breeds/border-collie) | 85 | |
 | 7 | [boston-terrier](https://pawlabs.org/breeds/boston-terrier) | 85 | |
 | 8 | [boxer](https://pawlabs.org/breeds/boxer) | 85 | |
