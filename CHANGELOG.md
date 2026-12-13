@@ -1,13 +1,24 @@
 # Changelog
 
+## 2026-12-13 — German Shepherd Dog profile, checked against sources
+
+- Thirteenth profile from `docs/growth/profile-upgrades.md`, rewritten from the AKC and
+  Kennel Club standards and breed pages, the German Shepherd Dog Club of America, the
+  OFA, Merck and two UK lifespan studies (2017 and 2024).
+- **Shedding:** 9/10 → 8/10 (AKC 4 of 5). **Barking:** 6/10 → 5/10 (AKC 3 of 5).
+  Lifespan stays 9–13 years: the AKC says 12–14, but UK medians are 11.3 and 10.3.
+- History corrected (northern and central Germany, the first club, the Alsatian name).
+  New: CHIC and Kennel Club tests, degenerative myelopathy, bloat, EPI, perianal fistula.
+- Also corrects the French Bulldog entry below, which wrongly listed OFA/CHIC tests.
+
 ## 2026-12-13 — French Bulldog profile, checked against sources
 
 - Twelfth profile from `docs/growth/profile-upgrades.md`, rewritten from the AKC and
   Kennel Club standards, the AKC breed page, the French Bull Dog Club of America, the
-  OFA, the University of Cambridge BOAS research, UFAW, Merck and a 2024 UK lifespan study.
+  University of Cambridge BOAS research, UFAW, Merck and a 2024 UK lifespan study.
 - **Barking:** 3/10 → 2/10 (AKC 1 of 5).
 - New: breathing problems (BOAS) and the Kennel Club/Cambridge grading scheme, heat and
-  water safety, spine and hemivertebrae, slipping kneecaps, CHIC tests, and the UK
+  water safety, spine and hemivertebrae, the breed club's and Kennel Club's health tests, and the UK
   median lifespan of 9.8 years. Removed an unsupported claim about apartments.
 
 ## 2026-12-13 — Doberman Pinscher profile, checked against sources
