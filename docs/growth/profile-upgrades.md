@@ -56,3 +56,31 @@ Highest search interest first, using the seed scores in `data/search-demand.json
 
 When these are done, take the next ones from `indexing-queue.md` in the same order,
 and compare the indexed count in Search Console with the 205 pages of 2026-12-07.
+
+## Second batch
+
+Added 2026-12-15: the next 20 from `indexing-queue.md`, in the same order (search
+interest, then alphabetical), skipping the 20 above.
+
+| # | Profile | Interest | Upgraded |
+|---|---|---|---|
+| 21 | [shiba-inu](https://pawlabs.org/breeds/shiba-inu) | 85 | |
+| 22 | [shih-tzu](https://pawlabs.org/breeds/shih-tzu) | 85 | |
+| 23 | [siberian-husky](https://pawlabs.org/breeds/siberian-husky) | 85 | |
+| 24 | [yorkshire-terrier](https://pawlabs.org/breeds/yorkshire-terrier) | 85 | |
+| 25 | [american-english-coonhound](https://pawlabs.org/breeds/american-english-coonhound) | 55 | |
+| 26 | [boykin-spaniel](https://pawlabs.org/breeds/boykin-spaniel) | 55 | |
+| 27 | [swedish-vallhund](https://pawlabs.org/breeds/swedish-vallhund) | 55 | |
+| 28 | [afghan-hound](https://pawlabs.org/breeds/afghan-hound) | 45 | |
+| 29 | [airedale-terrier](https://pawlabs.org/breeds/airedale-terrier) | 45 | |
+| 30 | [alaskan-malamute](https://pawlabs.org/breeds/alaskan-malamute) | 45 | |
+| 31 | [basenji](https://pawlabs.org/breeds/basenji) | 45 | |
+| 32 | [basset-hound](https://pawlabs.org/breeds/basset-hound) | 45 | |
+| 33 | [bichon-frise](https://pawlabs.org/breeds/bichon-frise) | 45 | |
+| 34 | [bloodhound](https://pawlabs.org/breeds/bloodhound) | 45 | |
+| 35 | [border-terrier](https://pawlabs.org/breeds/border-terrier) | 45 | |
+| 36 | [bull-terrier](https://pawlabs.org/breeds/bull-terrier) | 45 | |
+| 37 | [bullmastiff](https://pawlabs.org/breeds/bullmastiff) | 45 | |
+| 38 | [cardigan-welsh-corgi](https://pawlabs.org/breeds/cardigan-welsh-corgi) | 45 | |
+| 39 | [chinese-shar-pei](https://pawlabs.org/breeds/chinese-shar-pei) | 45 | |
+| 40 | [chow-chow](https://pawlabs.org/breeds/chow-chow) | 45 | |

@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026-12-15 — Yorkshire Terrier profile, checked against sources
+
+- First of the second batch in `docs/growth/profile-upgrades.md`, rewritten from the AKC
+  and Kennel Club standards and breed pages, the Yorkshire Terrier Club of America, the
+  OFA, Cornell, Merck, O'Neill et al. 2025 (VetCompass), Wallis et al. 2019 and McMillan
+  et al. 2024.
+- Numbers unchanged (7–8 in, 4–7 lb, 11–15 years match the AKC). New: the 7 lb ceiling
+  versus a UK median pet weight of 5.06 kg, blue-and-tan only, dental disease (21.1%;
+  98% of young Yorkies with early periodontitis), kneecaps, liver shunt, collapsing
+  windpipe, Legg-Calvé-Perthes, low blood sugar in toy puppies, club and CHIC tests,
+  lifespan medians of 13.3 and 13.56 years.
+- Removed unsourced claims: "30 to 45 minutes" of exercise, snapping when startled,
+  "not ideal for first-time owners", and the hypoallergenic answer that contradicted
+  the AKC list.
+
 ## 2026-12-15 — Thin pages held back from search
 
 - After AdSense turned the site down for "low value content", 44 thin pages now carry
