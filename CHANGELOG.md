@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-15 — Swedish Vallhund profile, checked against sources
+
+- Rewritten from the AKC and Kennel Club standards and breed pages, the Swedish Vallhund
+  Club of America, the OFA, Cooper et al. 2014, Ahonen et al. 2014, the 2017 MERTK study,
+  the 2008 short-tail study and McMillan et al. 2024.
+- **Height:** 11–13 in → 11.5–13.75 in (AKC standard).
+- **Shedding:** 6/10 → 7/10 (AKC 4 of 5).
+- **Barking:** 7/10 → 6/10. The AKC rates barking 3 of 5 but calls the breed talkative,
+  so it is scored one step above the usual conversion and the page says why.
+- New: Vallhund retinopathy and its MERTK finding, OFA hip results, natural bobtails,
+  and the McMillan median lifespan of 14 years (61 dogs).
+
 ## 2026-12-15 — Boykin Spaniel profile, checked against sources
 
 - Rewritten from the AKC standard and breed page, the Boykin Spaniel Club and Breeders
