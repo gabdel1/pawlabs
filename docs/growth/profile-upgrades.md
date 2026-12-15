@@ -81,6 +81,6 @@ interest, then alphabetical), skipping the 20 above.
 | 35 | [border-terrier](https://pawlabs.org/breeds/border-terrier) | 45 | 2026-12-15 |
 | 36 | [bull-terrier](https://pawlabs.org/breeds/bull-terrier) | 45 | 2026-12-15 |
 | 37 | [bullmastiff](https://pawlabs.org/breeds/bullmastiff) | 45 | 2026-12-15 |
-| 38 | [cardigan-welsh-corgi](https://pawlabs.org/breeds/cardigan-welsh-corgi) | 45 | |
-| 39 | [chinese-shar-pei](https://pawlabs.org/breeds/chinese-shar-pei) | 45 | |
-| 40 | [chow-chow](https://pawlabs.org/breeds/chow-chow) | 45 | |
+| 38 | [cardigan-welsh-corgi](https://pawlabs.org/breeds/cardigan-welsh-corgi) | 45 | 2026-12-15 |
+| 39 | [chinese-shar-pei](https://pawlabs.org/breeds/chinese-shar-pei) | 45 | 2026-12-15 |
+| 40 | [chow-chow](https://pawlabs.org/breeds/chow-chow) | 45 | 2026-12-15 |
