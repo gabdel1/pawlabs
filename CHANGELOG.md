@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-15 — Airedale Terrier profile, checked against sources
+
+- Rewritten from the AKC and Kennel Club standards and breed pages, the Airedale Terrier Club
+  of America, the OFA, studies on heart disease, bladder tumours and seasonal flank alopecia,
+  and McMillan et al. 2024.
+- **Height:** 21–24 → 22–24 inches (UK standard; the AKC gives about 23). **Weight:**
+  40–65 → 50–70 lb. **Life expectancy:** 10–13 → 11–14 years (both AKC).
+- **Energy:** 8/10 → 6/10 (AKC 3 of 5). **Shedding:** 4/10 → 2/10 (AKC 1 of 5; the Kennel
+  Club lists the breed as non-shedding, but it is not on the AKC hypoallergenic list).
+  **Barking:** 6/10 → 5/10 (AKC 3 of 5).
+- New: the Aire valley origins, the wire coat and hand-stripping, the CHIC tests and the
+  heart, bladder-tumour and heat findings.
+
 ## 2026-12-15 — Afghan Hound profile, checked against sources
 
 - Rewritten from the AKC and Kennel Club standards and breed pages, the Afghan Hound Club
