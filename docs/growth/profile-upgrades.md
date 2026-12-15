@@ -67,7 +67,7 @@ interest, then alphabetical), skipping the 20 above.
 | 21 | [shiba-inu](https://pawlabs.org/breeds/shiba-inu) | 85 | |
 | 22 | [shih-tzu](https://pawlabs.org/breeds/shih-tzu) | 85 | |
 | 23 | [siberian-husky](https://pawlabs.org/breeds/siberian-husky) | 85 | |
-| 24 | [yorkshire-terrier](https://pawlabs.org/breeds/yorkshire-terrier) | 85 | |
+| 24 | [yorkshire-terrier](https://pawlabs.org/breeds/yorkshire-terrier) | 85 | 2026-12-15 |
 | 25 | [american-english-coonhound](https://pawlabs.org/breeds/american-english-coonhound) | 55 | |
 | 26 | [boykin-spaniel](https://pawlabs.org/breeds/boykin-spaniel) | 55 | |
 | 27 | [swedish-vallhund](https://pawlabs.org/breeds/swedish-vallhund) | 55 | |
