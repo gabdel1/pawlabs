@@ -73,10 +73,10 @@ interest, then alphabetical), skipping the 20 above.
 | 27 | [swedish-vallhund](https://pawlabs.org/breeds/swedish-vallhund) | 55 | 2026-12-15 |
 | 28 | [afghan-hound](https://pawlabs.org/breeds/afghan-hound) | 45 | 2026-12-15 |
 | 29 | [airedale-terrier](https://pawlabs.org/breeds/airedale-terrier) | 45 | 2026-12-15 |
-| 30 | [alaskan-malamute](https://pawlabs.org/breeds/alaskan-malamute) | 45 | |
-| 31 | [basenji](https://pawlabs.org/breeds/basenji) | 45 | |
-| 32 | [basset-hound](https://pawlabs.org/breeds/basset-hound) | 45 | |
-| 33 | [bichon-frise](https://pawlabs.org/breeds/bichon-frise) | 45 | |
+| 30 | [alaskan-malamute](https://pawlabs.org/breeds/alaskan-malamute) | 45 | 2026-12-15 |
+| 31 | [basenji](https://pawlabs.org/breeds/basenji) | 45 | 2026-12-15 |
+| 32 | [basset-hound](https://pawlabs.org/breeds/basset-hound) | 45 | 2026-12-15 |
+| 33 | [bichon-frise](https://pawlabs.org/breeds/bichon-frise) | 45 | 2026-12-15 |
 | 34 | [bloodhound](https://pawlabs.org/breeds/bloodhound) | 45 | |
 | 35 | [border-terrier](https://pawlabs.org/breeds/border-terrier) | 45 | |
 | 36 | [bull-terrier](https://pawlabs.org/breeds/bull-terrier) | 45 | |
