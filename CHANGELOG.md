@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-15 — Bloodhound profile, checked against sources
+
+- Rewritten from the AKC and Kennel Club standards and breed pages, the American Bloodhound Club, the OFA, a UK study of bloat in pedigree dogs, and McMillan et al. 2024.
+- **Barking:** 7/10 → 8/10 (AKC 5 of 5).
+- New: the scent-trailing history and police work, the bloat warning, swallowed objects, skin folds and eyelids.
+
 ## 2026-12-15 — Bichon Frise profile, checked against sources
 
 - Rewritten from the AKC and Kennel Club standards and breed pages, the Bichon Frise Club of America, the OFA, studies on Cushing's syndrome, bladder stones, cataracts and diabetes, and McMillan et al. 2024.
