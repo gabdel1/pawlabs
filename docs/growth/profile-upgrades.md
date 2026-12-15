@@ -84,3 +84,32 @@ interest, then alphabetical), skipping the 20 above.
 | 38 | [cardigan-welsh-corgi](https://pawlabs.org/breeds/cardigan-welsh-corgi) | 45 | 2026-12-15 |
 | 39 | [chinese-shar-pei](https://pawlabs.org/breeds/chinese-shar-pei) | 45 | 2026-12-15 |
 | 40 | [chow-chow](https://pawlabs.org/breeds/chow-chow) | 45 | 2026-12-15 |
+
+## Third batch
+
+Added 2026-12-15, after the second batch was finished. The 20 breeds with the
+highest search interest still on their old profiles (same order as above:
+interest, then alphabetical).
+
+| # | Profile | Interest | Upgraded |
+|---|---|---|---|
+| 41 | [german-shorthaired-pointer](https://pawlabs.org/breeds/german-shorthaired-pointer) | 95 | |
+| 42 | [jack-russell-terrier](https://pawlabs.org/breeds/jack-russell-terrier) | 95 | |
+| 43 | [komondor](https://pawlabs.org/breeds/komondor) | 95 | |
+| 44 | [australian-shepherd](https://pawlabs.org/breeds/australian-shepherd) | 85 | |
+| 45 | [belgian-malinois](https://pawlabs.org/breeds/belgian-malinois) | 85 | |
+| 46 | [bernese-mountain-dog](https://pawlabs.org/breeds/bernese-mountain-dog) | 85 | |
+| 47 | [cane-corso](https://pawlabs.org/breeds/cane-corso) | 85 | |
+| 48 | [cavalier-king-charles-spaniel](https://pawlabs.org/breeds/cavalier-king-charles-spaniel) | 85 | |
+| 49 | [dachshund](https://pawlabs.org/breeds/dachshund) | 85 | |
+| 50 | [labrador-retriever](https://pawlabs.org/breeds/labrador-retriever) | 85 | |
+| 51 | [poodle](https://pawlabs.org/breeds/poodle) | 85 | |
+| 52 | [pug](https://pawlabs.org/breeds/pug) | 85 | |
+| 53 | [rottweiler](https://pawlabs.org/breeds/rottweiler) | 85 | |
+| 54 | [bracco-italiano](https://pawlabs.org/breeds/bracco-italiano) | 55 | |
+| 55 | [lagotto-romagnolo](https://pawlabs.org/breeds/lagotto-romagnolo) | 55 | |
+| 56 | [redbone-coonhound](https://pawlabs.org/breeds/redbone-coonhound) | 55 | |
+| 57 | [american-staffordshire-terrier](https://pawlabs.org/breeds/american-staffordshire-terrier) | 45 | |
+| 58 | [anatolian-shepherd-dog](https://pawlabs.org/breeds/anatolian-shepherd-dog) | 45 | |
+| 59 | [australian-cattle-dog](https://pawlabs.org/breeds/australian-cattle-dog) | 45 | |
+| 60 | [bedlington-terrier](https://pawlabs.org/breeds/bedlington-terrier) | 45 | |
