@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-15 — Bullmastiff profile, checked against sources
+
+- Rewritten from the AKC and Kennel Club standards and breed pages, the American Bullmastiff Association, the OFA, VetCompass Australia, studies on lymphoma, subaortic stenosis, hip dysplasia, kidney disease and cystine stones, and McMillan et al. 2024.
+- **Energy:** 4/10 → 6/10 (AKC 4 of 5, but its text describes moderate exercise and not a running partner, so the score sits below the AKC conversion; the Kennel Club suggests more than two hours a day). **Shedding:** 5/10 → 6/10 (AKC 3 of 5). **Barking:** 3/10 → 2/10 (AKC 1 of 5).
+- New: the Gamekeeper's Night Dog history, the club's warnings about children, other males and who the breed suits, the cancer and bloat risks, subaortic stenosis, and the Australian and UK lifespan studies.
+
 ## 2026-12-15 — Bull Terrier profile, checked against sources
 
 - Rewritten from the AKC and Kennel Club standards and breed pages, the Bull Terrier Club of America, the OFA, studies on deafness, kidney and heart disease, lethal acrodermatitis and tail chasing, and McMillan et al. 2024.
