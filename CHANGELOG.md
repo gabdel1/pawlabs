@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-15 — Shiba Inu profile, checked against sources
+
+- Rewritten from the AKC and Kennel Club standards and breed pages, the National Shiba
+  Club of America, the OFA, Kato et al. 2006 (glaucoma), Thomsen et al. 2023 (atopic
+  dermatitis), Inoue et al. 2018 and McMillan et al. 2024.
+- **Height:** 13–17 in → 13.5–16.5 in (AKC standard: males 14½–16½, females 13½–15½).
+  Weight (17–23 lb) and lifespan (13–16 years) already matched the AKC.
+- **Shedding** stays 7/10 although the AKC scores 3 of 5: the AKC's own grooming text
+  says Shibas shed a lot, and the club says they blow their coat twice a year.
+- New: never reliable off lead, escape-proof fencing, dog aggression in un-neutered
+  males, children over six, allergies, glaucoma (33% of glaucoma cases in a Japanese
+  study), thyroid, hips/eyes/kneecaps tests, UK gonioscopy and gangliosidosis DNA tests,
+  lifespan medians of 14.6 and 15.7 years, the three surviving types.
+
 ## 2026-12-15 — Yorkshire Terrier profile, checked against sources
 
 - First of the second batch in `docs/growth/profile-upgrades.md`, rewritten from the AKC
