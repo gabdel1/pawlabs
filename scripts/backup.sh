@@ -6,9 +6,11 @@
 #      breed and comparison counts with the live database, drop the scratch.
 #   3. Once a week (or when none exists from the last 7 days), archive the
 #      CMS images to media-<stamp>.tar.
-#   4. Copy today's files off this server, if BACKUP_S3_* is set in cms/.env
-#      (see scripts/s3-upload.py).
-#   5. Keep 14 days of database dumps and the 2 newest image archives here.
+#   4. Copy today's files off this server: to S3 if BACKUP_S3_* is set in
+#      cms/.env (see scripts/s3-upload.py), and to Google Drive if the rclone
+#      remote "pawlabs-gdrive" exists (see COMMANDS.md). Not encrypted.
+#   5. Keep 14 days of database dumps and the 2 newest image archives, here
+#      and on Google Drive.
 #   6. Warn if the disk is more than 85% full.
 #
 # Any problem is emailed through scripts/notify.sh and makes the unit fail.
@@ -95,6 +97,34 @@ if [[ -n "$(env_get BACKUP_S3_BUCKET)" ]]; then
   done
 else
   say "off-site copy skipped: BACKUP_S3_BUCKET not set in cms/.env"
+fi
+
+# 4b. Off-site copy to Google Drive, through rclone (set up once by hand, see COMMANDS.md)
+GDRIVE_REMOTE=pawlabs-gdrive
+GDRIVE_DIR="PawLabs backups"
+RCLONE_CONF="${PAWLABS_RCLONE_CONF:-/root/.config/rclone/rclone.conf}"
+rc() { rclone --config "$RCLONE_CONF" "$@"; }
+if command -v rclone >/dev/null && rc listremotes 2>/dev/null | grep -qx "$GDRIVE_REMOTE:"; then
+  R="$GDRIVE_REMOTE:$GDRIVE_DIR"
+  for F in "$DB_FILE" "$MEDIA_FILE"; do
+    [[ -n "$F" ]] || continue
+    if OUT=$(rc copyto "$F" "$R/$(basename "$F")" 2>&1); then
+      say "copied to Google Drive: $GDRIVE_DIR/$(basename "$F")"
+    else
+      problem "Google Drive copy of $(basename "$F") failed: $(tail -3 <<<"$OUT")"
+    fi
+  done
+  # Same retention as on this server. Drive keeps deleted files in its trash for 30 days.
+  if OUT=$(rc delete "$R" --include 'db-*.dump' --min-age "${KEEP_DAYS}d" -v 2>&1); then
+    grep -oP 'db-\S+\.dump(?=: Deleted)' <<<"$OUT" | sed 's/^/removed old Google Drive copy /'
+  else
+    problem "Google Drive cleanup failed: $(tail -3 <<<"$OUT")"
+  fi
+  rc lsf "$R" --include 'media-*.tar' 2>/dev/null | sort | head -n -2 | while read -r OLD; do
+    rc deletefile "$R/$OLD" && echo "removed old Google Drive copy $OLD"
+  done
+else
+  say "Google Drive copy skipped: no rclone remote '$GDRIVE_REMOTE' in $RCLONE_CONF"
 fi
 
 # 5. Retention (only files this script made, only in $DEST)

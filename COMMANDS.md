@@ -422,9 +422,34 @@ BACKUP_S3_ACCESS_KEY=
 BACKUP_S3_SECRET_KEY=
 ```
 
+Copies also go to Google Drive, unencrypted, once the rclone remote `pawlabs-gdrive`
+exists in `/root/.config/rclone/rclone.conf`. They land in the Drive folder
+"PawLabs backups", with the same retention as here (14 days of dumps, two image
+archives); removed files sit in Drive's trash for 30 days. rclone only gets access to
+files it created itself (`drive.file`), not the rest of the Drive. One-time setup, as
+root on the server:
+
+1. `sudo rclone config`, then `n` (new remote), name `pawlabs-gdrive`, storage `drive`.
+2. Leave client_id and client_secret empty; scope `drive.file`; leave
+   service_account_file empty; no advanced config.
+3. "Use web browser to automatically authenticate?" `n`. rclone prints a command
+   `rclone authorize "drive" "…"`: run it on your own computer (rclone from
+   rclone.org), sign in to Google in the browser that opens, and paste the token it
+   prints back into the server prompt.
+   (Or, with an SSH tunnel `ssh -L 53682:localhost:53682 <server>`, answer `y` and open
+   the printed link in your own browser instead.)
+4. Shared drive: `n`. Keep the remote: `y`. Quit: `q`.
+5. Check it: `sudo rclone lsd pawlabs-gdrive:` (no error), then
+   `sudo systemctl start pawlabs-backup.service` and look for "copied to Google Drive".
+
+To restore from Drive, download the file from "PawLabs backups" (or
+`sudo rclone copy "pawlabs-gdrive:PawLabs backups/db-<stamp>.dump" /tmp/`) and use the
+pg_restore command below.
+
 | Command | Description |
 |---|---|
 | `sudo systemctl start pawlabs-backup.service` | Back up now |
+| `sudo rclone ls "pawlabs-gdrive:PawLabs backups"` | What is kept on Google Drive |
 | `journalctl -u pawlabs-backup -n 30 --no-pager` | Result of recent backups |
 | `ls -lh /var/backups/pawlabs/nightly/` | What is kept on this server |
 
