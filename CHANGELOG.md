@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-15 — Basenji profile, checked against sources
+
+- Rewritten from the AKC and Kennel Club standards and breed pages, the Basenji Club of America material hosted by the AKC, the OFA, studies on Fanconi syndrome, PRA, IPSID and pyruvate kinase deficiency, and McMillan et al. 2024.
+- **Shedding:** 3/10 → 4/10 (AKC 2 of 5).
+- New: the barkless yodel, the AKC's warning never to let a Basenji run loose, Fanconi syndrome and its DNA test, PRA, IPSID, pyruvate kinase deficiency and the thyroid tests.
+
 ## 2026-12-15 — Alaskan Malamute profile, checked against sources
 
 - Rewritten from the AKC and Kennel Club standards and breed pages, the Alaskan Malamute Club of America, the OFA, studies on polyneuropathy, chondrodysplasia and day blindness, and McMillan et al. 2024.
