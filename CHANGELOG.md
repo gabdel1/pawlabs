@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-15 — Alaskan Malamute profile, checked against sources
+
+- Rewritten from the AKC and Kennel Club standards and breed pages, the Alaskan Malamute Club of America, the OFA, studies on polyneuropathy, chondrodysplasia and day blindness, and McMillan et al. 2024.
+- **Weight:** 75–100 → 75–85 lb (AKC standard and breed page).
+- **Shedding:** 9/10 → 7/10. The AKC scores it 3 of 5, but the page explains the daily brushing and twice-yearly moult, so the score stays above the AKC conversion. **Barking:** 6/10 → 5/10 (AKC 3 of 5).
+- New: Arctic freighting origins, the club's required and recommended tests, polyneuropathy, chondrodysplasia, day blindness and zinc-responsive dermatosis.
+
 ## 2026-12-15 — Airedale Terrier profile, checked against sources
 
 - Rewritten from the AKC and Kennel Club standards and breed pages, the Airedale Terrier Club
