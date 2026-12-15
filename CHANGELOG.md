@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-15 — Bichon Frise profile, checked against sources
+
+- Rewritten from the AKC and Kennel Club standards and breed pages, the Bichon Frise Club of America, the OFA, studies on Cushing's syndrome, bladder stones, cataracts and diabetes, and McMillan et al. 2024.
+- **Height:** 9–12 → 9.5–11.5 inches (AKC standard).
+- **Energy** stays at 6/10: the AKC scores it 4 of 5 but calls the breed only somewhat active. The page explains this.
+- New: the Canary Islands history, the grooming commitment, the AKC hypoallergenic listing, Cushing's syndrome, bladder stones, cataracts, kneecaps and diabetes.
+
 ## 2026-12-15 — Basset Hound profile, checked against sources
 
 - Rewritten from the AKC and Kennel Club standards and breed pages, the Basset Hound Club of America, the OFA, studies on ear disease, glaucoma and back problems, and McMillan et al. 2024.
