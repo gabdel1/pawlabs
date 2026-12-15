@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-15 — Afghan Hound profile, checked against sources
+
+- Rewritten from the AKC and Kennel Club standards and breed pages, the Afghan Hound Club
+  of America, the OFA, studies on chylothorax, lung lobe torsion and hereditary myelopathy,
+  and McMillan et al. 2024.
+- **Life expectancy:** 12–15 → 12–18 years (AKC). The page also gives the McMillan median
+  of 11.1 years.
+- **Energy:** 6/10 → 8/10 (AKC 4 of 5). **Shedding:** 5/10 → 2/10 (AKC 1 of 5; on the AKC
+  hypoallergenic list). **Barking:** 3/10 → 5/10 (AKC 3 of 5).
+- New: coursing origins and the sighthound chase instinct, the coat-care commitment,
+  chylothorax, lung lobe torsion, hereditary myelopathy and the CHIC tests.
+
 ## 2026-12-15 — Swedish Vallhund profile, checked against sources
 
 - Rewritten from the AKC and Kennel Club standards and breed pages, the Swedish Vallhund
