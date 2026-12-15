@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-15 — Bloodhound and Bullmastiff child-friendly scores lowered
+
+- **Child-friendly:** 7/10 → 6/10 for both. The AKC rates each 3 of 5 with young children, and both breed clubs warn that the dogs can knock small children over.
+- The FAQ answers and the Bloodhound vs Redbone Coonhound comparison now quote 6/10.
+
 ## 2026-12-15 — Chow Chow profile, checked against sources
 
 - Rewritten from the AKC and Kennel Club standards and breed pages, the Chow Chow Club, the OFA, VetCompass and other studies on heat illness, entropion, elbow dysplasia and gastric cancer, and McMillan et al. 2024.
