@@ -72,7 +72,7 @@ interest, then alphabetical), skipping the 20 above.
 | 26 | [boykin-spaniel](https://pawlabs.org/breeds/boykin-spaniel) | 55 | 2026-12-15 |
 | 27 | [swedish-vallhund](https://pawlabs.org/breeds/swedish-vallhund) | 55 | 2026-12-15 |
 | 28 | [afghan-hound](https://pawlabs.org/breeds/afghan-hound) | 45 | 2026-12-15 |
-| 29 | [airedale-terrier](https://pawlabs.org/breeds/airedale-terrier) | 45 | |
+| 29 | [airedale-terrier](https://pawlabs.org/breeds/airedale-terrier) | 45 | 2026-12-15 |
 | 30 | [alaskan-malamute](https://pawlabs.org/breeds/alaskan-malamute) | 45 | |
 | 31 | [basenji](https://pawlabs.org/breeds/basenji) | 45 | |
 | 32 | [basset-hound](https://pawlabs.org/breeds/basset-hound) | 45 | |
