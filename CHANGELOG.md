@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-15 — Shih Tzu profile, checked against sources
+
+- Rewritten from the AKC and Kennel Club standards and breed pages, the American Shih Tzu
+  Club, UFAW, Cornell, Merck, Dale et al. 2024 (VetCompass), O'Neill et al. 2017 and
+  McMillan et al. 2024.
+- **Shedding:** 3/10 → 2/10 (AKC 1 of 5; Kennel Club: non-shedding). **Barking:**
+  6/10 → 5/10 (AKC 3 of 5). Height, weight and lifespan already matched the AKC.
+- New: heat and swimming, the disagreement over breathing problems (club: most
+  unaffected; UFAW: many affected; Kennel Club BOAS test from 2027), corneal ulcers
+  (3.45%), dry eye, dental disease, disc disease, juvenile renal dysplasia, CHIC tests,
+  UK mean weight of 7.9 kg, lifespan medians of 12.8 and 12.7 years.
+- Removed: "often suggested" as hypoallergenic (it is not on the AKC list).
+
 ## 2026-12-15 — Shiba Inu profile, checked against sources
 
 - Rewritten from the AKC and Kennel Club standards and breed pages, the National Shiba
