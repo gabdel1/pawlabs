@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-15 — Basset Hound profile, checked against sources
+
+- Rewritten from the AKC and Kennel Club standards and breed pages, the Basset Hound Club of America, the OFA, studies on ear disease, glaucoma and back problems, and McMillan et al. 2024.
+- **Height:** 11–15 → 13–15 inches (AKC standard). **Life expectancy:** 10–12 → 12–13 years (AKC).
+- **Energy:** 3/10 → 4/10 (AKC 2 of 5). **Barking:** 6/10 → 7/10 (AKC 4 of 5).
+- **Shedding** stays at 5/10: the AKC scores it 2 of 5, but its own text says Bassets shed profusely and the Kennel Club says they shed. The page explains this.
+- New: scent-hound origins, ear and eyelid care, glaucoma, back problems, weight control and the conditions the club says have no DNA test yet.
+
 ## 2026-12-15 — Basenji profile, checked against sources
 
 - Rewritten from the AKC and Kennel Club standards and breed pages, the Basenji Club of America material hosted by the AKC, the OFA, studies on Fanconi syndrome, PRA, IPSID and pyruvate kinase deficiency, and McMillan et al. 2024.
