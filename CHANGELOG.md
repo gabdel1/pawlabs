@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-15 — American English Coonhound profile, checked against sources
+
+- Rewritten from the AKC standard and breed page, the United Kennel Club standard, the
+  OFA and McMillan et al. 2024 (the breed is not in it).
+- **Height:** 21–27 in → 23–26 in (AKC standard: males 24–26, females 23–25).
+  **Weight:** 40–65 lb → 45–65 lb (AKC breed page). **Energy:** 9/10 → 8/10 (AKC 4 of 5).
+  **Shedding:** 5/10 → 4/10 (AKC 2 of 5). **Barking:** 8/10 → 7/10 (AKC 4 of 5).
+- New: never off lead, strong prey drive, best for experienced owners, weekly ear checks,
+  weight gain with age, bloat. Says plainly that there are no recommended health tests,
+  no CHIC programme and no published health or lifespan study.
+
 ## 2026-12-15 — Siberian Husky profile, checked against sources
 
 - Rewritten from the AKC and Kennel Club standards and breed pages, the Siberian Husky
