@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-15 — Border Terrier profile, checked against sources
+
+- Rewritten from the AKC and Kennel Club standards and breed pages, the Border Terrier Club of America, the OFA, studies on canine epileptoid cramping syndrome, gallbladder mucocele, epilepsy and Cushing's syndrome, and McMillan et al. 2024.
+- **Height:** 10–11 → 12–15 inches. **Weight:** 11–15 → 11.5–15.5 lb (AKC and Kennel Club standards).
+- **Energy:** 8/10 → 6/10 (AKC 3 of 5). **Shedding:** 3/10 → 4/10 (AKC 2 of 5). **Barking:** 6/10 → 5/10 (AKC 3 of 5).
+- Removed: "shaking puppy syndrome", which no source supports for this breed.
+- New: the Border fox-hunting origins, hand-stripping, canine epileptoid cramping syndrome ("Spike's disease"), gallbladder mucocele, epilepsy, Cushing's syndrome and SLEM.
+
 ## 2026-12-15 — Bloodhound profile, checked against sources
 
 - Rewritten from the AKC and Kennel Club standards and breed pages, the American Bloodhound Club, the OFA, a UK study of bloat in pedigree dogs, and McMillan et al. 2024.
