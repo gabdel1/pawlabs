@@ -12,7 +12,7 @@
 import type { APIRoute } from 'astro';
 import { getBreeds, getComparisons } from '../lib/payload';
 import { withoutRetired } from '../lib/retired';
-import { isNoindexed } from '../lib/noindex';
+import { isNoindexed, traitRankingPagesNoindexed } from '../lib/noindex';
 import { TOOLS } from '../lib/tools/registry';
 import { SHOWN_TRAITS, TRAIT_MEANING, TRAIT_PAGES } from '../lib/trait-rankings';
 
@@ -35,7 +35,8 @@ export const GET: APIRoute = async () => {
     '',
     `- [Breed trait rankings](${SITE}/data/breed-trait-rankings): the ten highest and lowest breeds on each trait, and the method.`,
     `- [All scores as CSV](${SITE}/data/breed-trait-scores.csv): one row per breed, all 14 scores. Creative Commons Attribution 4.0; credit PawLabs and link to the rankings page.`,
-    ...TRAIT_PAGES.map((p) => `- [${p.title}](${SITE}/data/breed-trait-rankings/${p.slug}): every breed ranked.`),
+    // Held back from search (data/noindex-sections.json), so not advertised here either.
+    ...(traitRankingPagesNoindexed() ? [] : TRAIT_PAGES.map((p) => `- [${p.title}](${SITE}/data/breed-trait-rankings/${p.slug}): every breed ranked.`)),
     '',
     '## The 14 traits',
     '',

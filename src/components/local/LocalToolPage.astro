@@ -14,6 +14,7 @@ import PageStage from '../PageStage.astro';
 import ToolCard from '../ToolCard.astro';
 import { toolBySlug } from '../../lib/tools/registry';
 import { SITE_URL } from '../../lib/seo';
+import { localToolPagesNoindexed } from '../../lib/noindex';
 import { alternatesFor, ENGLISH_SLUG, localPath, LOCALES, TOOL_KEYS, type LocaleStrings, type ToolKey } from '../../i18n/tools';
 import '../../styles/tools.css';
 import { translatedRoundups, translatedPath } from '../../lib/translated-roundups';
@@ -79,7 +80,8 @@ const ARTICLES_HEADING: Record<string, string> = { it: 'Articoli in italiano' };
   lang={locale.htmlLang}
   dir={locale.dir}
   ogLocale={locale.ogLocale}
-  alternates={alternatesFor(toolKey)}
+  alternates={localToolPagesNoindexed() ? [{ hreflang: locale.htmlLang, href: path }] : alternatesFor(toolKey)}
+  robots={localToolPagesNoindexed() ? 'noindex, follow' : undefined}
 >
   <header class="lt-header">
     {/* dir="ltr": the wordmark is Latin lettering inside an SVG, and inherits

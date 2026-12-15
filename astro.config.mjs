@@ -2,6 +2,7 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import fs from 'node:fs';
+import { LOCALES, TOOL_KEYS, localPath } from './src/i18n/tools/index.ts';
 
 /**
  * Comparison slugs held back from search, written by scripts/compute-noindex.ts
@@ -56,6 +57,18 @@ const noindexedComparisons = new Set(
 );
 import tailwindcss from '@tailwindcss/vite';
 
+/** Whole sections held back from search; see data/noindex-sections.json and src/lib/noindex.ts. */
+const noindexSections = (() => {
+  try {
+    return JSON.parse(fs.readFileSync('data/noindex-sections.json', 'utf-8'));
+  } catch {
+    return {};
+  }
+})();
+// Exact paths of the translated calculators, from the same list the pages are built from.
+const LOCAL_TOOL_PATHS = new Set(LOCALES.flatMap((l) => TOOL_KEYS.map((k) => localPath(l, k))));
+const isLocalToolPage = (page) => LOCAL_TOOL_PATHS.has(new URL(page).pathname.replace(/\/+$/, ''));
+
 // https://astro.build/config
 export default defineConfig({
   site: 'https://pawlabs.org',
@@ -78,7 +91,9 @@ export default defineConfig({
         !page.includes('/quiz/result/') &&
         (donateEnabled || !/\/donate\/?$/.test(page)) &&
         // Low-demand comparisons carry noindex; keep them out of the sitemap too.
-        ![...noindexedComparisons].some((slug) => page.includes(`/compare/${slug}`)),
+        ![...noindexedComparisons].some((slug) => page.includes(`/compare/${slug}`)) &&
+        !(noindexSections.traitRankingPages === true && /\/data\/breed-trait-rankings\/[^/]+\/?$/.test(page)) &&
+        !(noindexSections.localToolPages === true && isLocalToolPage(page)),
       /**
        * Strip trailing slashes so sitemap URLs match the canonical tags the
        * pages actually emit (Layout.astro builds those without one).

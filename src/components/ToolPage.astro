@@ -17,6 +17,7 @@ import Footer from './Footer.astro';
 import { TOOLS, type ToolDef } from '../lib/tools/registry';
 import { toolJsonLd } from '../lib/seo';
 import { alternatesFor, localPath, LOCALES, toolKeyForEnglishSlug } from '../i18n/tools';
+import { localToolPagesNoindexed } from '../lib/noindex';
 import '../styles/tools.css';
 import { Stethoscope } from 'lucide-astro';
 import PageStage from './PageStage.astro';
@@ -52,7 +53,7 @@ const breadcrumbs = [
   ogImage={tool.ogImage}
   canonicalUrl={`/tools/${tool.slug}`}
   jsonLd={[toolJsonLd(tool, description, faqs)]}
-  alternates={toolKey ? alternatesFor(toolKey) : undefined}
+  alternates={toolKey && !localToolPagesNoindexed() ? alternatesFor(toolKey) : undefined}
 >
   <Nav activePage="tools" />
 

@@ -1,0 +1,5 @@
+{
+  "_why": "Held back from search after AdSense rejected the site for low-value content (2026-12-15). The trait-ranking sub-pages re-sort one table 14 ways; the translated calculators carry 185-600 words each. Set a key to false to put that section back in search (pages, sitemap and hreflang follow it).",
+  "traitRankingPages": true,
+  "localToolPages": true
+}

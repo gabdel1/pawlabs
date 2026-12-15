@@ -1,5 +1,18 @@
 # Changelog
 
+## 2026-12-15 — Thin pages held back from search
+
+- After AdSense turned the site down for "low value content", 44 thin pages now carry
+  `noindex, follow` and are out of the sitemap and `llms.txt`:
+  - the 14 trait-ranking sub-pages under `/data/breed-trait-rankings/` (one table
+    re-sorted 14 ways; only 9–14% of each page's text is its own). The hub page stays
+    indexed;
+  - the 30 translated calculators under `/de/`, `/es/`, `/fr/`, `/he/`, `/it/`, `/pt/`
+    (185–600 words each). Their hreflang links come off the English calculators too.
+    The two Italian articles stay indexed.
+- One switch per section in `data/noindex-sections.json`; set a key to false once those
+  pages are expanded and they return to the pages, the sitemap and hreflang together.
+
 ## 2026-12-13 — Pomeranian profile, checked against sources
 
 - Twentieth and last profile from `docs/growth/profile-upgrades.md`, rewritten from the

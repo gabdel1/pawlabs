@@ -11,6 +11,7 @@ import fs from 'node:fs';
 import ContentPage from '../../../layouts/ContentPage.astro';
 import { getBreeds, BREED_GROUP_LABELS, SIZE_LABELS } from '../../../lib/payload';
 import { SITE_URL } from '../../../lib/seo';
+import { traitRankingPagesNoindexed } from '../../../lib/noindex';
 import {
   assertFullDataset, fullRanking, SHOWN_TRAITS, TRAIT_MEANING, TRAIT_PAGES, type TraitPage,
 } from '../../../lib/trait-rankings';
@@ -75,6 +76,7 @@ const others = TRAIT_PAGES.filter((p) => p.slug !== page.slug);
   metaTitle={`${page.title} | PawLabs`}
   description={`All ${ranking.length} dog breeds ranked by ${label} score. ${describe(top, 'highest')}.`.slice(0, 158)}
   canonicalUrl={PATH}
+  robots={traitRankingPagesNoindexed() ? 'noindex, follow' : undefined}
   lede={answer}
   updated={updated}
   jsonLd={[itemListLd]}

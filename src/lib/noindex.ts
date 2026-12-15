@@ -31,3 +31,25 @@ export function noindexedComparisons(): Set<string> {
 export function isNoindexed(slug: string): boolean {
   return noindexedComparisons().has(slug);
 }
+
+/**
+ * Whole sections held back from search, from data/noindex-sections.json (see its
+ * "_why"). astro.config.mjs reads the same file for the sitemap, so the robots
+ * tag, the sitemap and the hreflang links agree. Missing file or key = indexed.
+ */
+let sections: { traitRankingPages?: boolean; localToolPages?: boolean } | null = null;
+function noindexSections() {
+  if (sections) return sections;
+  try {
+    sections = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), 'data/noindex-sections.json'), 'utf-8'));
+  } catch {
+    sections = {};
+  }
+  return sections!;
+}
+
+/** /data/breed-trait-rankings/<trait> pages (the hub page stays indexed). */
+export const traitRankingPagesNoindexed = (): boolean => noindexSections().traitRankingPages === true;
+
+/** Translated calculators under /<locale>/; when true they also drop out of hreflang. */
+export const localToolPagesNoindexed = (): boolean => noindexSections().localToolPages === true;
