@@ -77,10 +77,10 @@ interest, then alphabetical), skipping the 20 above.
 | 31 | [basenji](https://pawlabs.org/breeds/basenji) | 45 | 2026-12-15 |
 | 32 | [basset-hound](https://pawlabs.org/breeds/basset-hound) | 45 | 2026-12-15 |
 | 33 | [bichon-frise](https://pawlabs.org/breeds/bichon-frise) | 45 | 2026-12-15 |
-| 34 | [bloodhound](https://pawlabs.org/breeds/bloodhound) | 45 | |
-| 35 | [border-terrier](https://pawlabs.org/breeds/border-terrier) | 45 | |
-| 36 | [bull-terrier](https://pawlabs.org/breeds/bull-terrier) | 45 | |
-| 37 | [bullmastiff](https://pawlabs.org/breeds/bullmastiff) | 45 | |
+| 34 | [bloodhound](https://pawlabs.org/breeds/bloodhound) | 45 | 2026-12-15 |
+| 35 | [border-terrier](https://pawlabs.org/breeds/border-terrier) | 45 | 2026-12-15 |
+| 36 | [bull-terrier](https://pawlabs.org/breeds/bull-terrier) | 45 | 2026-12-15 |
+| 37 | [bullmastiff](https://pawlabs.org/breeds/bullmastiff) | 45 | 2026-12-15 |
 | 38 | [cardigan-welsh-corgi](https://pawlabs.org/breeds/cardigan-welsh-corgi) | 45 | |
 | 39 | [chinese-shar-pei](https://pawlabs.org/breeds/chinese-shar-pei) | 45 | |
 | 40 | [chow-chow](https://pawlabs.org/breeds/chow-chow) | 45 | |
