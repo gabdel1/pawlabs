@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-15 — Cardigan Welsh Corgi profile, checked against sources
+
+- Rewritten from the AKC and Kennel Club standards and breed pages, the Cardigan Welsh Corgi Club of America, the OFA, studies on PRA (rcd3) and X-linked SCID, and McMillan et al. 2024.
+- **Energy:** 6/10 → 8/10 (AKC 4 of 5). **Shedding:** 7/10 → 6/10 (AKC 3 of 5; the club says about twice a year). **Barking:** 6/10 → 8/10 (AKC 5 of 5, "very vocal").
+- Removed: unsourced claims about nipping at children's heels and "45 to 60 minutes" of exercise.
+- New: the Cardiganshire history, back care and weight control, the CHIC tests, degenerative myelopathy figures from the OFA, PRA (rcd3) and X-linked SCID.
+
 ## 2026-12-15 — Bullmastiff profile, checked against sources
 
 - Rewritten from the AKC and Kennel Club standards and breed pages, the American Bullmastiff Association, the OFA, VetCompass Australia, studies on lymphoma, subaortic stenosis, hip dysplasia, kidney disease and cystine stones, and McMillan et al. 2024.
