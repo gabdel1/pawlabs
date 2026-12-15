@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-15 — Chow Chow profile, checked against sources
+
+- Rewritten from the AKC and Kennel Club standards and breed pages, the Chow Chow Club, the OFA, VetCompass and other studies on heat illness, entropion, elbow dysplasia and gastric cancer, and McMillan et al. 2024.
+- **Energy:** 4/10 → 6/10 (AKC 3 of 5). **Barking:** 5/10 → 2/10 (AKC 1 of 5; the club calls Chows quiet).
+- **Shedding** stays at 7/10: the AKC scores it 3 of 5, but describes a profuse double coat, and the Kennel Club says to groom every day. The page explains this.
+- New: the Han Dynasty history, limited side vision, the heat-illness risk, the OFA elbow results (the worst of any breed), entropion and gastric cancer.
+
 ## 2026-12-15 — Chinese Shar-Pei profile, checked against sources
 
 - Rewritten from the AKC and Kennel Club standards and breed pages, the Chinese Shar-Pei Club of America, the OFA, VetCompass and other studies on entropion, ear disease, Shar-Pei fever and amyloidosis, and McMillan et al. 2024.
