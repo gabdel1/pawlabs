@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-15 — Bull Terrier profile, checked against sources
+
+- Rewritten from the AKC and Kennel Club standards and breed pages, the Bull Terrier Club of America, the OFA, studies on deafness, kidney and heart disease, lethal acrodermatitis and tail chasing, and McMillan et al. 2024.
+- **Shedding:** 5/10 → 6/10 (AKC 3 of 5). **Barking:** 6/10 → 5/10 (AKC 3 of 5; the AKC says they don't bark without good reason).
+- New: James Hinks and the white and coloured varieties, the club's advice on time alone and other dogs, deafness in white puppies, hereditary nephritis, polycystic kidney disease, heart disease, lethal acrodermatitis and tail chasing.
+
 ## 2026-12-15 — Border Terrier profile, checked against sources
 
 - Rewritten from the AKC and Kennel Club standards and breed pages, the Border Terrier Club of America, the OFA, studies on canine epileptoid cramping syndrome, gallbladder mucocele, epilepsy and Cushing's syndrome, and McMillan et al. 2024.
