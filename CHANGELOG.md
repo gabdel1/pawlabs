@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-15 — Boykin Spaniel profile, checked against sources
+
+- Rewritten from the AKC standard and breed page, the Boykin Spaniel Club and Breeders
+  Association of America, the Boykin Spaniel Society, the OFA, Wang et al. 1999,
+  Minor et al. 2011 and Olby et al. 2020.
+- **Shedding:** 5/10 → 6/10 (AKC 3 of 5; club: moderate shedder). Height, weight,
+  lifespan, energy and barking already matched the AKC.
+- New: the Dumpy origin story, state dog since 1985, hip dysplasia (25.3% of OFA hip
+  results), exercise-induced collapse, collie eye anomaly, degenerative myelopathy,
+  pulmonic stenosis, myotubular myopathy, the six CHIC tests, ear and dental care.
+
 ## 2026-12-15 — American English Coonhound profile, checked against sources
 
 - Rewritten from the AKC standard and breed page, the United Kennel Club standard, the
