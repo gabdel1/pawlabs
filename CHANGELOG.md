@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-15 — Chinese Shar-Pei profile, checked against sources
+
+- Rewritten from the AKC and Kennel Club standards and breed pages, the Chinese Shar-Pei Club of America, the OFA, VetCompass and other studies on entropion, ear disease, Shar-Pei fever and amyloidosis, and McMillan et al. 2024.
+- **Energy:** 5/10 → 6/10 (AKC 3 of 5). **Shedding:** 3/10 → 6/10 (AKC 3 of 5; the Kennel Club says the breed sheds).
+- The page gives both lifespan figures: the McMillan median of 10.6 years and the VetCompass median of 7.3 years among dogs that died.
+- New: the Han Dynasty and Matgo Law history, ear care, Breed Watch concerns, entropion, ear infections, Shar-Pei fever and amyloidosis with the conflicting genetic studies, and demodicosis.
+
 ## 2026-12-15 — Cardigan Welsh Corgi profile, checked against sources
 
 - Rewritten from the AKC and Kennel Club standards and breed pages, the Cardigan Welsh Corgi Club of America, the OFA, studies on PRA (rcd3) and X-linked SCID, and McMillan et al. 2024.
