@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-15 — Siberian Husky profile, checked against sources
+
+- Rewritten from the AKC and Kennel Club standards and breed pages, the Siberian Husky
+  Club of America, the OFA, a 2021 cataract study, White et al. 2001, a University of
+  Minnesota dermatology text, Teng et al. 2022 and McMillan et al. 2024.
+- **Barking:** 6/10 → 8/10 (AKC 5 of 5, which counts howling). Height, weight,
+  lifespan and shedding (8/10, AKC 4 of 5) already matched.
+- New: never off lead, needs company, digging, strong prey drive toward cats and small
+  pets, not a watchdog, easy keeper, CHIC tests (eyes, hips, SHPN1 and SPS1 DNA),
+  juvenile cataracts at 3.5 years on average, OFA hip and eye figures, zinc-responsive
+  dermatosis, lifespan median of 11.9 years.
+- Left out: Balto. The AKC calls him Seppala's lead dog on the final leg, which no other
+  source we read supports.
+
 ## 2026-12-15 — Shih Tzu profile, checked against sources
 
 - Rewritten from the AKC and Kennel Club standards and breed pages, the American Shih Tzu
