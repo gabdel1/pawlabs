@@ -5,21 +5,22 @@
   "model": "grok-4.20-0309-non-reasoning",
   "note": "Reviewed answer text. Edit freely — this file is the source of truth and is not regenerated on build. Shedding opener aligned to the answer.",
   "quick": {
-    "sheds": "Lightly, minimal dander",
-    "hypoallergenic": "No — short smooth coat",
-    "barks": "Moderately, often on alert"
+    "sheds": "Very little",
+    "hypoallergenic": "No",
+    "barks": "Often"
   },
   "answers": {
-    "children": "Pharaoh Hounds can be good with children when raised together. Their graceful athleticism leads to energetic play that may overwhelm smaller children while their independent nature means they sometimes withdraw from rough handling. Owners must channel the breed's high energy and deep family loyalty into supervised interaction that respects the dog's ancient sighthound instincts. (PawLabs child-friendly score: 6/10)",
-    "other-pets": "Pharaoh Hounds often struggle with other pets because of their strong prey drive. Bred on Malta to chase rabbits across rugged terrain their intense instinct makes small animals a trigger for pursuit while same-sex tension can appear with unfamiliar dogs. The elegant sighthound's loyalty stays firmly with its own family rather than extending to household companions.",
-    "exercise": "Pharaoh Hounds need at least one hour of vigorous daily exercise. Long runs or sprinting in a secure field suit their lean muscular build and ancient role pursuing small game over Maltese scrubland. Without this outlet the independent energetic hound becomes restless and may scale fences to chase anything that moves.",
-    "shedding": "No — Pharaoh Hounds shed lightly year-round. Their short smooth single coat produces minimal loose hair that rarely collects on furniture or clothing. The sleek texture means grooming remains simple yet the elegant sighthound still requires occasional wiping to maintain its clean appearance in the home.",
-    "hypoallergenic": "Pharaoh Hounds have a short smooth coat that sheds lightly and produces minimal loose hair around the house. Their sleek single-layer coat requires little grooming yet still spreads dander and saliva. No breed is genuinely hypoallergenic and the Pharaoh Hound is not among those usually suggested to allergy sufferers. (PawLabs shedding score: 4/10)",
-    "training": "Pharaoh Hounds prove moderately easy to train. Their intelligence allows quick learning but the independent spirit developed for hunting rabbits without constant human direction can lead to selective obedience. Consistent work that respects the breed's aloofness with strangers and playful energy yields the best results.",
-    "lifespan": "Pharaoh Hounds live 11-14 years. Their lean athletic build and robust health shaped by centuries adapting to Malta's harsh environment support this range. The graceful sighthound's energetic yet independent temperament helps maintain condition when provided with adequate exercise and mental outlets throughout life.",
-    "size": "Pharaoh Hounds reach 45-55 lb and stand 21-25 in at the shoulder. Their elegant sculpted proportions and muscular frame create a graceful presence that feels both substantial and light on its feet. Living with this medium sighthound means sharing space with an agile athlete built for speed rather than bulk.",
-    "barking": "Pharaoh Hounds bark moderately. The breed tends to vocalise at rustling sounds or strangers reflecting its alert yet discerning nature as a Maltese hunter. Their independent character prevents constant noise while the occasional bark serves to communicate excitement or the famous blush-induced arousal.",
-    "apartment": "Pharaoh Hounds can live in an apartment if given sufficient exercise. Their ability to settle indoors stems from the independent temperament that lets them rest calmly after activity yet the high energy and prey drive demand secure daily outlets to prevent destructive behaviour in confined spaces.",
-    "first-time": "Pharaoh Hounds are not ideal as a first dog. The strong prey drive and independent nature bred for pursuing game on Maltese terrain require an experienced handler who can manage chasing and provide the mental stimulation this intelligent sighthound demands without becoming aloof or bored."
-  }
+    "children": "Pharaoh Hounds score 3 out of 5 with young children on the AKC's scale. The breed club says Pharaohs and children can entertain each other for hours, but advises keeping an eye on them, especially with toddlers, as a child's quick energy can frighten a dog. (PawLabs child-friendly score: 6/10)",
+    "other-pets": "Pharaoh Hounds score 5 out of 5 with other dogs on the AKC's scale, but the breed club says they can play rough and should not be left unsupervised with small dogs or small animals. Pharaohs have a very strong prey drive, so cats are best raised with them.",
+    "exercise": "Pharaoh Hounds need regular exercise, the AKC says: 15 to 20 minutes of running twice a day in a six-foot-high fenced area, or walks of at least 20 minutes twice a day. Never let one exercise off lead in an open area; the Kennel Club recommends over two hours daily.",
+    "shedding": "Pharaoh Hounds have very short, glossy coats that shed very little, the breed club says, though the AKC scores shedding 3 out of 5. Daily light brushing or a heavier weekly brushing is enough, and they do not normally have a doggy odour. (PawLabs shedding score: 4/10)",
+    "hypoallergenic": "No, the Pharaoh Hound is not on the AKC's list of breeds for allergy sufferers. The breed club says its short coat sheds very little and that some allergy sufferers report no reaction, but that is anecdotal, so meet adult Pharaohs first.",
+    "training": "Pharaoh Hounds are quick to learn and eager to please, the AKC says, but most will not come when called once they are loose in the open, however well trained. Some run off for days, so recall training never replaces a lead or a secure fence.",
+    "lifespan": "Pharaoh Hounds live 12 to 14 years according to the AKC. A 2024 UK study found a median of 10 years, but from only 23 deaths, so it is unreliable. Ask breeders for the hip, eye, kneecap and thyroid tests the OFA requires.",
+    "size": "The Pharaoh Hound is a medium-sized sighthound. The AKC standard sets heights of 23 to 25 inches for males and 21 to 24 inches for females, and the AKC breed page gives a weight of 45 to 55 pounds. The FCI standard is similar.",
+    "barking": "Pharaoh Hounds are known for their barking, the breed club says, and a house with one is never bark-free; like other pack hunters they can be quite vocal, especially in play. The AKC scores barking 3 out of 5. (PawLabs barking score: 6/10)",
+    "apartment": "A Pharaoh Hound must live indoors with its family, the breed club says, but it needs regular running in a securely fenced area, and the Kennel Club lists a large house and large garden. It is also vocal, which matters with close neighbours.",
+    "first-time": "A Pharaoh Hound can suit a first-time owner who can provide a six-foot fence, daily running or walks and indoor family life. It is quick to learn, but its recall cannot be trusted in the open, so it must always be on a lead outside."
+  },
+  "revised": "2026-12-16: rewritten against the AKC, Kennel Club and FCI standards, the AKC breed page, the Pharaoh Hound Club of America, the OFA and McMillan et al. 2024. See the sources at the end of the profile."
 }

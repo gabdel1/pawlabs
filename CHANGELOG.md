@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Entlebucher Mountain Dog profile, checked against sources
+## 2026-12-16 — Pharaoh Hound profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Pharaoh Hound Club of America, the OFA and McMillan et al. 2024.
+- **Lifespan:** 11–14 → 12–14 years (AKC; the UK median of 10 years rests on only 23 deaths).
+- Energy 8/10 and child-friendly 6/10 kept (AKC 4 and 3 of 5). Shedding 4/10 kept below the AKC's 3 of 5 because the club says the coat sheds very little. Barking 6/10 kept above the AKC's 3 of 5 because the club says the breed is known for its barking.
+- New: the Phoenician and Malta history, temperament, fenced exercise and unreliable recall, grooming, CHIC tests and results, cancer and anaesthesia notes, and the UK lifespan figure.## 2026-12-16 — Entlebucher Mountain Dog profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the National Entlebucher Mountain Dog Association, the OFA and published studies.
 - **Height:** 16–20 → 16.5–20.5 inches (AKC standard). **Lifespan:** 11–15 → 11–13 years (AKC). **Barking:** 7/10 → 5/10 (AKC 3 of 5; the club says an Entle usually barks for a reason).
