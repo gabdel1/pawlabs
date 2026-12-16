@@ -1,6 +1,10 @@
 # Changelog
 
-## 2026-12-15 — Jack Russell Terrier profile, checked against sources
+## 2026-12-16 — Australian Shepherd profile, checked against sources
+
+- Rewritten from the AKC and Kennel Club standards and breed pages, the United States Australian Shepherd Association, the OFA, studies on MDR1, hereditary cataract, epilepsy and merle eye defects, and McMillan et al. 2024.
+- **Energy:** 9/10 → 10/10 (AKC 5 of 5). **Shedding:** 7/10 → 6/10 (AKC 3 of 5). **Barking:** 6/10 → 5/10 (AKC 3 of 5).
+- New: the Basque and California history behind the misleading name, the Kennel Club's merle-to-merle rule, the club's required and recommended tests, MDR1 drug sensitivity, HSF4 cataract and epilepsy.## 2026-12-15 — Jack Russell Terrier profile, checked against sources
 
 - Rewritten from the Kennel Club and FCI standards, the Kennel Club breed page, the Jack Russell Terrier Club of America, the AKC's Russell and Parson Russell pages, studies on lens luxation, ataxia, deafness and kneecap luxation, VetCompass life tables and McMillan et al. 2024.
 - **Height:** 10–15 → 10–12 in, and **weight:** 13–17 → 11–13 lb, following the Kennel Club and FCI Jack Russell standards. The old weight was the AKC's figure for the Parson Russell. The page explains the JRTCA's 10–15 in.
