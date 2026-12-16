@@ -5,21 +5,22 @@
   "model": "grok-4.20-0309-non-reasoning",
   "note": "Reviewed answer text. Edit freely — this file is the source of truth and is not regenerated on build. Shedding opener aligned to the answer.",
   "quick": {
-    "sheds": "Lightly, with mats",
-    "hypoallergenic": "No — long double coat",
-    "barks": "Moderately as watchdog"
+    "sheds": "Lightly",
+    "hypoallergenic": "No, though some allergy sufferers cope",
+    "barks": "Moderately"
   },
   "answers": {
-    "children": "Yes — Tibetan Terriers are good with children when raised together because their medium size, affectionate nature and protective streak let them bond closely while standing guard over toddlers as they did in Tibetan monasteries. Their independent streak can appear as stubbornness around boisterous play, yet the breed’s alertness keeps them watchful rather than overwhelmed. (PawLabs child-friendly score: 7/10)",
-    "other-pets": "Tibetan Terriers usually get along with other pets thanks to their sociable yet reserved temperament and lack of strong prey drive. They form deep family bonds and tolerate household companions once introduced, though their alert watchdog heritage may spark cautious barking at new animals until trust is earned.",
-    "exercise": "Tibetan Terriers need 45 to 60 minutes of daily exercise such as brisk walks or yard romps to stay content. Bred as active monastery companions in the Himalayas their thick double coat makes them suited to cooler outings; without this activity they become bored and may chew household items.",
-    "shedding": "Yes — Tibetan Terriers shed moderately with their long double coat that features a woolly undercoat for insulation and long outer hair that tangles easily. The coat evolved to shield against Himalayan snow and wind so loose hair collects indoors and requires regular removal from furniture and clothing.",
-    "hypoallergenic": "The Tibetan Terrier has a long double coat that sheds lightly but still releases dander and loose underwool into the home. Its thick Himalayan-derived fur requires frequent brushing to prevent mats, especially behind the elbows and ears where the outer guard hairs tangle. No breed is genuinely hypoallergenic, and the Tibetan Terrier is not among those usually suggested to allergy sufferers.",
-    "training": "Tibetan Terriers are not easy to train because their independent streak and stubborn nature make them resistant to commands they deem unnecessary. Originally bred as watchful companions in Tibetan monasteries they think for themselves which demands patient consistent work focused on building trust rather than forcing obedience.",
-    "lifespan": "Tibetan Terriers live 15 to 16 years. Their long lifespan for a dog stems from the hardy build developed over 2000 years in the isolated mountains of Tibet where the thick double coat and medium proportions supported resilience in a harsh climate.",
-    "size": "Adult Tibetan Terriers weigh 18 to 30 lb and stand 14 to 17 in tall. This compact sturdy build with substantial bone and balanced proportions makes them feel like a solid armful that can curl comfortably on a lap or trot steadily beside their owner without being underfoot.",
-    "barking": "Tibetan Terriers bark a moderate amount mainly as alert watchdogs. Their history as monastery guardians in Tibet means they give a low woof or cautious bark at strangers or unusual sounds until they decide the situation is safe reflecting their protective yet non-aggressive nature.",
-    "apartment": "Yes — Tibetan Terriers can live in apartments provided they receive their 45 to 60 minutes of daily exercise and mental stimulation. Their adaptable nature moderate energy and indoor settling ability suit smaller homes as long as their watchdog barking is managed and they get regular outings.",
-    "first-time": "No — Tibetan Terriers are not ideal for first-time owners because their stubbornness high grooming demands and independent nature require consistent patience and experience. The thick long double coat alone creates a steep learning curve in maintenance that novices often underestimate."
-  }
+    "children": "Tibetan Terriers score 3 out of 5 with young children on the AKC's scale. The breed club says many love children but may have limits on how much they want to interact, so children need to learn to respect the dog's space. (PawLabs child-friendly score: 7/10)",
+    "other-pets": "Tibetan Terriers score 3 out of 5 with other dogs on the AKC's scale, which marks them as fine with supervision. Early socialisation helps; neither the AKC nor the breed club describes particular problems with cats or other pets. Introduce new animals gradually.",
+    "exercise": "Tibetan Terriers love walks and time outdoors, the AKC says, though individual drive varies from mountain hikes to a walk round the block. The breed club says most cannot be trusted off the lead and need a securely fenced yard or regular lead walks.",
+    "shedding": "Tibetan Terriers shed lightly to moderately: the AKC scores shedding 3 out of 5, while the Kennel Club says the breed does not shed. The long double coat needs regular grooming, and daily care during the adolescent coat change prevents mats. (PawLabs shedding score: 4/10)",
+    "hypoallergenic": "The Tibetan Terrier is not on the AKC's list of hypoallergenic breeds. The breed club says some people find TTs less aggravating to their allergies than many breeds, but this is not universally true, so spend time with the breed before committing.",
+    "training": "Tibetan Terriers are independent-minded but quick to learn, the AKC says, and wither under obsessive repetition or harsh methods. Training that lets the dog choose the right behaviour, such as clicker training, works well, and they enjoy agility, rally and nose work.",
+    "lifespan": "Tibetan Terriers live 15 to 16 years according to the AKC, and a 2024 UK study found a median of 13.8 years, longer than crossbreeds. Ask breeders for hip, eye, kneecap and hearing results and DNA tests for NCL, lens luxation and PRA.",
+    "size": "The Tibetan Terrier is a medium-small breed. The AKC standard gives an average height of 15 to 16 inches for dogs, with bitches slightly smaller, and an average weight of 20 to 24 pounds within a range of 18 to 30.",
+    "barking": "Tibetan Terriers bark a moderate amount: the AKC scores barking 3 out of 5 and rates them 4 out of 5 as watchdogs. The breed club warns they may develop nuisance barking if left unsupervised in a yard. (PawLabs barking score: 6/10)",
+    "apartment": "Tibetan Terriers adapt well to apartments: the breed club calls them adaptable dogs suitable for apartment living, though they still need regular exercise. The club also notes some suffer separation anxiety, so they suit homes where they are not left alone for long.",
+    "first-time": "A Tibetan Terrier can suit a first-time owner who is patient and gentle: it is devoted and quick to learn, but independent, sensitive to harsh methods and sometimes prone to separation anxiety. Be ready for regular grooming of its long double coat."
+  },
+  "revised": "2026-12-16: rewritten against the AKC, Kennel Club and FCI standards, the AKC breed page, the Tibetan Terrier Club of America, the OFA, published studies and McMillan et al. 2024. See the sources at the end of the profile."
 }

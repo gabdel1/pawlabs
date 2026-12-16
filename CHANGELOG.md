@@ -1,6 +1,12 @@
 # Changelog
 
-## 2026-12-16 — Xoloitzcuintli profile, checked against sources
+## 2026-12-16 — Tibetan Terrier profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Tibetan Terrier Club of America, the OFA, published studies and McMillan et al. 2024.
+- **Energy:** 6/10 → 7/10 (AKC 4 of 5; the AKC says individual drive varies and the Kennel Club suggests up to an hour a day).
+- Shedding 4/10 kept, though the AKC scores 3 of 5, because the Kennel Club says the breed does not shed. Barking 6/10 kept (AKC 3 of 5, watchdog 4; the club warns of nuisance barking).
+- Child-friendly 7/10 kept, though the AKC scores 3 of 5. Flagged for review.
+- New: the history and name, the club's notes on children, separation anxiety and strangers, coat care, CHIC tests, NCL, thyroid, lens-luxation and hip figures, and a UK median lifespan of 13.8 years.## 2026-12-16 — Xoloitzcuintli profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Xoloitzcuintli Club of America, the OFA and published studies.
 - **Size:** height 18–23 → 10–23 inches and weight 30–55 → 10–55 pounds, to cover all three AKC sizes rather than only the standard.
