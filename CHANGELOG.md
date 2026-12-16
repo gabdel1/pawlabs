@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Grand Basset Griffon Vendéen profile, checked against sources
+## 2026-12-16 — Sloughi profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the American Sloughi Association, the OFA and published research.
+- **Weight:** 35–50 → 40–65 pounds (AKC breed page). **Energy:** 7/10 → 8/10 (AKC 4 of 5; the Kennel Club suggests more than two hours a day).
+- **Shedding kept at 3/10** although the AKC scores it 3 of 5: the breed club says Sloughis shed very little. Barking 2/10 and child-friendly 5/10 kept. Height and lifespan unchanged.
+- New: the North African history, temperament, exercise, training, grooming, the CHIC tests, and the PRA and thyroid studies.## 2026-12-16 — Grand Basset Griffon Vendéen profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Grand Basset Griffon Vendéen Club of America, the OFA and published research.
 - **Height:** 15–18 → 15½–18 inches (AKC standard). **Lifespan:** 12–14 → 13–15 years (AKC). **Energy:** 7/10 → 9/10 (AKC 5 of 5; the Kennel Club suggests more than two hours a day). **Shedding:** 5/10 → 6/10 (AKC 3 of 5). **Barking:** 6/10 → 7/10 (AKC 4 of 5; voice freely used).

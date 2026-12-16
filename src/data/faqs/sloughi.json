@@ -5,21 +5,22 @@
   "model": "grok-4.20-0309-non-reasoning",
   "note": "Reviewed answer text. Edit freely — this file is the source of truth and is not regenerated on build.",
   "quick": {
-    "sheds": "Lightly, minimal dander",
-    "hypoallergenic": "No — short smooth coat",
-    "barks": "Rarely, quiet by nature"
+    "sheds": "Very little",
+    "hypoallergenic": "No",
+    "barks": "Rarely"
   },
   "answers": {
-    "children": "Sloughis are moderately good with children. Their reserved nature and independent streak mean they bond closely with one or two people but can be aloof or wary around noisy or unpredictable youngsters, a trait rooted in their history as desert hunters that lived intimately with nomadic families yet retained quiet dignity. Owners must provide space so the dog can retreat when overstimulated, preventing stress for both. (PawLabs child-friendly score: 5/10)",
-    "other-pets": "Sloughis do not always get along with other pets. Their strong sighthound prey drive, honed for chasing gazelle and hare across North African deserts, makes small animals risky while same-sex tension can arise from their independent temperament. Careful introductions are essential if another dog shares the home, as the Sloughi tends to focus on its own priorities rather than pack sociability.",
-    "exercise": "Sloughis need at least an hour of exercise daily. Short intense sprints in a securely fenced area suit their exceptional speed and agility as desert hunters better than steady endurance work, after which they settle for long naps indoors. Without this release their independent nature leads to restlessness, pacing or fixation on movement outside windows.",
-    "shedding": "No — Sloughis shed lightly year-round. Their short smooth single coat lacks the density or feathering of heavier sighthounds so loose hair is minimal and easy to wipe away, yet the sleek texture still shows every speck of desert dust tracked in from outside runs. Daily brushing keeps the coat gleaming with little effort.",
-    "hypoallergenic": "The Sloughi has a short smooth coat that sheds lightly and produces minimal loose hair around the house. Its sleek desert-bred build and low grooming needs mean little dander accumulates on furniture or clothing, yet no breed is genuinely hypoallergenic and the Sloughi is not among those usually suggested to allergy sufferers. (PawLabs shedding score: 3/10)",
-    "training": "Sloughis are not easy to train. Their independent and reserved temperament, shaped by centuries of hunting gazelle without constant human direction, produces stubbornness and selective listening rather than eager biddability. Sensitivity to tone means harsh methods backfire, so patient work that respects their quiet dignity yields the best results.",
-    "lifespan": "Sloughis live 12-15 years. Their lean athletic build and history of endurance chases across harsh North African terrain support a robust frame that contributes to this range, with the breed maintaining quiet dignity and agility well into later years when given appropriate outlets.",
-    "size": "Sloughis reach 35-50 lb and stand 24-29 in tall. The sleek, lightly built frame feels elegant rather than bulky in the home, with long legs and a streamlined body that lets them curl compactly on a bed yet still fill a room with their quiet presence when standing alert.",
-    "barking": "Sloughis do not bark much. Bred as silent hunters of swift game in open desert, they remain quiet unless something truly demands attention, their reserved nature favouring watchful stillness over vocal alerts. This low tendency suits owners who value peace but means they rarely announce visitors.",
-    "apartment": "Sloughis can live in an apartment. Their calm indoor settling, low barking and short smooth coat that leaves little mess fit smaller homes, provided daily sprint sessions occur elsewhere to satisfy the energy and prey drive of this North African sighthound. Without secure outdoor access they become restless.",
-    "first-time": "Sloughis are not a good first dog. Their aloofness with strangers, independent decision-making and need for an owner who respects their reserved dignity create demands that challenge novices, especially when the dog ignores recall to scan for imaginary prey during walks."
-  }
+    "children": "Sloughis score 3 out of 5 with young children on the AKC's scale. The American Sloughi Association says they are typically very tolerant and excellent with children, but an exuberant Sloughi may knock a small child over, so supervise play. (PawLabs child-friendly score: 5/10)",
+    "other-pets": "Sloughis score 3 out of 5 with other dogs on the AKC's scale. They have a very high prey drive, but the breed club says they can be wonderful with cats and small dogs if introduced early and taught these pets are not prey.",
+    "exercise": "Sloughis are usually sedate at home but need ample exercise, the AKC says, ideally including chances to run flat out in a safely enclosed area. The Kennel Club suggests more than two hours a day, and lure coursing suits them well.",
+    "shedding": "Sloughis shed little: the breed club calls them naturally clean dogs that shed very little, though the AKC scores shedding 3 out of 5. The short, fine coat needs only a weekly brush with a hound glove and an occasional bath. (PawLabs shedding score: 3/10)",
+    "hypoallergenic": "No, the Sloughi is not on the AKC's list of breeds for people with allergies, although the breed club says it sheds very little. People with dog allergies should spend time with adult Sloughis before deciding whether one would suit them.",
+    "training": "Sloughis are intelligent and loyal but somewhat aloof, the AKC says: they do best with caring, sensitive owners and do not respond well to harsh training. Like most sighthounds, they need care off the lead, as they chase. Some are shy and protective of their personal space.",
+    "lifespan": "Sloughis live 10 to 15 years according to the AKC and 12 to 15 according to the breed club, though no published study gives a figure. Ask breeders for an eye examination and the PRA DNA test, which the breed club recommends.",
+    "size": "The Sloughi is a large, lean sighthound. The AKC standard gives heights of normally 26 to 29 inches for males and 24 to 27 inches for females, and the AKC breed page gives a weight of 40 to 65 pounds.",
+    "barking": "Sloughis score 2 out of 5 for barking on the AKC's scale, and the AKC says that despite their athleticism they are very quiet in the home. They are reserved with strangers rather than noisy watchdogs. (PawLabs barking score: 2/10)",
+    "apartment": "A Sloughi is quiet indoors, but the breed club says it is not well suited to apartment life without a planned daily regimen that includes galloping freely. The Kennel Club lists a large house and large garden as the ideal.",
+    "first-time": "A Sloughi can suit a first-time owner who is calm, gentle and active: it is quiet, clean and devoted. But it is aloof with strangers, sensitive to harsh handling, prey-driven, needs daily galloping and does not cope well with isolation."
+  },
+  "revised": "2026-12-16: rewritten against the AKC, Kennel Club and FCI standards, the AKC breed page, the American Sloughi Association, the OFA and published research. See the sources at the end of the profile."
 }
