@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Tibetan Terrier profile, checked against sources
+## 2026-12-16 — Silky Terrier profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Silky Terrier Club of America, the OFA, published studies and McMillan et al. 2024.
+- **Lifespan:** 12–15 → 13–15 years (AKC).
+- Energy 6/10, barking 7/10 and child-friendly 6/10 kept, matching the AKC's 3, 4 and 3 of 5. Shedding 3/10 kept, though the AKC scores 2 of 5 (4/10), because the club says Silkys do not shed seasonally.
+- New: the Australian history, the club's notes on children, fences and barking, grooming, CHIC tests, cataract, liver-shunt and kneecap figures, and a UK median lifespan of 13.3 years.## 2026-12-16 — Tibetan Terrier profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Tibetan Terrier Club of America, the OFA, published studies and McMillan et al. 2024.
 - **Energy:** 6/10 → 7/10 (AKC 4 of 5; the AKC says individual drive varies and the Kennel Club suggests up to an hour a day).
