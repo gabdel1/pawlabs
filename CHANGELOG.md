@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — West Highland White Terrier profile, checked against sources
+## 2026-12-16 — Wirehaired Pointing Griffon profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the American Wirehaired Pointing Griffon Association, the club health statement and the OFA. The breed is not in McMillan et al. 2024.
+- **Weight:** minimum 50 → 35 pounds (AKC gives 35–50 for females). **Energy:** 8/10 → 9/10 (AKC 5 of 5).
+- Shedding 4/10 kept, though the AKC scores 3 of 5, because the AKC's own text calls the coat minimally shedding. Barking 5/10 and child-friendly 7/10 kept.
+- New: the Korthals history, the club's notes on family life and grooming, health tests, and hip, elbow and thyroid figures.## 2026-12-16 — West Highland White Terrier profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the West Highland White Terrier Club of America (its live site blocked automated reading, so archived copies were used), the OFA, published studies and McMillan et al. 2024.
 - **Lifespan:** 12–16 → 13–15 years (AKC). **Energy:** 7/10 → 8/10 (AKC 4 of 5; the club says Westies are not laid back). **Shedding:** 3/10 → 4/10 (AKC 3 of 5, but the club says they shed only a little). Barking 8/10 kept (AKC 5 of 5).
