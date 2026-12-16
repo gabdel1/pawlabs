@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Lakeland Terrier profile, checked against sources
+## 2026-12-16 — Petit Basset Griffon Vendéen profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Petit Basset Griffon Vendéen Club of America, the OFA, published studies and McMillan et al. 2024.
+- **Energy:** 7/10 → 8/10 (AKC 4 of 5). **Shedding:** 5/10 → 4/10 (AKC 2 of 5; the Kennel Club says the breed sheds). **Barking:** 7/10 → 8/10 (AKC 5 of 5).
+- Lifespan 12–14 years kept, matching the breed club; the AKC's 14–16 and the UK median of 13.7 are both reported. Child-friendly 7/10 is below the AKC's 5 of 5; flagged for review.
+- New: the Vendée history and the 1975 split, temperament, lead-only exercise and fencing, training, coat care, glaucoma, epilepsy, hip and eye figures, and the UK median lifespan.## 2026-12-16 — Lakeland Terrier profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the United States Lakeland Terrier Club, the OFA and McMillan et al. 2024.
 - **Energy:** 8/10 → 6/10 (AKC 3 of 5; the AKC says properly raised Lakelands are not hyperactive). **Barking:** 7/10 → 5/10 (AKC 3 of 5).
