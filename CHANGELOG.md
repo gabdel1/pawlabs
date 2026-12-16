@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-16 — Child-friendly scores aligned with the AKC for every breed
+
+- **Method:** the same conversion as the first 23 breeds, now applied site-wide: the AKC's "good with young children" rating of 1, 3, 4 or 5 out of 5 becomes 2, 6, 7 or 8 out of 10.
+- **83 more breeds changed:** 61 raised and 22 lowered. Among them, the Golden Retriever, Newfoundland, Saint Bernard and Cavalier King Charles Spaniel go from 9 to 8, the Yorkshire Terrier from 5 to 8, the Spinone Italiano from 8 to 6, and the Chihuahua from 5 to 2.
+- The Yorkshire Terrier's FAQ answer no longer says the site scores it lower than the AKC; it keeps the warning about its size.
+- 30 comparisons that quoted the old scores, or compared breeds on them, were corrected to match.
+
 ## 2026-12-16 — Child-friendly scores aligned with the AKC
 
 - **Method:** each score now follows the AKC's "good with young children" rating, converted to the site's 1–10 scale: 3 of 5 → 6, 4 of 5 → 7, 5 of 5 → 8.
