@@ -113,3 +113,32 @@ interest, then alphabetical).
 | 58 | [anatolian-shepherd-dog](https://pawlabs.org/breeds/anatolian-shepherd-dog) | 45 | 2026-12-16 |
 | 59 | [australian-cattle-dog](https://pawlabs.org/breeds/australian-cattle-dog) | 45 | 2026-12-16 |
 | 60 | [bedlington-terrier](https://pawlabs.org/breeds/bedlington-terrier) | 45 | 2026-12-16 |
+
+## Fourth batch
+
+Added 2026-12-16, after the third batch was finished. The next 20 breeds still on
+their old profiles, in the same order (search interest, then alphabetical). All 20
+share the same seed score, so the order within the batch is alphabetical.
+
+| # | Profile | Interest | Upgraded |
+|---|---|---|---|
+| 61 | [belgian-sheepdog](https://pawlabs.org/breeds/belgian-sheepdog) | 45 | |
+| 62 | [belgian-tervuren](https://pawlabs.org/breeds/belgian-tervuren) | 45 | |
+| 63 | [brittany-spaniel](https://pawlabs.org/breeds/brittany-spaniel) | 45 | |
+| 64 | [cocker-spaniel](https://pawlabs.org/breeds/cocker-spaniel) | 45 | |
+| 65 | [curly-coated-retriever](https://pawlabs.org/breeds/curly-coated-retriever) | 45 | |
+| 66 | [dalmatian](https://pawlabs.org/breeds/dalmatian) | 45 | |
+| 67 | [english-setter](https://pawlabs.org/breeds/english-setter) | 45 | |
+| 68 | [english-springer-spaniel](https://pawlabs.org/breeds/english-springer-spaniel) | 45 | |
+| 69 | [english-toy-spaniel](https://pawlabs.org/breeds/english-toy-spaniel) | 45 | |
+| 70 | [finnish-spitz](https://pawlabs.org/breeds/finnish-spitz) | 45 | |
+| 71 | [flat-coated-retriever](https://pawlabs.org/breeds/flat-coated-retriever) | 45 | |
+| 72 | [german-pinscher](https://pawlabs.org/breeds/german-pinscher) | 45 | |
+| 73 | [giant-schnauzer](https://pawlabs.org/breeds/giant-schnauzer) | 45 | |
+| 74 | [gordon-setter](https://pawlabs.org/breeds/gordon-setter) | 45 | |
+| 75 | [great-pyrenees](https://pawlabs.org/breeds/great-pyrenees) | 45 | |
+| 76 | [greyhound](https://pawlabs.org/breeds/greyhound) | 45 | |
+| 77 | [irish-setter](https://pawlabs.org/breeds/irish-setter) | 45 | |
+| 78 | [irish-wolfhound](https://pawlabs.org/breeds/irish-wolfhound) | 45 | |
+| 79 | [japanese-chin](https://pawlabs.org/breeds/japanese-chin) | 45 | |
+| 80 | [keeshond](https://pawlabs.org/breeds/keeshond) | 45 | |
