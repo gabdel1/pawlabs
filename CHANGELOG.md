@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Welsh Terrier profile, checked against sources
+## 2026-12-16 — Berger Picard profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Berger Picard Club of America and the OFA.
+- **Lifespan:** 12–15 → 12–13 years (AKC). **Barking:** 6/10 → 4/10 (AKC 2 of 5; the club says Picards are not excessive barkers).
+- Energy 8/10 and child-friendly 6/10 kept (AKC 4 and 3 of 5). Shedding 5/10 kept just below the AKC's 3 of 5 because the club says the coat sheds only twice a year.
+- New: the Picardy history and near-extinction, temperament, exercise and prey drive, training, seasonal grooming, CHIC tests, the sighthound anaesthesia advice, PRA, and hip, elbow and heart figures. No UK median lifespan is available for this breed.## 2026-12-16 — Welsh Terrier profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Welsh Terrier Club of America, the OFA, published studies and McMillan et al. 2024.
 - **Height:** 14–15 → 14–15.5 inches (AKC 15 to 15½ for males; Kennel Club up to 39 cm). **Shedding:** 3/10 → 4/10 (AKC 2 of 5).
