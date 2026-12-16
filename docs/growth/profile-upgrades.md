@@ -225,3 +225,8 @@ rank from each breed's AKC page, in brackets). Interest is shown as "–".
 | 143 | [wirehaired-vizsla](https://pawlabs.org/breeds/wirehaired-vizsla) (AKC 130) | – | 2026-12-16 |
 | 144 | [tibetan-mastiff](https://pawlabs.org/breeds/tibetan-mastiff) (AKC 142) | – | 2026-12-16 |
 | 145 | [kuvasz](https://pawlabs.org/breeds/kuvasz) (AKC 179) | – | 2026-12-16 |
+| 146 | [norwich-terrier](https://pawlabs.org/breeds/norwich-terrier) (AKC 109) | – | 2026-12-16 |
+| 147 | [norfolk-terrier](https://pawlabs.org/breeds/norfolk-terrier) (AKC 126) | – | 2026-12-16 |
+| 148 | [ibizan-hound](https://pawlabs.org/breeds/ibizan-hound) (AKC 174) | – | 2026-12-16 |
+| 149 | [welsh-terrier](https://pawlabs.org/breeds/welsh-terrier) (AKC 114) | – | 2026-12-16 |
+| 150 | [berger-picard](https://pawlabs.org/breeds/berger-picard) (AKC 166) | – | 2026-12-16 |
