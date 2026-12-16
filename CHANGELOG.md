@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Canaan Dog profile, checked against sources
+## 2026-12-16 — Chinook profile, checked against sources
+
+- Rewritten from the AKC standard and breed page, the Chinook Owners Association, the Chinook Club of America, the OFA and published research. The Kennel Club and FCI do not recognise the breed.
+- **Height:** 21–27 → 22–27 inches (AKC standard). **Weight:** 55–90 → 50–90 pounds (AKC breed page). **Energy:** 8/10 → 7/10 (AKC 3 of 5, but its own text describes "a tremendous amount of energy"). **Barking:** 3/10 → 4/10 (AKC 5 of 5, but both breed clubs say Chinooks are generally quiet and talk rather than bark).
+- Shedding 6/10 and child-friendly 7/10 kept. Lifespan unchanged.
+- New: the Walden history and near-extinction, temperament with children and dogs, exercise, training, coat care, CHIC tests, the movement-disorder and genetic-diversity studies, and the club survey.## 2026-12-16 — Canaan Dog profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Canaan Dog Club of America, the OFA and McMillan et al. 2024.
 - **Energy:** 7/10 → 6/10 (AKC 3 of 5). **Shedding:** 6/10 → 8/10 (AKC 4 of 5). **Barking:** 6/10 → 8/10 (AKC 5 of 5; the standard says "very vocal, persistent").
