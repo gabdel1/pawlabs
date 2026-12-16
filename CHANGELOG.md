@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Affenpinscher profile, checked against sources
+## 2026-12-16 — Briard profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Briard Club of America, the OFA, published studies and McMillan et al. 2024.
+- **Shedding:** 6/10 → 3/10. The AKC scores 1 of 5 and the club says a well-groomed Briard sheds very little, but the Kennel Club says the breed sheds, so the score sits above a straight conversion. **Barking:** 5/10 → 3/10 (AKC 1 of 5; the club says Briards are usually quiet in the house, but they are watchful guardians).
+- Energy 7/10 kept above the AKC's 3 of 5 because the AKC's text describes a tireless breed that craves action. Child-friendly 7/10 is above the AKC's 3 of 5, but the club says Briards are especially devoted to their family's children; flagged for review.
+- New: the French history, temperament with children and strangers, training, grooming, CHIC tests, night-blindness, hip and lymphoma figures, bloat, and a UK median lifespan of 12.6 years.## 2026-12-16 — Affenpinscher profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Affenpinscher Club of America, the OFA, published studies and McMillan et al. 2024.
 - **Barking:** 7/10 → 5/10 (AKC 3 of 5; the standard calls the breed generally quiet).
