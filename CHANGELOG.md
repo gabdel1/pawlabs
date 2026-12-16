@@ -1,6 +1,10 @@
 # Changelog
 
-## 2026-12-16 — Scottish Deerhound profile, checked against sources
+## 2026-12-16 — Scottish Terrier profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Scottish Terrier Club of America, the OFA, published studies and McMillan et al. 2024.
+- **Lifespan:** 12–15 → 12–14 years (AKC 12; club "around 12, with many reaching 14"). **Barking:** 4/10 → 7/10 (AKC 4 of 5; club "usually bark" at perceived threats). Shedding 3/10 kept (AKC 2 of 5; the club says Scotties do not shed). Energy 6/10 kept (AKC 3 of 5).
+- New: the Highland history, the club's notes on children, other dogs and time alone, the CHIC tests, bladder-cancer, vWD and ataxia figures, and a UK median lifespan of 12.7 years.## 2026-12-16 — Scottish Deerhound profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Scottish Deerhound Club of America, the OFA, published studies and McMillan et al. 2024.
 - **Barking:** 3/10 → 2/10 (AKC 1 of 5; club "terrible watchdogs"). Shedding 4/10 kept (AKC 3 of 5, but the club says they "don't shed very much"). Energy 6/10 kept (AKC 3 of 5).
