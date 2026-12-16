@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Skye Terrier profile, checked against sources
+## 2026-12-16 — Grand Basset Griffon Vendéen profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Grand Basset Griffon Vendéen Club of America, the OFA and published research.
+- **Height:** 15–18 → 15½–18 inches (AKC standard). **Lifespan:** 12–14 → 13–15 years (AKC). **Energy:** 7/10 → 9/10 (AKC 5 of 5; the Kennel Club suggests more than two hours a day). **Shedding:** 5/10 → 6/10 (AKC 3 of 5). **Barking:** 6/10 → 7/10 (AKC 4 of 5; voice freely used).
+- Child-friendly 7/10 kept. Weight unchanged.
+- New: the Vendée history and split from the Petit, temperament, exercise, training and barking, grooming, OFA results, and the leg length and muscular dystrophy studies.## 2026-12-16 — Skye Terrier profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Skye Terrier Club of America, the OFA, McMillan et al. 2024 and published research.
 - **Weight:** 25–40 → 30–45 pounds (breed club females 30–32; AKC breed page males 35–45). **Shedding:** 5/10 → 6/10 (AKC 3 of 5). **Barking:** 6/10 → 5/10 (AKC 3 of 5, occasional).
