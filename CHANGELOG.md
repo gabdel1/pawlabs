@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-16 — Seven more breed rankings rebuilt from sources
+
+- **Rebuilt:** homes with other pets, active families with older children, apartments with no yard, agility/obedience/scent work, first-time owners, home security, and hot climates. Like the first five, each was ordered on PawLabs' own 1–10 scores and now rests only on what the AKC, the Kennel Club and the breed clubs say, as recorded in the sourced breed profiles.
+- **New picks:** other pets, Coton de Tulear, Cavalier, Golden Retriever, Biewer Terrier, Havanese, Keeshond, Toller, Bernese; older children, Wirehaired Pointing Griffon, Toller, Irish Setter, German Shorthaired Pointer, Vizsla, Chinook, Entlebucher, Soft Coated Wheaten; apartments, Coton de Tulear, Lhasa Apso, Maltese, Glen of Imaal, Chinese Crested, Whippet, English Toy Spaniel, Japanese Chin; dog sports, Border Collie, Shetland Sheepdog, Poodle, Welsh Springer, Malinois, Miniature American Shepherd, Papillon, Lagotto; first-time owners, Golden Retriever, Biewer Terrier, Havanese, Bichon Frise, Cavalier, Poodle, Labrador; home security, Doberman, Rottweiler, German Shepherd, Bullmastiff, Giant and Standard Schnauzer, Keeshond; hot climates, Sloughi, Azawakh, Basenji, Pharaoh Hound, Cirneco, Rhodesian Ridgeback, Xolo.
+- The apartment list now ranks at most two flat-faced breeds, placed last with their breathing warnings; the old list was mostly flat-faced. The home-security page is reframed around alerting and deterrence, renamed "Best Watchdogs and Guard Dogs for Home Security", and leaves livestock guardians unranked. The hot-climate page says plainly that no source states heat tolerance for any breed: it ranks on stated origin and coat, with heat-safety advice.
+
 ## 2026-12-16 — Five breed rankings rebuilt from sources
 
 - **Rebuilt:** Best Dogs for Full-Time Workers, Best Dog Breeds for Teens, Best Hound Breeds for Family Life, Best Dog Breeds for Families with Toddlers, and Best Dogs for Cold Climates. The old rankings were ordered on PawLabs' own 1–10 scores; the cold-climate list even ranked the Sicilian Cirneco dell'Etna, and the hound list covered only the first eight hounds alphabetically.
