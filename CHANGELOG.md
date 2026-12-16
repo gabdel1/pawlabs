@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Bernese Mountain Dog profile, checked against sources
+## 2026-12-16 — Dachshund profile, checked against sources
+
+- Rewritten from the AKC and Kennel Club standards and breed pages, the Dachshund Club of America, the UK Dachshund Breed Council, studies on disc disease, cord1 PRA and Lafora disease, and McMillan et al. 2024.
+- **Height:** 8–9 → 5–9 in and **weight:** 16–32 → 11–32 lb, covering both sizes as the AKC's own breed record does.
+- **Shedding:** 5/10 → 4/10 (AKC 2 of 5). **Barking:** 7/10 → 8/10 (AKC 5 of 5).
+- New: the two sizes and six UK varieties, the Breed Council's survey figures on barking, aggression and housetraining, the mixed evidence on jumping and exercise, and disc disease prevalence by variety.## 2026-12-16 — Bernese Mountain Dog profile, checked against sources
 
 - Rewritten from the AKC and Kennel Club standards and breed pages, the Bernese Mountain Dog Club of America, the OFA, studies of Bernese lifespan, cancer and degenerative myelopathy, and McMillan et al. 2024.
 - **Height:** 23–28 → 23–27.5 in (AKC). **Shedding:** 8/10 → 10/10 (AKC 5 of 5).
