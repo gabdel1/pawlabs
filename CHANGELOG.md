@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Norwich Terrier profile, checked against sources
+## 2026-12-16 — Norfolk Terrier profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the UK Norfolk Terrier Club, the Norfolk Terrier Club of America, the OFA, published studies and McMillan et al. 2024.
+- **Energy:** 7/10 → 8/10 (AKC 4 of 5). **Barking:** 6/10 → 7/10 (AKC 4 of 5). **Shedding:** 3/10 → 4/10, level with the Norwich Terrier, which has the same AKC score (3 of 5) and the same hand-stripped coat.
+- Child-friendly 6/10 is below the AKC's 5 of 5; flagged for review.
+- New: the Jones Terrier history and the Norwich split, temperament, exercise and prey drive, training, hand-stripping, CHIC tests, mitral valve disease studies, hip figures, ichthyosis, and the UK median lifespan of 13.5 years.## 2026-12-16 — Norwich Terrier profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Norwich Terrier Club of America, the OFA, published studies and McMillan et al. 2024.
 - **Energy:** 7/10 → 8/10 (AKC 4 of 5).
