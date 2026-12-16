@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-15 — Bloodhound and Bullmastiff child-friendly scores lowered
+## 2026-12-15 — Belgian Malinois profile, checked against sources
+
+- Rewritten from the AKC and Kennel Club standards and breed pages, the American Belgian Malinois Club, the OFA, studies on spongy degeneration with cerebellar ataxia, heat stroke and military working dogs, and McMillan et al. 2024.
+- **Energy:** 9/10 → 8/10 (AKC 4 of 5). **Barking:** 7/10 → 5/10 (AKC 3 of 5).
+- Removed: unsourced claims of "two to three hours" of exercise, heel-nipping and anxiety.
+- New: the Malines and Seal Team Six history, the club's warnings about novices and long working hours, the OFA hip and elbow results, SDCA1 and SDCA2, heat stroke, and lifespan figures from four sources.## 2026-12-15 — Bloodhound and Bullmastiff child-friendly scores lowered
 
 - **Child-friendly:** 7/10 → 6/10 for both. The AKC rates each 3 of 5 with young children, and both breed clubs warn that the dogs can knock small children over.
 - The FAQ answers and the Bloodhound vs Redbone Coonhound comparison now quote 6/10.
