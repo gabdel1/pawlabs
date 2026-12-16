@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Sloughi profile, checked against sources
+## 2026-12-16 — Russian Toy profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Russian Toy Club of America, the Russian Toy Club UK, the Kennel Club's 2021 breed health plan and the OFA.
+- **Weight:** 3–6 → 3–6½ pounds (the standards' maximum). **Lifespan:** 12–15 → 12–14 years (AKC; the RTCA gives 10–12, and the Kennel Club over 12).
+- **Shedding kept at 3/10** although the AKC scores it 3 of 5: the breed club says both coats shed minimally. Energy 6/10, barking 7/10 and child-friendly 5/10 kept. Height unchanged.
+- New: the Russian history and Soviet revival, both coat varieties, temperament, exercise and harness advice, training, barking, grooming, dental problems, CHIC tests, OFA results and the Kennel Club health plan.## 2026-12-16 — Sloughi profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the American Sloughi Association, the OFA and published research.
 - **Weight:** 35–50 → 40–65 pounds (AKC breed page). **Energy:** 7/10 → 8/10 (AKC 4 of 5; the Kennel Club suggests more than two hours a day).
