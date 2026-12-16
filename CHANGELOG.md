@@ -1,6 +1,10 @@
 # Changelog
 
-## 2026-12-16 — Rottweiler profile, checked against sources
+## 2026-12-16 — Pug profile, checked against sources
+
+- Rewritten from the AKC and Kennel Club standards and breed pages, the Pug Dog Club of America, VetCompass and Cambridge studies of Pug health and breathing, a heat-illness study, eye, brain and spine studies, and McMillan et al. 2024.
+- **Energy:** 5/10 → 6/10 (AKC 3 of 5). **Shedding:** 6/10 → 8/10 (AKC 4 of 5). **Barking:** 5/10 → 2/10 (AKC 1 of 5).
+- New: the Chinese and Dutch royal history, the Kennel Club's Breed Watch Category 3 concerns and breathing grading scheme, VetCompass odds for airway disease, corneal ulcers and obesity, and a lifespan median of 11.6 years.## 2026-12-16 — Rottweiler profile, checked against sources
 
 - Rewritten from the AKC and Kennel Club standards and breed pages, the American Rottweiler Club's health statement, the OFA, VetCompass studies of osteosarcoma, elbow disease, cruciate rupture and neutering, a subaortic stenosis study and McMillan et al. 2024.
 - **Lifespan:** 8–10 → 9–10 years (AKC). **Shedding:** 5/10 → 6/10 (AKC 3 of 5). **Barking:** 5/10 → 2/10 (AKC 1 of 5, "only to alert").
