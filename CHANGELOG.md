@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-16 — Hebrew, Portuguese and Spanish calculators expanded
+
+- The remaining three Hebrew calculators (puppy weight, food, chocolate) and all five Portuguese and Spanish calculators now carry their English page's full explanation and FAQ, translated: 13 pages, each going from roughly 200–550 words to 800–1,200. Imperial figures are converted to metric; the English tables (food multipliers, body condition, puppy milestones, chocolate strength and dose bands) appear as lists. No facts beyond the English pages, and no phone numbers: the translations send readers to their vet or nearest veterinary emergency service, as before.
+
 ## 2026-12-16 — Hebrew age and pregnancy calculators expanded
 
 - The two Hebrew calculators that earn the most Google clicks now carry the full explanation from their English versions, translated: why the seven-year rule is wrong and what changes at each life stage; why mating dates mislead, the three stages of labour and preparing for whelping. Each gets the English page's full FAQ and a sources line. No facts beyond the English pages.

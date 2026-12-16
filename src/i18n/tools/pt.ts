@@ -54,10 +54,79 @@ export const pt: LocaleStrings = {
       'O cachorro atinge a maturidade de um adolescente humano no primeiro ano de vida e a de um jovem adulto no segundo. Por isso o primeiro ano equivale a cerca de 15 anos humanos, e o segundo a mais 9.',
       'Depois disso, cada ano conta de forma diferente conforme o porte: cerca de 4 anos humanos para um cão pequeno e até 7 para um gigante. É por isso que um dogue alemão já é idoso aos 7 anos e um chihuahua ainda não.',
     ],
+    sections: [
+      {
+        "h": "Por que a regra dos sete anos persiste, e por que está errada",
+        "p": [
+          "A conta é fácil, e isso explica boa parte do apelo. É também a razão de tanta gente se surpreender quando um cachorro de dois anos já está totalmente crescido, maduro e com a adolescência para trás, ou quando o veterinário diz que um terra-nova de sete anos já é idoso.",
+          "Os cães concentram o envelhecimento no começo da vida. Um filhote atinge a maturidade sexual em menos de um ano, algo que um ser humano leva treze ou catorze anos para alcançar, e chega ao tamanho adulto em um ou dois anos. Depois disso o ritmo desacelera e passa a variar conforme o porte, e é justamente isso que um multiplicador único nunca consegue captar."
+        ]
+      },
+      {
+        "h": "O que muda em cada fase",
+        "sub": [
+          {
+            "h": "Filhote, até um ano",
+            "p": [
+              "Vacinas, a janela de socialização e um crescimento que se vê de uma semana para outra. Filhotes de raças grandes devem ser mantidos magros e longe de exercícios intensos e repetitivos: as articulações em crescimento são vulneráveis, e há boas evidências de que manter magros os filhotes de raças grandes reduz as doenças articulares mais tarde."
+            ]
+          },
+          {
+            "h": "Adolescente, de um a dois anos",
+            "p": [
+              "A fase que pega as pessoas de surpresa. O cachorro parece adulto e se comporta como um adolescente: volta a ignorar o chamado, o adestramento parece evaporar e a confiança oscila. É também uma idade em que muitos cães são entregues para adoção. Isso passa."
+            ]
+          },
+          {
+            "h": "Adulto",
+            "p": [
+              "O trecho longo e tranquilo. O que merece atenção é o peso: em um estudo com 13 milhões de cães nos EUA, os cães obesos viveram cerca de um ano e meio a menos que os cães com peso ideal, e o peso é algo que o tutor pode controlar."
+            ]
+          },
+          {
+            "h": "Adulto maduro e idoso",
+            "p": [
+              "Focinho grisalho, mais demora para se levantar, menos vontade de passeios longos. Nesta fase o habitual é recomendar check-ups duas vezes por ano, porque um ano é muito tempo nessa idade. Mudanças no quanto ele bebe, no apetite, no peso ou no sono merecem ser comentadas com o veterinário, em vez de serem atribuídas à “velhice”."
+            ]
+          }
+        ]
+      }
+    ],
+    sources: [
+      {
+        "label": "Fontes: diretriz da Associação Americana de Medicina Veterinária, citada pelo AKC",
+        "href": "https://www.akc.org/expert-advice/health/how-to-calculate-dog-years-to-human-years/"
+      },
+      {
+        "label": "ritmo de envelhecimento por porte, PetMD",
+        "href": "https://www.petmd.com/dog/general-health/how-old-is-my-dog-in-human-years"
+      },
+      {
+        "label": "expectativa de vida: estudo de 2023 com 13 milhões de cães nos EUA",
+        "href": "https://www.frontiersin.org/journals/veterinary-science/articles/10.3389/fvets.2023.1082102/full"
+      }
+    ],
     faqs: [
-      { q: 'Por que multiplicar por sete não funciona?', a: 'Porque os cães não envelhecem em ritmo constante. Amadurecem muito rápido nos dois primeiros anos e depois mais devagar, e esse ritmo depende do porte. Um cachorro de um ano já pode se reproduzir; uma criança de sete, não.' },
-      { q: 'Cães grandes envelhecem mais rápido?', a: 'Sim. As raças grandes e gigantes vivem menos e chegam à fase idosa vários anos antes das pequenas.' },
-      { q: 'Quando um cachorro é considerado idoso?', a: 'Depende do porte. Como referência, quando ele já viveu cerca de dois terços da expectativa de vida típica do seu porte. A partir daí costumam ser recomendadas duas consultas veterinárias por ano.' },
+      {
+        "q": "Um ano de cachorro equivale mesmo a sete anos humanos?",
+        "a": "Não, e a regra erra nos dois sentidos. Um cachorro de um ano não tem sete anos, e sim algo mais perto de quinze, porque já atingiu o tamanho adulto e a maturidade sexual, o que uma criança de sete anos claramente não atingiu. Depois disso, a regra exagera a idade dos cães pequenos e subestima a das raças gigantes. Ao que tudo indica, a regra dos sete anos foi uma simplificação grosseira de marketing, e não algo vindo da ciência veterinária."
+      },
+      {
+        "q": "Por que o porte muda a resposta?",
+        "a": "Cães grandes envelhecem mais rápido depois da puberdade. Um dogue alemão é considerado geriátrico por volta dos seis ou sete anos, enquanto um chihuahua da mesma idade mal chegou à meia-idade. O motivo ainda está em debate, e o crescimento mais rápido parece ter um custo em dano celular e em risco de câncer. Mas o padrão em si é consistente, e é por isso que as tabelas veterinárias de idade são divididas por porte."
+      },
+      {
+        "q": "Como é calculado o primeiro ano?",
+        "a": "O primeiro ano conta como cerca de 15 anos humanos e o segundo como mais uns 9, então um cachorro de dois anos tem por volta de 24. Depois disso, cada ano de cachorro soma entre 4 e 7 anos humanos, conforme o porte. Esse peso maior dos primeiros anos reflete a rapidez com que os cães amadurecem: um cachorro de nove meses já pode se reproduzir."
+      },
+      {
+        "q": "E aquela fórmula logarítmica?",
+        "a": "Um estudo de 2020 comparou a metilação do DNA de labradores e de seres humanos e chegou à fórmula idade humana = 16 × ln(idade do cão) + 31. Por ela, um cachorro de um ano teria cerca de 31 anos, o dobro do valor da tabela, e um de doze anos, cerca de 70. O estudo se baseou principalmente em uma única raça, por isso não leva o porte em conta. A tabela ajustada por porte é a ferramenta mais prática para a maioria dos tutores."
+      },
+      {
+        "q": "Quando o meu cachorro passa a ser idoso?",
+        "a": "Depende do porte, e não de um número fixo. Esta calculadora usa cerca de seis anos para as raças gigantes, sete para as grandes, oito para as médias e dez para as pequenas. Não existe uma idade única aceita por todos: o guia da Associação Americana de Medicina Veterinária (AVMA) fala em idades mais baixas, de cinco a seis anos para as raças maiores e sete para os cães pequenos, enquanto muitos veterinários consideram o último quarto da expectativa de vida do cachorro. A maioria dos veterinários recomenda passar a fazer check-ups duas vezes por ano a partir desse ponto, porque os problemas que surgem entre as consultas anuais são mais fáceis de tratar quando descobertos cedo."
+      }
     ],
   },
 
@@ -92,10 +161,66 @@ export const pt: LocaleStrings = {
       'Cães toy terminam de crescer por volta de um ano; os gigantes levam cerca de um ano e meio, às vezes mais. Por isso a mesma idade significa coisas diferentes: com 16 semanas, um cão toy já atingiu pouco mais da metade do peso adulto, e um gigante, cerca de 40 %.',
       'O resultado é uma estimativa, sempre acompanhada da margem de erro. Para um filhote sem raça definida, escolha o porte dos pais, se souber; caso contrário, o veterinário pode orientar.',
     ],
+    sections: [
+      {
+        "h": "Como a estimativa funciona",
+        "p": [
+          "Em cada idade, os filhotes atingem uma proporção bastante constante do peso adulto, e essa proporção depende do tamanho que eles vão ter. Com doze semanas, um cão toy já atingiu cerca de 43 % do peso adulto. Um dogue alemão, cerca de 27 %.",
+          "Por isso o cálculo é uma divisão: o peso do filhote hoje dividido pela fração do peso adulto típica dessa idade e desse porte. A faixa mostrada em volta do resultado fica mais larga para filhotes mais novos, porque é aí que a incerteza realmente está.",
+          "As frações vêm das curvas de crescimento de filhotes do WALTHAM, baseadas em cerca de 50 mil cães saudáveis (Salt e colaboradores, 2017). A calculadora usa a curva do meio, com a média entre machos e fêmeas. As curvas começam nas doze semanas, então, para idades menores, a calculadora prolonga a curva por conta própria."
+        ]
+      },
+      {
+        "h": "O que importa mais que o número",
+        "sub": [
+          {
+            "h": "A condição corporal vale mais que o peso",
+            "p": [
+              "Um filhote que está crescendo bem tem costelas fáceis de sentir sob uma camada fina e uma cintura visível quando você olha de cima. Isso vale seja qual for o número na balança."
+            ]
+          },
+          {
+            "h": "Mais rápido não é melhor, principalmente nas raças grandes",
+            "p": [
+              "Forçar o crescimento com comida extra aumenta o risco de problemas articulares de desenvolvimento em cães grandes. As rações para filhotes de raças grandes são formuladas com cálcio e energia controlados exatamente por esse motivo."
+            ]
+          },
+          {
+            "h": "O crescimento não é uniforme",
+            "p": [
+              "Os filhotes crescem aos saltos, muitas vezes junto com alguns dias em que dormem e comem mais. Duas semanas sem mudança seguidas de um salto são normais."
+            ]
+          }
+        ]
+      }
+    ],
+    sources: [
+      {
+        "label": "Fontes: curvas de crescimento WALTHAM, Salt e colaboradores, PLOS ONE, 2017",
+        "href": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0182064"
+      }
+    ],
     faqs: [
-      { q: 'Com que idade o filhote para de crescer?', a: 'Depende do porte: um toy por volta de um ano, um cão pequeno ou médio aos 15–16 meses, um grande por volta dos 17 e um gigante por volta dos 18, embora alguns ainda encorpem até os dois anos. Ao completar um ano, a maioria dos cães já tem cerca de 95 % do peso adulto.' },
-      { q: 'A calculadora é confiável para filhotes muito novos?', a: 'Menos. Antes das 12 semanas a margem é de cerca de 25 % para mais ou para menos. Por volta dos oito meses, cai para menos de 10 %.' },
-      { q: 'O tamanho das patas indica o tamanho adulto?', a: 'É uma pista pouco confiável. O peso em uma idade conhecida e o porte dos pais preveem muito melhor o peso adulto.' },
+      {
+        "q": "Qual é a precisão de uma calculadora de peso de filhote?",
+        "a": "Serve para escolher o tamanho da caixa de transporte, não para ser levada ao pé da letra. Ela usa curvas de crescimento de um estudo com cerca de 50 mil cães saudáveis, mas o seu filhote pode crescer mais rápido ou mais devagar que o meio da curva. Antes das doze semanas a estimativa é grosseira: um filhote de oito semanas tem só cerca de 15 a 30 % do peso adulto, então um pequeno erro agora se multiplica. A partir dos seis meses ela fica cada vez melhor. Para cães sem raça definida e de pais desconhecidos é um palpite, embora em geral melhor do que avaliar no olho."
+      },
+      {
+        "q": "Com que idade o filhote para de crescer?",
+        "a": "Depende do porte, mas menos do que se imagina. A maioria dos cães, de todos os portes, já tem cerca de 95 % do peso adulto ao completar um ano. Os toy terminam de crescer por volta de um ano, os pequenos e médios aos 15 ou 16 meses e os grandes por volta dos 17. As raças gigantes levam cerca de 18 meses, e algumas continuam encorpando até os dois anos."
+      },
+      {
+        "q": "Dá para saber o tamanho adulto pelo tamanho das patas?",
+        "a": "Não com segurança. Patas grandes num filhote novo sugerem que ainda há bastante crescimento pela frente, e é um sinal real no sentido de que os filhotes de raças grandes crescem até as patas ficarem proporcionais ao corpo. Mas é uma pista apenas qualitativa. O peso em relação à idade, comparado com uma curva de crescimento do porte certo, diz muito mais."
+      },
+      {
+        "q": "Meu filhote está acima da estimativa. Isso é um problema?",
+        "a": "Por si só, não: cada cão é diferente, e a estimativa é um ponto médio. Mais importante é a condição corporal: você deve sentir as costelas do filhote com facilidade sob uma camada fina e ver a cintura quando olha de cima. Superalimentar um filhote de raça grande para que ele cresça mais rápido é prejudicial e aumenta o risco de doenças articulares do desenvolvimento. Na dúvida, pergunte ao seu veterinário."
+      },
+      {
+        "q": "E se a raça for desconhecida?",
+        "a": "Escolha o porte que você espera que o cão tenha quando adulto, com base nos pais, se os tiver visto. Se não fizer ideia, um identificador de raças por foto pode sugerir com quais raças o seu filhote se parece, e o perfil de cada raça informa a faixa de peso adulto."
+      }
     ],
   },
 
@@ -148,10 +273,70 @@ export const pt: LocaleStrings = {
       'O cálculo parte da necessidade energética em repouso, 70 × (peso em kg)^0,75, multiplicada por um fator conforme a fase da vida e a atividade. É a mesma fórmula que os veterinários usam como ponto de partida.',
       'É um ponto de partida, não uma receita. Dois cães do mesmo peso podem precisar de até 30 % a mais ou a menos. Ajuste a porção pela condição corporal: as costelas devem ser sentidas com facilidade sob uma camada fina de gordura, e a cintura deve aparecer vista de cima.',
     ],
+    sections: [
+      {
+        "h": "A fórmula, e por que ela não é linear",
+        "p": [
+          "A necessidade de energia acompanha a área da superfície do corpo, e não o peso. Por isso o cálculo veterinário padrão eleva o peso à potência 0,75 em vez de multiplicá-lo diretamente.",
+          "O resultado é a necessidade em repouso, o que o cachorro gasta sem fazer nada. Na prática, por causa do expoente, um cão de 41 kg não come quatro vezes e meia o que come um de 9 kg. Come cerca de três vezes mais."
+        ]
+      },
+      {
+        "h": "Os multiplicadores",
+        "p": [
+          "Os valores para filhotes e adultos seguem o Manual Veterinário Merck. Os demais ficam dentro ou perto das faixas das diretrizes de 2021 da Associação Americana de Hospitais Veterinários (AAHA), que colocam os adultos um pouco abaixo: 1,4–1,6 para castrados e 1,6–1,8 para não castrados. Nenhuma das duas fontes traz um valor para idosos, então esse é uma estimativa da própria calculadora.",
+          "A calculadora mostra uma faixa de 15 % para mais e para menos, mas um cão saudável pode precisar de 30 % a mais ou a menos que outro do mesmo peso, e às vezes se afastar ainda mais da estimativa."
+        ]
+      },
+      {
+        "h": "Avalie o cachorro, não a calculadora",
+        "p": [
+          "O número da calculadora é um ponto de partida. Manter o cachorro magro é a coisa mais eficaz que está nas mãos do tutor: cães mantidos com uma condição corporal magra a vida toda conservam a mobilidade por mais tempo e precisam de menos intervenções por problemas articulares do que irmãos de ninhada que comeram mais.",
+          "A medida que importa é a condição corporal, avaliada com as mãos a cada duas semanas, mais ou menos, numa escala de 1 a 9:"
+        ],
+        "list": [
+          "1–3, magro demais: costelas, coluna e ossos do quadril visíveis à distância, sem cobertura de gordura. Aumente a comida e procure um veterinário.",
+          "4–5, ideal: costelas fáceis de sentir sob uma camada fina de gordura, cintura visível de cima, barriga recolhida vista de lado.",
+          "6–7, acima do peso: costelas difíceis de sentir, cintura pouco visível, gordura sobre a coluna e na base da cauda. Reduza a porção em 10 % e reavalie em um mês.",
+          "8–9, obeso: costelas impossíveis de sentir, depósitos de gordura evidentes, nenhuma cintura. Precisa de um plano acompanhado pelo veterinário, não de uma dieta radical."
+        ]
+      }
+    ],
+    sources: [
+      {
+        "label": "Fontes: Manual Veterinário Merck, necessidade energética diária de manutenção",
+        "href": "https://www.merckvetmanual.com/multimedia/table/daily-maintenance-energy-requirements-for-dogs-and-cats"
+      },
+      {
+        "label": "diretrizes de nutrição e controle de peso da AAHA, 2021",
+        "href": "https://www.aaha.org/wp-content/uploads/globalassets/02-guidelines/2021-nutrition-and-weight-management/resourcepdfs/nutritiongl_box1.pdf"
+      }
+    ],
     faqs: [
-      { q: 'Quantas vezes por dia um cachorro deve comer?', a: 'Um adulto, em geral duas. Filhotes com menos de quatro meses, três ou quatro vezes; por volta dos seis meses, a maioria passa a duas refeições.' },
-      { q: 'Por que meu cachorro engordou depois da castração?', a: 'A castração reduz a necessidade de energia, enquanto o apetite se mantém ou aumenta. Com a mesma porção de antes, o normal é ganhar peso, então convém reduzi-la.' },
-      { q: 'Os petiscos contam?', a: 'Sim. Como regra, os petiscos não devem passar de 10 % das calorias diárias e precisam ser descontados da porção.' },
+      {
+        "q": "De quantas calorias o meu cachorro precisa por dia?",
+        "a": "Comece pela necessidade energética em repouso: 70 × (peso corporal em kg) elevado à potência 0,75. Multiplique o resultado por um fator conforme a fase da vida e a atividade: cerca de 1,6 para um adulto castrado, 1,8 para um não castrado, 2,0 para um filhote em crescimento com mais de quatro meses e 3,0 para um mais novo. A calculadora acima faz essa conta e converte o resultado em gramas da ração que você usa."
+      },
+      {
+        "q": "Por que o resultado é diferente da tabela do pacote?",
+        "a": "As tabelas dos pacotes são faixas amplas feitas para um cachorro médio, e costumam ser generosas. Elas também não têm como saber se o seu cachorro é castrado, idoso, trabalha ou passa o dia deitado no sofá, e tudo isso muda bastante a necessidade. Use o pacote como conferência e a condição corporal do cachorro como a medida de verdade."
+      },
+      {
+        "q": "Devo dar comida uma ou duas vezes por dia?",
+        "a": "Duas vezes por dia funciona para a maioria dos cães adultos e distribui o trabalho do sistema digestivo. Filhotes precisam de refeições mais frequentes: três ou quatro por dia antes dos quatro meses. Há alguns indícios de que as raças de tórax profundo se beneficiam de refeições menores e mais frequentes e de não se exercitar logo depois de comer, por causa do risco de dilatação e torção gástrica."
+      },
+      {
+        "q": "Meu cachorro está acima do peso. Com que rapidez ele deve emagrecer?",
+        "a": "Devagar, e com acompanhamento veterinário. Uma meta comum é perder de 1 a 2 % do peso corporal por semana. Faça o cálculo com o peso desejado, não com o atual, e peça ao veterinário que confirme essa meta: a obesidade costuma vir acompanhada de problemas de saúde que mudam o plano. Dietas radicais são perigosas."
+      },
+      {
+        "q": "Os petiscos contam?",
+        "a": "Sim, e eles são o motivo mais comum de um plano alimentar cuidadoso não dar certo. A orientação padrão é que os petiscos não passem de 10 % das calorias diárias, com a ração principal reduzida para abrir espaço. Um único osso dental grande pode ter mais de 100 kcal, uma parte considerável do dia de um cão pequeno."
+      },
+      {
+        "q": "Como saber se o cálculo está certo para o meu cachorro?",
+        "a": "Siga a porção por duas a três semanas e depois avalie a condição corporal, em vez de olhar só a balança. Você deve sentir as costelas com facilidade sob uma camada fina, ver a cintura de cima e ver a barriga recolhida de lado. Se não for assim, ajuste a porção em cerca de 10 % e reavalie depois de mais duas semanas."
+      }
     ],
   },
 
@@ -224,10 +409,73 @@ export const pt: LocaleStrings = {
       'A toxicidade do chocolate depende das metilxantinas (teobromina e cafeína) por quilo de peso. Os sinais costumam começar por volta de 20 mg/kg, os efeitos cardíacos por volta de 40 mg/kg e as convulsões por volta de 60 mg/kg.',
       'A concentração varia enormemente de um produto para outro: o cacau em pó tem centenas de vezes mais metilxantinas do que o chocolate branco. Os números são estimativas, e ninguém consegue ser preciso ao avaliar no olho uma caixa pela metade. Use o resultado como referência e ligue para o veterinário.',
     ],
+    sections: [
+      {
+        "h": "Por que o tipo de chocolate importa mais que a quantidade",
+        "p": [
+          "Os cães metabolizam a teobromina muito mais devagar que as pessoas: no cão, a meia-vida dela é de cerca de 17 horas. Por isso os efeitos são mais fortes e duram mais, e o cachorro pode precisar de tratamento de suporte por mais de um dia.",
+          "A concentração muda tanto de um produto para outro que essa diferença pesa mais que todo o resto. Cada valor de chocolate amargo abaixo corresponde ao topo da sua faixa, para que nenhuma barra seja considerada mais fraca do que é. O teor real ainda varia entre produtos e lotes, mais um motivo para usar o resultado como referência e ligar para o veterinário em vez de tirar conclusões por conta própria.",
+          "Teobromina mais cafeína, por grama:"
+        ],
+        "list": [
+          "Chocolate branco: 0,04 mg/g",
+          "Chocolate ao leite: 2,3 mg/g",
+          "Meio amargo, até 50% de cacau: 7,8 mg/g",
+          "Amargo, 51–70% de cacau: 10,9 mg/g",
+          "Amargo, 71–85% de cacau: 13,2 mg/g",
+          "Culinário sem açúcar, ou mais de 85%: 15,5 mg/g",
+          "Cacau em pó: 28,5 mg/g",
+          "Cobertura de casca de cacau: 29,8 mg/g"
+        ]
+      },
+      {
+        "h": "O que significam as faixas de dose",
+        "p": [
+          "Estes limites valem para um cão adulto típico e saudável. Um filhote, um cão idoso ou um cão com doença cardíaca pode reagir a uma dose menor, e o Manual Veterinário Merck alerta que sinais graves e até a morte podem ocorrer com doses abaixo da faixa letal habitual. Use as faixas abaixo como orientação, não como permissão."
+        ],
+        "list": [
+          "Menos de 20 mg/kg: sinais de intoxicação improváveis. A gordura e o açúcar ainda podem causar vômito ou diarreia.",
+          "20–40 mg/kg: vômito, diarreia, sede e inquietação.",
+          "40–60 mg/kg: coração acelerado, ritmo cardíaco anormal e tremores.",
+          "Mais de 60 mg/kg: convulsões e arritmias com risco de vida. Doses nesse nível já foram fatais."
+        ]
+      }
+    ],
+    sources: [
+      {
+        "label": "Fontes: Manual Veterinário Merck, intoxicação por chocolate em animais",
+        "href": "https://www.merckvetmanual.com/toxicology/food-hazards/chocolate-toxicosis-in-animals"
+      }
+    ],
     faqs: [
-      { q: 'Meu cachorro comeu chocolate, mas parece bem. Preciso ligar?', a: 'Sim. Os sinais costumam levar de 6 a 12 horas para aparecer, e o tratamento funciona muito melhor antes disso. Induzir o vômito só é uma opção nas primeiras horas, então esperar elimina a intervenção mais simples.' },
-      { q: 'Devo fazer meu cachorro vomitar?', a: 'Não sem orientação de um veterinário. É contraindicado em várias situações, por exemplo se o cachorro já está mal ou com tremores, e métodos caseiros como o sal podem ser perigosos. Ligue primeiro.' },
-      { q: 'Chocolate branco é seguro?', a: 'Quase não tem teobromina, então a intoxicação é improvável. Isso não quer dizer que seja inofensivo: a gordura e o açúcar podem causar um desconforto digestivo importante e, em grande quantidade, pancreatite.' },
+      {
+        "q": "Quanto chocolate é tóxico para um cachorro?",
+        "a": "Depende muito mais do tipo que da quantidade. A toxicidade acompanha as metilxantinas, ou seja, a teobromina mais a cafeína, por quilo de peso corporal. Os sinais costumam começar por volta de 20 mg/kg, os efeitos cardíacos por volta de 40 mg/kg e as convulsões por volta de 60 mg/kg. O cacau em pó é quase treze vezes mais forte que o chocolate ao leite, e uma barra amarga de 70 %, quase cinco vezes. Assim, a mesma quantidade pode significar um mal-estar estomacal ou uma emergência."
+      },
+      {
+        "q": "Quanto chocolate é perigoso para um cachorro de 9 kg?",
+        "a": "Para um cachorro de 9 kg, os sinais de intoxicação podem começar com pouco menos de 80 g de chocolate ao leite, mas com apenas pouco menos de 12 g de chocolate culinário sem açúcar. Ligue para o veterinário seja qual for a quantidade: os produtos variam, e alguns cães reagem a menos."
+      },
+      {
+        "q": "Meu cachorro comeu chocolate, mas parece bem. Preciso ligar mesmo assim?",
+        "a": "Sim. Os sinais costumam levar de 6 a 12 horas para aparecer, e o tratamento funciona muito melhor antes de eles começarem. Induzir o vômito é mais útil nas duas primeiras horas, embora o veterinário ainda possa fazê-lo algumas horas depois. Esperar para ver o que acontece pode custar o tratamento mais simples. A primeira ligação é para o seu veterinário."
+      },
+      {
+        "q": "Quanto tempo a intoxicação por chocolate leva para aparecer?",
+        "a": "Em geral de 6 a 12 horas, embora os sinais possam começar em cerca de 2. Os cães eliminam a teobromina devagar, com meia-vida de cerca de 17 horas, e por isso, nos casos graves, os sinais podem durar até 72 horas."
+      },
+      {
+        "q": "Quantas uvas são perigosas para um cachorro?",
+        "a": "Não se conhece uma quantidade segura, e nisso as uvas são de fato diferentes do chocolate. Alguns cães comem uma grande quantidade sem nenhum efeito; outros desenvolvem lesão renal aguda com poucas. O Manual Veterinário Merck alerta que mais de uma uva ou uva-passa a cada 4,5 kg de peso corporal pode ser suficiente. Como ninguém consegue saber de antemão qual é o caso do seu cachorro, o mais seguro é tratar toda ingestão de uvas, uvas-passas, sultanas ou passas de Corinto como emergência e ligar imediatamente."
+      },
+      {
+        "q": "Devo fazer meu cachorro vomitar?",
+        "a": "Não sem a orientação de um veterinário ou de um pronto-socorro veterinário. Induzir o vômito é a conduta errada em várias situações, como quando o cachorro já está mal, tem tremores ou engoliu uma substância cáustica, e métodos caseiros como o sal podem ser perigosos por si só. Ligue primeiro: o veterinário vai dizer se é preciso fazer isso e como."
+      },
+      {
+        "q": "Chocolate branco é seguro?",
+        "a": "Quase não tem teobromina, então a intoxicação por metilxantinas é improvável. Isso não é o mesmo que ser seguro: a gordura e o açúcar podem causar um mal-estar estomacal importante e, em maior quantidade, pancreatite, que é grave por si só. A embalagem e o papel-alumínio ainda trazem o risco de obstrução."
+      }
     ],
   },
 
@@ -282,10 +530,79 @@ export const pt: LocaleStrings = {
       'Contada a partir da ovulação, a gestação da cadela é muito regular: 63 dias, com um ou dois de margem. Contada a partir do cruzamento, varia bem mais, de 56 a 70 dias, porque a cadela pode ser coberta vários dias antes de ovular.',
       'Por isso a calculadora mostra uma janela, e não um único dia, e por isso a janela é mais estreita quando a data vem de uma dosagem de progesterona.',
     ],
+    sections: [
+      {
+        "h": "Por que a data do cruzamento engana",
+        "p": [
+          "Contado a partir do cruzamento, o prazo parece variar muito, e os criadores concluem que algumas ninhadas simplesmente nascem antes da hora.",
+          "Em geral, não nascem. Os espermatozoides podem continuar viáveis no trato reprodutivo por até uma semana, e a cadela pode ser coberta vários dias antes de ovular. Uma ninhada que chega no “dia 58” depois do cruzamento muitas vezes nasceu exatamente 63 dias depois de uma ovulação que ninguém mediu. Por isso vale a pena fazer a dosagem de progesterona quando a data é importante."
+        ]
+      },
+      {
+        "h": "As três fases do parto",
+        "sub": [
+          {
+            "h": "Primeira fase: em geral de 6 a 24 horas",
+            "p": [
+              "Inquietação, respiração ofegante, tremores, preparação do ninho, recusa da comida e, às vezes, vômito. O colo do útero está se dilatando, e as contrações ainda não são visíveis. Se isso durar mais de 24 horas sem que ela comece a fazer força, ligue para o veterinário."
+            ]
+          },
+          {
+            "h": "Segunda fase: o nascimento",
+            "p": [
+              "Esforço de expulsão visível e, normalmente, um filhote em até 30 minutos depois que ele começa. Depois os filhotes nascem com intervalos de alguns minutos a duas horas. Muitos nascem com as patas traseiras primeiro, o que é normal em cães. Trinta minutos de força intensa sem nascer nenhum filhote é o momento de ligar."
+            ]
+          },
+          {
+            "h": "Terceira fase: as placentas",
+            "p": [
+              "Há uma placenta para cada filhote, e elas saem entre os nascimentos seguintes ou em até cerca de um dia. É comum a mãe comê-las, por isso é normal a contagem não fechar. Ligue para o veterinário se, nos dias seguintes, a secreção tiver mau cheiro ou aumentar, ou se ela parecer doente."
+            ]
+          }
+        ]
+      },
+      {
+        "h": "Prepare-se com antecedência",
+        "p": [
+          "Antes da data prevista, anote o telefone de plantão do seu veterinário para fora do horário de atendimento e o endereço do pronto-socorro veterinário mais próximo. O parto raramente acontece numa hora conveniente, e às três da manhã, com a cadela em apuros, não é hora de procurar um número."
+        ]
+      }
+    ],
+    sources: [
+      {
+        "label": "Fontes: Manual Veterinário Merck, parto em cadelas",
+        "href": "https://www.merckvetmanual.com/management-and-nutrition/management-of-reproduction-dogs-and-cats/whelping-and-queening-in-bitches-and-queens"
+      },
+      {
+        "label": "Cornell, o parto normal",
+        "href": "https://www.vet.cornell.edu/departments/riney-canine-health-center/canine-health-information/normal-whelping-process"
+      }
+    ],
     faqs: [
-      { q: 'Quanto tempo dura a gestação de uma cadela?', a: 'Cerca de 63 dias a partir da ovulação, ou seja, mais ou menos nove semanas. A partir do cruzamento, pode ir de 56 a 70 dias.' },
-      { q: 'Quando dá para confirmar a gestação?', a: 'Com ultrassom a partir de cerca do dia 25. Para contar os filhotes, é preciso esperar a radiografia, de preferência a partir do dia 55.' },
-      { q: 'Como saber que o parto está próximo?', a: 'Um sinal útil é a queda da temperatura retal abaixo de 37,2 °C, em geral de 8 a 24 horas antes, mas ela pode passar despercebida. Também é comum ela parar de comer, ficar inquieta e preparar o ninho.' },
+      {
+        "q": "Quanto tempo dura a gestação de uma cadela?",
+        "a": "Cerca de 63 dias a partir da ovulação, um número notavelmente constante. A partir da data do cruzamento parece bem mais variável, de cerca de 56 a 70 dias, mas isso acontece porque os espermatozoides podem sobreviver até uma semana no trato reprodutivo, e a fecundação pode ocorrer dias depois do cruzamento. Se o seu veterinário determinou a ovulação com dosagens de progesterona, os 63 dias têm precisão de um ou dois dias."
+      },
+      {
+        "q": "Quando o veterinário pode confirmar a gestação?",
+        "a": "O ultrassom, a partir de cerca do dia 25, confirma a gestação e verifica os batimentos cardíacos, mas não é confiável para contar os filhotes. Um exame de sangue que dosa a relaxina funciona a partir dos dias 22 a 27, aproximadamente; um resultado negativo deve ser repetido uma semana depois. Para saber quantos filhotes esperar, é preciso uma radiografia: os esqueletos começam a aparecer por volta do dia 45, e a contagem é mais confiável a partir do dia 55."
+      },
+      {
+        "q": "Por que importa saber o número de filhotes?",
+        "a": "Porque é esse número que indica quando o parto terminou. Sem ele, uma cadela que já teve quatro filhotes e ainda tem um quinto lá dentro pode parecer apenas descansando. Saber quantos são é a diferença entre ligar para o veterinário na hora certa e descobrir tarde demais."
+      },
+      {
+        "q": "O que significa a queda de temperatura?",
+        "a": "A temperatura normal de um cão fica entre 37,8 e 39,2 °C, aproximadamente. Normalmente ela cai abaixo de 37,2 °C de 8 a 24 horas antes do primeiro filhote, quando a progesterona baixa. Meça duas vezes por dia a partir da data indicada no calendário da gestação. A queda é breve e fácil de perder, então o trabalho de parto pode começar sem que você a tenha visto. Se a temperatura cair e o parto não começar em 24 horas, ligue para o veterinário."
+      },
+      {
+        "q": "Como saber se algo está dando errado?",
+        "a": "Contrações fortes por 30 minutos sem nascer nenhum filhote, mais de duas horas entre um filhote e outro quando ainda há mais por vir, secreção verde ou preta antes do primeiro filhote, ou passar do dia 65 a partir da ovulação (dia 70 a partir do cruzamento): qualquer uma dessas situações justifica uma ligação. Problemas no parto se agravam depressa, e os veterinários preferem muito mais ser chamados cedo."
+      },
+      {
+        "q": "Ela precisa comer mais?",
+        "a": "Não muito nas primeiras cinco semanas: alimentar demais no início não ajuda. Por volta da sexta semana a necessidade sobe bastante, e a maioria dos veterinários recomenda passar para uma ração de filhotes ou de alta energia, em refeições menores e mais frequentes, porque sobra cada vez menos espaço para o estômago cheio. Evite ração de filhotes de raça grande, cujo equilíbrio de cálcio não é adequado para uma cadela gestante. Depois, a amamentação é a fase de maior demanda de energia de toda a vida dela."
+      }
     ],
   },
 };
