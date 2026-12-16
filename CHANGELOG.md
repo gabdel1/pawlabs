@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Welsh Springer Spaniel profile, checked against sources
+## 2026-12-16 — Puli profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Puli Club of America, the OFA, published studies and McMillan et al. 2024.
+- **Energy:** 9/10 → 7/10. The AKC scores 3 of 5 but calls the Puli high-drive, with mental exercise as important as physical, so the score sits above a straight conversion. **Shedding:** 3/10 → 2/10 (AKC 1 of 5; the Kennel Club says it does not shed).
+- Barking 6/10 kept (AKC 3 of 5; the club warns of the breed's tendency to bark). Child-friendly 7/10 kept: the AKC scores 3 of 5, but the club and the FCI standard describe a dog that loves children.
+- New: the Magyar history, temperament, training, coat and cording, CHIC tests, hip, PRA and DM figures, and a UK median lifespan of 13.3 years.## 2026-12-16 — Welsh Springer Spaniel profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Welsh Springer Spaniel Club of America, the OFA, published studies and McMillan et al. 2024.
 - No score or size changes: energy 8/10, shedding 6/10, barking 5/10 and child-friendly 8/10 already match the AKC's 4, 3, 3 and 5 of 5.
