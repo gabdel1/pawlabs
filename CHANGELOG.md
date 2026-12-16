@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Irish Water Spaniel profile, checked against sources
+## 2026-12-16 — Clumber Spaniel profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Clumber Spaniel Club of America, the OFA, published studies and McMillan et al. 2024.
+- **Energy:** 5/10 → 6/10 (AKC 3 of 5). **Barking:** 3/10 → 2/10 (AKC 1 of 5).
+- Shedding 7/10 kept, above the AKC's 3 of 5, because the breed club says Clumbers shed a lot, year-round. Child-friendly 7/10 is above the AKC's 3 of 5; flagged for review. Size and lifespan unchanged.
+- New: the Clumber Park history, temperament, exercise, training, coat and fold care, CHIC tests, hip, entropion and PDP1 figures, and the UK median lifespan of 12.3 years.## 2026-12-16 — Irish Water Spaniel profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Irish Water Spaniel Club of America, the OFA, the 2004 Kennel Club health survey and McMillan et al. 2024.
 - **Barking:** 5/10 → 3/10, one above the AKC's 1 of 5 because the club says an IWS will alert you to strangers.
