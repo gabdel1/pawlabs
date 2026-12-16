@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Schipperke profile, checked against sources
+## 2026-12-16 — Scottish Deerhound profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Scottish Deerhound Club of America, the OFA, published studies and McMillan et al. 2024.
+- **Barking:** 3/10 → 2/10 (AKC 1 of 5; club "terrible watchdogs"). Shedding 4/10 kept (AKC 3 of 5, but the club says they "don't shed very much"). Energy 6/10 kept (AKC 3 of 5).
+- Child-friendly 7/10 kept: the AKC scores 3 of 5, but the club says Deerhounds are very patient with children; flagged for review.
+- New: the Highland history, the club's notes on children, pets, exercise and company, CHIC tests, bone-cancer, heart and stone figures, and UK and club lifespan figures.## 2026-12-16 — Schipperke profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Schipperke Club of America, the OFA, published studies and McMillan et al. 2024.
 - **Energy:** 8/10 → 7/10 (AKC 3 of 5, but the AKC also calls Schipperkes "very active, energetic, and busy"). **Barking:** 8/10 → 7/10 (AKC 4 of 5). Shedding 6/10 kept (AKC 3 of 5).
