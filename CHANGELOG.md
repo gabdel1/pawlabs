@@ -1,6 +1,10 @@
 # Changelog
 
-## 2026-12-16 — Greyhound profile, checked against sources
+## 2026-12-16 — Irish Setter profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Irish Setter Club of America, the OFA, published studies and McMillan et al. 2024.
+- **Coat length:** long → medium (AKC and Kennel Club). **Energy:** 9/10 → 10/10 (AKC 5 of 5).
+- New: the breed club's guidance on slow maturity and roaming, bloat, thyroid, hip and CLAD figures, and a UK median lifespan of 12.9 years.## 2026-12-16 — Greyhound profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Greyhound Club of America, the OFA, published studies and McMillan et al. 2024.
 - **Energy:** 6/10 → 7/10 (AKC 4 of 5, but it says Greyhounds are "perfectly happy to lounge around the house all day"; Kennel Club up to an hour a day). **Shedding:** 3/10 → 4/10 (AKC 2 of 5). **Barking:** 2/10 → 5/10 (AKC 3 of 5; the breed club says they can be "quite barky" at the fence).
