@@ -280,3 +280,4 @@ rank from each breed's AKC page, in brackets). Interest is shown as "–".
 | 198 | [skye-terrier](https://pawlabs.org/breeds/skye-terrier) (AKC 181) | – | 2026-12-16 |
 | 199 | [grand-basset-griffon-vendeen](https://pawlabs.org/breeds/grand-basset-griffon-vendeen) (AKC 200) | – | 2026-12-16 |
 | 200 | [sloughi](https://pawlabs.org/breeds/sloughi) (AKC 201) | – | 2026-12-16 |
+| 201 | [russian-toy](https://pawlabs.org/breeds/russian-toy) (AKC 145) | – | 2026-12-16 |
