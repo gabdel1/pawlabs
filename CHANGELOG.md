@@ -1,6 +1,10 @@
 # Changelog
 
-## 2026-12-16 — English Setter profile, checked against sources
+## 2026-12-16 — Finnish Spitz profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Finnish Spitz Club of America, the OFA and published studies.
+- **Height:** 15–20 → 15.5–20 in (AKC). **Lifespan:** 12–15 → 13–15 years (AKC and breed club). **Shedding:** 7/10 → 6/10 (AKC 3 of 5).
+- New: the barking history, the breed club's health statement, and the Finnish epilepsy study.## 2026-12-16 — English Setter profile, checked against sources
 
 - Rewritten from the AKC and Kennel Club standards and breed pages, the English Setter Association of America, the OFA, published studies and McMillan et al. 2024.
 - **Lifespan:** 10–12 → 12–14 years (AKC 12; ESAA about 12, some to 14 or 15; UK median 13.1). **Energy:** 8/10 → 7/10 (AKC 3 of 5, but it asks for a daily vigorous run and the Kennel Club for more than two hours). **Barking:** 4/10 → 5/10 (AKC 3 of 5).
