@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Rat Terrier profile, checked against sources
+## 2026-12-16 — Borzoi profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Borzoi Club of America, the OFA, published studies and McMillan et al. 2024.
+- **Energy:** 6/10 → 7/10. The AKC scores 4 of 5 and asks for daily long walks or running; the Kennel Club suggests up to an hour a day, so the score sits just below the AKC conversion.
+- Shedding 6/10, barking 3/10 and child-friendly 6/10 kept, matching the AKC's 3, 2 and 3 of 5.
+- New: the Romanov hunting history and the 1936 name change, the club's notes on children and cats, anaesthetic sensitivity, CHIC tests, Breed Watch Category 2, heart, thyroid and DM figures, and a UK median lifespan of 12 years.## 2026-12-16 — Rat Terrier profile, checked against sources
 
 - Rewritten from the AKC standard and breed page, the Rat Terrier Club of America, the OFA and published studies. The Kennel Club and FCI do not recognise the breed.
 - **Shedding:** 4/10 → 5/10 (AKC 3 of 5; the club says they shed less than many breeds). **Barking:** 7/10 → 5/10 (AKC 3 of 5).
