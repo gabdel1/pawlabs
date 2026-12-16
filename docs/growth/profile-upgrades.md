@@ -140,7 +140,7 @@ share the same seed score, so the order within the batch is alphabetical.
 | 76 | [greyhound](https://pawlabs.org/breeds/greyhound) | 45 | 2026-12-16 |
 | 77 | [irish-setter](https://pawlabs.org/breeds/irish-setter) | 45 | 2026-12-16 |
 | 78 | [irish-wolfhound](https://pawlabs.org/breeds/irish-wolfhound) | 45 | 2026-12-16 |
-| 79 | [japanese-chin](https://pawlabs.org/breeds/japanese-chin) | 45 | |
+| 79 | [japanese-chin](https://pawlabs.org/breeds/japanese-chin) | 45 | 2026-12-16 |
 | 80 | [keeshond](https://pawlabs.org/breeds/keeshond) | 45 | 2026-12-16 |
 
 ## Fifth batch
@@ -153,9 +153,9 @@ score, so the order is alphabetical. Breeds not in that file come after these.
 |---|---|---|---|
 | 81 | [leonberger](https://pawlabs.org/breeds/leonberger) | 45 | |
 | 82 | [lhasa-apso](https://pawlabs.org/breeds/lhasa-apso) | 45 | |
-| 83 | [maltese](https://pawlabs.org/breeds/maltese) | 45 | |
-| 84 | [miniature-pinscher](https://pawlabs.org/breeds/miniature-pinscher) | 45 | |
-| 85 | [newfoundland](https://pawlabs.org/breeds/newfoundland) | 45 | |
+| 83 | [maltese](https://pawlabs.org/breeds/maltese) | 45 | 2026-12-16 |
+| 84 | [miniature-pinscher](https://pawlabs.org/breeds/miniature-pinscher) | 45 | 2026-12-16 |
+| 85 | [newfoundland](https://pawlabs.org/breeds/newfoundland) | 45 | 2026-12-16 |
 | 86 | [norwegian-elkhound](https://pawlabs.org/breeds/norwegian-elkhound) | 45 | |
 | 87 | [nova-scotia-duck-tolling-retriever](https://pawlabs.org/breeds/nova-scotia-duck-tolling-retriever) | 45 | |
 | 88 | [old-english-sheepdog](https://pawlabs.org/breeds/old-english-sheepdog) | 45 | |
