@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Chinese Crested profile, checked against sources
+## 2026-12-16 — Greater Swiss Mountain Dog profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Greater Swiss Mountain Dog Club of America, the OFA and published studies.
+- **Height:** maximum 28 → 28.5 inches (AKC standard). **Shedding:** 5/10 → 6/10 (AKC 3 of 5; the club says the undercoat sheds all year). **Barking:** 5/10 → 6/10 (AKC 3 of 5, but the club says Swissies bark at just about anything).
+- Energy 6/10 kept, though the AKC scores 4 of 5, because its text says moderate exercise suffices. Child-friendly 7/10 kept (AKC 5 of 5; the club warns against leaving any large dog alone with young children).
+- New: the Alpine history, the club's notes on other dogs, first-time owners and barking, CHIC tests, bloat, lick fits, epilepsy, joint and platelet-disorder figures. The breed is not in the UK lifespan study.## 2026-12-16 — Chinese Crested profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the American Chinese Crested Club, the OFA, published studies and McMillan et al. 2024.
 - **Energy:** 5/10 → 6/10 (AKC 3 of 5; the club calls the activity level medium to high).
