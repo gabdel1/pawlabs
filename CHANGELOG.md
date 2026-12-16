@@ -1,6 +1,10 @@
 # Changelog
 
-## 2026-12-16 — Pekingese profile, checked against sources
+## 2026-12-16 — Portuguese Water Dog profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Portuguese Water Dog Club of America, the OFA, published studies and McMillan et al. 2024.
+- **Energy:** 8/10 → 9/10 (AKC 5 of 5, "vigorous exercise every day"). Shedding 3/10 kept (AKC 2 of 5; the Kennel Club says it does not shed and the breed club "very little"). Barking 5/10 kept (AKC 3 of 5).
+- New: the fishing history, the club's caution that "hypoallergenic" does not mean non-allergenic, CHIC and DNA tests, Addison's and hip figures, and a UK median lifespan of 13 years (small sample).## 2026-12-16 — Pekingese profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Pekingese Club of America, published studies and McMillan et al. 2024.
 - **Barking:** 6/10 → 2/10 (AKC 1 of 5, "only to alert"). **Energy:** 3/10 → 4/10 (AKC 3 of 5, but it calls Pekes "fairly sedate most of the time" with "only modest exercise requirements"). Shedding 6/10 kept (AKC 3 of 5).
