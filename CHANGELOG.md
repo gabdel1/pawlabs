@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Cane Corso profile, checked against sources
+## 2026-12-16 — Bernese Mountain Dog profile, checked against sources
+
+- Rewritten from the AKC and Kennel Club standards and breed pages, the Bernese Mountain Dog Club of America, the OFA, studies of Bernese lifespan, cancer and degenerative myelopathy, and McMillan et al. 2024.
+- **Height:** 23–28 → 23–27.5 in (AKC). **Shedding:** 8/10 → 10/10 (AKC 5 of 5).
+- **Energy** stays at 6/10: the AKC scores it 4 of 5, but both the AKC and the breed club describe 30 minutes of moderate exercise a day. The page explains this.
+- New: the canton of Bern and Albert Heim history, the club's caution about small children and heat, cancer as the main cause of early death, degenerative myelopathy and five lifespan figures.## 2026-12-16 — Cane Corso profile, checked against sources
 
 - Rewritten from the AKC and FCI standards, the AKC breed page, the Cane Corso Association of America, the OFA, studies on hip dysplasia, eye disorders and cherry eye, a 2017 lifespan study and McMillan et al. 2024.
 - **Height:** 23–27 → 23.5–27.5 in (AKC). **Weight:** 88–120 → 88–110 lb (FCI 40–50 kg; the AKC gives no figure).
