@@ -265,3 +265,8 @@ rank from each breed's AKC page, in brackets). Interest is shown as "–".
 | 183 | [dandie-dinmont-terrier](https://pawlabs.org/breeds/dandie-dinmont-terrier) (AKC 186) | – | 2026-12-16 |
 | 184 | [english-foxhound](https://pawlabs.org/breeds/english-foxhound) (AKC 187) | – | 2026-12-16 |
 | 185 | [harrier](https://pawlabs.org/breeds/harrier) (AKC 199) | – | 2026-12-16 |
+| 186 | [mudi](https://pawlabs.org/breeds/mudi) (AKC 125) | – | 2026-12-16 |
+| 187 | [manchester-terrier](https://pawlabs.org/breeds/manchester-terrier) (AKC 131) | – | 2026-12-16 |
+| 188 | [lowchen](https://pawlabs.org/breeds/lowchen) (AKC 159) | – | 2026-12-16 |
+| 189 | [norwegian-buhund](https://pawlabs.org/breeds/norwegian-buhund) (AKC 173) | – | 2026-12-16 |
+| 190 | [lancashire-heeler](https://pawlabs.org/breeds/lancashire-heeler) (AKC 190) | – | 2026-12-16 |
