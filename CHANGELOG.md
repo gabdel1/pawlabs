@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-16 — Five more searched-for comparisons, rewritten from sources
+
+- **Rewritten:** Cane Corso vs Siberian Husky, Cairn Terrier vs Yorkshire Terrier, Belgian Malinois vs Belgian Tervuren, Chesapeake Bay Retriever vs Labrador Retriever, and Afghan Hound vs Basset Hound.
+- Same method as the first four: only facts from the sourced breed profiles, AKC ratings out of 5, both sides' figures wherever breeds are compared on numbers, and a sources list. Where sources disagree, such as Malinois and Tervuren lifespans or Basset shedding, the articles give both.
+
 ## 2026-12-16 — Four searched-for comparisons, rewritten from sources
 
 - **Rewritten:** German Shorthaired vs German Wirehaired Pointer, Whippet vs French Bulldog, Anatolian Shepherd Dog vs Bernese Mountain Dog, and Bedlington Terrier vs Jack Russell Terrier. These are the head-to-head comparisons with the most Google impressions that had not been rewritten before.
