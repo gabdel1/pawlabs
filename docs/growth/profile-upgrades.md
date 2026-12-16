@@ -215,3 +215,8 @@ rank from each breed's AKC page, in brackets). Interest is shown as "–".
 | 133 | [affenpinscher](https://pawlabs.org/breeds/affenpinscher) (AKC 153) | – | 2026-12-16 |
 | 134 | [briard](https://pawlabs.org/breeds/briard) (AKC 172) | – | 2026-12-16 |
 | 135 | [beauceron](https://pawlabs.org/breeds/beauceron) | – | 2026-12-16 |
+| 136 | [neapolitan-mastiff](https://pawlabs.org/breeds/neapolitan-mastiff) (AKC 119) | – | 2026-12-16 |
+| 137 | [spinone-italiano](https://pawlabs.org/breeds/spinone-italiano) (AKC 113) | – | 2026-12-16 |
+| 138 | [nederlandse-kooikerhondje](https://pawlabs.org/breeds/nederlandse-kooikerhondje) (AKC 158) | – | 2026-12-16 |
+| 139 | [welsh-springer-spaniel](https://pawlabs.org/breeds/welsh-springer-spaniel) (AKC 141) | – | 2026-12-16 |
+| 140 | [puli](https://pawlabs.org/breeds/puli) (AKC 177) | – | 2026-12-16 |
