@@ -1,6 +1,12 @@
 # Changelog
 
-## 2026-12-16 — Coton de Tulear profile, checked against sources
+## 2026-12-16 — Bouvier des Flandres profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the American Bouvier des Flandres Club, the Bouvier Health Foundation, the OFA, published studies and McMillan et al. 2024.
+- **Height:** 23–27 → 23.5–27.5 inches (AKC standard). **Energy:** 6/10 → 8/10 (AKC 4 of 5; the AKC says Bouviers suit owners who hike, jog or cycle).
+- Shedding 5/10 kept, though the AKC scores 3 of 5, because the Kennel Club says the breed does not shed. Barking 5/10 kept (AKC 3 of 5).
+- Child-friendly 7/10 kept, though the AKC scores 3 of 5; the club says Bouviers love children but do not understand their size. Flagged for review.
+- New: the Flanders and wartime history, the club's notes on children, prey drive and grooming, health screening, cancer, glaucoma, hip and elbow figures, and a UK median lifespan of 11.3 years.## 2026-12-16 — Coton de Tulear profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the United States of America Coton de Tulear Club, the OFA, published studies and McMillan et al. 2024.
 - **Barking:** 6/10 → 3/10. The AKC scores 1 of 5, but the club calls the Coton an excellent alarm dog, so the score sits slightly above the AKC conversion.
