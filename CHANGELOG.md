@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Field Spaniel profile, checked against sources
+## 2026-12-16 — Glen of Imaal Terrier profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Glen of Imaal Terrier Club of America, the OFA, published studies and McMillan et al. 2024.
+- **Height:** 12–14 → 12.5–14 inches (AKC standard). **Barking:** 6/10 → 3/10 (AKC 2 of 5; the club says Glens are inclined not to bark much).
+- Energy 6/10, shedding 4/10 and child-friendly 6/10 kept (AKC 3, 2 and 3 of 5). Weight and lifespan unchanged.
+- New: the Wicklow history and US recognition, temperament with children and dogs, puppy joint care, training, coat care, CHIC tests, cone-rod dystrophy, hip, elbow and lameness figures, and the UK median lifespan of 12.1 years.## 2026-12-16 — Field Spaniel profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Field Spaniel Society of America, the OFA, the 2004 Kennel Club survey and McMillan et al. 2024.
 - **Lifespan:** 12–14 → 12–13 years (AKC; UK median 13.1). **Energy:** 8/10 → 6/10 (AKC 3 of 5). **Shedding:** 5/10 → 6/10 (AKC 3 of 5, "perpetually shedding"). **Barking:** 4/10 → 5/10 (AKC 3 of 5).
