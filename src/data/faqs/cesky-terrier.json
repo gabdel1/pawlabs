@@ -5,21 +5,22 @@
   "model": "grok-4.20-0309-non-reasoning",
   "note": "Reviewed answer text. Edit freely — this file is the source of truth and is not regenerated on build.",
   "quick": {
-    "sheds": "Lightly, low dander",
-    "hypoallergenic": "No — silky coat",
-    "barks": "Moderately, alerts only"
+    "sheds": "Very little",
+    "hypoallergenic": "No",
+    "barks": "Moderately"
   },
   "answers": {
-    "children": "Cesky Terriers are moderately good with children. Their small size and affectionate nature allow gentle play with kids while their tenacious yet softer temperament compared to other terriers prevents excessive roughness though patience has limits if handling becomes too boisterous. The silky medium coat stays manageable during interactions and their intelligence helps them read family cues during games. (PawLabs child-friendly score: 7/10)",
-    "other-pets": "Cesky Terriers can get along with other pets when raised together. Bred to hunt small game and vermin their prey drive leads to chasing smaller animals while their affectionate side supports peaceful coexistence with larger housemates if introductions are careful and boredom is avoided to limit digging or tension.",
-    "exercise": "Cesky Terriers need around one hour of exercise daily. Without it their tenacious nature and intelligence combine to create mischief such as digging up gardens or rearranging household items while brisk walks through wooded areas or puzzle toys suit their hunting background and problem-solving strengths.",
-    "shedding": "Cesky Terriers shed lightly year-round. Their medium silky coat lacks the heavy undercoat of many terriers so loose hair remains minimal yet the texture still traps some debris from outdoor hunts in dense forests or burrows which requires regular attention to prevent minor mats in feathering areas.",
-    "hypoallergenic": "The Cesky Terrier has a medium silky coat that sheds lightly and produces less loose hair around the home than many terriers. The silky texture needs regular grooming to prevent matting yet still spreads dander. No breed is genuinely hypoallergenic and the Cesky Terrier is not among those usually suggested to allergy sufferers. (PawLabs shedding score: 3/10)",
-    "training": "Cesky Terriers are moderately easy to train. Their intelligence and excellent problem-solving skills aid learning yet stubbornness during sessions stems from the tenacious hunting drive developed for independent work in Czech forests making consistent guidance necessary to channel their cleverness without boredom leading to digging.",
-    "lifespan": "Cesky Terriers live 12-15 years. Their compact build from the purposeful mid-20th century cross supports this range while the health robustness from selective breeding for balanced temperament and silky coat protection against brambles contributes to overall vitality in both hunting and family settings.",
-    "size": "Cesky Terriers reach 13-22 lb and stand 10-13 in tall. This compact build allows them to navigate tight burrows as originally intended while their substantial yet small frame feels sturdy enough for lively play and cuddling on laps without overwhelming indoor spaces or requiring vast areas to roam.",
-    "barking": "Cesky Terriers do not bark excessively. They alert to disturbances such as strangers or wildlife due to their hunting heritage in Bohemian terrain but remain quieter than many terriers with their reserved approach to new people and focus on tenacious pursuit rather than constant vocalisation.",
-    "apartment": "Cesky Terriers can live in an apartment. Their adaptability to various living situations combines with moderate energy and lower barking levels to suit smaller homes provided daily mental stimulation prevents boredom-induced digging and their affectionate nature encourages calm indoor settling after outdoor activity.",
-    "first-time": "Cesky Terriers are not ideal as a first dog. Their stubbornness during training and tendency to dig if bored demand experienced handling to direct their intelligence and tenacious hunting instincts while first-time owners may struggle to meet the consistent outlets needed for their problem-solving strengths and curiosity."
-  }
+    "children": "Cesky Terriers score 5 out of 5 with young children on the AKC's scale, and the Kennel Club says the Cesky has a gentle manner with people. They are small, sturdy terriers, but still supervise play and teach children to handle them gently. (PawLabs child-friendly score: 7/10)",
+    "other-pets": "Cesky Terriers score 3 out of 5 with other dogs on the AKC's scale. They have a very strong prey drive, the AKC says, so cats, rodents and other small pets need careful introductions, and that drive should be managed from the start.",
+    "exercise": "Cesky Terriers enjoy daily walks and play sessions, the AKC says, and the Kennel Club suggests up to an hour a day. Keep a Cesky on a lead outside a securely fenced area, because its prey drive may send it running after anything it smells.",
+    "shedding": "Cesky Terriers shed little: the AKC scores shedding 2 out of 5 and the breed club says they do not shed, though the Kennel Club says they do. The silky coat is clipped rather than stripped, with regular baths in between. (PawLabs shedding score: 3/10)",
+    "hypoallergenic": "No, the Cesky Terrier is not on the AKC's list of breeds for people with allergies, though its breed club says it does not shed. Sources disagree, so people with dog allergies should spend time with adult Ceskys before committing to one.",
+    "training": "Cesky Terriers are a little less stubborn, and so easier to train, than some other terriers, the AKC says. They are intelligent and sensible but shut down under harsh methods, so use positive, reward-based training with a firm hand in a kid glove.",
+    "lifespan": "Cesky Terriers live 12 to 15 years according to the AKC. Ask breeders for heart, kneecap and dentition results, and about Scottie cramp, a non-fatal neurological disorder causing spasms that the AKC says affects many Ceskys. The Kennel Club says they usually live over 12 years.",
+    "size": "The Cesky Terrier is a small, short-legged terrier. The AKC standard gives a height of 10 to 13 inches and an ideal weight of 16 to 22 pounds, with bitches slightly less and an outside range of 14 to 24 pounds.",
+    "barking": "Cesky Terriers score 3 out of 5 for barking and 3 out of 5 as watchdogs on the AKC's scale. Wary of strangers and protective of their family, they are good watchdogs without being particularly yappy, the AKC says. (PawLabs barking score: 5/10)",
+    "apartment": "A Cesky Terrier is small enough for almost any living environment, the AKC says, though it loves to dig and needs daily exercise. The Kennel Club lists a small house and a small or medium garden, so a fenced space helps.",
+    "first-time": "A Cesky Terrier can suit a first-time owner: the AKC says Ceskys train well and want to please, and they are mellower than typical terriers. The challenges are finding one, since few exist, and finding a groomer who knows the breed."
+  },
+  "revised": "2026-12-16: rewritten against the AKC, Kennel Club and FCI standards, the AKC breed page, the American Cesky Terrier Fanciers Association and the OFA. See the sources at the end of the profile."
 }

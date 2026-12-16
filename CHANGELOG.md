@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — American Foxhound profile, checked against sources
+## 2026-12-16 — Cesky Terrier profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the American Cesky Terrier Fanciers Association and the OFA.
+- **Weight:** 13–22 → 14–24 pounds (AKC standard's outer range).
+- Energy 6/10, shedding 3/10 and barking 5/10 kept (AKC 3, 2 and 3 of 5; sources disagree on whether the breed sheds). Child-friendly 7/10 is below the AKC's 5 of 5; flagged for review. Height and lifespan unchanged. No peer-reviewed breed figures and no UK lifespan figure exist.
+- New: the Horak history and recognition dates, temperament, exercise, training, clipping, Scottie cramp, CHIC tests and the owner-survey lens-luxation note.## 2026-12-16 — American Foxhound profile, checked against sources
 
 - Rewritten from the AKC and FCI standards, the AKC breed page and article, the OFA and published research. The Kennel Club does not recognise the breed.
 - **Weight:** 60–75 → 60–70 pounds (AKC breed page). **Shedding:** 5/10 → 6/10 (AKC 3 of 5). **Barking:** 7/10 → 8/10 (AKC 5 of 5).
