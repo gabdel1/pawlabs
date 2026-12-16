@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Briard profile, checked against sources
+## 2026-12-16 — Beauceron profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the American Beauceron Club, the OFA and published studies.
+- **Height:** 24–28 → 24–27.5 inches (AKC standard maximum 27.5). **Energy:** 8/10 → 9/10 (AKC 5 of 5). **Shedding:** 6/10 → 8/10 (AKC 4 of 5; "it does shed. A lot.").
+- Barking 5/10 kept (AKC 3 of 5). Child-friendly 6/10 kept, matching the AKC's 3 of 5.
+- New: the French history and 1896 split from the Briard, owner fit, training, coat care, CHIC tests, hip and elbow figures, the Kennel Club's harlequin mating rule and the deafness variant. No UK median lifespan is available for this breed.## 2026-12-16 — Briard profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Briard Club of America, the OFA, published studies and McMillan et al. 2024.
 - **Shedding:** 6/10 → 3/10. The AKC scores 1 of 5 and the club says a well-groomed Briard sheds very little, but the Kennel Club says the breed sheds, so the score sits above a straight conversion. **Barking:** 5/10 → 3/10 (AKC 1 of 5; the club says Briards are usually quiet in the house, but they are watchful guardians).
