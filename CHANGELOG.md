@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Pointer profile, checked against sources
+## 2026-12-16 — Bearded Collie profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Bearded Collie Club of America, the OFA, published studies and McMillan et al. 2024.
+- **Barking:** 5/10 → 7/10. The AKC scores 5 of 5 ("very vocal"), but the breed club says Beardies are not yappy or continuous barkers, so the score sits below a straight conversion.
+- Energy 8/10 and shedding 6/10 kept, matching the AKC's 4 and 3 of 5. Child-friendly 7/10 is below the AKC's 5 of 5; flagged for review.
+- New: the Scottish history, the club's notes on children, herding and being alone, grooming, CHIC tests, autoimmune, Addison's and hip figures, and a UK median lifespan of 13.9 years.## 2026-12-16 — Pointer profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the American Pointer Club, the OFA and published studies.
 - **Energy:** 9/10 → 8/10 (AKC 4 of 5). **Shedding:** 5/10 → 6/10 (AKC 3 of 5). **Barking:** 4/10 → 5/10 (AKC 3 of 5).
