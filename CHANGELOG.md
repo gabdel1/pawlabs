@@ -1,6 +1,10 @@
 # Changelog
 
-## 2026-12-16 — Cocker Spaniel profile, checked against sources
+## 2026-12-16 — English Setter profile, checked against sources
+
+- Rewritten from the AKC and Kennel Club standards and breed pages, the English Setter Association of America, the OFA, published studies and McMillan et al. 2024.
+- **Lifespan:** 10–12 → 12–14 years (AKC 12; ESAA about 12, some to 14 or 15; UK median 13.1). **Energy:** 8/10 → 7/10 (AKC 3 of 5, but it asks for a daily vigorous run and the Kennel Club for more than two hours). **Barking:** 4/10 → 5/10 (AKC 3 of 5).
+- New: the belton colours, the breed club's four required health tests, deafness and thyroid figures, and the CLN8 finding.## 2026-12-16 — Cocker Spaniel profile, checked against sources
 
 - Rewritten from the AKC and Kennel Club standards and breed pages, the American Spaniel Club, the OFA, studies of glaucoma, cataract and ear disease, and McMillan et al. 2024.
 - **Height:** 14–15 → 13.5–15.5 in (AKC). **Coat length:** medium → long (AKC). **Energy:** 7/10 → 8/10 (AKC 4 of 5). **Shedding:** 5/10 → 6/10 (AKC 3 of 5).
