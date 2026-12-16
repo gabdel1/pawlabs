@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Parson Russell Terrier profile, checked against sources
+## 2026-12-16 — Wire Fox Terrier profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Wire Fox Terrier Association, the OFA, published studies and McMillan et al. 2024.
+- **Energy:** 9/10 → 8/10 (AKC 4 of 5).
+- Shedding 4/10 and barking 7/10 kept, matching the AKC's 2 and 4 of 5. Child-friendly 6/10 is below the AKC's 5 of 5; flagged for review.
+- New: the foxhunting history, temperament and training notes, coat care, CHIC tests, skin, glaucoma and Van den Ende-Gupta figures, and a UK median lifespan of 13.5 years.## 2026-12-16 — Parson Russell Terrier profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Parson Russell Terrier Association of America, the OFA, published studies and McMillan et al. 2024.
 - **Shedding:** 5/10 → 4/10 (AKC 2 of 5; the club says both coats shed year-round but not excessively). **Barking:** 7/10 → 5/10 (AKC 3 of 5).
