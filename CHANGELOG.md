@@ -1,6 +1,10 @@
 # Changelog
 
-## 2026-12-16 — Shetland Sheepdog profile, checked against sources
+## 2026-12-16 — Soft Coated Wheaten Terrier profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Soft Coated Wheaten Terrier Club of America, the OFA, published studies and McMillan et al. 2024.
+- **Shedding:** 3/10 → 2/10 (AKC 1 of 5; the club and Kennel Club say the coat does not shed). **Barking:** 6/10 → 5/10 (AKC 3 of 5). Energy 8/10 kept (AKC 4 of 5).
+- New: the Irish farm-terrier history, the club's notes on children, jumping, noise and apartments, CHIC tests, PLN, PLE, Addison's and hip figures, and a UK median lifespan of 13.7 years.## 2026-12-16 — Shetland Sheepdog profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the American Shetland Sheepdog Association, the OFA, published studies and McMillan et al. 2024.
 - No score or size changes: energy 8/10 (AKC 4 of 5) and barking 8/10 (AKC 5 of 5) match the AKC; shedding 7/10 kept (AKC 3 of 5, but the AKC also says the coat "sheds considerably").
