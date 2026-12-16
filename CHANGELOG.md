@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-16 — Seven more breed rankings rebuilt from sources (second set)
+
+- **Rebuilt:** low grooming, steady breeds for nervous owners, older owners, frequent travellers, runners and hikers, herding breeds for rural properties, and therapy and assistance work, on the same basis as the earlier twelve: only what the AKC, the Kennel Club and the breed clubs say in the sourced breed profiles, no PawLabs scores.
+- **New picks:** low grooming, Cirneco dell'Etna, Azawakh, Basenji, Manchester Terrier, Danish-Swedish Farmdog, Whippet, Greyhound, American Hairless Terrier; nervous owners, Cavalier, Golden Retriever, Coton de Tulear, Basset Hound, Whippet, Poodle, Scottish Deerhound; older owners, Cavalier, Coton de Tulear, American Hairless Terrier, Tibetan Spaniel, Havanese, Maltese; travellers, Norfolk Terrier, Maltese, Toy Fox Terrier, Coton de Tulear, Lhasa Apso, Cavalier; runners and hikers, Entlebucher, Treeing Walker Coonhound, Dalmatian, Wirehaired Vizsla, English Foxhound, Brittany, Norwegian Buhund, German Wirehaired Pointer; rural herding, Border Collie, Australian Cattle Dog, Bouvier des Flandres, Swedish Vallhund, Pembroke Welsh Corgi, Australian Shepherd, Lancashire Heeler; therapy and assistance, Labrador, Pointer, Cavalier, Coton de Tulear, Keeshond, Soft Coated Wheaten, Shetland Sheepdog, Chinook.
+- No flat-faced breed is ranked on these pages. The travel, older-owner and therapy pages say where the sources are thin: few profiles mention travel or older owners, and only the Labrador's mention assistance work.
+
 ## 2026-12-16 — Seven more breed rankings rebuilt from sources
 
 - **Rebuilt:** homes with other pets, active families with older children, apartments with no yard, agility/obedience/scent work, first-time owners, home security, and hot climates. Like the first five, each was ordered on PawLabs' own 1–10 scores and now rests only on what the AKC, the Kennel Club and the breed clubs say, as recorded in the sourced breed profiles.
