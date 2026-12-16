@@ -189,4 +189,9 @@ rank from each breed's AKC page, in brackets). Interest is shown as "–".
 | 107 | [wirehaired-pointing-griffon](https://pawlabs.org/breeds/wirehaired-pointing-griffon) (AKC 51) | – | 2026-12-16 |
 | 108 | [italian-greyhound](https://pawlabs.org/breeds/italian-greyhound) (AKC 53) | – | 2026-12-16 |
 | 109 | [german-wirehaired-pointer](https://pawlabs.org/breeds/german-wirehaired-pointer) (AKC 58) | – | 2026-12-16 |
-| 110 | [dogue-de-bordeaux](https://pawlabs.org/breeds/dogue-de-bordeaux) | – | |
+| 110 | [dogue-de-bordeaux](https://pawlabs.org/breeds/dogue-de-bordeaux) | – | 2026-12-16 |
+| 111 | [coton-de-tulear](https://pawlabs.org/breeds/coton-de-tulear) (AKC 79) | – | 2026-12-16 |
+| 112 | [chinese-crested](https://pawlabs.org/breeds/chinese-crested) (AKC 72) | – | 2026-12-16 |
+| 113 | [great-swiss-mountain-dog](https://pawlabs.org/breeds/great-swiss-mountain-dog) (AKC 71) | – | 2026-12-16 |
+| 114 | [bouvier-des-flandres](https://pawlabs.org/breeds/bouvier-des-flandres) (AKC 100) | – | 2026-12-16 |
+| 115 | [rat-terrier](https://pawlabs.org/breeds/rat-terrier) | – | 2026-12-16 |
