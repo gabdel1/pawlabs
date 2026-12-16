@@ -5,21 +5,22 @@
   "model": "grok-4.20-0309-non-reasoning",
   "note": "Reviewed answer text. Edit freely — this file is the source of truth and is not regenerated on build.",
   "quick": {
-    "sheds": "Moderately, year-round",
+    "sheds": "Moderately",
     "hypoallergenic": "No",
-    "barks": "Frequently when excited"
+    "barks": "Often"
   },
   "answers": {
-    "children": "Harriers are good with children when their energy is matched by active play. Their medium build and playful determination suit romping with older kids but their lively hound exuberance can knock over toddlers during excited pursuits. Bred to hunt hares on foot their stamina keeps them going long after smaller children tire. (PawLabs child-friendly score: 7/10)",
-    "other-pets": "Harriers get along with other dogs thanks to their pack-hunting background yet strong prey drive makes them likely to chase smaller pets. Their sociable nature shines in multi-dog homes but the determined scent-tracking instinct can trigger wandering after wildlife. English hound heritage reinforces this chase response over household calm.",
-    "exercise": "Harriers need one to two hours of vigorous daily exercise such as long hikes or scent games across open ground. Bred for hunting hares by scent their endurance turns to destructive chewing and digging when stimulation falls short. The medium-sized build demands sustained activity rather than brief backyard turns.",
-    "shedding": "Yes — Harriers shed moderately with short single coats that scatter fine hair around the house. The smooth texture shows dirt easily yet releases it quickly during weekly brushing leaving low grooming demands. Their determined energy means loose hair often appears on furniture after active days outdoors.",
-    "hypoallergenic": "Harriers have a short, dense coat that sheds moderately and releases dander into the home. Their low grooming needs and pack-hunting background produce a dog that is not among those usually suggested to allergy sufferers, and no breed is genuinely hypoallergenic.",
-    "training": "Harriers are not easy to train because their independent streak and strong prey drive override commands once a scent is detected. Bred for determined hare hunting without constant human direction the medium-sized hound shows moderate intelligence but limited biddability during recall or focus work.",
-    "lifespan": "Harriers live 12-15 years. Their robust health supports this range in a medium-sized energetic build originally developed for stamina across English countryside. The profile notes no specific vulnerabilities that shorten life yet their need for significant exercise helps maintain condition.",
-    "size": "Harriers reach 45-60 lb and stand 19-21 in at the shoulder. This compact yet sturdy English hound build feels solid and muscular in the home without overwhelming space. Proportions allow the determined energy of scent-tracking to be contained in a medium frame suited to foot hunting.",
-    "barking": "Harriers bark moderately with a deep melodious bay that signals excitement or a discovered scent. Their hound heritage drives vocal announcements during pursuits or when spotting movement like squirrels rather than random noise. The sociable temperament means barking often occurs in company with other dogs.",
-    "apartment": "Harriers do not suit apartment living because their high energy and vocal baying clash with confined indoor routines. The breed needs extensive daily exercise and mental outlets to prevent boredom-driven destruction while their determined wandering instinct requires secure space beyond limited floor area.",
-    "first-time": "Harriers are not a good first dog because their significant exercise needs and independent prey drive demand experienced handling to curb wandering. The lively determined English hound tests patience with stubbornness on trails making consistent training and boundless stamina management hard for novices."
-  }
+    "children": "Harriers score 5 out of 5 with young children on the AKC's scale, and the breed club describes them as very social and people-oriented. Their standard calls them outgoing and friendly; start socialisation and puppy classes early so they grow into well-mannered companions. (PawLabs child-friendly score: 7/10)",
+    "other-pets": "Harriers score 5 out of 5 with other dogs on the AKC's scale: as pack hounds, aggression towards other dogs is not tolerated in the breed. Because they were bred to hunt hare and follow a scent, the AKC says they should only be off lead in securely fenced areas.",
+    "exercise": "Harriers need ample exercise every day, the AKC says, or they may become bored and destructive; the Kennel Club suggests more than two hours. Walks must be on lead, and they should only run loose in securely fenced areas; the breed club says fences must be secure at the top and bottom.",
+    "shedding": "Harriers shed moderately: the AKC scores shedding 3 out of 5. The short, glossy coat needs only a weekly brush with a soft-bristle brush or hound glove and an occasional bath; check the ears weekly for infection. (PawLabs shedding score: 6/10)",
+    "hypoallergenic": "No, the Harrier is not on the AKC's list of breeds for people with allergies, and the Kennel Club says the breed sheds. People with dog allergies should spend time with adult Harriers before deciding whether this hound would suit their home.",
+    "training": "Harriers are loving but independent and can be stubborn, the AKC says, so they need consistent, patient, calm leadership. The breed club calls them very intelligent and says they can be trained quite easily, including to be quiet, if house manners start early.",
+    "lifespan": "Harriers normally live 12 to 15 years, according to both the AKC and the breed club, though no published study gives a figure. Hip dysplasia is the breed's most common problem, so ask breeders for hip and eye results. Overall, the breed club calls Harriers a very healthy breed.",
+    "size": "The Harrier is a medium-sized hound, between a Beagle and an English Foxhound. The AKC standard gives 19 to 21 inches for both sexes, give or take an inch, and the AKC breed page gives a weight of 45 to 60 pounds.",
+    "barking": "Harriers score 5 out of 5 for barking on the AKC's scale. The breed club says they can be talkative, with a distinctive singing voice used when excited, but that they can be taught to be quiet. (PawLabs barking score: 8/10)",
+    "apartment": "A Harrier is a poor fit for most apartments: the Kennel Club suggests a large house and large garden in the country. Given enough exercise it can adapt to a range of homes, the AKC says, but it needs a securely fenced yard and company.",
+    "first-time": "A Harrier can suit a first-time owner with time and space: it is friendly and, the breed club says, quite easy to train. Expect a vocal, scent-driven hound that needs hours of exercise, a secure fence and company rather than long days alone."
+  },
+  "revised": "2026-12-16: rewritten against the AKC, Kennel Club and FCI standards, the AKC breed page, the Harrier Club of America, the OFA and published research. See the sources at the end of the profile."
 }

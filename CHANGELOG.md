@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — English Foxhound profile, checked against sources
+## 2026-12-16 — Harrier profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Harrier Club of America, the OFA and published research.
+- **Shedding:** 5/10 → 6/10 (AKC 3 of 5). **Barking:** 6/10 → 8/10 (AKC 5 of 5; the breed club says Harriers can be talkative).
+- Energy 8/10 and child-friendly 7/10 kept. Size and lifespan unchanged.
+- New: the medieval history, temperament with dogs and people, exercise and fencing, training, coat and ear care, CHIC tests, OFA results and genetic screening.## 2026-12-16 — English Foxhound profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the OFA, McMillan et al. 2024 and published research.
 - **Height:** 21–25 → 23–25 inches (Kennel Club and FCI; AKC page 24). **Energy:** 9/10 → 8/10 (AKC 4 of 5; the Kennel Club suggests more than two hours a day). **Shedding:** 5/10 → 6/10 (AKC 3 of 5). **Barking:** 7/10 → 8/10 (AKC 5 of 5).
