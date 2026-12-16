@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Manchester Terrier profile, checked against sources
+## 2026-12-16 — Löwchen profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Löwchen Club of America, the OFA, McMillan et al. 2024 and published research.
+- **Barking:** 6/10 → 5/10 (AKC 3 of 5).
+- Energy 6/10, shedding 3/10 and child-friendly 8/10 kept. Size and lifespan unchanged.
+- New: the debated origins, the lion clip, temperament, exercise, training and barking, grooming, the AKC hypoallergenic listing, CHIC tests, OFA results, PRA research, and the UK median lifespan of 13.9 years.## 2026-12-16 — Manchester Terrier profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page (Standard variety), the American Manchester Terrier Club, the OFA, McMillan et al. 2024 and published research.
 - **Lifespan:** 14–16 → 15–17 years (AKC; the UK study found a median of 13 for the Toy variety). **Energy:** 7/10 → 8/10 (AKC 4 of 5).
