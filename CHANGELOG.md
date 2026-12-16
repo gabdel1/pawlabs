@@ -1,6 +1,10 @@
 # Changelog
 
-## 2026-12-16 — Anatolian Shepherd Dog profile, checked against sources
+## 2026-12-16 — Bedlington Terrier profile, checked against sources
+
+- Rewritten from the AKC and Kennel Club standards and breed pages, the Bedlington Terrier Club of America, the OFA, copper toxicosis studies and McMillan et al. 2024.
+- **Height:** up to 17 → 17.5 in (AKC). **Life expectancy:** 12–16 → 11–16 years (AKC and breed club). **Energy:** 6/10 → 8/10 (AKC 4 of 5). **Shedding:** 3/10 → 2/10 (AKC 1 of 5).
+- New: the Northumberland mining history, copper toxicosis genetics and carrier rates, and a UK median lifespan of 13.7 years.## 2026-12-16 — Anatolian Shepherd Dog profile, checked against sources
 
 - Rewritten from the AKC and Kennel Club standards and breed pages, the Anatolian Shepherd Dog Club of America, the FCI, OFA statistics and McMillan et al. 2024.
 - **Shedding:** 7/10 → 6/10 (AKC 3 of 5). **Barking:** 6/10 → 5/10 (AKC 3 of 5; the club says adults are usually quiet).
