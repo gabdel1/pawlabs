@@ -1,6 +1,10 @@
 # Changelog
 
-## 2026-12-16 — Scottish Terrier profile, checked against sources
+## 2026-12-16 — Shetland Sheepdog profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the American Shetland Sheepdog Association, the OFA, published studies and McMillan et al. 2024.
+- No score or size changes: energy 8/10 (AKC 4 of 5) and barking 8/10 (AKC 5 of 5) match the AKC; shedding 7/10 kept (AKC 3 of 5, but the AKC also says the coat "sheds considerably").
+- New: the Shetland Islands history, the club's caution about very young children, CHIC and DNA tests, collie eye anomaly, MDR1, thyroid and hip figures, and a UK median lifespan of 13.4 years.## 2026-12-16 — Scottish Terrier profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Scottish Terrier Club of America, the OFA, published studies and McMillan et al. 2024.
 - **Lifespan:** 12–15 → 12–14 years (AKC 12; club "around 12, with many reaching 14"). **Barking:** 4/10 → 7/10 (AKC 4 of 5; club "usually bark" at perceived threats). Shedding 3/10 kept (AKC 2 of 5; the club says Scotties do not shed). Energy 6/10 kept (AKC 3 of 5).
