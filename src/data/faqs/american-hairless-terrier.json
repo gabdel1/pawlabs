@@ -5,21 +5,22 @@
   "model": "grok-4.20-0309-non-reasoning",
   "note": "Reviewed answer text. Edit freely — this file is the source of truth and is not regenerated on build.",
   "quick": {
-    "sheds": "Virtually none",
-    "hypoallergenic": "Among those suggested",
-    "barks": "Frequently when alert"
+    "sheds": "Hardly at all",
+    "hypoallergenic": "On the AKC list",
+    "barks": "To alert"
   },
   "answers": {
-    "children": "American Hairless Terriers are moderately good with children thanks to their playful energy and small 12-16 lb size that reduces risk of knocking over toddlers. Their feisty curiosity leads them to chase and nip during rough games, reflecting the terrier tenacity inherited from their Rat Terrier roots. High energy can overwhelm small children if outlets are not provided. (PawLabs child-friendly score: 6/10)",
-    "other-pets": "American Hairless Terriers do not always get along with other pets because their ratting history gives them a strong prey drive toward small animals. They can be feisty with same-sex dogs and show limited sociability. Curious energy makes introductions challenging indoors where their mischievous chasing instincts surface quickly.",
-    "exercise": "American Hairless Terriers need at least one hour of vigorous daily exercise such as hikes, fetch or tug-of-war games. Their boundless energy and small but dynamo-like build mean they become destructive, shredding items when under-stimulated. Mental stimulation through puzzle toys is also essential to channel their curious terrier intelligence.",
-    "shedding": "American Hairless Terriers do not shed because they have no coat at all. The completely hairless skin produces minimal dander and leaves no hair on furniture or floors. This trait stems directly from the natural mutation preserved from the 1970s Louisiana Rat Terrier litter.",
-    "hypoallergenic": "American Hairless Terriers have a hairless coat that produces almost no dander and sheds virtually nothing in the house. The breed is among those usually suggested to allergy sufferers because of this trait, though no breed is genuinely hypoallergenic. Owners must still manage skin oils and bathe the dog regularly to keep irritants low.",
-    "training": "American Hairless Terriers are moderately easy to train because their intelligence lets them solve problems quickly yet their feisty independence and stubborn streak inherited from ratting ancestors make them resist commands. Consistent sessions using their curiosity work better than force.",
-    "lifespan": "American Hairless Terriers live 14-16 years. Their small build and hairless trait contribute to this range while health robustness remains average. The breed's modern origins from a single Rat Terrier mutation have produced a generally sound companion without extreme physical demands.",
-    "size": "American Hairless Terriers reach 12-16 lb and stand 10-16 in tall as adults. Their compact, lightweight build feels like a warm velvety bundle that curls against owners for heat yet darts around the house at high speed when their energetic curiosity takes over.",
-    "barking": "American Hairless Terriers bark moderately, often with the ferocity of a larger dog at strangers or passing stimuli. Their terrier heritage drives vocal alerts despite the small size. The feisty temperament surfaces in persistent barking when curiosity or protectiveness is triggered.",
-    "apartment": "American Hairless Terriers can live in an apartment provided daily exercise and mental stimulation are guaranteed. Their small size and hairless coat help them settle indoors but high energy and barking at stimuli can disturb neighbours if the curious dynamo is left under-stimulated.",
-    "first-time": "American Hairless Terriers are not ideal as a first dog because their high energy, feisty stubbornness and need for constant mental and physical outlets can overwhelm novices. The hairless skin also requires specific care to avoid irritations that demand more experience than many beginners possess."
-  }
+    "children": "American Hairless Terriers score 5 out of 5 with young children on the AKC's scale, and the breed club says they generally get along very well with children. One caution: a small puppy can be accidentally hurt by an over-enthusiastic young child. (PawLabs child-friendly score: 6/10)",
+    "other-pets": "American Hairless Terriers score 3 out of 5 with other dogs on the AKC's scale, and the breed club says they get on with other dogs when properly socialised. Their standard says they have retained a strong hunting instinct, so take care with small pets.",
+    "exercise": "American Hairless Terriers have only moderate exercise needs, the AKC says: brief daily sessions in a fenced yard or regular walks are usually enough. They enjoy obedience, rally and agility, then happily curl up on the couch next to their owner.",
+    "shedding": "American Hairless Terriers hardly shed: the AKC scores shedding 1 out of 5. The hairless variety sheds skin cells rather than hair, and the coated variety needs only a soft brush once a week and an occasional bath. (PawLabs shedding score: 1/10)",
+    "hypoallergenic": "The American Hairless Terrier is on the AKC's list of breeds for people with allergies, and the AKC calls the hairless variety as hypoallergenic as a dog can get. The breed club still recommends an allergy trial, as dander and saliva can cause reactions.",
+    "training": "American Hairless Terriers are very intelligent and eager to please, the AKC says, so training is usually easy and enjoyable. Start socialisation and puppy classes early, and keep them busy: the breed club warns that a bored AHT out of sight is in trouble.",
+    "lifespan": "American Hairless Terriers live 14 to 16 years according to the AKC, and 12 to 15 on average according to the breed club. Ask breeders for heart, hip, kneecap, Legg-Calve-Perthes and hearing results and a PLL DNA test, which the OFA's health programme requires.",
+    "size": "The American Hairless Terrier is a small terrier. The AKC standard gives an ideal height of 12 to 16 inches, and the AKC breed page gives a weight of 12 to 28 pounds; the breed club says size matters less than type.",
+    "barking": "American Hairless Terriers score 3 out of 5 for barking on the AKC's scale. The breed club says many will bark to alert you to a stranger, though they are not generally protection dogs, and the AKC calls them alert watchdogs. (PawLabs barking score: 5/10)",
+    "apartment": "An American Hairless Terrier does very well in apartments and cities, the breed club says, and it must live indoors rather than in a yard. Its moderate exercise needs and small size suit flat life, but the hairless variety needs sun protection and warmth.",
+    "first-time": "An American Hairless Terrier can suit a first-time owner: it is affectionate, easy to train and needs only moderate exercise. Expect daily sunscreen or clothing for the hairless variety, warmth in cold weather, and a curious terrier that needs supervision."
+  },
+  "revised": "2026-12-16: rewritten against the AKC standard and breed page, the American Hairless Terrier Club of America, the OFA and published research. See the sources at the end of the profile."
 }

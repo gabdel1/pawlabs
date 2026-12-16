@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Otterhound profile, checked against sources
+## 2026-12-16 — American Hairless Terrier profile, checked against sources
+
+- Rewritten from the AKC standard and breed page, the American Hairless Terrier Club of America, the OFA and published research. The Kennel Club and FCI do not recognise the breed.
+- **Height:** 10–16 → 12–16 inches (AKC standard). **Weight:** 12–16 → 12–28 pounds (AKC breed page and club). **Energy:** 8/10 → 6/10 (AKC 3 of 5, "only moderate exercise needs"). **Barking:** 6/10 → 5/10 (AKC 3 of 5).
+- Shedding 1/10 and child-friendly 6/10 kept. Lifespan unchanged.
+- New: the Louisiana origin, both coat varieties, temperament, exercise and indoor living, training, sun and skin care, allergy advice, CHIC tests, OFA results and the SGK3 genetics study.## 2026-12-16 — Otterhound profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Otterhound Club of America, the UK Otterhound Club, the OFA and published research.
 - **Energy:** 7/10 → 6/10 (AKC 3 of 5; the UK club says they do not need masses of exercise). **Shedding:** 5/10 → 4/10 (AKC 2 of 5). **Barking:** 6/10 → 8/10 (AKC 5 of 5).
