@@ -1,6 +1,10 @@
 # Changelog
 
-## 2026-12-16 — Keeshond profile, checked against sources
+## 2026-12-16 — Japanese Chin profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Japanese Chin Club of America's health recommendation, the OFA, published studies and McMillan et al. 2024.
+- **Energy:** 4/10 → 5/10 (AKC 3 of 5; the Kennel Club suggests up to 30 minutes a day). **Shedding:** 5/10 → 6/10 (AKC 3 of 5).
+- New: BOAS and upper-airway studies, GM2 gangliosidosis and kneecap figures, and a UK median lifespan of 12.5 years.## 2026-12-16 — Keeshond profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Keeshond Club of America, the OFA, published studies and McMillan et al. 2024.
 - **Energy:** 6/10 → 7/10 (AKC 4 of 5; the Kennel Club suggests up to an hour a day). **Shedding:** 8/10 → 6/10 (AKC 3 of 5). **Barking:** 6/10 → 7/10 (AKC 4 of 5; "always ready to raise the alarm").
