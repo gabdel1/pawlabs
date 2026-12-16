@@ -5,21 +5,22 @@
   "model": "grok-4.20-0309-non-reasoning",
   "note": "Reviewed answer text. Edit freely — this file is the source of truth and is not regenerated on build.",
   "quick": {
-    "sheds": "Moderately, year-round",
-    "hypoallergenic": "No — long double coat",
-    "barks": "Frequently when alert"
+    "sheds": "Moderately",
+    "hypoallergenic": "No",
+    "barks": "Fairly often"
   },
   "answers": {
-    "children": "Pyrenean Shepherds can be moderately good with children when raised together. Their small size and boundless energy suit active play yet their herding instinct drives them to dart around and nip at heels during games, while their loyalty keeps them protective of family youngsters in the home.",
-    "other-pets": "Pyrenean Shepherds get along with other pets only if introduced carefully from puppyhood. Their strong herding drive leads them to chase and control cats or smaller animals, and their wariness of strangers extends to unfamiliar dogs, sometimes creating tension especially with same-sex companions.",
-    "exercise": "Pyrenean Shepherds need at least one to two hours of vigorous daily exercise. Without enough running, agility work or herding games their high energy leads to destructive chewing and mischief, as these agile mountain herders were bred to cover steep terrain all day with tireless precision.",
-    "shedding": "Yes — Pyrenean Shepherds shed moderately year-round with heavier seasonal blows. Their long double coat tangles easily around the legs and undercarriage, trapping loose hair that spreads through the house and requires regular removal to stop mats from forming in the thick undercoat. (PawLabs shedding score: 6/10)",
-    "hypoallergenic": "Pyrenean Shepherds have a long double coat that sheds moderately and spreads hair throughout the house. The breed's feathering catches dust and dander, so it is not among those usually suggested to allergy sufferers, and no breed is genuinely hypoallergenic. (PawLabs shedding score: 6/10)",
-    "training": "Pyrenean Shepherds are easy to train for experienced handlers. Their exceptional intelligence and problem-solving ability make them quick to learn commands, yet their independent herding background means they can outthink an owner and test boundaries if sessions lack the mental challenges they crave.",
-    "lifespan": "Pyrenean Shepherds live 12-16 years. Their small, agile build and historical isolation in the Pyrenees Mountains preserved a hardy constitution that supports this range, with the breed showing robustness when given the vigorous activity their energetic temperament demands each day.",
-    "size": "Pyrenean Shepherds reach 15-30 lb and stand 15-21 in tall. This compact, scrappy build lets them feel surprisingly solid when they lean against a leg yet nimble enough to leap onto furniture or dash through tight spaces, reflecting the proportions that once helped them navigate rocky slopes.",
-    "barking": "Pyrenean Shepherds bark frequently. Bred as alert taskmasters to manage flocks in the French Pyrenees, they vocalise at strangers, unusual sounds or anything that disrupts their territory, with their wary nature amplifying sharp bursts that announce arrivals or signal their protective loyalty to the family.",
-    "apartment": "Pyrenean Shepherds do not suit apartment living well. Their high energy and need for constant mental stimulation lead to restlessness indoors, while frequent barking from their watchful herding instinct disturbs neighbours and their inability to settle without vigorous daily work makes small spaces stressful for this breed.",
-    "first-time": "Pyrenean Shepherds are not a good first dog. Their high energy can quickly turn destructive without structured exercise and their intelligence combined with wariness of strangers demands an experienced owner who can channel the loyalty and protectiveness without letting aloof or reactive behaviour escalate."
-  }
+    "children": "Pyrenean Shepherds score 3 out of 5 with young children on the AKC's scale. The breed club says the Pyr Shep gets along well with children, though it can be bossy and likes to take control, so supervise play with small children. (PawLabs child-friendly score: 6/10)",
+    "other-pets": "Pyrenean Shepherds score 3 out of 5 with other dogs on the AKC's scale. The breed club says they get along well with other family pets, but as herders they often try to take control, and early socialisation helps them become well-rounded.",
+    "exercise": "The Pyrenean Shepherd is a high-energy dog, the AKC says, and lots of activity and a job to do are vital to its health. The Kennel Club suggests more than two hours of exercise a day, and the breed excels at agility and other dog sports.",
+    "shedding": "Pyrenean Shepherds shed moderately: the AKC scores shedding 3 out of 5 and says the harsh outer coat may shed quite a bit. Brush weekly to prevent mats; the rough coat can also be left to cord. (PawLabs shedding score: 6/10)",
+    "hypoallergenic": "No, the Pyrenean Shepherd is not on the AKC's list of breeds for people with allergies, and the Kennel Club says the breed sheds. People with dog allergies should spend time with adult Pyr Sheps of both varieties before deciding.",
+    "training": "Pyrenean Shepherds are very smart and trainable, the AKC says, scoring trainability 5 out of 5, and respond enthusiastically to clicker training and other reward-based methods. The FCI standard calls them headstrong, and the breed club says they need clear boundaries and structure.",
+    "lifespan": "Pyrenean Shepherds are long-lived: the breed club says often 15 to 17 years, and the AKC gives 17 to 19, though no published study gives a figure. Ask breeders for hip, eye and kneecap results, which the breed club recommends.",
+    "size": "The Pyrenean Shepherd is a small to medium herding dog. The AKC standard gives heights of 15 to 18½ inches for the rough-faced variety and 15½ to 21 inches for the smooth-faced, and the AKC breed page gives 15 to 30 pounds.",
+    "barking": "Pyrenean Shepherds score 4 out of 5 for barking on the AKC's scale, and 5 out of 5 as watchdogs. Their standard says they are naturally distrustful of strangers, so expect them to sound the alarm when someone arrives. (PawLabs barking score: 7/10)",
+    "apartment": "A Pyrenean Shepherd is small enough for a modest home, and the Kennel Club lists a small house, but no source addresses apartments. It needs more than two hours of exercise a day, barks fairly often and does not like being left alone for long.",
+    "first-time": "A Pyrenean Shepherd is not a dog for a novice, the Kennel Club says. It is very trainable, but headstrong, wary of strangers and in need of a job, lots of exercise, clear structure and plenty of company, so it suits experienced, active owners best."
+  },
+  "revised": "2026-12-16: rewritten against the AKC, Kennel Club and FCI standards, the AKC breed page, the Pyrenean Shepherd Club of America, the OFA and published research. See the sources at the end of the profile."
 }

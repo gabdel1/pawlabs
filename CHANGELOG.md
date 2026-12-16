@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Plott Hound profile, checked against sources
+## 2026-12-16 — Pyrenean Shepherd profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Pyrenean Shepherd Club of America, the OFA and published research.
+- **Lifespan:** 12–16 → 15–17 years (the breed club's figure; the AKC gives 17–19 and the Kennel Club over 12).
+- Energy 9/10, shedding 6/10, barking 7/10 and child-friendly 6/10 kept. Size unchanged.
+- New: the Pyrenean history, both varieties and how the Kennel Club and FCI split them, temperament, exercise, training, grooming, CHIC tests, OFA results and the French genetic diversity studies.## 2026-12-16 — Plott Hound profile, checked against sources
 
 - Rewritten from the AKC standard, the AKC breed page and articles, the OFA and published research. The Kennel Club and FCI do not recognise the breed.
 - **Barking:** 6/10 → 7/10 (AKC 4 of 5; the AKC says Plotts bay freely at home).
