@@ -1,6 +1,10 @@
 # Changelog
 
-## 2026-12-16 — Old English Sheepdog profile, checked against sources
+## 2026-12-16 — Papillon profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Papillon Club of America, the OFA, published studies and McMillan et al. 2024.
+- **Energy:** 6/10 → 8/10 (AKC 4 of 5). **Barking:** 6/10 → 8/10 (AKC 5 of 5; the breed club says many "bark excessively at nearby noises"). **Shedding:** 4/10 → 5/10 (AKC 3 of 5, but a single coat with "no big seasonal shed").
+- New: the breed club's view on children and being alone, CHIC tests, kneecap, eye, brain-inflammation, PRA and NAD figures, and a UK median lifespan of 14.5 years.## 2026-12-16 — Old English Sheepdog profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Old English Sheepdog Club of America, the OFA, published studies and McMillan et al. 2024.
 - **Energy:** 7/10 → 6/10 (AKC 3 of 5; the Kennel Club suggests more than two hours a day). **Barking:** 6/10 → 5/10 (AKC 3 of 5). Shedding 7/10 kept (AKC 3 of 5, but the breed club warns of "dog hair on my clothes and furniture" and 3–4 hours of grooming a week).
