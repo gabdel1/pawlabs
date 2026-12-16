@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-16 — German, French and Italian calculators expanded
+
+- All five German, French and Italian calculators now carry their English page's full explanation, FAQ and sources, translated, on the same basis as the Hebrew, Portuguese and Spanish pages: metric units, the English tables as lists, no facts beyond the English pages and no hotline numbers. Every translated calculator page now matches its English version in depth.
+
 ## 2026-12-16 — Hebrew, Portuguese and Spanish calculators expanded
 
 - The remaining three Hebrew calculators (puppy weight, food, chocolate) and all five Portuguese and Spanish calculators now carry their English page's full explanation and FAQ, translated: 13 pages, each going from roughly 200–550 words to 800–1,200. Imperial figures are converted to metric; the English tables (food multipliers, body condition, puppy milestones, chocolate strength and dose bands) appear as lists. No facts beyond the English pages, and no phone numbers: the translations send readers to their vet or nearest veterinary emergency service, as before.
