@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Sussex Spaniel profile, checked against sources
+## 2026-12-16 — Otterhound profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Otterhound Club of America, the UK Otterhound Club, the OFA and published research.
+- **Energy:** 7/10 → 6/10 (AKC 3 of 5; the UK club says they do not need masses of exercise). **Shedding:** 5/10 → 4/10 (AKC 2 of 5). **Barking:** 6/10 → 8/10 (AKC 5 of 5).
+- Child-friendly 6/10 kept (AKC 3 of 5). Size and lifespan unchanged. The UK lifespan study does not report this breed; the club survey's 9.4-year average is shown alongside the AKC range.
+- New: the medieval history and rarity, temperament, exercise, training, coat and beard care, CHIC tests, hip and elbow figures, Glanzmann's thrombasthenia, and the 2024 owner survey.## 2026-12-16 — Sussex Spaniel profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Sussex Spaniel Club of America, the OFA, published research, the 2004 Kennel Club survey and McMillan et al. 2024.
 - **Lifespan:** 11–13 → 13–15 years (AKC; UK median 13.5). **Barking:** 5/10 → 7/10 (AKC 4 of 5; bred to bark to mark their position).
