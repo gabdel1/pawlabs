@@ -205,3 +205,8 @@ rank from each breed's AKC page, in brackets). Interest is shown as "–".
 | 123 | [wire-fox-terrier](https://pawlabs.org/breeds/wire-fox-terrier) (AKC 107) | – | 2026-12-16 |
 | 124 | [pointer](https://pawlabs.org/breeds/pointer) (AKC 111) | – | 2026-12-16 |
 | 125 | [bearded-collie](https://pawlabs.org/breeds/bearded-collie) (AKC 140) | – | 2026-12-16 |
+| 126 | [boerboel](https://pawlabs.org/breeds/boerboel) (AKC 112) | – | 2026-12-16 |
+| 127 | [saluki](https://pawlabs.org/breeds/saluki) (AKC 135) | – | 2026-12-16 |
+| 128 | [dogo-argentino](https://pawlabs.org/breeds/dogo-argentino) (AKC 101) | – | 2026-12-16 |
+| 129 | [american-eskimo-dog](https://pawlabs.org/breeds/american-eskimo-dog) (AKC 124) | – | 2026-12-16 |
+| 130 | [tibetan-spaniel](https://pawlabs.org/breeds/tibetan-spaniel) (AKC 122) | – | 2026-12-16 |
