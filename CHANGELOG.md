@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-16 — Last six breed rankings rebuilt from sources
+
+- **Rebuilt:** terrier, toy, sporting and working group rankings for family life, quietest breeds, and lowest-shedding breeds for allergy sufferers. With this set, all 32 published ranking pages now rest only on the sourced breed profiles rather than PawLabs' own scores.
+- **New picks:** terriers, Border Terrier, Rat Terrier, Welsh Terrier, American Hairless Terrier, Soft Coated Wheaten, Staffordshire Bull Terrier, Miniature Schnauzer, Wire Fox Terrier; toys, Cavalier, Havanese, Yorkshire Terrier, Biewer Terrier, Papillon, Maltese, Russian Toy; sporting, Golden Retriever, Labrador, Cocker Spaniel, Welsh Springer, Boykin Spaniel, Toller, Flat-Coated Retriever; working, Standard Schnauzer, Newfoundland, Danish-Swedish Farmdog, Chinook, Boxer, Bernese, Portuguese Water Dog, Saint Bernard; quietest, Whippet, Glen of Imaal, Coton de Tulear, Chow Chow, Sloughi, Basenji, Scottish Deerhound; lowest shedding, Xolo, American Hairless Terrier, Poodle, Bichon Frise, Maltese, Soft Coated Wheaten, Kerry Blue, Lagotto.
+- The allergy page quotes the AKC that no dog is 100% hypoallergenic and advises time with a breed before committing. The terrier page, which the retired AmStaff/Kerry Blue/Airedale comparison redirects to, now covers those three breeds' cautions. The near-duplicate "Quiet Dog Breeds for Thin Walls, Newborns or Night Shifts" page is unchanged.
+
 ## 2026-12-16 — Seven more breed rankings rebuilt from sources (third set)
 
 - **Rebuilt:** small houses with terraces, low-energy sofa companions, non-sporting breeds for families, toy dogs for cold winters, healthiest breeds, easiest small dogs to train, and herding breeds for families, on the same basis as before: only what the AKC, the Kennel Club, the breed clubs and published studies say in the sourced breed profiles.
