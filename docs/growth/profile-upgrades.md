@@ -270,3 +270,7 @@ rank from each breed's AKC page, in brackets). Interest is shown as "–".
 | 188 | [lowchen](https://pawlabs.org/breeds/lowchen) (AKC 159) | – | 2026-12-16 |
 | 189 | [norwegian-buhund](https://pawlabs.org/breeds/norwegian-buhund) (AKC 173) | – | 2026-12-16 |
 | 190 | [lancashire-heeler](https://pawlabs.org/breeds/lancashire-heeler) (AKC 190) | – | 2026-12-16 |
+| 191 | [portuguese-podengo-pequeno](https://pawlabs.org/breeds/portuguese-podengo-pequeno) (AKC 164) | – | 2026-12-16 |
+| 192 | [plott-hound](https://pawlabs.org/breeds/plott-hound) (AKC 171) | – | 2026-12-16 |
+| 193 | [pyrenean-shepherd](https://pawlabs.org/breeds/pyrenean-shepherd) (AKC 191) | – | 2026-12-16 |
+| 194 | [norwegian-lundehund](https://pawlabs.org/breeds/norwegian-lundehund) (AKC 202) | – | 2026-12-16 |
