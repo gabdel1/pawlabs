@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Borzoi profile, checked against sources
+## 2026-12-16 — Brussels Griffon profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the American Brussels Griffon Association, the OFA, published studies and McMillan et al. 2024.
+- **Energy:** 5/10 → 6/10 (AKC 3 of 5). **Barking:** 6/10 → 7/10 (AKC 4 of 5; the club says Griffons do bark).
+- Shedding 3/10 kept, though the AKC scores 3 of 5, because the AKC says rough coats do not shed and smooth coats shed only briefly in spring and autumn. Child-friendly 6/10 kept (AKC 3 of 5).
+- New: the Brussels stable-dog history, the two coats, the AKC's notes on children and loneliness, CHIC and breathing tests, Breed Watch Category 2, Chiari-like malformation, syringomyelia, breathing, hip and kneecap figures, and a UK median lifespan of 13.3 years.## 2026-12-16 — Borzoi profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Borzoi Club of America, the OFA, published studies and McMillan et al. 2024.
 - **Energy:** 6/10 → 7/10. The AKC scores 4 of 5 and asks for daily long walks or running; the Kennel Club suggests up to an hour a day, so the score sits just below the AKC conversion.
