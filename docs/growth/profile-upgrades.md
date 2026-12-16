@@ -171,8 +171,8 @@ score, so the order is alphabetical. Breeds not in that file come after these.
 | 98 | [shetland-sheepdog](https://pawlabs.org/breeds/shetland-sheepdog) | 45 | 2026-12-16 |
 | 99 | [soft-coated-wheaten-terrier](https://pawlabs.org/breeds/soft-coated-wheaten-terrier) | 45 | 2026-12-16 |
 | 100 | [staffordshire-bull-terrier](https://pawlabs.org/breeds/staffordshire-bull-terrier) | 45 | 2026-12-16 |
-| 101 | [standard-schnauzer](https://pawlabs.org/breeds/standard-schnauzer) | 45 | |
-| 102 | [vizsla](https://pawlabs.org/breeds/vizsla) | 45 | |
-| 103 | [weimaraner](https://pawlabs.org/breeds/weimaraner) | 45 | |
+| 101 | [standard-schnauzer](https://pawlabs.org/breeds/standard-schnauzer) | 45 | 2026-12-16 |
+| 102 | [vizsla](https://pawlabs.org/breeds/vizsla) | 45 | 2026-12-16 |
+| 103 | [weimaraner](https://pawlabs.org/breeds/weimaraner) | 45 | 2026-12-16 |
 | 104 | [west-highland-white-terrier](https://pawlabs.org/breeds/west-highland-white-terrier) | 45 | |
-| 105 | [whippet](https://pawlabs.org/breeds/whippet) | 45 | |
+| 105 | [whippet](https://pawlabs.org/breeds/whippet) | 45 | 2026-12-16 |
