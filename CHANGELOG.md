@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Portuguese Podengo Pequeno profile, checked against sources
+## 2026-12-16 — Plott Hound profile, checked against sources
+
+- Rewritten from the AKC standard, the AKC breed page and articles, the OFA and published research. The Kennel Club and FCI do not recognise the breed.
+- **Barking:** 6/10 → 7/10 (AKC 4 of 5; the AKC says Plotts bay freely at home).
+- Energy 8/10, shedding 4/10 and child-friendly 6/10 kept. Size and lifespan unchanged.
+- New: the Plott family history and state-dog status, temperament differences between strains, exercise, training, barking, grooming, the lack of CHIC tests, and the MPS 1 and DNA screening studies.## 2026-12-16 — Portuguese Podengo Pequeno profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Portuguese Podengo Pequenos of America, the OFA and published research.
 - **Shedding:** 4/10 → 6/10 (AKC 3 of 5; the Kennel Club says the breed sheds). **Barking:** 7/10 → 5/10 (AKC 3 of 5).
