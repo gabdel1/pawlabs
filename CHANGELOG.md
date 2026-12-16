@@ -1,6 +1,10 @@
 # Changelog
 
-## 2026-12-16 — Flat-Coated Retriever profile, checked against sources
+## 2026-12-16 — Giant Schnauzer profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Giant Schnauzer Club of America, the OFA, published studies and McMillan et al. 2024.
+- **Height:** 23–28 → 23.5–27.5 in. **Weight:** 55–105 → 55–95 lb. **Lifespan:** 12–15 → 10–13 years (all AKC). **Energy:** 8/10 → 10/10 (AKC 5 of 5). **Shedding:** 3/10 → 4/10 (AKC 2 of 5). **Barking:** 6/10 → 5/10 (AKC 3 of 5).
+- New: the breed club's view on shedding and allergies, thyroid, hip and toe-cancer figures, and a UK median lifespan of 12.1 years.## 2026-12-16 — Flat-Coated Retriever profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Flat-Coated Retriever Society of America, the OFA, published studies and McMillan et al. 2024.
 - **Height:** 22–24 → 22–24.5 in (AKC). **Energy:** 8/10 → 10/10 (AKC 5 of 5). **Barking:** 4/10 → 5/10 (AKC 3 of 5).
