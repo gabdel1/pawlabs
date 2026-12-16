@@ -1,6 +1,10 @@
 # Changelog
 
-## 2026-12-16 — Belgian Sheepdog profile, checked against sources
+## 2026-12-16 — Belgian Tervuren profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the American Belgian Tervuren Club, the OFA, studies of epilepsy, gastric cancer and keratitis, and McMillan et al. 2024.
+- **Energy:** 9/10 → 8/10 (AKC 4 of 5). **Shedding:** 7/10 → 6/10 (AKC 3 of 5). **Barking:** 6/10 → 5/10 (AKC 3 of 5).
+- New: the Corbeel history, the breed club's candid advice on strangers, hair and space, epilepsy and gastric cancer figures, and a UK median lifespan of 13.8 years.## 2026-12-16 — Belgian Sheepdog profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page and history, the Belgian Sheepdog Club of America, the OFA, and studies of epilepsy and gastric cancer.
 - **Coat length:** long → medium (AKC). **Energy:** 9/10 → 8/10 (AKC 4 of 5). **Shedding:** 7/10 → 6/10 (AKC 3 of 5). **Barking:** 6/10 → 5/10 (AKC 3 of 5).
