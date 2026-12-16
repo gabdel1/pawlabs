@@ -165,12 +165,12 @@ score, so the order is alphabetical. Breeds not in that file come after these.
 | 92 | [rhodesian-ridgeback](https://pawlabs.org/breeds/rhodesian-ridgeback) | 45 | 2026-12-16 |
 | 93 | [saint-bernard](https://pawlabs.org/breeds/saint-bernard) | 45 | 2026-12-16 |
 | 94 | [samoyed](https://pawlabs.org/breeds/samoyed) | 45 | 2026-12-16 |
-| 95 | [schipperke](https://pawlabs.org/breeds/schipperke) | 45 | |
-| 96 | [scottish-deerhound](https://pawlabs.org/breeds/scottish-deerhound) | 45 | |
-| 97 | [scottish-terrier](https://pawlabs.org/breeds/scottish-terrier) | 45 | |
-| 98 | [shetland-sheepdog](https://pawlabs.org/breeds/shetland-sheepdog) | 45 | |
-| 99 | [soft-coated-wheaten-terrier](https://pawlabs.org/breeds/soft-coated-wheaten-terrier) | 45 | |
-| 100 | [staffordshire-bull-terrier](https://pawlabs.org/breeds/staffordshire-bull-terrier) | 45 | |
+| 95 | [schipperke](https://pawlabs.org/breeds/schipperke) | 45 | 2026-12-16 |
+| 96 | [scottish-deerhound](https://pawlabs.org/breeds/scottish-deerhound) | 45 | 2026-12-16 |
+| 97 | [scottish-terrier](https://pawlabs.org/breeds/scottish-terrier) | 45 | 2026-12-16 |
+| 98 | [shetland-sheepdog](https://pawlabs.org/breeds/shetland-sheepdog) | 45 | 2026-12-16 |
+| 99 | [soft-coated-wheaten-terrier](https://pawlabs.org/breeds/soft-coated-wheaten-terrier) | 45 | 2026-12-16 |
+| 100 | [staffordshire-bull-terrier](https://pawlabs.org/breeds/staffordshire-bull-terrier) | 45 | 2026-12-16 |
 | 101 | [standard-schnauzer](https://pawlabs.org/breeds/standard-schnauzer) | 45 | |
 | 102 | [vizsla](https://pawlabs.org/breeds/vizsla) | 45 | |
 | 103 | [weimaraner](https://pawlabs.org/breeds/weimaraner) | 45 | |
