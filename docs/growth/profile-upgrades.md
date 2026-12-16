@@ -103,13 +103,13 @@ interest, then alphabetical).
 | 48 | [cavalier-king-charles-spaniel](https://pawlabs.org/breeds/cavalier-king-charles-spaniel) | 85 | 2026-12-16 |
 | 49 | [dachshund](https://pawlabs.org/breeds/dachshund) | 85 | 2026-12-16 |
 | 50 | [labrador-retriever](https://pawlabs.org/breeds/labrador-retriever) | 85 | 2026-12-16 |
-| 51 | [poodle](https://pawlabs.org/breeds/poodle) | 85 | |
-| 52 | [pug](https://pawlabs.org/breeds/pug) | 85 | |
-| 53 | [rottweiler](https://pawlabs.org/breeds/rottweiler) | 85 | |
-| 54 | [bracco-italiano](https://pawlabs.org/breeds/bracco-italiano) | 55 | |
-| 55 | [lagotto-romagnolo](https://pawlabs.org/breeds/lagotto-romagnolo) | 55 | |
+| 51 | [poodle](https://pawlabs.org/breeds/poodle) | 85 | 2026-12-16 |
+| 52 | [pug](https://pawlabs.org/breeds/pug) | 85 | 2026-12-16 |
+| 53 | [rottweiler](https://pawlabs.org/breeds/rottweiler) | 85 | 2026-12-16 |
+| 54 | [bracco-italiano](https://pawlabs.org/breeds/bracco-italiano) | 55 | 2026-12-16 |
+| 55 | [lagotto-romagnolo](https://pawlabs.org/breeds/lagotto-romagnolo) | 55 | 2026-12-16 |
 | 56 | [redbone-coonhound](https://pawlabs.org/breeds/redbone-coonhound) | 55 | |
-| 57 | [american-staffordshire-terrier](https://pawlabs.org/breeds/american-staffordshire-terrier) | 45 | |
+| 57 | [american-staffordshire-terrier](https://pawlabs.org/breeds/american-staffordshire-terrier) | 45 | 2026-12-16 |
 | 58 | [anatolian-shepherd-dog](https://pawlabs.org/breeds/anatolian-shepherd-dog) | 45 | |
 | 59 | [australian-cattle-dog](https://pawlabs.org/breeds/australian-cattle-dog) | 45 | |
 | 60 | [bedlington-terrier](https://pawlabs.org/breeds/bedlington-terrier) | 45 | |
