@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-16 — Five searched-for comparisons, rewritten from sources
+
+- **Rewritten:** German Shorthaired vs German Wirehaired Pointer, Whippet vs French Bulldog, Anatolian Shepherd Dog vs Bernese Mountain Dog, Bedlington Terrier vs Jack Russell Terrier, and American Staffordshire vs Kerry Blue vs Airedale Terrier. These are the head-to-head comparisons with the most Google impressions that had not been rewritten before.
+- Each now draws only on the sourced breed profiles: AKC ratings and standards, Kennel Club information, breed clubs, OFA statistics and published studies, with a sources list at the end. The old template text, which compared breeds on PawLabs scores, is gone.
+- Titles are shortened to the breed names. New script: `scripts/apply-comparison-rewrite.ts`, which checks the CMS record has not changed since the draft was made.
+
 ## 2026-12-16 — Child-friendly scores: six breeds missed in the first pass
 
 - The same AKC conversion, for six breeds whose FAQ answers word the AKC rating differently: Afghan Hound 5 → 6, American English Coonhound 7 → 6, Bernese Mountain Dog 9 → 8, English Setter 8 → 7, Finnish Spitz 6 → 8 and Labrador Retriever 9 → 8.
