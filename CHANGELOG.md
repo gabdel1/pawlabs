@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Poodle profile, checked against sources
+## 2026-12-16 — Bracco Italiano profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Bracco Italiano Club of America, the UK Bracco Italiano Club, the OFA, a kidney disease study and McMillan et al. 2024.
+- **Height:** 22–26 → 21–27 in and **weight:** 55–88 → 55–90 lb (AKC standard).
+- **Barking:** 5/10 → 4/10: the AKC scores 2 of 5, but the UK breed club describes a noisy, vocal breed. The page explains both.
+- New: the Renaissance history and 20th-century revival, the US club's causes of death and gastropexy advice, kidney amyloidosis, and lifespan figures from three sources.## 2026-12-16 — Poodle profile, checked against sources
 
 - Rewritten from the AKC and Kennel Club standards, the AKC pages for Standard, Miniature and Toy Poodles, the Poodle Club of America, studies of Addison's disease, sebaceous adenitis, neonatal encephalopathy and kneecap luxation, Swedish survival data and McMillan et al. 2024.
 - **Height:** 10–24 → 10–27 in (PCA: most Standards 22–27 in). **Weight:** 6–70 → 4–70 lb (AKC Toy 4–6 lb).
