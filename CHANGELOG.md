@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Puli profile, checked against sources
+## 2026-12-16 — Polish Lowland Sheepdog profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the American Polski Owczarek Nizinny Club, the OFA, published studies and McMillan et al. 2024.
+- **Shedding:** 6/10 → 4/10 (AKC 2 of 5; the Kennel Club says it sheds). **Barking:** 5/10 → 7/10 (AKC 4 of 5).
+- Energy 7/10 kept: the AKC scores 3 of 5 but calls the PON high-energy and asks for an hour or two of exercise a day. Child-friendly 6/10 kept (AKC 3 of 5).
+- New: the Hunnic and Polish history, temperament, exercise, training, coat care, CHIC tests, progressive retinal atrophy and hip figures, and a UK median lifespan of 13.2 years.## 2026-12-16 — Puli profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Puli Club of America, the OFA, published studies and McMillan et al. 2024.
 - **Energy:** 9/10 → 7/10. The AKC scores 3 of 5 but calls the Puli high-drive, with mental exercise as important as physical, so the score sits above a straight conversion. **Shedding:** 3/10 → 2/10 (AKC 1 of 5; the Kennel Club says it does not shed).

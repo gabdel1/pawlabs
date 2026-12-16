@@ -5,21 +5,22 @@
   "model": "grok-4.20-0309-non-reasoning",
   "note": "Reviewed answer text. Edit freely — this file is the source of truth and is not regenerated on build.",
   "quick": {
-    "sheds": "Moderately, with mats",
-    "hypoallergenic": "No — long double coat",
-    "barks": "Purposefully, not yappy"
+    "sheds": "Lightly",
+    "hypoallergenic": "No",
+    "barks": "Readily, as a watchdog"
   },
   "answers": {
-    "children": "Polish Lowland Sheepdogs are moderately good with children. Their medium size and loyal temperament make them tolerant of handling by familiar youngsters, yet their herding instincts can lead them to circle or nudge small children during play, while their stubborn streak sometimes resists commands to stop. The breed’s protective nature also keeps watch over family activities. (PawLabs child-friendly score: 6/10)",
-    "other-pets": "Polish Lowland Sheepdogs can get along with other pets when raised together. Their guarding background from Polish livestock work means they may show wariness toward unfamiliar animals, and independent thinking can create tension with same-sex dogs, but loyalty to the household usually extends to resident companions once trust is earned.",
-    "exercise": "Polish Lowland Sheepdogs need one to two hours of exercise daily. Without this they become restless and may dig extensive holes in the yard as an outlet for their energy, and activities that suit them best include long hikes, herding games or agility courses that engage their intelligent minds and working heritage.",
-    "shedding": "Yes — Polish Lowland Sheepdogs shed moderately year-round with heavier seasonal blows. Their long double coat is thick and shaggy, trapping loose undercoat in the outer layer so that hair accumulates on furniture and clothing, and regular grooming is required to prevent matting in their dense fur.",
-    "hypoallergenic": "The Polish Lowland Sheepdog has a long double coat that sheds and releases dander into the home. Its thick, shaggy fur mats easily and requires frequent grooming to manage loose hair and trapped debris. No breed is genuinely hypoallergenic and the Polish Lowland Sheepdog is not among those usually suggested to allergy sufferers.",
-    "training": "Polish Lowland Sheepdogs are not the easiest to train. Their exceptional problem-solving skills and intelligence make them quick learners, yet stubborn independence from their history of deciding alone while herding livestock in remote Polish plains often leads them to weigh commands before obeying, requiring patient and creative handling.",
-    "lifespan": "Polish Lowland Sheepdogs live 12-14 years. Their medium build and robust working heritage from centuries of guarding and herding on the open plains of Poland support reasonable health robustness, while the thick double coat and independent nature mean owners must maintain consistent grooming and mental stimulation to help them reach the upper end of that range.",
-    "size": "Polish Lowland Sheepdogs reach 30-50 lb and stand 17-20 in tall. This medium, compact build with a substantial, shaggy appearance makes them feel solidly present in the home without being overwhelming, and their proportions allow agile movement during herding work while remaining manageable for daily life with an active family.",
-    "barking": "Polish Lowland Sheepdogs bark moderately. Bred as dual-purpose herders and guardians of livestock on the Polish plains, they alert purposefully to strangers or unusual activity rather than barking constantly, and their intelligent, independent nature means they assess situations before sounding the alarm with a purposeful rather than yappy voice.",
-    "apartment": "Polish Lowland Sheepdogs are not ideal for apartment living. Their high energy and need for one to two hours of daily mind-and-body exercise can leave them restless indoors, while the alert barking and thick coat that sheds and mats combine to make settling quietly in small spaces difficult without ample outdoor access and grooming.",
-    "first-time": "Polish Lowland Sheepdogs are not a good first dog. Their stubborn streak and independent thinking demand an owner experienced enough to channel the breed’s intelligence and strong protective instincts, while the high grooming needs of the long double coat and requirement for structured mental and physical work quickly overwhelm novices."
-  }
+    "children": "Polish Lowland Sheepdogs score 3 out of 5 with young children on the AKC's scale, yet the AKC calls them gentle and tireless playmates for kids, and the breed club calls them good natured and gentle with children. (PawLabs child-friendly score: 6/10)",
+    "other-pets": "Polish Lowland Sheepdogs score 3 out of 5 with other dogs on the AKC's scale, and the AKC calls them accepting of other animals. They are herding dogs that can be dominant and territorial, so early socialisation, which the AKC strongly recommends, matters.",
+    "exercise": "The Polish Lowland Sheepdog is a high-energy, athletic dog, the AKC says, and needs at minimum a large fenced yard to run in for an hour or two a day. It enjoys long walks, hikes, herding, agility and dock diving.",
+    "shedding": "Polish Lowland Sheepdogs shed lightly: the AKC scores shedding 2 out of 5, though the Kennel Club says they do shed. The long, shaggy double coat must be thoroughly brushed at least once a week to prevent mats. (PawLabs shedding score: 4/10)",
+    "hypoallergenic": "No, the Polish Lowland Sheepdog is not on the AKC's list of breeds for allergy sufferers, and no breed source calls it hypoallergenic. People with dog allergies should spend time with adult PONs before deciding whether the breed suits them.",
+    "training": "Polish Lowland Sheepdogs are quick learners, the AKC says, but can be dominating and stubborn; the Kennel Club notes their excellent memory. Their standard says they need a dominant master and consistent training from a very young age, and puppy classes are highly recommended.",
+    "lifespan": "Polish Lowland Sheepdogs live 12 to 14 years according to the AKC, and a small 2024 UK study found a median of 13.2 years. Ask breeders for hip and eye results, and for the rcd4 DNA test for progressive retinal atrophy.",
+    "size": "The Polish Lowland Sheepdog is a medium-sized herding breed. The AKC standard sets heights of 18 to 20 inches for males and 17 to 19 inches for females and gives no weight; the AKC breed page says 30 to 50 pounds.",
+    "barking": "Polish Lowland Sheepdogs are alert watchdogs: the AKC scores barking 4 out of 5 and protectiveness 5 out of 5. Their standard says they are somewhat aloof and suspicious of strangers, so expect them to announce visitors. (PawLabs barking score: 7/10)",
+    "apartment": "A Polish Lowland Sheepdog can adapt to smaller homes: the AKC scores adaptability 5 out of 5, and the breed club says its size suits apartment life in Polish towns. It still needs an hour or two of exercise a day.",
+    "first-time": "A Polish Lowland Sheepdog is best for an owner who can handle a confident, territorial herding dog, the AKC says. Its standard calls for a dominant master and consistent training, so a committed first-time owner needs puppy classes and patience."
+  },
+  "revised": "2026-12-16: rewritten against the AKC, Kennel Club and FCI standards, the AKC breed page, the American Polski Owczarek Nizinny Club, the OFA, published studies and McMillan et al. 2024. See the sources at the end of the profile."
 }
