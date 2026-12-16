@@ -260,3 +260,8 @@ rank from each breed's AKC page, in brackets). Interest is shown as "–".
 | 178 | [cirneco-dell-etna](https://pawlabs.org/breeds/cirneco-dell-etna) (AKC 184) | – | 2026-12-16 |
 | 179 | [canaan-dog](https://pawlabs.org/breeds/canaan-dog) (AKC 193) | – | 2026-12-16 |
 | 180 | [chinook](https://pawlabs.org/breeds/chinook) (AKC 198) | – | 2026-12-16 |
+| 181 | [icelandic-sheepdog](https://pawlabs.org/breeds/icelandic-sheepdog) (AKC 138) | – | 2026-12-16 |
+| 182 | [danish-swedish-farmdog](https://pawlabs.org/breeds/danish-swedish-farmdog) (AKC 170) | – | 2026-12-16 |
+| 183 | [dandie-dinmont-terrier](https://pawlabs.org/breeds/dandie-dinmont-terrier) (AKC 186) | – | 2026-12-16 |
+| 184 | [english-foxhound](https://pawlabs.org/breeds/english-foxhound) (AKC 187) | – | 2026-12-16 |
+| 185 | [harrier](https://pawlabs.org/breeds/harrier) (AKC 199) | – | 2026-12-16 |
