@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Dogue de Bordeaux profile, checked against sources
+## 2026-12-16 — Coton de Tulear profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the United States of America Coton de Tulear Club, the OFA, published studies and McMillan et al. 2024.
+- **Barking:** 6/10 → 3/10. The AKC scores 1 of 5, but the club calls the Coton an excellent alarm dog, so the score sits slightly above the AKC conversion.
+- Energy 5/10 kept, though the AKC scores 3 of 5, because the AKC says it needs only moderate exercise and the Kennel Club suggests up to 30 minutes a day. Shedding 2/10 kept (AKC 2 of 5; the Kennel Club says it does not shed). Child-friendly 8/10 kept.
+- New: the Madagascar history, the club's notes on sociability and vocalising, grooming and allergy details, CHIC tests, neonatal ataxia, kneecap, hip and disc figures, and a UK median lifespan of 14.2 years.## 2026-12-16 — Dogue de Bordeaux profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Dogue de Bordeaux Society of America, the OFA, published studies and McMillan et al. 2024.
 - **Shedding:** 6/10 → 7/10. The AKC scores 4 of 5 and says the coat sheds year-round, but the club says brushing keeps it to a minimum.
