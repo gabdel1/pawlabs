@@ -1,6 +1,12 @@
 # Changelog
 
-## 2026-12-16 — Brussels Griffon profile, checked against sources
+## 2026-12-16 — Xoloitzcuintli profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Xoloitzcuintli Club of America, the OFA and published studies.
+- **Size:** height 18–23 → 10–23 inches and weight 30–55 → 10–55 pounds, to cover all three AKC sizes rather than only the standard.
+- **Energy:** 5/10 → 7/10 (AKC 4 of 5; the AKC says Xolos are tranquil at home but young dogs need substantial exercise).
+- Barking 3/10 kept, though the AKC scores 3 of 5, because the AKC calls Xolos judicious barkers and the FCI calls the breed silent. Shedding 1/10 and child-friendly 6/10 kept.
+- New: the Aztec history, the three sizes and two varieties, the club's notes on strangers, puppies and allergies, skin care, CHIC tests and OFA results. The breed is not in the UK lifespan study.## 2026-12-16 — Brussels Griffon profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the American Brussels Griffon Association, the OFA, published studies and McMillan et al. 2024.
 - **Energy:** 5/10 → 6/10 (AKC 3 of 5). **Barking:** 6/10 → 7/10 (AKC 4 of 5; the club says Griffons do bark).
