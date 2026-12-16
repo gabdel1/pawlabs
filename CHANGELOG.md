@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-16 — Search titles and descriptions for seven searched comparisons
+
+- Search Console showed people searching for these pairs and seeing PawLabs around positions 5–12, but rarely clicking: English Toy Spaniel vs Cavalier (about 170 impressions, 0 clicks), Boykin vs American Water Spaniel, German Shorthaired vs Wirehaired Pointer, Beagle vs Dachshund, Cairn vs Yorkie, Golden vs Labrador and Kerry Blue vs Airedale. Their generic search descriptions ("Side-by-side trait scores, with the verdict") are replaced with hand-written ones that state the page's own answer; the English Toy Spaniel one leads with its British name, King Charles Spaniel, which is what many searchers type.
+
 ## 2026-12-16 — German, French and Italian calculators expanded
 
 - All five German, French and Italian calculators now carry their English page's full explanation, FAQ and sources, translated, on the same basis as the Hebrew, Portuguese and Spanish pages: metric units, the English tables as lists, no facts beyond the English pages and no hotline numbers. Every translated calculator page now matches its English version in depth.

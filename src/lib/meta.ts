@@ -438,7 +438,9 @@ export function comparisonMetaDescription(comparison: Comparison, breeds: Breed[
  * Hand-written SERP copy for articles worth tuning individually.
  *
  * Only the <title> and the description are overridden — the H1 keeps the
- * article's own title, and the body is untouched. That separation is the whole
+ * article's own title, and the body is untouched. Every description restates
+ * what the article itself says, nothing more; the pair entries were added
+ * 2026-12-16 for searches that showed impressions near page one but no clicks. That separation is the whole
  * point: a headline that reads well on the page ("Best Dog Breeds for Families
  * with Toddlers") and one that earns a click in a result list ("… (6 Ranked)")
  * are not always the same string.
@@ -449,6 +451,41 @@ const COMPARISON_SEO_OVERRIDES: Record<string, { title?: string; description?: s
     description:
       'Keeshond, Collie and Standard Schnauzer top this ranking of breeds for toddlers, ' +
       'based on AKC child ratings and what breed clubs say about them.',
+  },
+  'cavalier-king-charles-spaniel-vs-english-toy-spaniel-comparison': {
+    title: "English Toy Spaniel vs Cavalier King Charles | PawLabs",
+    description:
+      "Known in Britain as the King Charles Spaniel, the English Toy is smaller, quieter and short-nosed; the Cavalier is larger and more outgoing. Health compared.",
+  },
+  'american-water-spaniel-vs-boykin-spaniel-comparison': {
+    title: "Boykin vs American Water Spaniel: Differences | PawLabs",
+    description:
+      "The Boykin is the more sociable family dog; the American Water Spaniel is easier to train and sheds less. Two brown, webbed-footed gundogs compared.",
+  },
+  'german-shorthaired-pointer-vs-german-wirehaired-pointer-comparison': {
+    title: "German Shorthaired vs Wirehaired Pointer | PawLabs",
+    description:
+      "Same German gundog roots, different coats and manners: the Shorthair sheds more and is friendlier, the Wirehair sheds lightly and can be aloof with strangers.",
+  },
+  'beagle-vs-dachshund-comparison': {
+    title: "Beagle vs Dachshund: Size, Temperament & Care | PawLabs",
+    description:
+      "The Beagle is better with young children and other dogs but needs an hour of exercise a day on a lead; the Dachshund needs less exercise but care for its back.",
+  },
+  'cairn-terrier-vs-yorkshire-terrier-comparison': {
+    title: "Cairn Terrier vs Yorkie: Size, Coat & Temperament | PawLabs",
+    description:
+      "The Yorkie is a much smaller toy dog with a silky coat that needs daily brushing; the Cairn is a sturdier terrier brushed weekly. Both are vocal and long-lived.",
+  },
+  'golden-retriever-vs-labrador-comparison': {
+    title: "Golden Retriever vs Labrador: Key Differences | PawLabs",
+    description:
+      "Equally good family dogs on AKC ratings. The Lab has more energy and barks more; cancer is the Golden's biggest health concern, joints and weight the Lab's.",
+  },
+  'kerry-blue-terrier-vs-airedale-terrier-comparison': {
+    title: "Kerry Blue Terrier vs Airedale: Differences | PawLabs",
+    description:
+      "The Kerry Blue is smaller, does not shed and is rated better with young children; the Airedale, the largest terrier, gets on better with other dogs.",
   },
   'cardigan-welsh-corgi-vs-pembroke-welsh-corgi': {
     title: 'Cardigan vs Pembroke Welsh Corgi: Differences | PawLabs',
