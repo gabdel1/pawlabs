@@ -1,6 +1,10 @@
 # Changelog
 
-## 2026-12-16 — American Staffordshire Terrier profile, checked against sources
+## 2026-12-16 — Australian Cattle Dog profile, checked against sources
+
+- Rewritten from the AKC and Kennel Club standards and breed pages, the AKC's breed guide, the Australian Cattle Dog Club of America, the OFA, Australian deafness studies, an Italian eye-disease study and McMillan et al. 2024.
+- **Energy:** 9/10 → 10/10 (AKC 5 of 5). **Barking:** 5/10 → 2/10 (AKC 1 of 5).
+- New: the Dingo, Elliot and Bagust history, the AKC's advice on children and older-children homes, deafness and PRA figures, and a lifespan median of 14 years.## 2026-12-16 — American Staffordshire Terrier profile, checked against sources
 
 - Rewritten from the AKC and FCI standards, the AKC breed page, the Staffordshire Terrier Club of America, the OFA, studies of cerebellar ataxia and skin disease, and McMillan et al. 2024.
 - **Shedding:** 3/10 → 4/10 (AKC 2 of 5). Energy stays at 7/10: the AKC scores 3 of 5 but says the breed "requires a lot of exercise".
