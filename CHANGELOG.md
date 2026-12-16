@@ -1,6 +1,10 @@
 # Changelog
 
-## 2026-12-16 — Gordon Setter profile, checked against sources
+## 2026-12-16 — Great Pyrenees profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Great Pyrenees Club of America, the OFA, published studies and McMillan et al. 2024.
+- **Weight:** 85–160 → 85–140 lb (breed club). Energy 5/10 kept (AKC 3 of 5, but "not a highly active breed"; Kennel Club up to an hour a day). Shedding 8/10 kept (AKC 3 of 5, but it says Pyrs shed "with great enthusiasm"). Barking 6/10 kept (AKC 3 of 5, but the breed club calls Pyrs barkers, especially at night).
+- New: the breed club's guidance on fencing, barking and training, Addison's and kneecap studies, OFA figures and a UK median lifespan of 10.9 years.## 2026-12-16 — Gordon Setter profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Gordon Setter Club of America, the OFA, published studies and McMillan et al. 2024.
 - **Lifespan:** 10–12 → 12–13 years (AKC). **Coat length:** long → medium (AKC and Kennel Club). **Energy:** 8/10 → 10/10 (AKC 5 of 5).
