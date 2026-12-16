@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Silky Terrier profile, checked against sources
+## 2026-12-16 — Spanish Water Dog profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Spanish Water Dog Club of America, the OFA, published studies and McMillan et al. 2024.
+- **Height:** 16–20 → 15.75–19.75 inches (AKC standard). **Energy:** 9/10 → 8/10 (AKC 4 of 5). **Shedding:** 3/10 → 2/10 (AKC 1 of 5; the club calls the coat non-shedding). **Barking:** 6/10 → 5/10 (AKC 3 of 5).
+- Child-friendly 7/10 kept, matching the AKC's 4 of 5.
+- New: the Iberian history, the club's notes on children, strangers and first-time owners, coat care, CHIC tests, hip, thyroid, PRA and anaesthetic-risk figures, and a UK median lifespan of 13.7 years.## 2026-12-16 — Silky Terrier profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Silky Terrier Club of America, the OFA, published studies and McMillan et al. 2024.
 - **Lifespan:** 12–15 → 13–15 years (AKC).
