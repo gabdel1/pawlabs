@@ -274,3 +274,9 @@ rank from each breed's AKC page, in brackets). Interest is shown as "–".
 | 192 | [plott-hound](https://pawlabs.org/breeds/plott-hound) (AKC 171) | – | 2026-12-16 |
 | 193 | [pyrenean-shepherd](https://pawlabs.org/breeds/pyrenean-shepherd) (AKC 191) | – | 2026-12-16 |
 | 194 | [norwegian-lundehund](https://pawlabs.org/breeds/norwegian-lundehund) (AKC 202) | – | 2026-12-16 |
+| 195 | [toy-fox-terrier](https://pawlabs.org/breeds/toy-fox-terrier) (AKC 106) | – | 2026-12-16 |
+| 196 | [sealyham-terrier](https://pawlabs.org/breeds/sealyham-terrier) (AKC 163) | – | 2026-12-16 |
+| 197 | [pumi](https://pawlabs.org/breeds/pumi) (AKC 169) | – | 2026-12-16 |
+| 198 | [skye-terrier](https://pawlabs.org/breeds/skye-terrier) (AKC 181) | – | 2026-12-16 |
+| 199 | [grand-basset-griffon-vendeen](https://pawlabs.org/breeds/grand-basset-griffon-vendeen) (AKC 200) | – | 2026-12-16 |
+| 200 | [sloughi](https://pawlabs.org/breeds/sloughi) (AKC 201) | – | 2026-12-16 |
