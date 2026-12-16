@@ -1,6 +1,10 @@
 # Changelog
 
-## 2026-12-16 — Lhasa Apso profile, checked against sources
+## 2026-12-16 — Nova Scotia Duck Tolling Retriever profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Nova Scotia Duck Tolling Retriever Club (USA), the OFA, published studies and McMillan et al. 2024.
+- **Lifespan:** 10–14 → 12–14 years (AKC; UK median 13.2). **Energy:** 8/10 → 9/10 (AKC 5 of 5). **Barking:** 5/10 → 4/10 (AKC 2 of 5; "generally quiet dogs").
+- New: the breed's tolling history, the club's advice on boredom and other pets, CHIC and DNA tests, Addison's, immune-disease and hip figures, and a UK median lifespan of 13.2 years.## 2026-12-16 — Lhasa Apso profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the American Lhasa Apso Club (archived FAQ), published studies and McMillan et al. 2024.
 - **Shedding:** 3/10 → 2/10 (AKC 1 of 5). **Barking:** 7/10 → 5/10 (AKC 3 of 5; the breed club says Lhasas bark "only when there is a legitimate reason"). Energy 5/10 kept (AKC 3 of 5; "adept at self-exercise").
