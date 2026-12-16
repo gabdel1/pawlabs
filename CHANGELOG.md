@@ -1,6 +1,10 @@
 # Changelog
 
-## 2026-12-16 — Australian Shepherd profile, checked against sources
+## 2026-12-16 — Komondor profile, checked against sources
+
+- Rewritten from the AKC and Kennel Club standards and breed pages, the Komondor Club of America, the OFA and a study on inherited cobalamin malabsorption.
+- **Weight:** 80–130 → 80–135 lb (UK standard: dogs up to 135 lb). **Energy:** 5/10 → 6/10 (AKC 3 of 5). **Barking:** 6/10 → 5/10 (AKC 3 of 5; the club says some bark constantly).
+- New: the Magyar history, how cords form and are split, the club's warnings about guarding and dog parks, the required health tests, cobalamin malabsorption and anaesthetic sensitivity.## 2026-12-16 — Australian Shepherd profile, checked against sources
 
 - Rewritten from the AKC and Kennel Club standards and breed pages, the United States Australian Shepherd Association, the OFA, studies on MDR1, hereditary cataract, epilepsy and merle eye defects, and McMillan et al. 2024.
 - **Energy:** 9/10 → 10/10 (AKC 5 of 5). **Shedding:** 7/10 → 6/10 (AKC 3 of 5). **Barking:** 6/10 → 5/10 (AKC 3 of 5).
