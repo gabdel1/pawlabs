@@ -1,6 +1,10 @@
 # Changelog
 
-## 2026-12-16 — Miniature Pinscher profile, checked against sources
+## 2026-12-16 — Newfoundland profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Newfoundland Club of America, the OFA, published studies and McMillan et al. 2024.
+- **Barking:** 3/10 → 2/10 (AKC 1 of 5, "only to alert"). Energy 5/10 kept (AKC 3 of 5; "at least a half-hour of moderate exercise daily"). Shedding 8/10 kept (AKC 3 of 5, but the breed club says Newfs "shed. A lot.").
+- New: the breed club's advice on drool, heat and puppy exercise, hip, elbow, cystinuria and heart figures, and a UK median lifespan of 11 years.## 2026-12-16 — Miniature Pinscher profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Miniature Pinscher Club of America, the OFA, published studies and McMillan et al. 2024.
 - **Energy:** 8/10 → 9/10 (AKC 5 of 5; the Kennel Club suggests up to 30 minutes a day). **Shedding:** 3/10 → 6/10 (AKC 3 of 5). **Barking:** 7/10 → 8/10 (AKC 5 of 5).
