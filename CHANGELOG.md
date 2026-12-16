@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Finnish Lapphund profile, checked against sources
+## 2026-12-16 — Field Spaniel profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Field Spaniel Society of America, the OFA, the 2004 Kennel Club survey and McMillan et al. 2024.
+- **Lifespan:** 12–14 → 12–13 years (AKC; UK median 13.1). **Energy:** 8/10 → 6/10 (AKC 3 of 5). **Shedding:** 5/10 → 6/10 (AKC 3 of 5, "perpetually shedding"). **Barking:** 4/10 → 5/10 (AKC 3 of 5).
+- Child-friendly 8/10 kept (AKC 5 of 5). Size unchanged.
+- New: the show-ring history and rescue of the breed, temperament, exercise and city living, training, coat care, CHIC tests, the 2023 heart clinic, hip and thyroid figures, and both lifespan studies.## 2026-12-16 — Finnish Lapphund profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Finnish Lapphund Club of America, the OFA, published studies and McMillan et al. 2024.
 - **Energy:** 8/10 → 6/10 (AKC 3 of 5; the AKC calls them calm dogs with moderate exercise needs). **Barking:** 6/10 → 8/10 (AKC 5 of 5).
