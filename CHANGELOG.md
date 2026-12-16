@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Pug profile, checked against sources
+## 2026-12-16 — Poodle profile, checked against sources
+
+- Rewritten from the AKC and Kennel Club standards, the AKC pages for Standard, Miniature and Toy Poodles, the Poodle Club of America, studies of Addison's disease, sebaceous adenitis, neonatal encephalopathy and kneecap luxation, Swedish survival data and McMillan et al. 2024.
+- **Height:** 10–24 → 10–27 in (PCA: most Standards 22–27 in). **Weight:** 6–70 → 4–70 lb (AKC Toy 4–6 lb).
+- **Lifespan:** 12–15 → 10–18 years (AKC). **Energy:** 7/10 → 8/10 (AKC 4 of 5). **Barking:** 5/10 → 7/10 (AKC 4 of 5).
+- New: the three sizes and their tests, the German water-dog history and the purpose of the clip, Standard Poodle health figures and a lifespan median of 14.0 years.## 2026-12-16 — Pug profile, checked against sources
 
 - Rewritten from the AKC and Kennel Club standards and breed pages, the Pug Dog Club of America, VetCompass and Cambridge studies of Pug health and breathing, a heat-illness study, eye, brain and spine studies, and McMillan et al. 2024.
 - **Energy:** 5/10 → 6/10 (AKC 3 of 5). **Shedding:** 6/10 → 8/10 (AKC 4 of 5). **Barking:** 5/10 → 2/10 (AKC 1 of 5).
