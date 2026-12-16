@@ -1,6 +1,10 @@
 # Changelog
 
-## 2026-12-16 — Norwegian Elkhound profile, checked against sources
+## 2026-12-16 — Old English Sheepdog profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Old English Sheepdog Club of America, the OFA, published studies and McMillan et al. 2024.
+- **Energy:** 7/10 → 6/10 (AKC 3 of 5; the Kennel Club suggests more than two hours a day). **Barking:** 6/10 → 5/10 (AKC 3 of 5). Shedding 7/10 kept (AKC 3 of 5, but the breed club warns of "dog hair on my clothes and furniture" and 3–4 hours of grooming a week).
+- New: the breed's droving history, the club's advice on company and training, CHIC tests, hip, PCD and immune-disease figures, and a UK median lifespan of 12.1 years.## 2026-12-16 — Norwegian Elkhound profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Norwegian Elkhound Association of America, the OFA, published studies and McMillan et al. 2024.
 - **Barking:** 8/10 → 7/10 (AKC 4 of 5). Energy 8/10 kept (AKC 4 of 5). Shedding 7/10 kept (AKC 3 of 5, but the breed club says the undercoat "sheds profusely twice a year").
