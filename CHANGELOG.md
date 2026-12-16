@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-16 — Child-friendly scores aligned with the AKC
+
+- **Method:** each score now follows the AKC's "good with young children" rating, converted to the site's 1–10 scale: 3 of 5 → 6, 4 of 5 → 7, 5 of 5 → 8.
+- **Lowered to 6/10:** Great Pyrenees and English Springer Spaniel (from 8); Gordon Setter, Dalmatian, Greyhound, Irish Wolfhound, Scottish Deerhound, Bouvier des Flandres, Chinese Crested, Tibetan Terrier, Pointer and Grand Basset Griffon Vendéen (from 7).
+- **Raised to 8/10:** Standard Schnauzer, Wire Fox Terrier, American Hairless Terrier and Lancashire Heeler (from 6); Bearded Collie, Chinook, English Foxhound, Harrier and Danish-Swedish Farmdog (from 7).
+- **Raised to 7/10:** Cirneco dell’Etna and Manchester Terrier (from 6).
+- The FAQ answers quote the new scores, and four comparisons that quoted the old ones were corrected: Miniature vs Standard Schnauzer, English vs Welsh Springer Spaniel, American Hairless vs Norwich vs Airedale Terrier, and Gordon vs Irish Red and White Setter.
+
 ## 2026-12-16 — Russian Toy profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Russian Toy Club of America, the Russian Toy Club UK, the Kennel Club's 2021 breed health plan and the OFA.
