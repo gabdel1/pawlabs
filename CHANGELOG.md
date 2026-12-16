@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Cesky Terrier profile, checked against sources
+## 2026-12-16 — Finnish Lapphund profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Finnish Lapphund Club of America, the OFA, published studies and McMillan et al. 2024.
+- **Energy:** 8/10 → 6/10 (AKC 3 of 5; the AKC calls them calm dogs with moderate exercise needs). **Barking:** 6/10 → 8/10 (AKC 5 of 5).
+- Shedding 8/10 and child-friendly 7/10 kept (AKC 4 of 5 for both). Size and lifespan unchanged.
+- New: the Sami history, temperament, exercise, training and socialisation, coat care, CHIC tests, Finnish hip dysplasia figures, Pompe disease and PRA, and the UK median lifespan of 13.8 years.## 2026-12-16 — Cesky Terrier profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the American Cesky Terrier Fanciers Association and the OFA.
 - **Weight:** 13–22 → 14–24 pounds (AKC standard's outer range).
