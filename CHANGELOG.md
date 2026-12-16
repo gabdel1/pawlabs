@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Irish Terrier profile, checked against sources
+## 2026-12-16 — Black Russian Terrier profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Black Russian Terrier Club of America, the OFA, published studies and McMillan et al. 2024.
+- **Energy:** 6/10 → 8/10 (AKC 4 of 5). **Shedding:** 5/10 → 6/10 (AKC 3 of 5). **Barking:** 6/10 → 5/10 (AKC 3 of 5).
+- Child-friendly 6/10 kept, matching the AKC's 3 of 5.
+- New: the Red Star Kennel history, temperament and owner fit, training, coat care, CHIC tests, hip, elbow, hyperuricosuria and JLPP figures, and a UK median lifespan of 10.9 years.## 2026-12-16 — Irish Terrier profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Irish Terrier Club of America, the OFA, published studies and McMillan et al. 2024.
 - **Height:** 18–20 → 18–19 inches (AKC about 18; Kennel Club 19 for dogs). **Energy:** 8/10 → 7/10; the AKC scores 3 of 5 but its text describes abundant energy, so the score sits above a straight conversion. **Shedding:** 3/10 → 4/10 (AKC 2 of 5). **Barking:** 6/10 → 5/10 (AKC 3 of 5).
