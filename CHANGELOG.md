@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Toy Fox Terrier profile, checked against sources
+## 2026-12-16 — Sealyham Terrier profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the American Sealyham Terrier Club, the OFA, McMillan et al. 2024 and published research.
+- **Shedding:** 3/10 → 2/10 (the AKC text, the Kennel Club and the breed club all say the coat does not shed, though the AKC's 1–5 score is 3). **Barking:** 6/10 → 7/10 (AKC 4 of 5; a big-dog bark).
+- Energy 6/10 and child-friendly 6/10 kept. Size and lifespan unchanged.
+- New: the Welsh history, size and coat, temperament, exercise, training, grooming, CHIC tests, OFA lens luxation results, the breed club's health list, the genetic diversity study, and the UK median lifespan of 13.1 years.## 2026-12-16 — Toy Fox Terrier profile, checked against sources
 
 - Rewritten from the AKC standard, the AKC breed page, the American Toy Fox Terrier Club, the OFA, McMillan et al. 2024 and published research. The Kennel Club and FCI do not recognise the breed.
 - **Height:** 8–11 → 8½–11½ inches (AKC standard). **Weight:** 3–7 → 4–9 pounds (AKC breed page). **Shedding:** 4/10 → 6/10 (AKC 3 of 5).

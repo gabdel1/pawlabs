@@ -5,21 +5,22 @@
   "model": "grok-4.20-0309-non-reasoning",
   "note": "Reviewed answer text. Edit freely — this file is the source of truth and is not regenerated on build.",
   "quick": {
-    "sheds": "Lightly, with dander",
-    "hypoallergenic": "No — medium double coat",
-    "barks": "Moderately, often at strangers"
+    "sheds": "Very little",
+    "hypoallergenic": "No",
+    "barks": "Fairly often"
   },
   "answers": {
-    "children": "Sealyham Terriers are moderately good with children. Their small sturdy build and bold fearless nature mean they tolerate lively play yet can stand their ground when youngsters get boisterous, while the affectionate side with family helps them bond once the roughhousing stops; their determined streak sometimes leads to stubborn refusal to share toys. (PawLabs child-friendly score: 6/10)",
-    "other-pets": "Sealyham Terriers do not always get along with other pets. Bred to hunt small game and vermin their strong prey drive prompts chasing of cats and rodents while same-sex tension can appear with other terriers; they remain friendly toward family dogs they grow up with provided the independent nature does not spark territorial disputes.",
-    "exercise": "Sealyham Terriers need roughly an hour of exercise each day. Split between brisk walks and backyard play this satisfies their hunting roots and prevents destructive digging or early-morning garden excavations; without it their medium energy turns to mischief such as tearing through the house or persistent barking at squirrels.",
-    "shedding": "Sealyham Terriers shed lightly year-round. The medium double coat with its weather-resistant texture traps loose undercoat so regular grooming prevents mats especially around the legs and beard while the low shedding level keeps the home relatively free of hair compared with heavier-coated terriers.",
-    "hypoallergenic": "The Sealyham Terrier has a medium double coat that sheds lightly and produces moderate dander in the home. Its wiry outer layer and dense undercoat trap dirt and loose hair, requiring regular hand-stripping to keep the house relatively clean. No breed is genuinely hypoallergenic, and the Sealyham is not among those usually suggested to allergy sufferers.",
-    "training": "Sealyham Terriers are not easy to train. Their intelligence lets them solve puzzles quickly yet the stubborn independent streak and original role hunting vermin without direction make them unwilling to obey commands consistently so owners must use patient consistent methods to overcome the determined nature.",
-    "lifespan": "Sealyham Terriers live 12-14 years. Their sturdy low-slung build from Welsh hunting stock and overall health robustness support this range while the small size reduces joint stress compared with larger terriers; the breed’s tenacious character and weather-resistant coat reflect the hardy constitution developed on the Pembrokeshire estate.",
-    "size": "Sealyham Terriers reach 18-24 lb and stand 10-12 in at the shoulder. The compact powerful frame feels surprisingly solid when lifted and the low-to-ground proportions allow them to wriggle under fences or into tight spaces reflecting the build once used to pursue badgers and foxes in dense Welsh underbrush.",
-    "barking": "Sealyham Terriers bark moderately. Their alert nature and history flushing quarry from cover prompt sharp bursts at strangers approaching the door or at squirrels in the garden while the bold temperament keeps unnecessary noise low once the immediate stimulus passes.",
-    "apartment": "Sealyham Terriers can live in an apartment. Their small size and moderate energy allow them to settle indoors after a daily walk yet the determined digging instinct and occasional bursts of mischief require secure outdoor access and puzzle toys to prevent frustration in limited space.",
-    "first-time": "Sealyham Terriers are not ideal as a first dog. The combination of stubborn independence and high grooming needs from the medium double coat plus the tenacious hunting drive that leads to chasing and digging demand an owner experienced enough to set firm boundaries from the start."
-  }
+    "children": "Sealyham Terriers score 3 out of 5 with young children on the AKC's scale. The breed club calls the Sealyham an ideal companion for young and old, and the AKC describes a funny, affectionate dog, but food guarding must be corrected early. (PawLabs child-friendly score: 6/10)",
+    "other-pets": "Sealyham Terriers score 3 out of 5 with other dogs on the AKC's scale. Gentle early socialisation with a wide range of dogs helps discourage dog aggression later, the AKC says. They were bred to hunt otters, so supervise them with small pets.",
+    "exercise": "Sealyham Terriers love to run in a safely enclosed area and enjoy plenty of exercise, the AKC says, but can overheat in hot, humid weather, so exercise early or late. The Kennel Club's guide is up to an hour daily, and a tired Sealy is calmer indoors.",
+    "shedding": "Sealyham Terriers shed very little: the AKC and the Kennel Club say the coat does not shed, though the AKC's 1-to-5 score is 3. It mats easily, so comb every two or three days, and hand-strip or clip it regularly. (PawLabs shedding score: 2/10)",
+    "hypoallergenic": "No, the Sealyham Terrier is not on the AKC's list of breeds for people with allergies, although its coat sheds very little. People with dog allergies should spend time with adult Sealyhams before deciding whether this terrier would suit them.",
+    "training": "Sealyham Terriers are trainable but a bit stubborn, the AKC says, and, as with most terriers, need firm but not harsh training. Socialise puppies early with many dogs, people and places, and correct any food guarding straight away. The AKC scores trainability 4 out of 5.",
+    "lifespan": "Sealyham Terriers live about 13 years: a 2024 UK study found a median of 13.1 years, longer than crossbreeds, and the AKC gives 12 to 14. Ask breeders for an eye examination and a DNA test for primary lens luxation.",
+    "size": "The Sealyham Terrier is a small but substantial terrier. The AKC standard gives a height of about 10½ inches and weights of 23 to 24 pounds for dogs, bitches slightly less; the Kennel Club sets a maximum of 12 inches.",
+    "barking": "Sealyham Terriers score 4 out of 5 for barking on the AKC's scale and 5 out of 5 as watchdogs. The AKC says their alertness and big-dog bark make them excellent watchdogs, so expect them to announce visitors. (PawLabs barking score: 7/10)",
+    "apartment": "A Sealyham Terrier can adapt to city life: the breed club says it adapts well to both city and country living, and the Kennel Club lists a small house. Its big-dog bark may test neighbours, and it needs daily exercise.",
+    "first-time": "A Sealyham Terrier can suit a committed first-time owner: it is affectionate, funny and trainable. Expect a stubborn terrier that needs firm, fair training, early socialisation, a loud bark, and regular combing and stripping or clipping. Allergies are fairly common in the breed, the AKC says."
+  },
+  "revised": "2026-12-16: rewritten against the AKC, Kennel Club and FCI standards, the AKC breed page, the American Sealyham Terrier Club, the OFA, McMillan et al. 2024 and published research. See the sources at the end of the profile."
 }
