@@ -108,8 +108,8 @@ interest, then alphabetical).
 | 53 | [rottweiler](https://pawlabs.org/breeds/rottweiler) | 85 | 2026-12-16 |
 | 54 | [bracco-italiano](https://pawlabs.org/breeds/bracco-italiano) | 55 | 2026-12-16 |
 | 55 | [lagotto-romagnolo](https://pawlabs.org/breeds/lagotto-romagnolo) | 55 | 2026-12-16 |
-| 56 | [redbone-coonhound](https://pawlabs.org/breeds/redbone-coonhound) | 55 | |
+| 56 | [redbone-coonhound](https://pawlabs.org/breeds/redbone-coonhound) | 55 | 2026-12-16 |
 | 57 | [american-staffordshire-terrier](https://pawlabs.org/breeds/american-staffordshire-terrier) | 45 | 2026-12-16 |
-| 58 | [anatolian-shepherd-dog](https://pawlabs.org/breeds/anatolian-shepherd-dog) | 45 | |
-| 59 | [australian-cattle-dog](https://pawlabs.org/breeds/australian-cattle-dog) | 45 | |
-| 60 | [bedlington-terrier](https://pawlabs.org/breeds/bedlington-terrier) | 45 | |
+| 58 | [anatolian-shepherd-dog](https://pawlabs.org/breeds/anatolian-shepherd-dog) | 45 | 2026-12-16 |
+| 59 | [australian-cattle-dog](https://pawlabs.org/breeds/australian-cattle-dog) | 45 | 2026-12-16 |
+| 60 | [bedlington-terrier](https://pawlabs.org/breeds/bedlington-terrier) | 45 | 2026-12-16 |
