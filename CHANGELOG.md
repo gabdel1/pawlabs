@@ -1,6 +1,10 @@
 # Changelog
 
-## 2026-12-16 — Japanese Chin profile, checked against sources
+## 2026-12-16 — Maltese profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the American Maltese Association, the OFA, published studies and McMillan et al. 2024.
+- **Barking:** 6/10 → 5/10 (AKC 3 of 5). Energy 5/10 kept (AKC 3 of 5, but it says Maltese "require only occasional exercise"; Kennel Club up to 30 minutes a day).
+- New: liver shunt, MVD, brain inflammation and kneecap findings, and a UK median lifespan of 13.1 years.## 2026-12-16 — Japanese Chin profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Japanese Chin Club of America's health recommendation, the OFA, published studies and McMillan et al. 2024.
 - **Energy:** 4/10 → 5/10 (AKC 3 of 5; the Kennel Club suggests up to 30 minutes a day). **Shedding:** 5/10 → 6/10 (AKC 3 of 5).
