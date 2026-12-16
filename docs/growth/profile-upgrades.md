@@ -210,3 +210,8 @@ rank from each breed's AKC page, in brackets). Interest is shown as "–".
 | 128 | [dogo-argentino](https://pawlabs.org/breeds/dogo-argentino) (AKC 101) | – | 2026-12-16 |
 | 129 | [american-eskimo-dog](https://pawlabs.org/breeds/american-eskimo-dog) (AKC 124) | – | 2026-12-16 |
 | 130 | [tibetan-spaniel](https://pawlabs.org/breeds/tibetan-spaniel) (AKC 122) | – | 2026-12-16 |
+| 131 | [irish-terrier](https://pawlabs.org/breeds/irish-terrier) (AKC 149) | – | 2026-12-16 |
+| 132 | [black-russian-terrier](https://pawlabs.org/breeds/black-russian-terrier) (AKC 154) | – | 2026-12-16 |
+| 133 | [affenpinscher](https://pawlabs.org/breeds/affenpinscher) (AKC 153) | – | 2026-12-16 |
+| 134 | [briard](https://pawlabs.org/breeds/briard) (AKC 172) | – | 2026-12-16 |
+| 135 | [beauceron](https://pawlabs.org/breeds/beauceron) | – | 2026-12-16 |
