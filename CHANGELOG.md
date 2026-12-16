@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Saluki profile, checked against sources
+## 2026-12-16 — Dogo Argentino profile, checked against sources
+
+- Rewritten from the AKC and FCI standards, the AKC breed page, the Dogo Argentino Club of America, the OFA and published studies. The Kennel Club does not recognise the breed, and it is banned in the UK.
+- **Height:** 24–27 → 24–26.5 inches (AKC standard). **Lifespan:** 10–15 → 9–15 years (AKC). **Energy:** 8/10 → 9/10 (AKC 5 of 5). **Shedding:** 5/10 → 8/10 (AKC 4 of 5).
+- Barking 5/10 and child-friendly 6/10 kept, matching the AKC's 3 of 5.
+- New: the Argentine history, the UK ban, temperament and owner fit, deafness, hip and mast-cell-tumour figures, and CHIC tests.## 2026-12-16 — Saluki profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Saluki Club of America, the OFA, published studies and McMillan et al. 2024.
 - **Energy:** 7/10 → 8/10 (AKC 4 of 5). **Barking:** 3/10 → 5/10 (AKC 3 of 5).
