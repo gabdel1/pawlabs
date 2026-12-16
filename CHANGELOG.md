@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Wirehaired Vizsla profile, checked against sources
+## 2026-12-16 — Tibetan Mastiff profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the American Tibetan Mastiff Association, the OFA, published studies and McMillan et al. 2024.
+- **Weight:** 90–150 → 70–150 pounds (AKC: females 70–120). **Lifespan:** 10–14 → 10–12 years (AKC; the UK median of 13.3 years rests on only 22 deaths).
+- Energy 6/10, shedding 8/10 and child-friendly 5/10 kept (AKC 3, 4 and 3 of 5). Barking 7/10 kept above the AKC's 3 of 5 because the club says TMs bark, particularly at night.
+- New: the Himalayan history, temperament with strangers, children and other dogs, exercise, training and recall, the annual coat blow, CHIC tests, hip and elbow figures, and the inherited neuropathy.## 2026-12-16 — Wirehaired Vizsla profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Wirehaired Vizsla Club of America, the OFA and published studies.
 - **Energy:** 8/10 → 9/10 (AKC 5 of 5). **Shedding:** 4/10 → 6/10 (AKC 3 of 5).
