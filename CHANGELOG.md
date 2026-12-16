@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — American Water Spaniel profile, checked against sources
+## 2026-12-16 — Azawakh profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the American Azawakh Association and the OFA.
+- **Height:** 24–29 → 23.5–29 inches (AKC breed page and Kennel Club). **Weight:** 37–55 → 33–55 pounds (AKC standard). **Energy:** 8/10 → 6/10 (AKC 3 of 5). **Barking:** 3/10 → 2/10 (AKC 1 of 5, "only to alert").
+- Shedding 3/10 kept (AKC 2 of 5; the Kennel Club says it does not shed). Child-friendly 5/10 kept (AKC 3 of 5, with supervision). Lifespan unchanged.
+- New: the Tuareg history and AKC recognition, temperament with strangers, exercise, positive training, coat care, the club's list of health issues, and a note that no published study covers the breed.## 2026-12-16 — American Water Spaniel profile, checked against sources
 
 - Rewritten from the AKC and FCI standards, the AKC breed page, the Kennel Club, the American Water Spaniel Club, the OFA and published research.
 - **Energy:** 8/10 → 6/10 (AKC 3 of 5). **Shedding:** 6/10 → 3/10 (AKC 1 of 5 and the Kennel Club says it does not shed; kept above 2 because the AKC's own grooming advice mentions a shedding season).
