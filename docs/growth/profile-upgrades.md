@@ -161,10 +161,10 @@ score, so the order is alphabetical. Breeds not in that file come after these.
 | 88 | [old-english-sheepdog](https://pawlabs.org/breeds/old-english-sheepdog) | 45 | 2026-12-16 |
 | 89 | [papillon](https://pawlabs.org/breeds/papillon) | 45 | 2026-12-16 |
 | 90 | [pekingese](https://pawlabs.org/breeds/pekingese) | 45 | 2026-12-16 |
-| 91 | [portuguese-water-dog](https://pawlabs.org/breeds/portuguese-water-dog) | 45 | |
-| 92 | [rhodesian-ridgeback](https://pawlabs.org/breeds/rhodesian-ridgeback) | 45 | |
-| 93 | [saint-bernard](https://pawlabs.org/breeds/saint-bernard) | 45 | |
-| 94 | [samoyed](https://pawlabs.org/breeds/samoyed) | 45 | |
+| 91 | [portuguese-water-dog](https://pawlabs.org/breeds/portuguese-water-dog) | 45 | 2026-12-16 |
+| 92 | [rhodesian-ridgeback](https://pawlabs.org/breeds/rhodesian-ridgeback) | 45 | 2026-12-16 |
+| 93 | [saint-bernard](https://pawlabs.org/breeds/saint-bernard) | 45 | 2026-12-16 |
+| 94 | [samoyed](https://pawlabs.org/breeds/samoyed) | 45 | 2026-12-16 |
 | 95 | [schipperke](https://pawlabs.org/breeds/schipperke) | 45 | |
 | 96 | [scottish-deerhound](https://pawlabs.org/breeds/scottish-deerhound) | 45 | |
 | 97 | [scottish-terrier](https://pawlabs.org/breeds/scottish-terrier) | 45 | |
