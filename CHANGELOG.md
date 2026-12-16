@@ -1,6 +1,10 @@
 # Changelog
 
-## 2026-12-16 — Irish Setter profile, checked against sources
+## 2026-12-16 — Irish Wolfhound profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Irish Wolfhound Club of America, the OFA, published studies and McMillan et al. 2024.
+- **Energy:** 5/10 → 6/10 (AKC 3 of 5). **Barking:** 3/10 → 2/10 (AKC 1 of 5, "only to alert").
+- New: puppy exercise guidance, heart disease, liver shunt and lifespan studies, and a UK median lifespan of 9.9 years.## 2026-12-16 — Irish Setter profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Irish Setter Club of America, the OFA, published studies and McMillan et al. 2024.
 - **Coat length:** long → medium (AKC and Kennel Club). **Energy:** 9/10 → 10/10 (AKC 5 of 5).

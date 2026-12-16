@@ -5,21 +5,22 @@
   "model": "grok-4.20-0309-non-reasoning",
   "note": "Reviewed answer text. Edit freely — this file is the source of truth and is not regenerated on build.",
   "quick": {
-    "sheds": "Moderately, with dander",
-    "hypoallergenic": "No — rough coat sheds",
-    "barks": "Rarely, only on alert"
+    "sheds": "Moderately, all year",
+    "hypoallergenic": "No",
+    "barks": "Rarely; only to alert"
   },
   "answers": {
-    "children": "Yes — Irish Wolfhounds are good with children thanks to their gentle nature and impressive size that lets them tiptoe patiently around toddlers. Their calm and affectionate manner with family makes them tolerant companions, though their giant frame and short lifespan require owners to manage interactions carefully around small children. (PawLabs child-friendly score: 7/10)",
-    "other-pets": "Yes — Irish Wolfhounds generally get along with other pets because their dignified and loyal temperament leads them to be reserved rather than aggressive. Bred originally to hunt wolves and large game their prey drive can appear with small animals yet they show sociability within the home when raised together.",
-    "exercise": "Irish Wolfhounds need 30 to 60 minutes of daily exercise split into moderate walks or gentle romps in a fenced yard. Bred for hunting wolves and large game they enjoy brief bursts of sprinting but tire quickly so insufficient activity leaves them restless while too much stresses their giant build during puppyhood.",
-    "shedding": "Yes — Irish Wolfhounds shed moderately with a medium rough coat that produces noticeable hair around the house. The texture traps loose undercoat and requires regular removal to stop it clinging to furniture given their towering height and substantial frame.",
-    "hypoallergenic": "The Irish Wolfhound has a medium rough coat that sheds moderately and produces dander in the home. No breed is genuinely hypoallergenic, and this giant is not among those usually suggested to allergy sufferers. Its size and coat demand regular vacuuming and grooming to manage loose hair around the house.",
-    "training": "Irish Wolfhounds are moderately easy to train because their intelligence pairs with a calm independence that stems from their history hunting wolves without constant direction. They respond best to patient methods that respect their dignified temperament rather than forceful repetition.",
-    "lifespan": "Irish Wolfhounds live 6-8 years. Their short lifespan ties directly to the giant build that demands high space and food requirements while their health robustness remains low leaving owners facing an intense yet fleeting bond with these gentle loyal dogs.",
-    "size": "Irish Wolfhounds reach 105-180 lb and stand 30-34 in tall at the shoulder. Living with their giant frame feels like sharing space with a quiet dignified shadow whose long legs dangle awkwardly on furniture yet whose impressive size and presence command attention without effort.",
-    "barking": "Irish Wolfhounds do not bark much because their calm and reserved nature means they stay quiet unless something truly warrants attention. Originally bred to hunt wolves and large game in Ireland they rely on their towering presence rather than vocal alerts.",
-    "apartment": "No — Irish Wolfhounds do not suit apartment living because their giant size creates high space and food requirements that clash with compact homes. Although they settle calmly indoors their need for moderate daily exercise and sheer physical presence make smaller dwellings impractical.",
-    "first-time": "No — Irish Wolfhounds are not a good first dog because their short lifespan health concerns and high space and food requirements place heavy demands on novices. The gentle loyal temperament still requires experienced handling to manage their giant build and brief intense bond."
-  }
+    "children": "Irish Wolfhounds are characteristically patient with children, the AKC says, but it scores them 3 out of 5 with young children because of their size. The breed club warns that even a puppy can knock down a small child in play, so always supervise them together. (PawLabs child-friendly score: 7/10)",
+    "other-pets": "Irish Wolfhounds generally get along fine with other dogs, the breed club says, and the AKC scores them 4 out of 5. They are sighthounds bred to chase and bring down game, so never assume a cat, rabbit or other small animal will not be chased.",
+    "exercise": "Adult Irish Wolfhounds can become couch potatoes, but they need regular long walks and play, and the Kennel Club suggests more than two hours a day. Let them run only in securely fenced areas, and give puppies free play but no forced exercise until at least a year old.",
+    "shedding": "Irish Wolfhounds shed moderately all year, scoring 3 out of 5 with the AKC, which says they shed throughout the year but not excessively. A thorough brushing once a week or so removes dirt and loose hair from the rough, wiry coat. (PawLabs shedding score: 6/10)",
+    "hypoallergenic": "The Irish Wolfhound is not hypoallergenic and is missing from the AKC's list of breeds suggested for allergy sufferers. It sheds all year, and the AKC says no dog is 100% hypoallergenic, so people with allergies should test their reaction first.",
+    "training": "Irish Wolfhounds are intelligent, sensitive and fast learners, the AKC says, and they respond to positive training methods only. Puppies take 18 months or more to mature and can be very destructive if left alone for long, so early socialisation and steady routines matter.",
+    "lifespan": "Irish Wolfhounds have short lives: the AKC and the breed club give 6 to 8 years, and a 2024 UK study found a median of 9.9. Heart disease, especially dilated cardiomyopathy and atrial fibrillation, bone cancer and bloat are leading health concerns.",
+    "size": "The Irish Wolfhound is the tallest breed: the AKC standard sets minimums of 32 inches and 120 pounds for males and 30 inches and 105 pounds for females, and the AKC says a male may reach 180 pounds. Males often average 32 to 34 inches.",
+    "barking": "Irish Wolfhounds are quiet dogs: the AKC scores barking 1 out of 5, meaning they bark only to alert. The breed club says they are alert but not suspicious and totally unsuitable as guard or watch dogs, even though their size deters intruders. (PawLabs barking score: 2/10)",
+    "apartment": "The Irish Wolfhound is not suited to apartment living. The AKC says a home with a fairly large fenced area is necessary, and the Kennel Club recommends a large house and garden in the country. Their size alone makes small spaces impractical.",
+    "first-time": "Irish Wolfhounds are gentle and calm, but they are demanding for a first-time owner: they need a large fenced home, careful puppy rearing without forced exercise, yearly heart checks, and owners prepared for a short lifespan. Anyone new to dogs should talk to the breed club first."
+  },
+  "revised": "2026-12-16: rewritten against the AKC, Kennel Club and FCI standards, the AKC breed page, the Irish Wolfhound Club of America, the OFA, published studies and McMillan et al. 2024. See the sources at the end of the profile."
 }
