@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Standard Schnauzer profile, checked against sources
+## 2026-12-16 — Vizsla profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Vizsla Club of America, the OFA, published studies and McMillan et al. 2024.
+- **Shedding:** 5/10 → 6/10 (AKC 3 of 5). **Barking:** 4/10 → 5/10 (AKC 3 of 5). Energy 9/10 kept (AKC 5 of 5).
+- Child-friendly 8/10 kept, though the breed club says ideally nobody in the family is under 12; flagged for review.
+- New: the Magyar history, the club's warnings on time alone and first-time owners, health screening, cancer, epilepsy, polymyositis and hip figures, and a UK median lifespan of 13.5 years.## 2026-12-16 — Standard Schnauzer profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Standard Schnauzer Club of America's flier (the club site blocked automated reading), the OFA, published studies and McMillan et al. 2024.
 - **Shedding:** 3/10 → 2/10 (AKC 1 of 5, "no shedding"; the Kennel Club says it sheds). **Barking:** 6/10 → 5/10 (AKC 3 of 5; FCI "not noisy"). Energy 7/10 kept (AKC 3 of 5, but the AKC calls the breed "energetic").

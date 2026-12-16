@@ -5,21 +5,22 @@
   "model": "grok-4.20-0309-non-reasoning",
   "note": "Reviewed answer text. Edit freely — this file is the source of truth and is not regenerated on build.",
   "quick": {
-    "sheds": "Lightly, year-round",
-    "hypoallergenic": "No — short smooth coat",
-    "barks": "Moderately, when anxious"
+    "sheds": "Moderately",
+    "hypoallergenic": "No",
+    "barks": "Occasionally"
   },
   "answers": {
-    "children": "Vizslas are good with children. Their affectionate nature and gentle temperament allow them to tiptoe around small kids with care, while their boundless energy matches active family play; the breed's history of close work with Hungarian hunters on horseback supports their exceptional loyalty and bonding that extends to tolerant interactions with youngsters. (PawLabs child-friendly score: 8/10)",
-    "other-pets": "Vizslas generally get along with other pets. Their sociable and affectionate temperament promotes harmony in multi-pet homes, although their hunting background as pointers and retrievers of game means some individuals retain a moderate prey drive that requires careful introductions to smaller animals.",
-    "exercise": "Vizslas need at least one to two hours of vigorous daily exercise. Bred to hunt all day across rough Hungarian plains, they thrive on long hikes, runs, bike rides and off-leash activity that taps their versatile athleticism; without it their high energy leads to destructiveness such as chewing furniture or digging up the yard.",
-    "shedding": "Yes — Vizslas shed moderately with a short smooth single coat that produces fine rusty-gold hairs noticeable on furniture and clothing. The sleek texture means loose hair distributes easily around the home rather than clumping, and their velcro-dog habit of staying close to family spreads the shedding throughout living areas.",
-    "hypoallergenic": "The Vizsla has a short smooth coat that sheds lightly and produces minimal loose hair around the house. Its sleek rust-gold fur does not trap dander like longer or double coats, yet no breed is genuinely hypoallergenic and the Vizsla is not among those usually suggested to allergy sufferers. (PawLabs shedding score: 5/10)",
-    "training": "Vizslas are easy to train. Their intelligence and eagerness allow them to pick up commands quickly when positive methods and treats are used, yet their sensitivity means harsh tones cause sulking; the breed's history of working closely with hunters on horseback makes them responsive to direction rather than independent.",
-    "lifespan": "Vizslas live 12-14 years. Their athletic build from centuries of development as Hungarian hunting dogs supports sustained activity into later life, while the profile notes moderate health robustness that can be maintained through the breed's need for regular vigorous exercise and strong human bonding to reduce stress-related issues.",
-    "size": "Vizslas reach 44-60 lb and stand 21-24 in tall. This medium frame gives them an elegant yet muscular presence that feels lively and substantial indoors without being overwhelming, allowing their energetic movements and close velcro attachment to family to fit comfortably in daily routines.",
-    "barking": "Vizslas do not bark a lot. Their quiet nature stems from selective breeding as pointers that alert subtly to game rather than vocalising freely, so they tend to stay silent unless genuinely excited during hunting-style activities or when their separation anxiety surfaces as whining rather than loud barking.",
-    "apartment": "Vizslas can live in an apartment only with strict commitment to exercise. Their high energy and velcro-dog need for constant human contact mean they struggle to settle without daily runs or sports, and unmet needs from their Hungarian hunting heritage quickly turn into pacing, destructiveness or anxious vocalisations indoors.",
-    "first-time": "Vizslas are not a good first dog. Their high energy demands at least one to two hours of vigorous daily activity plus mental stimulation drawn from their pointing and retrieving history, while their proneness to separation anxiety and sensitivity require experienced handling to prevent destructiveness and emotional distress."
-  }
+    "children": "Vizslas score 5 out of 5 with young children on the AKC's scale, but the Vizsla Club of America says that, ideally, nobody in the family is under 12: Vizslas easily knock young children over and, if not well trained, may nip in play. (PawLabs child-friendly score: 8/10)",
+    "other-pets": "Vizslas score 4 out of 5 with other dogs on the AKC's scale, and the breed club says they love people and other dogs. They are pointers bred to hunt birds, so cats, rabbits and pet birds need careful introductions and supervision.",
+    "exercise": "Vizslas need a lot of exercise. The AKC suggests at least 30 minutes of active exercise a day plus regular off-lead running, the breed club says 45 to 60 minutes of vigorous exercise daily, and the Kennel Club more than two hours. Mental work matters as much.",
+    "shedding": "Vizslas shed a moderate amount: the AKC scores shedding 3 out of 5. Their short coat has no undercoat, so occasional brushing with a rubber grooming brush and a bath when they get dirty are usually all it needs. (PawLabs shedding score: 6/10)",
+    "hypoallergenic": "The Vizsla is not on the AKC's list of breeds for allergy sufferers. Its short coat sheds, and the AKC says no dog is 100% hypoallergenic, so people with dog allergies should spend time with an adult Vizsla before committing to a puppy.",
+    "training": "Vizslas need consistent, positive training from puppyhood, the AKC says: they are intelligent, curious and sometimes manipulative, and 'untrained Vizslas are hard to live with'. They are sensitive dogs, and the breed club warns that harsh methods can make them shut down.",
+    "lifespan": "Vizslas live 12 to 14 years according to the AKC, and a 2024 UK study found a median of 13.5 years. Ask breeders for hip, eye and thyroid results, and ask about epilepsy, polymyositis and cancer in the dog's family.",
+    "size": "The Vizsla is a medium-sized gun dog. The AKC standard asks for males of 22 to 24 inches and females of 21 to 23 inches, and the AKC breed page gives weights of 55 to 60 pounds for males and 44 to 55 pounds for females.",
+    "barking": "Vizslas bark a moderate amount: the AKC scores barking 3 out of 5 and rates them 3 out of 5 as watchdogs. The breed club says they have a protective instinct but should not be aggressive, and are no guard dogs. (PawLabs barking score: 5/10)",
+    "apartment": "A Vizsla is a challenging apartment dog. The Kennel Club recommends a large house and garden and more than two hours of exercise a day, and the breed club says Vizslas never like being on their own, so long days alone are hard.",
+    "first-time": "A Vizsla can be hard for a first-time owner. The breed club warns that first-time owners in particular may lose patience with an untrained young Vizsla, and says that if you are not an active person you should choose a lower-energy dog."
+  },
+  "revised": "2026-12-16: rewritten against the AKC, Kennel Club and FCI standards, the AKC breed page, the Vizsla Club of America, the OFA, published studies and McMillan et al. 2024. See the sources at the end of the profile."
 }
