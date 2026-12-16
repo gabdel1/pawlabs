@@ -195,3 +195,8 @@ rank from each breed's AKC page, in brackets). Interest is shown as "–".
 | 113 | [great-swiss-mountain-dog](https://pawlabs.org/breeds/great-swiss-mountain-dog) (AKC 71) | – | 2026-12-16 |
 | 114 | [bouvier-des-flandres](https://pawlabs.org/breeds/bouvier-des-flandres) (AKC 100) | – | 2026-12-16 |
 | 115 | [rat-terrier](https://pawlabs.org/breeds/rat-terrier) | – | 2026-12-16 |
+| 116 | [borzoi](https://pawlabs.org/breeds/borzoi) (AKC 99) | – | 2026-12-16 |
+| 117 | [brussels-griffon](https://pawlabs.org/breeds/brussels-griffon) (AKC 82) | – | 2026-12-16 |
+| 118 | [xoloitzcuintli](https://pawlabs.org/breeds/xoloitzcuintli) | – | 2026-12-16 |
+| 119 | [silky-terrier](https://pawlabs.org/breeds/silky-terrier) | – | 2026-12-16 |
+| 120 | [tibetan-terrier](https://pawlabs.org/breeds/tibetan-terrier) (AKC 118) | – | 2026-12-16 |
