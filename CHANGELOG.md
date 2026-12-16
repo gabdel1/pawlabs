@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Kerry Blue Terrier profile, checked against sources
+## 2026-12-16 — Lakeland Terrier profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the United States Lakeland Terrier Club, the OFA and McMillan et al. 2024.
+- **Energy:** 8/10 → 6/10 (AKC 3 of 5; the AKC says properly raised Lakelands are not hyperactive). **Barking:** 7/10 → 5/10 (AKC 3 of 5).
+- Shedding 3/10 kept, between the AKC's 2 of 5 and the Kennel Club's "does not shed". Child-friendly 6/10 kept (AKC 3 of 5).
+- New: the Lake District history, temperament, exercise and mental stimulation, training, coat care and the dander note, health statements and the club's 2020 survey, and the UK median lifespan of 14.2 years.## 2026-12-16 — Kerry Blue Terrier profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the United States Kerry Blue Terrier Club, the OFA, published studies and McMillan et al. 2024.
 - **Height:** 17–19 → 17.5–19.5 inches (AKC preferred range). **Energy:** 7/10 → 8/10 (AKC 4 of 5).
