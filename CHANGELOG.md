@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Cirneco dell’Etna profile, checked against sources
+## 2026-12-16 — Canaan Dog profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Canaan Dog Club of America, the OFA and McMillan et al. 2024.
+- **Energy:** 7/10 → 6/10 (AKC 3 of 5). **Shedding:** 6/10 → 8/10 (AKC 4 of 5). **Barking:** 6/10 → 8/10 (AKC 5 of 5; the standard says "very vocal, persistent").
+- Child-friendly 5/10 kept (AKC 3 of 5). Size and lifespan unchanged.
+- New: the ancient and modern history, temperament and territoriality, exercise, training, coat care, CHIC tests, OFA results including degenerative myelopathy, and the UK median lifespan of 12 years.## 2026-12-16 — Cirneco dell’Etna profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Cirneco dell’Etna Club of America, the OFA and published research.
 - **Weight:** 18–27 → 19–28 pounds (AKC breed page). **Lifespan:** 12–15 → 15–16 years (AKC). **Energy:** 7/10 → 6/10 (AKC 3 of 5). **Shedding:** 4/10 → 3/10 (AKC 1 of 5; the Kennel Club says it sheds).

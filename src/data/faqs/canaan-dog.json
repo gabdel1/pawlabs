@@ -5,21 +5,22 @@
   "model": "grok-4.20-0309-non-reasoning",
   "note": "Reviewed answer text. Edit freely — this file is the source of truth and is not regenerated on build.",
   "quick": {
-    "sheds": "Moderately, year-round",
-    "hypoallergenic": "No — medium double coat",
-    "barks": "Moderately, when alert"
+    "sheds": "Heavily, seasonally",
+    "hypoallergenic": "No",
+    "barks": "Often"
   },
   "answers": {
-    "children": "Canaan Dogs are moderately good with children. Their alert and independent nature combined with strong protective instincts means they tolerate familiar children but remain wary around rough play or strangers, and their herding background can lead them to circle or nudge small kids during excitement.",
-    "other-pets": "Canaan Dogs can get along with other pets when raised together. Their independent temperament and history as desert guardians of livestock give them moderate sociability, though same-sex tension and wariness can appear with unfamiliar dogs while their prey drive remains low indoors.",
-    "exercise": "Canaan Dogs need at least one to two hours of exercise daily. Bred for herding and guarding in harsh Middle Eastern deserts, they require hikes, runs or agility work that engages their sharp instincts, otherwise they dig, pace or become restless from unused endurance.",
-    "shedding": "Yes — Canaan Dogs shed moderately year-round with heavier seasonal blows. Their medium double coat traps sand and debris from their desert origins and distributes loose undercoat through the house, requiring regular removal to prevent mats in the longer guard hairs.",
-    "hypoallergenic": "Canaan Dogs have a medium double coat that sheds moderately and releases dander into the home environment. The breed's desert heritage produced a relatively low-maintenance coat that does not mat heavily, yet it still produces enough loose hair and allergens to affect sensitive people. No breed is genuinely hypoallergenic and the Canaan Dog is not among those usually suggested to allergy sufferers. (PawLabs shedding score: 6/10)",
-    "training": "Canaan Dogs are moderately easy to train. Their high intelligence allows quick learning yet strong independence and wariness of strangers demand firm, consistent handling, as they were originally bred to think and act without constant human direction in desert survival conditions.",
-    "lifespan": "Canaan Dogs live 12-15 years. Their resilient build and history as adaptable desert survivors from the Middle East support health robustness, with the breed’s ancient roots and strong protective instincts contributing to overall vitality when given space to exercise their alert minds and bodies.",
-    "size": "Canaan Dogs reach 35-55 lb and stand 19-24 in at the shoulder. Their medium, agile build feels compact yet sturdy in the house, reflecting proportions honed for endurance across harsh Israeli terrain where they guarded livestock without excess bulk slowing their independent movement.",
-    "barking": "Canaan Dogs bark a moderate amount. Alert by nature and originally bred to guard livestock and Bedouin camps in the Middle East, they vocalise mainly at strangers or unusual sounds, using their sharp instincts to warn rather than bark incessantly.",
-    "apartment": "Canaan Dogs can live in an apartment with difficulty. Their independent temperament and high energy from desert herding work make settling indoors challenging without long daily exercise, and their moderate barking at perceived threats can disturb neighbours in close quarters.",
-    "first-time": "Canaan Dogs are not a good first dog. Their wariness of strangers, aloofness and requirement for firm consistent training challenge novices, as the breed’s independent nature and protective instincts shaped by ancient Middle Eastern survival demand experienced handling to earn trust."
-  }
+    "children": "Canaan Dogs score 3 out of 5 with young children on the AKC's scale. The breed club says that when raised with children and other pets a Canaan becomes a devoted family companion, but the AKC says Canaans are mistrustful of strange people, so early socialisation is a must. (PawLabs child-friendly score: 5/10)",
+    "other-pets": "Canaan Dogs score 3 out of 5 with other dogs on the AKC's scale, and the AKC says they are mistrustful of strange dogs. Raised with other pets, they can live with them happily, but early socialisation is a must.",
+    "exercise": "Canaan Dogs need a moderate amount of exercise, the AKC says, and adapt well to most homes given daily outings. They are rugged and tireless on hikes and runs, and dog sports such as tracking, herding, agility and nose work suit them well.",
+    "shedding": "Canaan Dogs shed heavily in season: the AKC scores shedding 4 out of 5, with a shedding season at least once a year when frequent brushing helps. The rest of the time the harsh double coat stays clean and needs little care. (PawLabs shedding score: 8/10)",
+    "hypoallergenic": "No, the Canaan Dog is not on the AKC's list of breeds for people with allergies; its double coat sheds heavily at least once a year. People with dog allergies should spend time with adult Canaans before deciding whether one would suit their home.",
+    "training": "Canaan Dogs are highly intelligent and readily trained, the AKC says, but they are sensitive and territorial, so training must always be positive. Early socialisation and puppy classes are a must, as they mistrust strange people, dogs and places; this process should begin with the breeder.",
+    "lifespan": "Canaan Dogs live 12 to 15 years according to the AKC, and a 2024 UK study found a median of 12 years, from few deaths. Ask breeders for hip, elbow, kneecap, eye and thyroid results, which the OFA's health programme requires.",
+    "size": "The Canaan Dog is a medium-sized dog. The AKC standard gives heights of 20 to 24 inches for dogs and 19 to 23 for bitches; dogs generally weigh 45 to 55 pounds and bitches about 35 to 45 pounds. The Kennel Club standard gives 20 to 24 inches for both sexes.",
+    "barking": "Canaan Dogs score 5 out of 5 for barking on the AKC's scale, and their standard describes them as very vocal and persistent. As territorial guardians they bark at strangers and anything unusual, which neighbours may notice. (PawLabs barking score: 8/10)",
+    "apartment": "A Canaan Dog adapts well to various living situations given daily outings, the AKC says, but it is a very vocal, territorial dog, and the Kennel Club suggests a large house. Apartment life is possible but its barking can be a problem.",
+    "first-time": "A Canaan Dog is a challenge for many first-time owners: the AKC warns it will end up 'owning' a passive owner. It suits a confident, consistent trainer ready for heavy seasonal shedding, frequent barking and lifelong socialisation, using only positive training methods."
+  },
+  "revised": "2026-12-16: rewritten against the AKC, Kennel Club and FCI standards, the AKC breed page, the Canaan Dog Club of America, the OFA and McMillan et al. 2024. See the sources at the end of the profile."
 }
