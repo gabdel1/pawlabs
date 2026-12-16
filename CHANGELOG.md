@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-16 — Seven more breed rankings rebuilt from sources (third set)
+
+- **Rebuilt:** small houses with terraces, low-energy sofa companions, non-sporting breeds for families, toy dogs for cold winters, healthiest breeds, easiest small dogs to train, and herding breeds for families, on the same basis as before: only what the AKC, the Kennel Club, the breed clubs and published studies say in the sourced breed profiles.
+- **New picks:** small houses, Cesky Terrier, Cirneco dell'Etna, Kooikerhondje, Lakeland Terrier, Barbet, Standard Schnauzer; sofa companions, Cavalier, Greyhound, Skye Terrier, Biewer Terrier, Chow Chow, Neapolitan Mastiff, Basset Hound; non-sporting, Keeshond, Coton de Tulear, Bichon Frise, Löwchen, Poodle, American Eskimo Dog, Tibetan Spaniel, Finnish Spitz; toy dogs for winter, Papillon, Pomeranian, Biewer Terrier, Affenpinscher, Pekingese; healthiest, Lakeland Terrier, Lancashire Heeler, Jack Russell Terrier, Papillon, Lhasa Apso, Tibetan Spaniel, Löwchen, Welsh Springer Spaniel; small dogs to train, Papillon, Toy Fox Terrier, Miniature Schnauzer, Shetland Sheepdog, American Hairless Terrier, Rat Terrier, Cavalier, Löwchen; herding families, Collie, Old English Sheepdog, Shetland Sheepdog, Icelandic Sheepdog, Swedish Vallhund, Bearded Collie, Lancashire Heeler, Finnish Lapphund.
+- The health page is renamed "Healthiest Dog Breeds: Lowest Chronic Health Risks" and no longer mentions cost, since no source gives cost figures; it says no breed is free of disease and lists each pick's known conditions. The toy-winter page says plainly that few toy breed sources mention cold. The small-dog training page's title now matches its eight picks.
+
 ## 2026-12-16 — Seven more breed rankings rebuilt from sources (second set)
 
 - **Rebuilt:** low grooming, steady breeds for nervous owners, older owners, frequent travellers, runners and hikers, herding breeds for rural properties, and therapy and assistance work, on the same basis as the earlier twelve: only what the AKC, the Kennel Club and the breed clubs say in the sourced breed profiles, no PawLabs scores.
