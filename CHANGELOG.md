@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Norwegian Buhund profile, checked against sources
+## 2026-12-16 — Lancashire Heeler profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the United States Lancashire Heeler Club, the OFA, McMillan et al. 2024 and published research.
+- **Shedding:** 5/10 → 6/10 (AKC 3 of 5). **Barking:** 6/10 → 7/10 (AKC 4 of 5).
+- Energy 8/10 and child-friendly 6/10 kept. Size and lifespan (AKC 12–15 years) unchanged; the article adds the UK median of 15.4 years.
+- New: the Ormskirk history, temperament, exercise, training, grooming, CHIC tests, eye disease research, OFA results, genetic diversity, and the longest median lifespan in the 2024 UK study.## 2026-12-16 — Norwegian Buhund profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Norwegian Buhund Club of America, the OFA and published research.
 - **Height:** 16–18 → 16–18½ inches (AKC standard). **Shedding:** 7/10 → 6/10 (AKC 3 of 5; heavy only during the yearly sheds).
