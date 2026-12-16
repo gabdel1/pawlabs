@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-16 — Translated calculators back in search
+
+- The 30 translated calculator pages (German, Spanish, French, Hebrew, Italian and Portuguese) are indexable again, back in the sitemap and listed as translations on the English calculators. Search Console showed the Hebrew dog age and pregnancy calculators earning 19 of the site's 147 Google clicks in the last 28 days, so hiding them cost real visitors. The 14 trait-ranking sub-pages stay out of search.
+
 ## 2026-12-16 — Last six breed rankings rebuilt from sources
 
 - **Rebuilt:** terrier, toy, sporting and working group rankings for family life, quietest breeds, and lowest-shedding breeds for allergy sufferers. With this set, all 32 published ranking pages now rest only on the sourced breed profiles rather than PawLabs' own scores.

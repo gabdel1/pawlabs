@@ -1,5 +1,5 @@
 {
-  "_why": "Held back from search after AdSense rejected the site for low-value content (2026-12-15). The trait-ranking sub-pages re-sort one table 14 ways; the translated calculators carry 185-600 words each. Set a key to false to put that section back in search (pages, sitemap and hreflang follow it).",
+  "_why": "Held back from search after AdSense rejected the site for low-value content (2026-12-15). The trait-ranking sub-pages re-sort one table 14 ways; the translated calculators carry 185-600 words each. Set a key to false to put that section back in search (pages, sitemap and hreflang follow it). 2026-12-16: localToolPages back in search; Search Console showed the Hebrew calculators earning about 13% of the site's Google clicks (19 of 147 in 28 days).",
   "traitRankingPages": true,
-  "localToolPages": true
+  "localToolPages": false
 }
