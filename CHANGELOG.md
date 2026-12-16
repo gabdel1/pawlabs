@@ -1,6 +1,12 @@
 # Changelog
 
-## 2026-12-16 — Bouvier des Flandres profile, checked against sources
+## 2026-12-16 — Chinese Crested profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the American Chinese Crested Club, the OFA, published studies and McMillan et al. 2024.
+- **Energy:** 5/10 → 6/10 (AKC 3 of 5; the club calls the activity level medium to high).
+- Shedding 2/10 and barking 5/10 kept, matching the AKC's 1 and 3 of 5.
+- Child-friendly 7/10 kept, though the AKC scores 3 of 5 and the Kennel Club flags nervous temperament. Flagged for review.
+- New: the ship-dog history, the two varieties, skin and sun care, Breed Watch Category 2, CHIC tests, lens-luxation and heart figures, and a UK median lifespan of 13.4 years.## 2026-12-16 — Bouvier des Flandres profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the American Bouvier des Flandres Club, the Bouvier Health Foundation, the OFA, published studies and McMillan et al. 2024.
 - **Height:** 23–27 → 23.5–27.5 inches (AKC standard). **Energy:** 6/10 → 8/10 (AKC 4 of 5; the AKC says Bouviers suit owners who hike, jog or cycle).
