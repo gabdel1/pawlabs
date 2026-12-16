@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Pharaoh Hound profile, checked against sources
+## 2026-12-16 — Australian Terrier profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Australian Terrier Club of America, the OFA and published studies.
+- **Weight:** 12–14 → 14–20 pounds (AKC breed page 15–20; Kennel Club about 14). **Lifespan:** 12–15 → 11–15 years (AKC). **Shedding:** 4/10 → 3/10 (AKC 1 of 5; the club says Aussies shed their undercoat but not profusely). **Barking:** 7/10 → 5/10 (AKC 3 of 5; the club says Aussies are not yappers).
+- Energy 7/10 kept above the AKC's 3 of 5 because the AKC's own text calls the breed very active. Child-friendly 6/10 is below the AKC's 5 of 5; flagged for review.
+- New: the settler history and recognition dates, temperament with children and other dogs, exercise and prey drive, training, grooming, CHIC tests, the breed's high diabetes risk and kneecap figures. No UK median lifespan is available for this breed.## 2026-12-16 — Pharaoh Hound profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Pharaoh Hound Club of America, the OFA and McMillan et al. 2024.
 - **Lifespan:** 11–14 → 12–14 years (AKC; the UK median of 10 years rests on only 23 deaths).
