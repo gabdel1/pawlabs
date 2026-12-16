@@ -174,5 +174,19 @@ score, so the order is alphabetical. Breeds not in that file come after these.
 | 101 | [standard-schnauzer](https://pawlabs.org/breeds/standard-schnauzer) | 45 | 2026-12-16 |
 | 102 | [vizsla](https://pawlabs.org/breeds/vizsla) | 45 | 2026-12-16 |
 | 103 | [weimaraner](https://pawlabs.org/breeds/weimaraner) | 45 | 2026-12-16 |
-| 104 | [west-highland-white-terrier](https://pawlabs.org/breeds/west-highland-white-terrier) | 45 | |
+| 104 | [west-highland-white-terrier](https://pawlabs.org/breeds/west-highland-white-terrier) | 45 | 2026-12-16 |
 | 105 | [whippet](https://pawlabs.org/breeds/whippet) | 45 | 2026-12-16 |
+
+## Sixth batch
+
+Added 2026-12-16, after the fifth batch. None of the remaining profiles is in
+`data/search-demand.json`, so these are taken by AKC popularity instead (2025
+rank from each breed's AKC page, in brackets). Interest is shown as "–".
+
+| # | Profile | Interest | Upgraded |
+|---|---|---|---|
+| 106 | [miniature-american-shepherd](https://pawlabs.org/breeds/miniature-american-shepherd) (AKC 28) | – | 2026-12-16 |
+| 107 | [wirehaired-pointing-griffon](https://pawlabs.org/breeds/wirehaired-pointing-griffon) (AKC 51) | – | 2026-12-16 |
+| 108 | [italian-greyhound](https://pawlabs.org/breeds/italian-greyhound) (AKC 53) | – | 2026-12-16 |
+| 109 | [german-wirehaired-pointer](https://pawlabs.org/breeds/german-wirehaired-pointer) (AKC 58) | – | 2026-12-16 |
+| 110 | [dogue-de-bordeaux](https://pawlabs.org/breeds/dogue-de-bordeaux) | – | |
