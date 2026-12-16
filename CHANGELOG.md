@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Dandie Dinmont Terrier profile, checked against sources
+## 2026-12-16 — English Foxhound profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the OFA, McMillan et al. 2024 and published research.
+- **Height:** 21–25 → 23–25 inches (Kennel Club and FCI; AKC page 24). **Energy:** 9/10 → 8/10 (AKC 4 of 5; the Kennel Club suggests more than two hours a day). **Shedding:** 5/10 → 6/10 (AKC 3 of 5). **Barking:** 7/10 → 8/10 (AKC 5 of 5).
+- Child-friendly 7/10 kept. Weight and lifespan unchanged.
+- New: the 17th-century history and George Washington link, temperament with dogs and children, exercise and space needs, training, coat and ear care, bloat, published case reports, and the UK median lifespan of 13 years.## 2026-12-16 — Dandie Dinmont Terrier profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Dandie Dinmont Terrier Club of America, the OFA, McMillan et al. 2024 and published research.
 - **Shedding:** 3/10 → 2/10 (AKC 2 of 5; the AKC text, the Kennel Club and the breed club all say the coat does not shed). **Barking:** 6/10 → 5/10 (AKC 3 of 5; the club says Dandies do not bark excessively).
