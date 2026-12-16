@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-16 — Child-friendly scores: six breeds missed in the first pass
+
+- The same AKC conversion, for six breeds whose FAQ answers word the AKC rating differently: Afghan Hound 5 → 6, American English Coonhound 7 → 6, Bernese Mountain Dog 9 → 8, English Setter 8 → 7, Finnish Spitz 6 → 8 and Labrador Retriever 9 → 8.
+- Five comparisons that quoted these scores were corrected. The Jack Russell Terrier stays at 6: the AKC does not rate it, as it is not an AKC breed.
+
 ## 2026-12-16 — Child-friendly scores aligned with the AKC for every breed
 
 - **Method:** the same conversion as the first 23 breeds, now applied site-wide: the AKC's "good with young children" rating of 1, 3, 4 or 5 out of 5 becomes 2, 6, 7 or 8 out of 10.
