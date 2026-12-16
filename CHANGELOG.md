@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Dogo Argentino profile, checked against sources
+## 2026-12-16 — American Eskimo Dog profile, checked against sources
+
+- Rewritten from the AKC standard and breed page, the American Eskimo Dog Club of America, the OFA, published studies and McMillan et al. 2024. The Kennel Club and FCI do not recognise the breed.
+- **Barking:** 7/10 → 6/10. The AKC scores 3 of 5, but its standard calls the Eskie an excellent watchdog that barks at any stranger.
+- Energy 8/10 kept (AKC 4 of 5). Shedding 7/10 kept above the AKC's 3 of 5 because the AKC's own text says Eskies shed almost constantly. Child-friendly 7/10 is below the AKC's 5 of 5; flagged for review.
+- New: the German Spitz and circus history, the three sizes, temperament and training, grooming, CHIC tests, PRA, diabetes and hip figures, and lifespan data.## 2026-12-16 — Dogo Argentino profile, checked against sources
 
 - Rewritten from the AKC and FCI standards, the AKC breed page, the Dogo Argentino Club of America, the OFA and published studies. The Kennel Club does not recognise the breed, and it is banned in the UK.
 - **Height:** 24–27 → 24–26.5 inches (AKC standard). **Lifespan:** 10–15 → 9–15 years (AKC). **Energy:** 8/10 → 9/10 (AKC 5 of 5). **Shedding:** 5/10 → 8/10 (AKC 4 of 5).
