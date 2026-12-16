@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Belgian Laekenois profile, checked against sources
+## 2026-12-16 — Biewer Terrier profile, checked against sources
+
+- Rewritten from the revised 2026 AKC standard, the AKC breed page, the Biewer Terrier Club of America, the OFA and published research. The Kennel Club and FCI do not recognise the breed.
+- **Shedding:** 3/10 → 2/10 (AKC 1 of 5). **Barking:** 7/10 → 5/10 (AKC 3 of 5; the AKC says it is not a constant barker).
+- Energy 6/10 and child-friendly 6/10 kept (AKC 3 of 5 for both). Size and lifespan unchanged; the 2026 standard's 8–10 inches is noted next to the AKC page's 7–11.
+- New: the German origin and DNA study, temperament with children and pets, exercise, training and housetraining, coat care and allergies, digestive and dental notes, CHIC tests, kneecap figures and the CDDY study.## 2026-12-16 — Belgian Laekenois profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the American Belgian Laekenois Association and the OFA.
 - **Barking:** 6/10 → 5/10 (AKC 3 of 5, "occasional").
