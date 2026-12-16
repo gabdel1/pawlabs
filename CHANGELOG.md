@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-16 — Hebrew age and pregnancy calculators expanded
+
+- The two Hebrew calculators that earn the most Google clicks now carry the full explanation from their English versions, translated: why the seven-year rule is wrong and what changes at each life stage; why mating dates mislead, the three stages of labour and preparing for whelping. Each gets the English page's full FAQ and a sources line. No facts beyond the English pages.
+- Translated calculator pages can now carry optional sections and sources (`sections`, `sources` in src/i18n/tools); pages without them are unchanged.
+
 ## 2026-12-16 — New sourced comparison: Kerry Blue Terrier vs Airedale Terrier
 
 - **New page:** a two-breed comparison built only from the sourced Kerry Blue and Airedale profiles: size, coat, children, other dogs, exercise, training, grooming and allergies, barking, health and lifespan, with a sources list.

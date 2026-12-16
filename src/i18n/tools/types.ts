@@ -16,6 +16,7 @@
 export type ToolKey = 'age' | 'puppy' | 'food' | 'chocolate' | 'pregnancy';
 
 export interface Faq { q: string; a: string }
+export interface Section { h: string; p?: string[]; sub?: { h: string; p: string[] }[]; list?: string[] }
 
 interface PageText {
   /** URL segment after /<locale>/. */
@@ -28,6 +29,14 @@ interface PageText {
   /** Short name for the "more calculators" list. */
   short: string;
   intro: string[];
+  /**
+   * Optional longer explanation under the intro, translated from the English
+   * page's own sections (no facts the English page does not carry). Each
+   * section is a heading and paragraphs; `sub` adds third-level headings.
+   * `sources` lists the references the English page links to.
+   */
+  sections?: Section[];
+  sources?: { label: string; href: string }[];
   faqs: Faq[];
 }
 

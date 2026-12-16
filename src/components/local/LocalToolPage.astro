@@ -107,6 +107,26 @@ const ARTICLES_HEADING: Record<string, string> = { it: 'Articoli in italiano' };
     <div class="tool-body">
       <section class="tool-body tool-prose">
         {t.intro.map((p) => <p>{p}</p>)}
+        {(t.sections ?? []).map((sec) => (
+          <Fragment>
+            <h2 class="tool-h2">{sec.h}</h2>
+            {(sec.p ?? []).map((p) => <p>{p}</p>)}
+            {sec.list && <ul>{sec.list.map((li) => <li>{li}</li>)}</ul>}
+            {(sec.sub ?? []).map((sub) => (
+              <Fragment>
+                <h3 class="tool-h3">{sub.h}</h3>
+                {sub.p.map((p) => <p>{p}</p>)}
+              </Fragment>
+            ))}
+          </Fragment>
+        ))}
+        {t.sources && t.sources.length > 0 && (
+          <p class="tool-hint">
+            {t.sources.map((s, i) => (
+              <Fragment>{i > 0 && ' · '}<a href={s.href} rel="noopener">{s.label}</a></Fragment>
+            ))}
+          </p>
+        )}
         <p>
           <a href={`/tools/${english.slug}`} hreflang="en">{c.englishVersion} →</a>
         </p>
