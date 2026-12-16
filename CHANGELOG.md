@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Staffordshire Bull Terrier profile, checked against sources
+## 2026-12-16 — Standard Schnauzer profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Standard Schnauzer Club of America's flier (the club site blocked automated reading), the OFA, published studies and McMillan et al. 2024.
+- **Shedding:** 3/10 → 2/10 (AKC 1 of 5, "no shedding"; the Kennel Club says it sheds). **Barking:** 6/10 → 5/10 (AKC 3 of 5; FCI "not noisy"). Energy 7/10 kept (AKC 3 of 5, but the AKC calls the breed "energetic").
+- Child-friendly 6/10 kept, though the AKC scores 5 of 5 and the club and FCI describe the breed as very good with children; flagged for review.
+- New: the Bavarian farm-dog history, CHIC tests, the inherited DCM figures, toe-cancer and hip figures, and a UK median lifespan of 13 years.## 2026-12-16 — Staffordshire Bull Terrier profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Staffordshire Bull Terrier Club of America, the OFA, published studies and McMillan et al. 2024.
 - **Lifespan:** 12–14 → 12–15 years (AKC). **Energy:** 8/10 → 9/10 (AKC 5 of 5). Shedding 4/10 kept (AKC 3 of 5, but the club says shedding is minimal compared with fur-coated breeds). Barking 5/10 kept (AKC 3 of 5).
