@@ -250,3 +250,8 @@ rank from each breed's AKC page, in brackets). Interest is shown as "–".
 | 168 | [glen-of-imaal-terrier](https://pawlabs.org/breeds/glen-of-imaal-terrier) (AKC 165) | – | 2026-12-16 |
 | 169 | [sussex-spaniel](https://pawlabs.org/breeds/sussex-spaniel) (AKC 175) | – | 2026-12-16 |
 | 170 | [otterhound](https://pawlabs.org/breeds/otterhound) (AKC 189) | – | 2026-12-16 |
+| 171 | [american-hairless-terrier](https://pawlabs.org/breeds/american-hairless-terrier) (AKC 108) | – | 2026-12-16 |
+| 172 | [barbet](https://pawlabs.org/breeds/barbet) (AKC 129) | – | 2026-12-16 |
+| 173 | [american-water-spaniel](https://pawlabs.org/breeds/american-water-spaniel) (AKC 176) | – | 2026-12-16 |
+| 174 | [azawakh](https://pawlabs.org/breeds/azawakh) (AKC 195) | – | 2026-12-16 |
+| 175 | [belgian-laekenois](https://pawlabs.org/breeds/belgian-laekenois) (AKC 196) | – | 2026-12-16 |
