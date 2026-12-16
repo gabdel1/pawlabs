@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Italian Greyhound profile, checked against sources
+## 2026-12-16 — Miniature American Shepherd profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Miniature American Shepherd Club of the USA's health statement, the OFA and published studies. The breed is not in McMillan et al. 2024.
+- **Lifespan:** 12–15 → 12–13 years (AKC). **Barking:** 6/10 → 5/10 (AKC 3 of 5). Shedding 6/10 kept (AKC 3 of 5).
+- Energy 8/10 kept, though the AKC scores 5 of 5, because the AKC says the breed needs only a moderate amount of exercise. Child-friendly 7/10 kept.
+- New: the rodeo history, recognition dates, required DNA tests including NAD, MDR1, hip, eye and merle-deafness figures.## 2026-12-16 — Italian Greyhound profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Italian Greyhound Club of America, the OFA, published studies and McMillan et al. 2024.
 - **Weight:** maximum 15 → 14 pounds (AKC). **Lifespan:** 12–15 → 13–15 years (AKC health notes). **Barking:** 4/10 → 5/10 (AKC 3 of 5).
