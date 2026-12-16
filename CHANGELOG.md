@@ -1,6 +1,10 @@
 # Changelog
 
-## 2026-12-16 — Soft Coated Wheaten Terrier profile, checked against sources
+## 2026-12-16 — Staffordshire Bull Terrier profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Staffordshire Bull Terrier Club of America, the OFA, published studies and McMillan et al. 2024.
+- **Lifespan:** 12–14 → 12–15 years (AKC). **Energy:** 8/10 → 9/10 (AKC 5 of 5). Shedding 4/10 kept (AKC 3 of 5, but the club says shedding is minimal compared with fur-coated breeds). Barking 5/10 kept (AKC 3 of 5).
+- New: the breed's history, the club's warnings about other dogs, heat and harsh training, Breed Watch Category 2, CHIC tests, skin, elbow and hip figures, and UK lifespan figures.## 2026-12-16 — Soft Coated Wheaten Terrier profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Soft Coated Wheaten Terrier Club of America, the OFA, published studies and McMillan et al. 2024.
 - **Shedding:** 3/10 → 2/10 (AKC 1 of 5; the club and Kennel Club say the coat does not shed). **Barking:** 6/10 → 5/10 (AKC 3 of 5). Energy 8/10 kept (AKC 4 of 5).
