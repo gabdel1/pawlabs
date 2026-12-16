@@ -255,3 +255,8 @@ rank from each breed's AKC page, in brackets). Interest is shown as "–".
 | 173 | [american-water-spaniel](https://pawlabs.org/breeds/american-water-spaniel) (AKC 176) | – | 2026-12-16 |
 | 174 | [azawakh](https://pawlabs.org/breeds/azawakh) (AKC 195) | – | 2026-12-16 |
 | 175 | [belgian-laekenois](https://pawlabs.org/breeds/belgian-laekenois) (AKC 196) | – | 2026-12-16 |
+| 176 | [biewer-terrier](https://pawlabs.org/breeds/biewer-terrier) (AKC 74) | – | 2026-12-16 |
+| 177 | [bergamasco-sheepdog](https://pawlabs.org/breeds/bergamasco-sheepdog) (AKC 183) | – | 2026-12-16 |
+| 178 | [cirneco-dell-etna](https://pawlabs.org/breeds/cirneco-dell-etna) (AKC 184) | – | 2026-12-16 |
+| 179 | [canaan-dog](https://pawlabs.org/breeds/canaan-dog) (AKC 193) | – | 2026-12-16 |
+| 180 | [chinook](https://pawlabs.org/breeds/chinook) (AKC 198) | – | 2026-12-16 |
