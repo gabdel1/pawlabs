@@ -1,6 +1,12 @@
 # Changelog
 
-## 2026-12-16 — Azawakh profile, checked against sources
+## 2026-12-16 — Belgian Laekenois profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the American Belgian Laekenois Association and the OFA.
+- **Barking:** 6/10 → 5/10 (AKC 3 of 5, "occasional").
+- Energy 8/10, shedding 6/10 and child-friendly 6/10 kept (AKC 4, 3 and 3 of 5). Size and lifespan unchanged.
+- New: the Belgian history and AKC recognition, temperament with strangers and family, exercise, training and socialisation, coat care, health tests, OFA hip, elbow and eye figures, and a note that no published study covers the Laekenois itself.
+- Left out: the AKC's claim that it was a Belgian queen's favourite breed, which the breed club says no primary record supports.## 2026-12-16 — Azawakh profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the American Azawakh Association and the OFA.
 - **Height:** 24–29 → 23.5–29 inches (AKC breed page and Kennel Club). **Weight:** 37–55 → 33–55 pounds (AKC standard). **Energy:** 8/10 → 6/10 (AKC 3 of 5). **Barking:** 3/10 → 2/10 (AKC 1 of 5, "only to alert").
