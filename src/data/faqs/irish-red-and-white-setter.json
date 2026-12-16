@@ -5,21 +5,22 @@
   "model": "grok-4.20-0309-non-reasoning",
   "note": "Reviewed answer text. Edit freely — this file is the source of truth and is not regenerated on build. Some answers edited by hand.",
   "quick": {
-    "sheds": "Moderately, with feathering",
-    "hypoallergenic": "No — sheds dander",
-    "barks": "Infrequently, when bored"
+    "sheds": "Some",
+    "hypoallergenic": "No",
+    "barks": "Moderately"
   },
   "answers": {
-    "children": "Yes — Irish Red and White Setters are good with children thanks to their gentle nature and affectionate temperament. Their large athletic build and high energy require supervision during rough play but they carefully interact with toddlers using their fieldwork poise. The breed's stamina and intelligence help them engage in games without becoming overwhelming when given proper outlets. (PawLabs child-friendly score: 8/10)",
-    "other-pets": "Yes — Irish Red and White Setters generally get along with other pets because of their friendly disposition and sociable temperament. Bred for pointing and retrieving rather than pursuing quarry they show low prey drive around household animals although same-sex tension can appear if not introduced carefully.",
-    "exercise": "Irish Red and White Setters need two hours of vigorous daily exercise including off-leash runs and fieldwork simulations. Without this their high energy leads to destructive chewing or digging as the athletic build craves the miles of rough terrain it was developed to cover in Ireland. Scent games and structured hunts suit their intelligent hunter heritage.",
-    "shedding": "Yes — Irish Red and White Setters shed moderately year-round with heavier seasonal sheds. Their medium silky coat carries feathering that traps loose hair on furniture and clothing while the elegant patches require regular removal of undercoat to limit tracking from their active fieldwork lifestyle.",
-    "hypoallergenic": "The Irish Red and White Setter has a medium silky coat that sheds moderately and releases dander into the home. Its feathering on the legs, tail and ears traps loose hair that drifts onto furniture and clothing. No breed escapes the allergen entirely, and a heavily feathered setter is among the least likely candidates for a sensitive household.",
-    "training": "Irish Red and White Setters are moderately easy to train because their intelligence and biddability allow quick learning of commands when motivated by fieldwork tasks. Their high energy and affectionate drive respond best to positive methods that channel the stamina originally bred for pointing and retrieving game birds.",
-    "lifespan": "Irish Red and White Setters live 11-15 years. Their large athletic build and exceptional stamina support an active life yet the breed's health robustness score reflects vulnerability to certain genetic issues that can influence longevity in this elegant Irish hunter.",
-    "size": "Irish Red and White Setters reach 45-70 lb and stand 22-26 in tall. The substantial yet elegant build with fluid movement feels like a lively houseful of dog that needs space to stretch its long-legged frame developed for covering Irish hills and marshes.",
-    "barking": "Irish Red and White Setters do not bark a lot. Their quiet nature stems from the focused hunting background where excessive noise would disturb game and the low barking score reflects minimal vocalising except when separation anxiety surfaces after hours alone or during intense boredom that leads to other unwanted behaviours.",
-    "apartment": "No — Irish Red and White Setters do not suit apartment living well. Their high energy and need for vigorous daily runs combined with the tendency to become destructive when under-stimulated make settling indoors difficult for this large athletic breed originally developed for fieldwork across open Irish terrain.",
-    "first-time": "No — Irish Red and White Setters are not a good first dog. Their high energy demands consistent outlets and structured training to prevent destructive habits while the affectionate yet intense temperament requires experienced handling to manage the stamina and intelligence of this rare Irish hunting breed."
-  }
+    "children": "Irish Red and White Setters score 5 out of 5 with young children on the AKC's scale, and the Kennel Club standard calls them happy, good-natured and affectionate. They are large and high-spirited, so supervise play with small children and teach calm greetings. (PawLabs child-friendly score: 8/10)",
+    "other-pets": "Irish Red and White Setters score 5 out of 5 with other dogs on the AKC's scale and 5 out of 5 with strangers. They are bird dogs bred to find and point game, so introduce pet birds and other small animals carefully.",
+    "exercise": "Irish Red and White Setters are high-energy dogs that need a lot of exercise, the AKC says, and the Kennel Club suggests more than two hours a day. Protect a puppy's growing joints until 18 months: no jogging or biking, but plenty of free running.",
+    "shedding": "Irish Red and White Setters shed lightly: the AKC scores shedding 2 out of 5, though the Kennel Club says the breed does shed. An all-over weekly session with a soft brush and a slicker or comb keeps the feathering tangle-free. (PawLabs shedding score: 4/10)",
+    "hypoallergenic": "No, the Irish Red and White Setter is not on the AKC's list of breeds for people with allergies, and the Kennel Club says it sheds. People with dog allergies should spend time with adult Red and Whites before deciding whether one suits them.",
+    "training": "Irish Red and White Setters are very eager to please and respond well to positive methods with lots of praise, the AKC says, but their high spirits can make training a challenge. Keep sessions short, interesting and upbeat, and start puppy classes early.",
+    "lifespan": "Irish Red and White Setters live 11 to 15 years according to the AKC. The breed's gene pool is small, so ask breeders for hip and eye results and DNA tests for CLAD and progressive retinal atrophy, which the OFA's health programme asks for.",
+    "size": "The Irish Red and White Setter is a medium-to-large bird dog. Its standard gives heights of 24½ to 26 inches for dogs and 22½ to 24 for bitches, and the AKC gives weights of 42 to 60 and 35 to 50 pounds.",
+    "barking": "Irish Red and White Setters score 3 out of 5 for barking and 3 out of 5 as watchdogs on the AKC's scale, in the middle for both. They are friendly toward strangers, scoring 5 out of 5 for openness, so they are not guard dogs. (PawLabs barking score: 5/10)",
+    "apartment": "An Irish Red and White Setter needs a lot of exercise, and a bored one can be a handful, the AKC says. The Kennel Club suggests a large house and large garden and more than two hours of exercise a day, so apartment life is a stretch.",
+    "first-time": "An Irish Red and White Setter can suit an active first-time owner: it is eager to please and friendly with everyone. Plan for more than two hours of daily exercise, short upbeat training sessions, weekly grooming and a health-tested breeder."
+  },
+  "revised": "2026-12-16: rewritten against the AKC, Kennel Club and FCI standards, the AKC breed page, the Irish Red and White Setter Association of America, the OFA and published studies. See the sources at the end of the profile."
 }

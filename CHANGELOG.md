@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Black and Tan Coonhound profile, checked against sources
+## 2026-12-16 — Irish Red and White Setter profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Irish Red and White Setter Association of America, the OFA and published studies.
+- **Height:** 22–26 → 22.5–26 inches (standard). **Weight:** 45–70 → 35–60 pounds (AKC breed page). **Shedding:** 6/10 → 4/10 (AKC 2 of 5). **Barking:** 4/10 → 5/10 (AKC 3 of 5).
+- Energy 9/10 and child-friendly 8/10 kept (AKC 5 of 5 for both). Lifespan unchanged. The UK lifespan study does not report this breed.
+- New: the Irish history and AKC recognition, temperament, exercise and puppy joint care, training, coat care, CHIC tests, CLAD carrier studies, hip, eye and cancer figures.## 2026-12-16 — Black and Tan Coonhound profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the American Black and Tan Coonhound Club, the OFA and published research.
 - **Energy:** 8/10 → 6/10 (AKC 3 of 5; the AKC says the breed needs a moderate amount of exercise).
