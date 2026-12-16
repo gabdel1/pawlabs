@@ -1,6 +1,10 @@
 # Changelog
 
-## 2026-12-16 — German Pinscher profile, checked against sources
+## 2026-12-16 — Flat-Coated Retriever profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Flat-Coated Retriever Society of America, the OFA, published studies and McMillan et al. 2024.
+- **Height:** 22–24 → 22–24.5 in (AKC). **Energy:** 8/10 → 10/10 (AKC 5 of 5). **Barking:** 4/10 → 5/10 (AKC 3 of 5).
+- New: cancer figures from UK and Dutch studies, eye and kneecap screening results, and a UK median lifespan of 11.7 years.## 2026-12-16 — German Pinscher profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the German Pinscher Club of America, the OFA and published studies.
 - **Energy:** 8/10 → 9/10 (AKC 5 of 5, "high-energy"; the Kennel Club suggests up to an hour a day). **Shedding:** 4/10 → 6/10 (AKC 3 of 5). **Barking:** 6/10 → 5/10 (AKC 3 of 5; the standard says "not an excessive barker").
