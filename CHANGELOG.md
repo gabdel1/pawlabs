@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Tibetan Spaniel profile, checked against sources
+## 2026-12-16 — Irish Terrier profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Irish Terrier Club of America, the OFA, published studies and McMillan et al. 2024.
+- **Height:** 18–20 → 18–19 inches (AKC about 18; Kennel Club 19 for dogs). **Energy:** 8/10 → 7/10; the AKC scores 3 of 5 but its text describes abundant energy, so the score sits above a straight conversion. **Shedding:** 3/10 → 4/10 (AKC 2 of 5). **Barking:** 6/10 → 5/10 (AKC 3 of 5).
+- Child-friendly 6/10 is below the AKC's 5 of 5; flagged for review.
+- New: the Irish farm-dog history, temperament with dogs and strangers, fencing, coat stripping, hyperkeratosis and cystinuria, Breed Watch Category 2, and a UK median lifespan of 13.5 years.## 2026-12-16 — Tibetan Spaniel profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Tibetan Spaniel Club of America, the OFA, published studies and McMillan et al. 2024.
 - **Energy:** 5/10 → 6/10 (AKC 3 of 5). **Shedding:** 5/10 → 6/10 (AKC 3 of 5). **Barking:** 7/10 → 5/10 (AKC 3 of 5; the club says Tibbies do not bark unnecessarily).
