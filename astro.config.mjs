@@ -46,6 +46,19 @@ const donateEnabled = (() => {
   }
 })();
 
+/**
+ * Each breed page's photo, listed in the sitemap so Google Images sends
+ * visitors to the page rather than the bare file. Written by
+ * scripts/compute-sitemap-images.ts during prebuild; empty if missing.
+ */
+const sitemapImages = (() => {
+  try {
+    return JSON.parse(fs.readFileSync('data/sitemap-images.json', 'utf-8'));
+  } catch {
+    return {};
+  }
+})();
+
 const noindexedComparisons = new Set(
   (() => {
     try {
@@ -117,6 +130,8 @@ export default defineConfig({
           url.pathname = url.pathname.replace(/\/+$/, '');
         }
         item.url = url.toString();
+        const images = sitemapImages[key];
+        if (images?.length) item.img = images.map((i) => ({ url: i.url }));
         return item;
       },
     }),
