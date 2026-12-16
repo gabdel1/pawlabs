@@ -1,6 +1,10 @@
 # Changelog
 
-## 2026-12-16 — Brittany profile, checked against sources
+## 2026-12-16 — Cocker Spaniel profile, checked against sources
+
+- Rewritten from the AKC and Kennel Club standards and breed pages, the American Spaniel Club, the OFA, studies of glaucoma, cataract and ear disease, and McMillan et al. 2024.
+- **Height:** 14–15 → 13.5–15.5 in (AKC). **Coat length:** medium → long (AKC). **Energy:** 7/10 → 8/10 (AKC 4 of 5). **Shedding:** 5/10 → 6/10 (AKC 3 of 5).
+- New: the 1946 split from the English Cocker, the three colour varieties, glaucoma and ear-disease figures, and a UK median lifespan of 13.3 years.## 2026-12-16 — Brittany profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the American Brittany Club, the OFA, published studies and McMillan et al. 2024.
 - **Height:** 17–21 → 17.5–20.5 in (AKC standard). **Coat length:** medium → short (AKC). **Energy:** 9/10 → 10/10 (AKC 5 of 5).
