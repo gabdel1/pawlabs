@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Greater Swiss Mountain Dog profile, checked against sources
+## 2026-12-16 — Rat Terrier profile, checked against sources
+
+- Rewritten from the AKC standard and breed page, the Rat Terrier Club of America, the OFA and published studies. The Kennel Club and FCI do not recognise the breed.
+- **Shedding:** 4/10 → 5/10 (AKC 3 of 5; the club says they shed less than many breeds). **Barking:** 7/10 → 5/10 (AKC 3 of 5).
+- Energy 8/10 kept (AKC 4 of 5). Child-friendly 7/10 kept, though the AKC scores 5 of 5.
+- New: the farm-ratter history, the two sizes, the AKC's notes on children, other dogs and prey drive, health screening, lens-luxation, kneecap, hip and brain-tumour figures. The breed is not in the UK lifespan study.## 2026-12-16 — Greater Swiss Mountain Dog profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Greater Swiss Mountain Dog Club of America, the OFA and published studies.
 - **Height:** maximum 28 → 28.5 inches (AKC standard). **Shedding:** 5/10 → 6/10 (AKC 3 of 5; the club says the undercoat sheds all year). **Barking:** 5/10 → 6/10 (AKC 3 of 5, but the club says Swissies bark at just about anything).
