@@ -1,6 +1,10 @@
 # Changelog
 
-## 2026-12-16 — Nederlandse Kooikerhondje profile, checked against sources
+## 2026-12-16 — Welsh Springer Spaniel profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Welsh Springer Spaniel Club of America, the OFA, published studies and McMillan et al. 2024.
+- No score or size changes: energy 8/10, shedding 6/10, barking 5/10 and child-friendly 8/10 already match the AKC's 4, 3, 3 and 5 of 5.
+- New: the Iberian and Welsh history, temperament with children, strangers and other pets, exercise, training, grooming, CHIC tests, pectinate ligament dysplasia, hip and thyroid figures, and a UK median lifespan of 14 years.## 2026-12-16 — Nederlandse Kooikerhondje profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Nederlandse Kooikerhondje Club of the United States, the OFA and published studies.
 - **Barking:** 5/10 → 4/10 (AKC 3 of 5, but the standard says "not noisy" and the club "not generally noisy").
