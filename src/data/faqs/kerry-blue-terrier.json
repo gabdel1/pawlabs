@@ -5,21 +5,22 @@
   "model": "grok-4.20-0309-non-reasoning",
   "note": "Reviewed answer text. Edit freely — this file is the source of truth and is not regenerated on build.",
   "quick": {
-    "sheds": "Very little",
-    "hypoallergenic": "Often suggested",
-    "barks": "Moderately, protective"
+    "sheds": "No",
+    "hypoallergenic": "Tolerated by many",
+    "barks": "As a watchdog"
   },
   "answers": {
-    "children": "Kerry Blue Terriers are moderately good with children when the children are older. Their medium build and high energy suit active play with older kids yet their spirited nature and protective instincts can lead to them knocking smaller children over during zoomies; the breed's farm-dog history of guarding and herding also influences how they interact with little ones. (PawLabs child-friendly score: 6/10)",
-    "other-pets": "Kerry Blue Terriers do not always get along with other pets. Their vermin-hunting background gives them strong prey drive towards small animals while their dominant streak often creates tension with other dogs especially of the same sex; spirited and protective instincts further shape these interactions.",
-    "exercise": "Kerry Blue Terriers need at least one hour of vigorous daily exercise. Bred as all-purpose Irish farm dogs for hunting vermin and herding they thrive on brisk walks runs in fenced areas and challenging games of fetch; without enough activity their intelligence and energy turn into destructive digging and chewing.",
-    "shedding": "Kerry Blue Terriers shed very little year-round. Their medium curly single coat lacks the heavy undercoat of many breeds so loose hair stays trapped in the curls rather than covering furniture although regular grooming is still required to prevent matting; the striking blue-gray texture demands consistent care to stay tidy.",
-    "hypoallergenic": "The Kerry Blue Terrier has a medium-length curly coat that sheds very little and produces minimal loose hair around the home. Its soft, wavy fur requires frequent brushing and professional grooming to prevent matting, particularly behind the ears and on the legs where the texture tangles easily. While no breed is genuinely hypoallergenic, this terrier is among those often suggested to allergy sufferers because of its low shedding (PawLabs shedding score: 2/10).",
-    "training": "Kerry Blue Terriers are not the easiest dogs to train. Their high intelligence makes them quick to learn but stubbornness and strong will from their independent farm-dog heritage mean they often test boundaries; spirited temperament requires patient consistent handling to channel their protective instincts productively.",
-    "lifespan": "Kerry Blue Terriers live 12-15 years. Their medium size and versatile build from Irish farm work support this range although health robustness varies with the individual; spirited energetic nature helps them stay active well into later years when given proper outlets for their intelligence.",
-    "size": "Kerry Blue Terriers reach 33-40 lb and stand 17-19 in tall. This compact yet sturdy medium build feels solid and substantial in the home without being overwhelming; their muscular frame from vermin hunting and herding gives them surprising strength for their height.",
-    "barking": "Kerry Blue Terriers bark a moderate amount. Their protective instincts and history as Irish farm guards lead them to alert at strangers delivery drivers or unusual sounds while their spirited independent nature means they rarely bark without reason once the perceived threat passes.",
-    "apartment": "Kerry Blue Terriers can live in an apartment with careful management. Their adaptable nature allows them to settle indoors when given sufficient exercise yet their moderate barking from protective instincts and high energy can disturb neighbours if mental stimulation or daily runs are neglected.",
-    "first-time": "Kerry Blue Terriers are not ideal as a first dog. Their stubborn strong-willed temperament and dominance with other dogs demand an experienced handler who can channel the breed's intelligence and protective instincts; first-time owners may struggle with the spirited independence bred into these Irish terriers."
-  }
+    "children": "Kerry Blue Terriers score 4 out of 5 with young children on the AKC's scale. The breed club says a well-bred Kerry loves children and is an excellent playmate and guardian for older children, but children must be taught to treat it gently and with respect. (PawLabs child-friendly score: 6/10)",
+    "other-pets": "Kerry Blue Terriers score 2 out of 5 with other dogs on the AKC's scale. Like all terriers they can be scrappy with other dogs, the breed club says, so they are not necessarily good dog-park dogs; socialise them early and carefully.",
+    "exercise": "Kerry Blue Terriers have two speeds, the AKC says: they enjoy outdoor play, fetch or jogging, and also love relaxing with the family. A happy Kerry has a job, the club says, so sports help; the Kennel Club suggests up to an hour a day.",
+    "shedding": "Kerry Blue Terriers do not shed, the AKC says, so the soft coat must be thoroughly brushed and combed once a week to prevent mats, with a full grooming every six to eight weeks. Learning to trim takes practice. (PawLabs shedding score: 2/10)",
+    "hypoallergenic": "The Kerry Blue Terrier is on the AKC's list of breeds that many people with allergies tolerate, because its coat does not shed. The AKC stresses that no dog is 100% hypoallergenic, so meet adult Kerries before deciding whether the breed suits you.",
+    "training": "Kerry Blue Terriers are very smart and most enjoy agility, obedience, rally, herding and dock diving, the AKC says. Socialise early, start with an obedience class run by an instructor who knows terriers, and take regular outings, but avoid dog parks.",
+    "lifespan": "Kerry Blue Terriers live 12 to 15 years according to the AKC, and a 2024 UK study found a median of 12.4 years. Ask breeders for hip and eye results and DNA tests for cerebellar abiotrophy and degenerative myelopathy. A Swedish study also found a high risk of mammary tumours.",
+    "size": "The Kerry Blue Terrier is a medium-sized terrier. The AKC standard sets an ideal of 18½ inches for a male, with 17½ to 19 inches preferred for females, and a weight of 33 to 40 pounds for a mature male.",
+    "barking": "Kerry Blue Terriers score 4 out of 5 for barking and 5 out of 5 as watchdogs on the AKC's scale. A 1992 breed club article says that, properly trained, a Kerry should do no unnecessary barking. (PawLabs barking score: 6/10)",
+    "apartment": "A Kerry Blue Terrier is a good size for a house or apartment, the breed club says, but it does need exercise, and an older club article says its energy suits a home with a private yard. The Kennel Club lists a small house.",
+    "first-time": "A Kerry Blue Terrier can suit a committed first-time owner, but the breed club says it is not for everyone. Plan for weekly brushing and regular trimming, terrier-savvy obedience classes, daily exercise and care around other dogs, since Kerries can be scrappy."
+  },
+  "revised": "2026-12-16: rewritten against the AKC, Kennel Club and FCI standards, the AKC breed page, the United States Kerry Blue Terrier Club, the OFA, published studies and McMillan et al. 2024. See the sources at the end of the profile."
 }

@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Australian Terrier profile, checked against sources
+## 2026-12-16 — Kerry Blue Terrier profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the United States Kerry Blue Terrier Club, the OFA, published studies and McMillan et al. 2024.
+- **Height:** 17–19 → 17.5–19.5 inches (AKC preferred range). **Energy:** 7/10 → 8/10 (AKC 4 of 5).
+- Shedding 2/10 kept (AKC 1 of 5). Barking 6/10 kept just below the AKC's 4 of 5 because the club says a properly trained Kerry should do no unnecessary barking. Child-friendly 6/10 is below the AKC's 4 of 5; flagged for review.
+- New: the County Kerry history, temperament with children and other dogs, exercise, training, grooming and allergy note, CHIC tests, cerebellar abiotrophy, degenerative myelopathy, mammary tumour and hip figures, and the UK median lifespan of 12.4 years.## 2026-12-16 — Australian Terrier profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Australian Terrier Club of America, the OFA and published studies.
 - **Weight:** 12–14 → 14–20 pounds (AKC breed page 15–20; Kennel Club about 14). **Lifespan:** 12–15 → 11–15 years (AKC). **Shedding:** 4/10 → 3/10 (AKC 1 of 5; the club says Aussies shed their undercoat but not profusely). **Barking:** 7/10 → 5/10 (AKC 3 of 5; the club says Aussies are not yappers).
