@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-07",
-  "note": "Curated retirement list. Pages redirect to a topically related roundup where one exists, otherwise stay reachable with noindex. Nothing is deleted from the CMS. Also carries duplicate-angle articles produced by the planner bug fixed in 605f321; each redirects to the original it duplicated. On 2026-11-30 two look-alike head-to-heads were restored and rewritten (Cavalier King Charles Spaniel vs English Toy Spaniel, Smooth vs Wire Fox Terrier; American Water Spaniel vs Boykin Spaniel followed the same day): look-alike pairs turned out to be the comparisons that earn search clicks and Copilot citations, and the group roundups they redirected to did not answer the question. On 2026-12-07 the two busy-professionals roundups were folded into a rewritten full-time-workers page, and the second travel roundup into the first.",
+  "updated": "2026-12-16",
+  "note": "Curated retirement list. Pages redirect to a topically related roundup where one exists, otherwise stay reachable with noindex. Nothing is deleted from the CMS. Also carries duplicate-angle articles produced by the planner bug fixed in 605f321; each redirects to the original it duplicated. On 2026-11-30 two look-alike head-to-heads were restored and rewritten (Cavalier King Charles Spaniel vs English Toy Spaniel, Smooth vs Wire Fox Terrier; American Water Spaniel vs Boykin Spaniel followed the same day): look-alike pairs turned out to be the comparisons that earn search clicks and Copilot citations, and the group roundups they redirected to did not answer the question. On 2026-12-07 the two busy-professionals roundups were folded into a rewritten full-time-workers page, and the second travel roundup into the first. On 2026-12-16 the newborns/night-shifts quiet roundup was folded into the rebuilt quietest-breeds ranking.",
   "monitorOnly": [
     "anatolian-shepherd-dog-vs-bernese-mountain-dog-comparison"
   ],
@@ -348,6 +348,20 @@
         "english-springer-spaniel",
         "flat-coated-retriever",
         "vizsla"
+      ]
+    },
+    {
+      "slug": "quiet-dog-breeds-thin-walls-newborn-night-shifts",
+      "title": "Quiet Dog Breeds for Thin Walls, Newborns or Night Shifts",
+      "redirectTo": "/compare/quietest-dog-breeds-thin-walls-night-shifts",
+      "why": "duplicate angle: the same quiet-breeds question, still ranked on PawLabs scores; the sourced quietest-breeds ranking answers it",
+      "breeds": [
+        "chinook",
+        "akita",
+        "bullmastiff",
+        "dogue-de-bordeaux",
+        "mastiff",
+        "newfoundland"
       ]
     }
   ]
