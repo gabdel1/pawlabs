@@ -1,6 +1,10 @@
 # Changelog
 
-## 2026-12-16 — Redbone Coonhound profile, checked against sources
+## 2026-12-16 — Anatolian Shepherd Dog profile, checked against sources
+
+- Rewritten from the AKC and Kennel Club standards and breed pages, the Anatolian Shepherd Dog Club of America, the FCI, OFA statistics and McMillan et al. 2024.
+- **Shedding:** 7/10 → 6/10 (AKC 3 of 5). **Barking:** 6/10 → 5/10 (AKC 3 of 5; the club says adults are usually quiet).
+- New: the breed club's advice on children, fencing and strangers, the FCI's 2018 renaming, OFA hip and elbow figures, and a UK median lifespan of 10.1 years.## 2026-12-16 — Redbone Coonhound profile, checked against sources
 
 - Rewritten from the AKC and UKC standards, the AKC breed page, the National Redbone Coonhound Club and OFA statistics.
 - **Shedding:** 5/10 → 6/10 (AKC 3 of 5). Energy stays at 9/10: the AKC scores 3 of 5 but says the breed "needs a lot of physical activity".
