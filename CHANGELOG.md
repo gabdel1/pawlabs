@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Icelandic Sheepdog profile, checked against sources
+## 2026-12-16 — Danish-Swedish Farmdog profile, checked against sources
+
+- Rewritten from the AKC and FCI standards, the AKC breed page, the Danish/Swedish Farmdog Club of America, the OFA and published research. The Kennel Club does not recognise the breed.
+- **Height:** 12–15 → 12½–14½ inches (AKC breed page). **Weight:** 15–25 → 15–20 pounds (AKC breed page). **Lifespan:** 12–15 → 11–13 years (AKC). **Barking:** 6/10 → 5/10 (AKC 3 of 5).
+- Energy 8/10, shedding 4/10 and child-friendly 7/10 kept.
+- New: the Danish Pincher history and revival, temperament, exercise, grooming, hip dysplasia figures from Sweden and Norway, OFA results, mast cell tumour risk and genetic diversity.## 2026-12-16 — Icelandic Sheepdog profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Icelandic Sheepdog Association of America, the OFA and published research.
 - **Height:** 16–18 → 16½–18 inches (AKC standard). **Weight:** 20–30 → 25–30 pounds (AKC breed page). **Shedding:** 7/10 → 6/10 (AKC 3 of 5, "a fair amount"). **Barking:** 6/10 → 7/10 (AKC 4 of 5).
