@@ -1,6 +1,10 @@
 # Changelog
 
-## 2026-12-16 — Australian Cattle Dog profile, checked against sources
+## 2026-12-16 — Redbone Coonhound profile, checked against sources
+
+- Rewritten from the AKC and UKC standards, the AKC breed page, the National Redbone Coonhound Club and OFA statistics.
+- **Shedding:** 5/10 → 6/10 (AKC 3 of 5). Energy stays at 9/10: the AKC scores 3 of 5 but says the breed "needs a lot of physical activity".
+- New: the Birdsong foundation and "saddleback" history, the breed club's health-testing policy, and the OFA hip figure.## 2026-12-16 — Australian Cattle Dog profile, checked against sources
 
 - Rewritten from the AKC and Kennel Club standards and breed pages, the AKC's breed guide, the Australian Cattle Dog Club of America, the OFA, Australian deafness studies, an Italian eye-disease study and McMillan et al. 2024.
 - **Energy:** 9/10 → 10/10 (AKC 5 of 5). **Barking:** 5/10 → 2/10 (AKC 1 of 5).
