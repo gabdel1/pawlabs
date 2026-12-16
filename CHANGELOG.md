@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — American Hairless Terrier profile, checked against sources
+## 2026-12-16 — Barbet profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Barbet Club of America and the OFA.
+- **Height:** 19–24 → 19–24.5 inches (AKC standard). **Energy:** 8/10 → 6/10 (AKC 3 of 5; the AKC calls it calm once exercised). **Shedding:** 3/10 → 2/10 (AKC 1 of 5).
+- Barking 5/10 and child-friendly 7/10 kept (AKC 3 of 5 for both; the club says most Barbets have a natural affinity for children). Weight and lifespan unchanged.
+- New: the French history and near-extinction, temperament with children and dogs, exercise and water work, training, coat care, allergies, CHIC tests, and OFA hip, elbow and PRA figures.## 2026-12-16 — American Hairless Terrier profile, checked against sources
 
 - Rewritten from the AKC standard and breed page, the American Hairless Terrier Club of America, the OFA and published research. The Kennel Club and FCI do not recognise the breed.
 - **Height:** 10–16 → 12–16 inches (AKC standard). **Weight:** 12–16 → 12–28 pounds (AKC breed page and club). **Energy:** 8/10 → 6/10 (AKC 3 of 5, "only moderate exercise needs"). **Barking:** 6/10 → 5/10 (AKC 3 of 5).
