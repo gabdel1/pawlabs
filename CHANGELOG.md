@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Pyrenean Shepherd profile, checked against sources
+## 2026-12-16 — Norwegian Lundehund profile, checked against sources
+
+- Rewritten from the AKC and FCI standards, the AKC breed page, the Norwegian Lundehund Association of America, the OFA and published research. The Kennel Club does not recognise the breed.
+- **Weight:** 13–15 → 12–18 pounds (AKC breed page). **Energy:** 7/10 → 6/10 (AKC 3 of 5, "medium to high energy"). **Barking:** 6/10 → 7/10 (AKC 4 of 5).
+- Shedding 6/10 and child-friendly 6/10 kept. Height and lifespan unchanged.
+- New: the puffin-hunting history and near-extinction, the breed's unique anatomy, temperament, exercise, training, grooming, protein-losing enteropathy, CHIC tests, and the genetic diversity studies.## 2026-12-16 — Pyrenean Shepherd profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Pyrenean Shepherd Club of America, the OFA and published research.
 - **Lifespan:** 12–16 → 15–17 years (the breed club's figure; the AKC gives 17–19 and the Kennel Club over 12).
