@@ -1,6 +1,10 @@
 # Changelog
 
-## 2026-12-16 — Finnish Spitz profile, checked against sources
+## 2026-12-16 — English Springer Spaniel profile, checked against sources
+
+- Rewritten from the AKC and Kennel Club standards and breed pages, the English Springer Spaniel Field Trial Association, the OFA, published studies and McMillan et al. 2024.
+- **Shedding:** 7/10 → 6/10 (AKC 3 of 5).
+- New: the field and show lines, the breed club's required tests, the 2005 aggression survey, OFA hip and elbow figures, and a UK median lifespan of 13.5 years.## 2026-12-16 — Finnish Spitz profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Finnish Spitz Club of America, the OFA and published studies.
 - **Height:** 15–20 → 15.5–20 in (AKC). **Lifespan:** 12–15 → 13–15 years (AKC and breed club). **Shedding:** 7/10 → 6/10 (AKC 3 of 5).
