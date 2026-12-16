@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Polish Lowland Sheepdog profile, checked against sources
+## 2026-12-16 — Treeing Walker Coonhound profile, checked against sources
+
+- Rewritten from the AKC and UKC standards, the AKC breed page, the National Treeing Walker Coonhound Association and the OFA. The breed is not recognised by the Kennel Club or the FCI, and is not in McMillan et al. 2024.
+- **Lifespan:** 12–14 → 12–13 years (AKC; the club gives 10–12). **Energy:** 8/10 → 9/10 (AKC 5 of 5). **Shedding:** 4/10 → 6/10 (AKC 3 of 5).
+- Barking 8/10 kept above the AKC's 4 of 5: the breed is bred to bay, and the club warns about neighbours. Child-friendly 6/10 is below the AKC's 5 of 5 and the club's "very good with children"; flagged for review.
+- New: the name and history, temperament, exercise and prey drive, training, grooming and ear care, CHIC tests and the conflicting weight and lifespan figures.## 2026-12-16 — Polish Lowland Sheepdog profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the American Polski Owczarek Nizinny Club, the OFA, published studies and McMillan et al. 2024.
 - **Shedding:** 6/10 → 4/10 (AKC 2 of 5; the Kennel Club says it sheds). **Barking:** 5/10 → 7/10 (AKC 4 of 5).
