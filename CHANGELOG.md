@@ -1,6 +1,10 @@
 # Changelog
 
-## 2026-12-16 — Vizsla profile, checked against sources
+## 2026-12-16 — Weimaraner profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Weimaraner Club of America, the OFA, published studies and McMillan et al. 2024.
+- **Shedding:** 5/10 → 6/10 (AKC 3 of 5). Energy 9/10 (AKC 5 of 5) and barking 5/10 (AKC 3 of 5) kept.
+- New: the Weimar history, the club's warnings on training and separation anxiety, CHIC tests, bloat, vaccine-reaction, skin-tumour and hip figures, and a UK median lifespan of 12.8 years.## 2026-12-16 — Vizsla profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Vizsla Club of America, the OFA, published studies and McMillan et al. 2024.
 - **Shedding:** 5/10 → 6/10 (AKC 3 of 5). **Barking:** 4/10 → 5/10 (AKC 3 of 5). Energy 9/10 kept (AKC 5 of 5).
