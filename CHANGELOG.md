@@ -1,6 +1,10 @@
 # Changelog
 
-## 2026-12-16 — Rhodesian Ridgeback profile, checked against sources
+## 2026-12-16 — Saint Bernard profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Saint Bernard Club of America, the OFA, published studies and McMillan et al. 2024.
+- **Energy:** 4/10 → 5/10 (AKC 3 of 5, but "only requires a moderate amount of exercise", one long walk or half-hour play a day). **Barking:** 3/10 → 2/10 (AKC 1 of 5). **Shedding:** 8/10 kept (AKC 3 of 5, but the breed club says "they shed a lot").
+- New: the hospice history, the club's notes on children, drool and shedding, Breed Watch Category 3, bloat, hip, bone-cancer and ectropion figures, and a UK median lifespan of 9.3 years.## 2026-12-16 — Rhodesian Ridgeback profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Rhodesian Ridgeback Club of the United States, the OFA, published studies and McMillan et al. 2024.
 - **Energy:** 8/10 → 7/10 (AKC 3 of 5 and "moderate amount of exercise", but the Kennel Club says more than 2 hours a day and the breed loves to run). **Barking:** 5/10 → 3/10 (AKC 2 of 5; club "generally quiet in the house"). **Shedding:** 4/10 kept (AKC 3 of 5, but the AKC says "does shed somewhat" and the club "don't shed much").
