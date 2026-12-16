@@ -230,3 +230,8 @@ rank from each breed's AKC page, in brackets). Interest is shown as "–".
 | 148 | [ibizan-hound](https://pawlabs.org/breeds/ibizan-hound) (AKC 174) | – | 2026-12-16 |
 | 149 | [welsh-terrier](https://pawlabs.org/breeds/welsh-terrier) (AKC 114) | – | 2026-12-16 |
 | 150 | [berger-picard](https://pawlabs.org/breeds/berger-picard) (AKC 166) | – | 2026-12-16 |
+| 151 | [miniature-bull-terrier](https://pawlabs.org/breeds/miniature-bull-terrier) (AKC 105) | – | 2026-12-16 |
+| 152 | [entlebucher-mountain-dog](https://pawlabs.org/breeds/entlebucher-mountain-dog) (AKC 178) | – | 2026-12-16 |
+| 153 | [pharaoh-hound](https://pawlabs.org/breeds/pharaoh-hound) (AKC 180) | – | 2026-12-16 |
+| 154 | [australian-terrier](https://pawlabs.org/breeds/australian-terrier) (AKC 150) | – | 2026-12-16 |
+| 155 | [kerry-blue-terrier](https://pawlabs.org/breeds/kerry-blue-terrier) (AKC 155) | – | 2026-12-16 |
