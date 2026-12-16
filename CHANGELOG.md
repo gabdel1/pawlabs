@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Barbet profile, checked against sources
+## 2026-12-16 — American Water Spaniel profile, checked against sources
+
+- Rewritten from the AKC and FCI standards, the AKC breed page, the Kennel Club, the American Water Spaniel Club, the OFA and published research.
+- **Energy:** 8/10 → 6/10 (AKC 3 of 5). **Shedding:** 6/10 → 3/10 (AKC 1 of 5 and the Kennel Club says it does not shed; kept above 2 because the AKC's own grooming advice mentions a shedding season).
+- Barking 5/10 and child-friendly 7/10 kept (AKC 3 of 5 for both; the club says the breed is good with children when socialised and supervised). Size and lifespan unchanged.
+- New: the Great Lakes history and rarity, temperament, exercise needs, training, coat care, CHIC tests, hip, DM, eye and heart figures, and the club's notes on alopecia.## 2026-12-16 — Barbet profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Barbet Club of America and the OFA.
 - **Height:** 19–24 → 19–24.5 inches (AKC standard). **Energy:** 8/10 → 6/10 (AKC 3 of 5; the AKC calls it calm once exercised). **Shedding:** 3/10 → 2/10 (AKC 1 of 5).
