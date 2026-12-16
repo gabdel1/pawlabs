@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Black Russian Terrier profile, checked against sources
+## 2026-12-16 — Affenpinscher profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Affenpinscher Club of America, the OFA, published studies and McMillan et al. 2024.
+- **Barking:** 7/10 → 5/10 (AKC 3 of 5; the standard calls the breed generally quiet).
+- Energy 6/10 kept (AKC 3 of 5). Shedding 3/10 kept below the AKC's 3 of 5 because the AKC lists the breed as suited to allergy sufferers. Child-friendly 5/10 kept: the AKC scores 3 of 5 but says Affens are not good choices for homes with young children.
+- New: the ratter history, temperament, training, coat care, CHIC tests, hip and airway figures, and a UK median lifespan of 9.3 years, well below the AKC's range.## 2026-12-16 — Black Russian Terrier profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Black Russian Terrier Club of America, the OFA, published studies and McMillan et al. 2024.
 - **Energy:** 6/10 → 8/10 (AKC 4 of 5). **Shedding:** 5/10 → 6/10 (AKC 3 of 5). **Barking:** 6/10 → 5/10 (AKC 3 of 5).
