@@ -1,6 +1,10 @@
 # Changelog
 
-## 2026-12-16 — Whippet profile, checked against sources
+## 2026-12-16 — German Wirehaired Pointer profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the German Wirehaired Pointer Club of America's flier (the club site blocked automated reading), the OFA, published studies and McMillan et al. 2024.
+- **Lifespan:** 12–14 → 14–16 years (AKC; the club says many reach 14–16). The UK median of 13 years is also given. Energy 9/10, shedding 4/10, barking 5/10 and child-friendly 6/10 kept; they already match the AKC scores.
+- New: the Deutsch-Drahthaar history, the club's notes on companionship, children and prey drive, CHIC and Kennel Club tests, von Willebrand, thyroid and hip figures.## 2026-12-16 — Whippet profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page and article, the American Whippet Club, the OFA, published studies and McMillan et al. 2024.
 - **Height:** minimum 18 → 19 inches (AKC standard). **Shedding:** 3/10 → 4/10 (AKC 2 of 5). Barking 2/10 kept (AKC 1 of 5).
