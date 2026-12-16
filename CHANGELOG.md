@@ -1,6 +1,10 @@
 # Changelog
 
-## 2026-12-16 — Nova Scotia Duck Tolling Retriever profile, checked against sources
+## 2026-12-16 — Norwegian Elkhound profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Norwegian Elkhound Association of America, the OFA, published studies and McMillan et al. 2024.
+- **Barking:** 8/10 → 7/10 (AKC 4 of 5). Energy 8/10 kept (AKC 4 of 5). Shedding 7/10 kept (AKC 3 of 5, but the breed club says the undercoat "sheds profusely twice a year").
+- New: the breed's Viking history, the club's exercise and training advice, CHIC tests, hip, glaucoma, chondrodysplasia and kidney figures, and a UK median lifespan of 12.9 years.## 2026-12-16 — Nova Scotia Duck Tolling Retriever profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Nova Scotia Duck Tolling Retriever Club (USA), the OFA, published studies and McMillan et al. 2024.
 - **Lifespan:** 10–14 → 12–14 years (AKC; UK median 13.2). **Energy:** 8/10 → 9/10 (AKC 5 of 5). **Barking:** 5/10 → 4/10 (AKC 2 of 5; "generally quiet dogs").
