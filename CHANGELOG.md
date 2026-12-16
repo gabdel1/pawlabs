@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Wire Fox Terrier profile, checked against sources
+## 2026-12-16 — Pointer profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the American Pointer Club, the OFA and published studies.
+- **Energy:** 9/10 → 8/10 (AKC 4 of 5). **Shedding:** 5/10 → 6/10 (AKC 3 of 5). **Barking:** 4/10 → 5/10 (AKC 3 of 5).
+- Child-friendly 7/10 is above the AKC's 3 of 5; flagged for review.
+- New: the English history, the club's notes on children, other animals, exercise and being alone, coat care, CHIC tests, hip and thyroid figures, and bloat.## 2026-12-16 — Wire Fox Terrier profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Wire Fox Terrier Association, the OFA, published studies and McMillan et al. 2024.
 - **Energy:** 9/10 → 8/10 (AKC 4 of 5).
