@@ -1,6 +1,10 @@
 # Changelog
 
-## 2026-12-16 — Newfoundland profile, checked against sources
+## 2026-12-16 — Leonberger profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Leonberger Club of America, the OFA, published studies and McMillan et al. 2024.
+- **Height:** 25–31 in → 25.5–31.5 in (AKC standard). **Shedding:** 9/10 → 8/10 (AKC 4 of 5, "shed a lot"). Energy 6/10 and barking 5/10 kept (AKC 3 of 5 each).
+- New: the breed club's required tests, nerve disease, bone cancer and OFA figures, and lifespan data showing a median of 10 years in the UK and 7.7 years in a 2004 survey.## 2026-12-16 — Newfoundland profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Newfoundland Club of America, the OFA, published studies and McMillan et al. 2024.
 - **Barking:** 3/10 → 2/10 (AKC 1 of 5, "only to alert"). Energy 5/10 kept (AKC 3 of 5; "at least a half-hour of moderate exercise daily"). Shedding 8/10 kept (AKC 3 of 5, but the breed club says Newfs "shed. A lot.").
