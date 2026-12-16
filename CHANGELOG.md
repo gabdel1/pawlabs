@@ -1,6 +1,10 @@
 # Changelog
 
-## 2026-12-16 — Dalmatian profile, checked against sources
+## 2026-12-16 — German Pinscher profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the German Pinscher Club of America, the OFA and published studies.
+- **Energy:** 8/10 → 9/10 (AKC 5 of 5, "high-energy"; the Kennel Club suggests up to an hour a day). **Shedding:** 4/10 → 6/10 (AKC 3 of 5). **Barking:** 6/10 → 5/10 (AKC 3 of 5; the standard says "not an excessive barker").
+- New: the breed's rat-catching history, the breed club's required tests, the German cataract study and OFA figures.## 2026-12-16 — Dalmatian profile, checked against sources
 
 - Rewritten from the AKC and Kennel Club standards and breed pages, the Dalmatian Club of America, the OFA, published studies and McMillan et al. 2024.
 - **Shedding:** 7/10 → 8/10 (AKC 4 of 5).
