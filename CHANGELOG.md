@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-15 — German Shorthaired Pointer profile, checked against sources
+## 2026-12-15 — Jack Russell Terrier profile, checked against sources
+
+- Rewritten from the Kennel Club and FCI standards, the Kennel Club breed page, the Jack Russell Terrier Club of America, the AKC's Russell and Parson Russell pages, studies on lens luxation, ataxia, deafness and kneecap luxation, VetCompass life tables and McMillan et al. 2024.
+- **Height:** 10–15 → 10–12 in, and **weight:** 13–17 → 11–13 lb, following the Kennel Club and FCI Jack Russell standards. The old weight was the AKC's figure for the Parson Russell. The page explains the JRTCA's 10–15 in.
+- **Lifespan:** 13–16 → 12–15 years (VetCompass 12.7, McMillan median 13.3).
+- New: the naming tangle between the Kennel Club, FCI, AKC and JRTCA, the club's warnings about small pets, other dogs and children under 6, and the health tests.## 2026-12-15 — German Shorthaired Pointer profile, checked against sources
 
 - Rewritten from the AKC and Kennel Club standards and breed pages, the German Shorthaired Pointer Club of America, the OFA, studies on cone degeneration, exfoliative cutaneous lupus and von Willebrand disease, and McMillan et al. 2024.
 - **Energy:** 9/10 → 10/10 (AKC 5 of 5). **Shedding:** 5/10 → 6/10 (AKC 3 of 5).
