@@ -1,6 +1,10 @@
 # Changelog
 
-## 2026-12-16 — Bracco Italiano profile, checked against sources
+## 2026-12-16 — Lagotto Romagnolo profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Lagotto Romagnolo Club of America, the OFA, and studies of juvenile epilepsy, storage disease and eye disease.
+- No numeric changes: size, lifespan and scores already matched the AKC. The page now gives the breed club's lower lifespan experience (10–13 years) beside the AKC's 15–17.
+- New: the Ravenna water-dog and truffle-dog history, the club's candid answers on children, barking and grooming, and OFA carrier rates for the two DNA-tested diseases.## 2026-12-16 — Bracco Italiano profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Bracco Italiano Club of America, the UK Bracco Italiano Club, the OFA, a kidney disease study and McMillan et al. 2024.
 - **Height:** 22–26 → 21–27 in and **weight:** 55–88 → 55–90 lb (AKC standard).
