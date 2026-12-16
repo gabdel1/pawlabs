@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Norwegian Lundehund profile, checked against sources
+## 2026-12-16 — Toy Fox Terrier profile, checked against sources
+
+- Rewritten from the AKC standard, the AKC breed page, the American Toy Fox Terrier Club, the OFA, McMillan et al. 2024 and published research. The Kennel Club and FCI do not recognise the breed.
+- **Height:** 8–11 → 8½–11½ inches (AKC standard). **Weight:** 3–7 → 4–9 pounds (AKC breed page). **Shedding:** 4/10 → 6/10 (AKC 3 of 5).
+- Energy 8/10, barking 7/10 and child-friendly 6/10 kept. Lifespan unchanged.
+- New: the American history, coat and colours, temperament, exercise, training, grooming, obesity risk, CHIC tests, OFA results, the congenital hypothyroidism study, and the UK median lifespan of 12.9 years.## 2026-12-16 — Norwegian Lundehund profile, checked against sources
 
 - Rewritten from the AKC and FCI standards, the AKC breed page, the Norwegian Lundehund Association of America, the OFA and published research. The Kennel Club does not recognise the breed.
 - **Weight:** 13–15 → 12–18 pounds (AKC breed page). **Energy:** 7/10 → 6/10 (AKC 3 of 5, "medium to high energy"). **Barking:** 6/10 → 7/10 (AKC 4 of 5).
