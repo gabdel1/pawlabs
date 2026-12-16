@@ -122,11 +122,11 @@ share the same seed score, so the order within the batch is alphabetical.
 
 | # | Profile | Interest | Upgraded |
 |---|---|---|---|
-| 61 | [belgian-sheepdog](https://pawlabs.org/breeds/belgian-sheepdog) | 45 | |
-| 62 | [belgian-tervuren](https://pawlabs.org/breeds/belgian-tervuren) | 45 | |
-| 63 | [brittany-spaniel](https://pawlabs.org/breeds/brittany-spaniel) | 45 | |
-| 64 | [cocker-spaniel](https://pawlabs.org/breeds/cocker-spaniel) | 45 | |
-| 65 | [curly-coated-retriever](https://pawlabs.org/breeds/curly-coated-retriever) | 45 | |
+| 61 | [belgian-sheepdog](https://pawlabs.org/breeds/belgian-sheepdog) | 45 | 2026-12-16 |
+| 62 | [belgian-tervuren](https://pawlabs.org/breeds/belgian-tervuren) | 45 | 2026-12-16 |
+| 63 | [brittany-spaniel](https://pawlabs.org/breeds/brittany-spaniel) | 45 | 2026-12-16 |
+| 64 | [cocker-spaniel](https://pawlabs.org/breeds/cocker-spaniel) | 45 | 2026-12-16 |
+| 65 | [curly-coated-retriever](https://pawlabs.org/breeds/curly-coated-retriever) | 45 | 2026-12-16 |
 | 66 | [dalmatian](https://pawlabs.org/breeds/dalmatian) | 45 | |
 | 67 | [english-setter](https://pawlabs.org/breeds/english-setter) | 45 | |
 | 68 | [english-springer-spaniel](https://pawlabs.org/breeds/english-springer-spaniel) | 45 | |
