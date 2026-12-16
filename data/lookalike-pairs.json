@@ -1,8 +1,9 @@
 {
   "note": "Breeds people mistake for each other or routinely weigh up against each other. Curated by hand, like retired-comparisons.json: whether two dogs are confused is an editorial judgement, and the generator writes head-to-heads only for these pairs or for breeds that share a narrow family name and size. Add or remove pairs here; slugs must match published breeds.",
-  "updated": "2026-11-30",
+  "updated": "2026-12-16",
   "pairs": [
     ["affenpinscher", "brussels-griffon"],
+    ["airedale-terrier", "kerry-blue-terrier"],
     ["airedale-terrier", "welsh-terrier"],
     ["akita", "shiba-inu"],
     ["alaskan-malamute", "siberian-husky"],

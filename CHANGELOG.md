@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-16 — New sourced comparison: Kerry Blue Terrier vs Airedale Terrier
+
+- **New page:** a two-breed comparison built only from the sourced Kerry Blue and Airedale profiles: size, coat, children, other dogs, exercise, training, grooming and allergies, barking, health and lifespan, with a sources list.
+- **Why:** Search Console showed "kerry blue terrier vs airedale" getting impressions at about position 10 while landing on a retired three-way page. That old AmStaff/Kerry Blue/Airedale address now redirects (301) here instead of to the terrier ranking, and the pair is added to the look-alike list so the demand filter does not hide it.
+
 ## 2026-12-16 — Translated calculators back in search
 
 - The 30 translated calculator pages (German, Spanish, French, Hebrew, Italian and Portuguese) are indexable again, back in the sitemap and listed as translations on the English calculators. Search Console showed the Hebrew dog age and pregnancy calculators earning 19 of the site's 147 Google clicks in the last 28 days, so hiding them cost real visitors. The 14 trait-ranking sub-pages stay out of search.
