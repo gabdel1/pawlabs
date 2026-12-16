@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Smooth Fox Terrier profile, checked against sources
+## 2026-12-16 — Bluetick Coonhound profile, checked against sources
+
+- Rewritten from the AKC standard and breed page, the National Bluetick Coonhound Association flyer, the OFA and published studies. The Kennel Club and FCI do not recognise the breed.
+- **Shedding:** 4/10 → 6/10 (AKC 3 of 5). **Barking:** 9/10 → 8/10, one above the AKC's 4 of 5 because the AKC's own text describes loud baying.
+- Energy 8/10 and child-friendly 6/10 kept (AKC 4 and 3 of 5). Size and lifespan unchanged.
+- New: the Lafayette and Tennessee history, temperament, exercise, training, coat care, bloat, hip figures, and the blastomycosis and hookworm risk studies.## 2026-12-16 — Smooth Fox Terrier profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the American Fox Terrier Club flyer, the OFA and published studies.
 - **Shedding:** 4/10 → 6/10 (AKC 3 of 5; the Kennel Club says the breed sheds). **Barking:** 7/10 → 8/10 (AKC 5 of 5).
