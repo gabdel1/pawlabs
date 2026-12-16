@@ -1,6 +1,10 @@
 # Changelog
 
-## 2026-12-16 — Papillon profile, checked against sources
+## 2026-12-16 — Pekingese profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Pekingese Club of America, published studies and McMillan et al. 2024.
+- **Barking:** 6/10 → 2/10 (AKC 1 of 5, "only to alert"). **Energy:** 3/10 → 4/10 (AKC 3 of 5, but it calls Pekes "fairly sedate most of the time" with "only modest exercise requirements"). Shedding 6/10 kept (AKC 3 of 5).
+- New: Breed Watch Category 3 and the Kennel Club's breathing test, BOAS, disc and caesarean figures, and a UK median lifespan of 13.3 years.## 2026-12-16 — Papillon profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Papillon Club of America, the OFA, published studies and McMillan et al. 2024.
 - **Energy:** 6/10 → 8/10 (AKC 4 of 5). **Barking:** 6/10 → 8/10 (AKC 5 of 5; the breed club says many "bark excessively at nearby noises"). **Shedding:** 4/10 → 5/10 (AKC 3 of 5, but a single coat with "no big seasonal shed").
