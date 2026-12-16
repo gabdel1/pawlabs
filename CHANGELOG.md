@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Danish-Swedish Farmdog profile, checked against sources
+## 2026-12-16 — Dandie Dinmont Terrier profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Dandie Dinmont Terrier Club of America, the OFA, McMillan et al. 2024 and published research.
+- **Shedding:** 3/10 → 2/10 (AKC 2 of 5; the AKC text, the Kennel Club and the breed club all say the coat does not shed). **Barking:** 6/10 → 5/10 (AKC 3 of 5; the club says Dandies do not bark excessively).
+- Energy 6/10 and child-friendly 6/10 kept. Size and lifespan unchanged.
+- New: the Border and Walter Scott history, temperament, exercise and build, training, coat stripping, glaucoma research, the club's 2022 health survey, liver shunts, and the UK median lifespan of 12.8 years.## 2026-12-16 — Danish-Swedish Farmdog profile, checked against sources
 
 - Rewritten from the AKC and FCI standards, the AKC breed page, the Danish/Swedish Farmdog Club of America, the OFA and published research. The Kennel Club does not recognise the breed.
 - **Height:** 12–15 → 12½–14½ inches (AKC breed page). **Weight:** 15–25 → 15–20 pounds (AKC breed page). **Lifespan:** 12–15 → 11–13 years (AKC). **Barking:** 6/10 → 5/10 (AKC 3 of 5).
