@@ -1,6 +1,10 @@
 # Changelog
 
-## 2026-12-16 — Belgian Tervuren profile, checked against sources
+## 2026-12-16 — Brittany profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the American Brittany Club, the OFA, published studies and McMillan et al. 2024.
+- **Height:** 17–21 → 17.5–20.5 in (AKC standard). **Coat length:** medium → short (AKC). **Energy:** 9/10 → 10/10 (AKC 5 of 5).
+- New: the 1982 name change, the US and UK colour differences, the OFA hip figure, and a UK median lifespan of 11.1 years.## 2026-12-16 — Belgian Tervuren profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the American Belgian Tervuren Club, the OFA, studies of epilepsy, gastric cancer and keratitis, and McMillan et al. 2024.
 - **Energy:** 9/10 → 8/10 (AKC 4 of 5). **Shedding:** 7/10 → 6/10 (AKC 3 of 5). **Barking:** 6/10 → 5/10 (AKC 3 of 5).
