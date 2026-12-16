@@ -240,3 +240,8 @@ rank from each breed's AKC page, in brackets). Interest is shown as "–".
 | 158 | [smooth-fox-terrier](https://pawlabs.org/breeds/smooth-fox-terrier) (AKC 144) | – | 2026-12-16 |
 | 159 | [bluetick-coonhound](https://pawlabs.org/breeds/bluetick-coonhound) (AKC 132) | – | 2026-12-16 |
 | 160 | [irish-water-spaniel](https://pawlabs.org/breeds/irish-water-spaniel) (AKC 169) | – | 2026-12-16 |
+| 161 | [clumber-spaniel](https://pawlabs.org/breeds/clumber-spaniel) (AKC 133) | – | 2026-12-16 |
+| 162 | [black-and-tan-coonhound](https://pawlabs.org/breeds/black-and-tan-coonhound) (AKC 137) | – | 2026-12-16 |
+| 163 | [irish-red-and-white-setter](https://pawlabs.org/breeds/irish-red-and-white-setter) (AKC 162) | – | 2026-12-16 |
+| 164 | [american-foxhound](https://pawlabs.org/breeds/american-foxhound) (AKC 188) | – | 2026-12-16 |
+| 165 | [cesky-terrier](https://pawlabs.org/breeds/cesky-terrier) (AKC 197) | – | 2026-12-16 |
