@@ -1,6 +1,10 @@
 # Changelog
 
-## 2026-12-16 — Lagotto Romagnolo profile, checked against sources
+## 2026-12-16 — American Staffordshire Terrier profile, checked against sources
+
+- Rewritten from the AKC and FCI standards, the AKC breed page, the Staffordshire Terrier Club of America, the OFA, studies of cerebellar ataxia and skin disease, and McMillan et al. 2024.
+- **Shedding:** 3/10 → 4/10 (AKC 2 of 5). Energy stays at 7/10: the AKC scores 3 of 5 but says the breed "requires a lot of exercise".
+- New: the name history from Staffordshire Terrier to AmStaff, the club's and AKC's warnings about other dogs, a section on breed-specific laws and insurance, and the ataxia, hip and lifespan figures.## 2026-12-16 — Lagotto Romagnolo profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Lagotto Romagnolo Club of America, the OFA, and studies of juvenile epilepsy, storage disease and eye disease.
 - No numeric changes: size, lifespan and scores already matched the AKC. The page now gives the breed club's lower lifespan experience (10–13 years) beside the AKC's 15–17.
