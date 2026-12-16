@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Irish Red and White Setter profile, checked against sources
+## 2026-12-16 — American Foxhound profile, checked against sources
+
+- Rewritten from the AKC and FCI standards, the AKC breed page and article, the OFA and published research. The Kennel Club does not recognise the breed.
+- **Weight:** 60–75 → 60–70 pounds (AKC breed page). **Shedding:** 5/10 → 6/10 (AKC 3 of 5). **Barking:** 7/10 → 8/10 (AKC 5 of 5).
+- Energy 8/10 kept (AKC 4 of 5). Child-friendly 7/10 is below the AKC's 5 of 5; flagged for review. Height and lifespan unchanged. No OFA statistics or UK lifespan figure exist for the breed.
+- New: the Washington and Virginia history, temperament, exercise, training, coat care, health testing and the leishmaniasis research.## 2026-12-16 — Irish Red and White Setter profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Irish Red and White Setter Association of America, the OFA and published studies.
 - **Height:** 22–26 → 22.5–26 inches (standard). **Weight:** 45–70 → 35–60 pounds (AKC breed page). **Shedding:** 6/10 → 4/10 (AKC 2 of 5). **Barking:** 4/10 → 5/10 (AKC 3 of 5).
