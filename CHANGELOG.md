@@ -1,6 +1,12 @@
 # Changelog
 
-## 2026-12-16 — German Wirehaired Pointer profile, checked against sources
+## 2026-12-16 — Italian Greyhound profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Italian Greyhound Club of America, the OFA, published studies and McMillan et al. 2024.
+- **Weight:** maximum 15 → 14 pounds (AKC). **Lifespan:** 12–15 → 13–15 years (AKC health notes). **Barking:** 4/10 → 5/10 (AKC 3 of 5).
+- **Shedding:** 3/10 → 4/10. The AKC scores 3 of 5, but the Kennel Club says the breed does not shed, so the score sits between them.
+- Energy 6/10 and child-friendly 6/10 kept; they match the AKC scores.
+- New: the Roman and Renaissance history, the club's warnings on children, traffic and house training, health tests, enamel hypoplasia, autoimmune and PRA figures, and a UK median lifespan of 14 years.## 2026-12-16 — German Wirehaired Pointer profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the German Wirehaired Pointer Club of America's flier (the club site blocked automated reading), the OFA, published studies and McMillan et al. 2024.
 - **Lifespan:** 12–14 → 14–16 years (AKC; the club says many reach 14–16). The UK median of 13 years is also given. Energy 9/10, shedding 4/10, barking 5/10 and child-friendly 6/10 kept; they already match the AKC scores.
