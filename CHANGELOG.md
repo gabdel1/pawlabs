@@ -1,6 +1,10 @@
 # Changelog
 
-## 2026-12-16 — English Springer Spaniel profile, checked against sources
+## 2026-12-16 — English Toy Spaniel profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the English Toy Spaniel Club of America, the OFA and published studies.
+- **Height:** 9–11 → 9–10 in (AKC). **Coat length:** long → medium (AKC and Kennel Club). **Energy:** 3/10 → 5/10 (AKC 3 of 5, "moderately active"; the Kennel Club suggests up to 30 minutes a day). **Shedding:** 5/10 → 6/10 (AKC 3 of 5).
+- New: the four colours, the King Charles Spaniel name, the breed club's health tests, OFA figures and a 2026 BOAS study.## 2026-12-16 — English Springer Spaniel profile, checked against sources
 
 - Rewritten from the AKC and Kennel Club standards and breed pages, the English Springer Spaniel Field Trial Association, the OFA, published studies and McMillan et al. 2024.
 - **Shedding:** 7/10 → 6/10 (AKC 3 of 5).
