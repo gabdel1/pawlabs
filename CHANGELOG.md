@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Portuguese Water Dog profile, checked against sources
+## 2026-12-16 — Rhodesian Ridgeback profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Rhodesian Ridgeback Club of the United States, the OFA, published studies and McMillan et al. 2024.
+- **Energy:** 8/10 → 7/10 (AKC 3 of 5 and "moderate amount of exercise", but the Kennel Club says more than 2 hours a day and the breed loves to run). **Barking:** 5/10 → 3/10 (AKC 2 of 5; club "generally quiet in the house"). **Shedding:** 4/10 kept (AKC 3 of 5, but the AKC says "does shed somewhat" and the club "don't shed much").
+- Child-friendly 6/10 kept: the AKC scores 5 of 5, but the club cautions against puppies with toddlers.
+- New: the breed's history, dermoid sinus, cancer and DNA-test figures, CHIC tests and a UK median lifespan of 12 years.## 2026-12-16 — Portuguese Water Dog profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Portuguese Water Dog Club of America, the OFA, published studies and McMillan et al. 2024.
 - **Energy:** 8/10 → 9/10 (AKC 5 of 5, "vigorous exercise every day"). Shedding 3/10 kept (AKC 2 of 5; the Kennel Club says it does not shed and the breed club "very little"). Barking 5/10 kept (AKC 3 of 5).
