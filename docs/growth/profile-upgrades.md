@@ -142,3 +142,37 @@ share the same seed score, so the order within the batch is alphabetical.
 | 78 | [irish-wolfhound](https://pawlabs.org/breeds/irish-wolfhound) | 45 | 2026-12-16 |
 | 79 | [japanese-chin](https://pawlabs.org/breeds/japanese-chin) | 45 | |
 | 80 | [keeshond](https://pawlabs.org/breeds/keeshond) | 45 | 2026-12-16 |
+
+## Fifth batch
+
+Added 2026-12-16, after the fourth batch was finished. The last 25 breeds in
+`data/search-demand.json` still on their old profiles. All share the same seed
+score, so the order is alphabetical. Breeds not in that file come after these.
+
+| # | Profile | Interest | Upgraded |
+|---|---|---|---|
+| 81 | [leonberger](https://pawlabs.org/breeds/leonberger) | 45 | |
+| 82 | [lhasa-apso](https://pawlabs.org/breeds/lhasa-apso) | 45 | |
+| 83 | [maltese](https://pawlabs.org/breeds/maltese) | 45 | |
+| 84 | [miniature-pinscher](https://pawlabs.org/breeds/miniature-pinscher) | 45 | |
+| 85 | [newfoundland](https://pawlabs.org/breeds/newfoundland) | 45 | |
+| 86 | [norwegian-elkhound](https://pawlabs.org/breeds/norwegian-elkhound) | 45 | |
+| 87 | [nova-scotia-duck-tolling-retriever](https://pawlabs.org/breeds/nova-scotia-duck-tolling-retriever) | 45 | |
+| 88 | [old-english-sheepdog](https://pawlabs.org/breeds/old-english-sheepdog) | 45 | |
+| 89 | [papillon](https://pawlabs.org/breeds/papillon) | 45 | |
+| 90 | [pekingese](https://pawlabs.org/breeds/pekingese) | 45 | |
+| 91 | [portuguese-water-dog](https://pawlabs.org/breeds/portuguese-water-dog) | 45 | |
+| 92 | [rhodesian-ridgeback](https://pawlabs.org/breeds/rhodesian-ridgeback) | 45 | |
+| 93 | [saint-bernard](https://pawlabs.org/breeds/saint-bernard) | 45 | |
+| 94 | [samoyed](https://pawlabs.org/breeds/samoyed) | 45 | |
+| 95 | [schipperke](https://pawlabs.org/breeds/schipperke) | 45 | |
+| 96 | [scottish-deerhound](https://pawlabs.org/breeds/scottish-deerhound) | 45 | |
+| 97 | [scottish-terrier](https://pawlabs.org/breeds/scottish-terrier) | 45 | |
+| 98 | [shetland-sheepdog](https://pawlabs.org/breeds/shetland-sheepdog) | 45 | |
+| 99 | [soft-coated-wheaten-terrier](https://pawlabs.org/breeds/soft-coated-wheaten-terrier) | 45 | |
+| 100 | [staffordshire-bull-terrier](https://pawlabs.org/breeds/staffordshire-bull-terrier) | 45 | |
+| 101 | [standard-schnauzer](https://pawlabs.org/breeds/standard-schnauzer) | 45 | |
+| 102 | [vizsla](https://pawlabs.org/breeds/vizsla) | 45 | |
+| 103 | [weimaraner](https://pawlabs.org/breeds/weimaraner) | 45 | |
+| 104 | [west-highland-white-terrier](https://pawlabs.org/breeds/west-highland-white-terrier) | 45 | |
+| 105 | [whippet](https://pawlabs.org/breeds/whippet) | 45 | |
