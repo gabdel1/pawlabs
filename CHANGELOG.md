@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Miniature American Shepherd profile, checked against sources
+## 2026-12-16 — West Highland White Terrier profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the West Highland White Terrier Club of America (its live site blocked automated reading, so archived copies were used), the OFA, published studies and McMillan et al. 2024.
+- **Lifespan:** 12–16 → 13–15 years (AKC). **Energy:** 7/10 → 8/10 (AKC 4 of 5; the club says Westies are not laid back). **Shedding:** 3/10 → 4/10 (AKC 3 of 5, but the club says they shed only a little). Barking 8/10 kept (AKC 5 of 5).
+- Child-friendly 6/10 kept: the AKC scores 5 of 5, but the club warns against busy homes full of children.
+- New: the Poltalloch history, CHIC tests including the CMO DNA test, Breed Watch Category 2, allergy, lung-fibrosis, liver-copper, dry-eye and hip figures, and a UK median lifespan of 13.4 years.## 2026-12-16 — Miniature American Shepherd profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Miniature American Shepherd Club of the USA's health statement, the OFA and published studies. The breed is not in McMillan et al. 2024.
 - **Lifespan:** 12–15 → 12–13 years (AKC). **Barking:** 6/10 → 5/10 (AKC 3 of 5). Shedding 6/10 kept (AKC 3 of 5).
