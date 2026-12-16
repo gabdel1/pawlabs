@@ -1,6 +1,10 @@
 # Changelog
 
-## 2026-12-16 — Curly-Coated Retriever profile, checked against sources
+## 2026-12-16 — Belgian Sheepdog profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page and history, the Belgian Sheepdog Club of America, the OFA, and studies of epilepsy and gastric cancer.
+- **Coat length:** long → medium (AKC). **Energy:** 9/10 → 8/10 (AKC 4 of 5). **Shedding:** 7/10 → 6/10 (AKC 3 of 5). **Barking:** 6/10 → 5/10 (AKC 3 of 5).
+- New: Professor Reul's 1891 survey, the 1959 AKC split, and epilepsy and gastric cancer figures for the Groenendael.## 2026-12-16 — Curly-Coated Retriever profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Curly-Coated Retriever Club of America, the OFA, studies of glycogen storage disease and hair loss, and McMillan et al. 2024.
 - **Life expectancy:** 10–14 → 10–12 years (AKC); the page also gives the UK median of 12.2 years.
