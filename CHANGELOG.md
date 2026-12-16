@@ -1,6 +1,10 @@
 # Changelog
 
-## 2026-12-16 — Bedlington Terrier profile, checked against sources
+## 2026-12-16 — Curly-Coated Retriever profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Curly-Coated Retriever Club of America, the OFA, studies of glycogen storage disease and hair loss, and McMillan et al. 2024.
+- **Life expectancy:** 10–14 → 10–12 years (AKC); the page also gives the UK median of 12.2 years.
+- New: the breed's origins, the AKC's grooming advice (no brushing), the club's health priorities, and carrier and hip figures from the OFA.## 2026-12-16 — Bedlington Terrier profile, checked against sources
 
 - Rewritten from the AKC and Kennel Club standards and breed pages, the Bedlington Terrier Club of America, the OFA, copper toxicosis studies and McMillan et al. 2024.
 - **Height:** up to 17 → 17.5 in (AKC). **Life expectancy:** 12–16 → 11–16 years (AKC and breed club). **Energy:** 6/10 → 8/10 (AKC 4 of 5). **Shedding:** 3/10 → 2/10 (AKC 1 of 5).
