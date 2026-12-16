@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Petit Basset Griffon Vendéen profile, checked against sources
+## 2026-12-16 — Smooth Fox Terrier profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the American Fox Terrier Club flyer, the OFA and published studies.
+- **Shedding:** 4/10 → 6/10 (AKC 3 of 5; the Kennel Club says the breed sheds). **Barking:** 7/10 → 8/10 (AKC 5 of 5).
+- Energy 8/10 and child-friendly 6/10 kept (AKC 4 and 3 of 5). Size and lifespan unchanged. The UK lifespan study does not report this breed.
+- New: the foxhunting history and 1876 standard, temperament, exercise and fencing, training, coat care, CHIC tests and OFA figures, and the cataract, myasthenia and ataxia research.## 2026-12-16 — Petit Basset Griffon Vendéen profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Petit Basset Griffon Vendéen Club of America, the OFA, published studies and McMillan et al. 2024.
 - **Energy:** 7/10 → 8/10 (AKC 4 of 5). **Shedding:** 5/10 → 4/10 (AKC 2 of 5; the Kennel Club says the breed sheds). **Barking:** 7/10 → 8/10 (AKC 5 of 5).
