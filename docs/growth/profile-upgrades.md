@@ -200,3 +200,8 @@ rank from each breed's AKC page, in brackets). Interest is shown as "–".
 | 118 | [xoloitzcuintli](https://pawlabs.org/breeds/xoloitzcuintli) | – | 2026-12-16 |
 | 119 | [silky-terrier](https://pawlabs.org/breeds/silky-terrier) | – | 2026-12-16 |
 | 120 | [tibetan-terrier](https://pawlabs.org/breeds/tibetan-terrier) (AKC 118) | – | 2026-12-16 |
+| 121 | [spanish-water-dog](https://pawlabs.org/breeds/spanish-water-dog) (AKC 167) | – | 2026-12-16 |
+| 122 | [parson-russell-terrier](https://pawlabs.org/breeds/parson-russell-terrier) (AKC 121) | – | 2026-12-16 |
+| 123 | [wire-fox-terrier](https://pawlabs.org/breeds/wire-fox-terrier) (AKC 107) | – | 2026-12-16 |
+| 124 | [pointer](https://pawlabs.org/breeds/pointer) (AKC 111) | – | 2026-12-16 |
+| 125 | [bearded-collie](https://pawlabs.org/breeds/bearded-collie) (AKC 140) | – | 2026-12-16 |
