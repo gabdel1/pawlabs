@@ -5,21 +5,22 @@
   "model": "grok-4.20-0309-non-reasoning",
   "note": "Reviewed answer text. Edit freely — this file is the source of truth and is not regenerated on build.",
   "quick": {
-    "sheds": "Minimally, low dander",
-    "hypoallergenic": "Sometimes suggested",
-    "barks": "Rarely, only if needed"
+    "sheds": "Lightly",
+    "hypoallergenic": "No",
+    "barks": "Rarely"
   },
   "answers": {
-    "children": "Whippets are moderately good with children. Their gentle and affectionate nature suits older calmer youngsters who avoid roughhousing, while the breed's slender build and thin skin leave them vulnerable to accidental injury from boisterous play; originally bred for coursing, their sudden bursts of speed can startle toddlers. (PawLabs child-friendly score: 7/10)",
-    "other-pets": "Whippets do not always get along with other pets. High prey drive makes them likely to chase cats and small animals, and their sighthound heritage means they may view anything that runs as quarry, although they can coexist peacefully with dogs raised alongside them.",
-    "exercise": "Whippets need two twenty-minute sessions of high-intensity running daily. As sprinters rather than endurance athletes this breed requires short bursts at full speed in a securely fenced area or on a lure course; without it their calm indoor couch-potato tendencies give way to restlessness and destructive zooming. Their exceptional speed and agility stem from their history as the poor man's racehorse.",
-    "shedding": "No — Whippets shed lightly year-round. Their short smooth single coat produces minimal loose hair that is easy to wipe away, so the house stays relatively clean, yet the lack of undercoat also explains their sensitivity to cold and need for a jumper in winter.",
-    "hypoallergenic": "Whippets have a short smooth coat that sheds minimally and produces little dander indoors. Their low-maintenance coat needs almost no brushing and stays clean without trapping debris from outdoor runs after rabbits. No breed is genuinely hypoallergenic yet Whippets are sometimes suggested to allergy sufferers because of the minimal shedding.",
-    "training": "Whippets are moderately easy to train. Their sensitivity rewards patient gentle methods but the breed's independence and strong prey drive, inherited from its coursing and racing past, can make recall difficult once the Whippet spots movement; they respond best to short positive sessions that respect their intelligence.",
-    "lifespan": "Whippets live 12-15 years. Their lean muscular build and lack of heavy substance contribute to this range, as does the generally sound health typical of a breed developed for speed by working-class English families who needed hardy companions that could race without frequent veterinary bills.",
-    "size": "Adult Whippets weigh 25-40 lb and stand 18-22 in at the shoulder. The breed's sleek proportions and light bone give an impression of fragility despite surprising muscle, so they feel compact and unobtrusive in the home while still delivering the startling acceleration that made them weekend racers for coal miners.",
-    "barking": "Whippets do not bark much. Bred for quiet efficiency during rabbit coursing they remain one of the quietest hounds, offering only an occasional sharp yap when something genuinely warrants attention rather than filling the air with noise like more vocal breeds.",
-    "apartment": "Yes — Whippets can live in an apartment. Their calm indoor demeanor and low barking suit small homes, while short bursts of sprint exercise can be met with lure games or park visits; the breed's original purpose in cramped miners' terraces confirms they settle quickly after activity.",
-    "first-time": "Whippets are not the easiest choice for first-time owners. Their sensitive nature and high prey drive demand consistent gentle handling and secure fencing, while the need to manage separation anxiety and provide sprint outlets can overwhelm novices despite the low-maintenance coat and affectionate temperament."
-  }
+    "children": "Whippets score 5 out of 5 with young children on the AKC's scale, and the American Whippet Club says they are good with young children as long as the children are gentle with them. Many Whippets simply look for a place to hide from loud or rough play. (PawLabs child-friendly score: 7/10)",
+    "other-pets": "Whippets score 5 out of 5 with other dogs on the AKC's scale, and the breed club says they are not generally aggressive with other animals. They were bred to chase rabbits, but the AKC says many live successfully with cats and small dogs after proper introductions.",
+    "exercise": "Whippets are sprinters, the AKC says: several vigorous retrieving sessions a week, regular walks or play with another dog in a fenced area will do, and an AKC article suggests one to two hours of activity a day. Keep a Whippet on lead outside fenced areas.",
+    "shedding": "Whippets shed lightly: the AKC scores shedding 2 out of 5, though the Kennel Club and breed club note that they do shed. The short, smooth coat needs little more than a weekly brush and an occasional bath. (PawLabs shedding score: 4/10)",
+    "hypoallergenic": "The Whippet is not on the AKC's list of breeds for allergy sufferers. Its short coat sheds lightly, and the AKC says no dog is 100% hypoallergenic, so people with dog allergies should spend time with a Whippet before committing.",
+    "training": "Young Whippets are smart, agile and mischievous, the AKC says, and can jump and climb, so keep them safely confined when unsupervised. Puppy classes and early socialisation are recommended, and the breed club notes that some Whippets develop separation anxiety or dislike crates.",
+    "lifespan": "Whippets live 12 to 15 years according to the AKC, and a 2024 UK study found a median of 13.4 years. Ask breeders for the eye, echocardiogram and hearing tests the breed club recommends, and keep your Whippet lean, as the AKC advises.",
+    "size": "The Whippet is a medium-sized sighthound. The AKC standard asks for dogs of 19 to 22 inches and bitches of 18 to 21 inches, and the AKC breed page gives a weight of 25 to 40 pounds; the Kennel Club standard is slightly smaller.",
+    "barking": "Whippets are quiet dogs: the AKC scores barking 1 out of 5 and says they rarely bark. The breed club says they may or may not bark when strangers arrive, and their trusting nature makes most unsuited to guard work. (PawLabs barking score: 2/10)",
+    "apartment": "The AKC says Whippets do nicely in cozy apartments as long as they are exercised properly, and rarely bark. They are calm indoors but need regular sprints in a securely fenced area, since they should not be let off lead in open spaces.",
+    "first-time": "A Whippet can suit a first-time owner: it is gentle, quiet, easy to groom and calm in the house. Plan for safe off-lead sprinting in a fenced area, a lean diet and gentle handling, and be aware that some Whippets struggle with being left alone."
+  },
+  "revised": "2026-12-16: rewritten against the AKC, Kennel Club and FCI standards, the AKC breed page, the American Whippet Club, the OFA, published studies and McMillan et al. 2024. See the sources at the end of the profile."
 }

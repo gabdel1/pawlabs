@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Weimaraner profile, checked against sources
+## 2026-12-16 — Whippet profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page and article, the American Whippet Club, the OFA, published studies and McMillan et al. 2024.
+- **Height:** minimum 18 → 19 inches (AKC standard). **Shedding:** 3/10 → 4/10 (AKC 2 of 5). Barking 2/10 kept (AKC 1 of 5).
+- Energy 7/10 kept, though the AKC scores 4 of 5, because the AKC says Whippets are calm in the house and the Kennel Club suggests up to an hour a day.
+- New: the miners' history, the club's notes on gentle handling and separation anxiety, CHIC tests, heart-murmur and neck-disc figures, and a UK median lifespan of 13.4 years.## 2026-12-16 — Weimaraner profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Weimaraner Club of America, the OFA, published studies and McMillan et al. 2024.
 - **Shedding:** 5/10 → 6/10 (AKC 3 of 5). Energy 9/10 (AKC 5 of 5) and barking 5/10 (AKC 3 of 5) kept.
