@@ -98,11 +98,11 @@ interest, then alphabetical).
 | 43 | [komondor](https://pawlabs.org/breeds/komondor) | 95 | 2026-12-16 |
 | 44 | [australian-shepherd](https://pawlabs.org/breeds/australian-shepherd) | 85 | 2026-12-16 |
 | 45 | [belgian-malinois](https://pawlabs.org/breeds/belgian-malinois) | 85 | 2026-12-16 |
-| 46 | [bernese-mountain-dog](https://pawlabs.org/breeds/bernese-mountain-dog) | 85 | |
-| 47 | [cane-corso](https://pawlabs.org/breeds/cane-corso) | 85 | |
-| 48 | [cavalier-king-charles-spaniel](https://pawlabs.org/breeds/cavalier-king-charles-spaniel) | 85 | |
-| 49 | [dachshund](https://pawlabs.org/breeds/dachshund) | 85 | |
-| 50 | [labrador-retriever](https://pawlabs.org/breeds/labrador-retriever) | 85 | |
+| 46 | [bernese-mountain-dog](https://pawlabs.org/breeds/bernese-mountain-dog) | 85 | 2026-12-16 |
+| 47 | [cane-corso](https://pawlabs.org/breeds/cane-corso) | 85 | 2026-12-16 |
+| 48 | [cavalier-king-charles-spaniel](https://pawlabs.org/breeds/cavalier-king-charles-spaniel) | 85 | 2026-12-16 |
+| 49 | [dachshund](https://pawlabs.org/breeds/dachshund) | 85 | 2026-12-16 |
+| 50 | [labrador-retriever](https://pawlabs.org/breeds/labrador-retriever) | 85 | 2026-12-16 |
 | 51 | [poodle](https://pawlabs.org/breeds/poodle) | 85 | |
 | 52 | [pug](https://pawlabs.org/breeds/pug) | 85 | |
 | 53 | [rottweiler](https://pawlabs.org/breeds/rottweiler) | 85 | |
