@@ -235,3 +235,8 @@ rank from each breed's AKC page, in brackets). Interest is shown as "–".
 | 153 | [pharaoh-hound](https://pawlabs.org/breeds/pharaoh-hound) (AKC 180) | – | 2026-12-16 |
 | 154 | [australian-terrier](https://pawlabs.org/breeds/australian-terrier) (AKC 150) | – | 2026-12-16 |
 | 155 | [kerry-blue-terrier](https://pawlabs.org/breeds/kerry-blue-terrier) (AKC 155) | – | 2026-12-16 |
+| 156 | [lakeland-terrier](https://pawlabs.org/breeds/lakeland-terrier) (AKC 157) | – | 2026-12-16 |
+| 157 | [petit-basset-griffon-vendeen](https://pawlabs.org/breeds/petit-basset-griffon-vendeen) (AKC 161) | – | 2026-12-16 |
+| 158 | [smooth-fox-terrier](https://pawlabs.org/breeds/smooth-fox-terrier) (AKC 144) | – | 2026-12-16 |
+| 159 | [bluetick-coonhound](https://pawlabs.org/breeds/bluetick-coonhound) (AKC 132) | – | 2026-12-16 |
+| 160 | [irish-water-spaniel](https://pawlabs.org/breeds/irish-water-spaniel) (AKC 169) | – | 2026-12-16 |
