@@ -1,6 +1,10 @@
 # Changelog
 
-## 2026-12-15 — Belgian Malinois profile, checked against sources
+## 2026-12-15 — German Shorthaired Pointer profile, checked against sources
+
+- Rewritten from the AKC and Kennel Club standards and breed pages, the German Shorthaired Pointer Club of America, the OFA, studies on cone degeneration, exfoliative cutaneous lupus and von Willebrand disease, and McMillan et al. 2024.
+- **Energy:** 9/10 → 10/10 (AKC 5 of 5). **Shedding:** 5/10 → 6/10 (AKC 3 of 5).
+- New: Prince Albrecht zu Solms-Braunfels and the 1930 AKC registration, the demanding 6-month-to-3-year stage, the bloat warning around meals, the club's required health tests, cone degeneration and the inherited lupus.## 2026-12-15 — Belgian Malinois profile, checked against sources
 
 - Rewritten from the AKC and Kennel Club standards and breed pages, the American Belgian Malinois Club, the OFA, studies on spongy degeneration with cerebellar ataxia, heat stroke and military working dogs, and McMillan et al. 2024.
 - **Energy:** 9/10 → 8/10 (AKC 4 of 5). **Barking:** 7/10 → 5/10 (AKC 3 of 5).
