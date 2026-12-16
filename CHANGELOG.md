@@ -1,6 +1,12 @@
 # Changelog
 
-## 2026-12-16 — Sealyham Terrier profile, checked against sources
+## 2026-12-16 — Pumi profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Hungarian Pumi Club of America, the OFA and published research.
+- **Height:** 15–18 → 15–18½ inches (AKC standard). **Shedding:** 3/10 → 2/10 (AKC 1 of 5; the AKC and Kennel Club say the Pumi does not shed).
+- **Barking kept at 7/10** although the AKC scores it 3 of 5: the Kennel Club standard calls the Pumi somewhat vocal, the FCI standard rather noisy, and the AKC itself says Pumik enjoy using their voices.
+- Energy 9/10 and child-friendly 6/10 kept. Weight and lifespan unchanged.
+- New: the Hungarian history, the curly coat and its care, temperament, exercise, training, CHIC tests, OFA results, and the Swedish hip, weight and other studies.## 2026-12-16 — Sealyham Terrier profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the American Sealyham Terrier Club, the OFA, McMillan et al. 2024 and published research.
 - **Shedding:** 3/10 → 2/10 (the AKC text, the Kennel Club and the breed club all say the coat does not shed, though the AKC's 1–5 score is 3). **Barking:** 6/10 → 7/10 (AKC 4 of 5; a big-dog bark).
