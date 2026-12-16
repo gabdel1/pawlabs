@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Beauceron profile, checked against sources
+## 2026-12-16 — Neapolitan Mastiff profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the United States Neapolitan Mastiff Club, the OFA, published studies and McMillan et al. 2024.
+- **Shedding:** 5/10 → 6/10 (AKC 3 of 5). **Barking:** 6/10 → 2/10 (AKC 1 of 5, only to alert).
+- Energy 4/10 kept (AKC 2 of 5). Child-friendly 6/10 kept against the AKC's 3 of 5, though the AKC and the club both warn about small children; flagged for review.
+- New: the ancient history and 1940s revival, temperament, joint-safe exercise and heat risk, training, drooling, CHIC tests, Breed Watch Category 3, hip, eyelid and cherry-eye figures, and a UK median lifespan of 9.3 years.## 2026-12-16 — Beauceron profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the American Beauceron Club, the OFA and published studies.
 - **Height:** 24–28 → 24–27.5 inches (AKC standard maximum 27.5). **Energy:** 8/10 → 9/10 (AKC 5 of 5). **Shedding:** 6/10 → 8/10 (AKC 4 of 5; "it does shed. A lot.").
