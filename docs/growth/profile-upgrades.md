@@ -220,3 +220,8 @@ rank from each breed's AKC page, in brackets). Interest is shown as "–".
 | 138 | [nederlandse-kooikerhondje](https://pawlabs.org/breeds/nederlandse-kooikerhondje) (AKC 158) | – | 2026-12-16 |
 | 139 | [welsh-springer-spaniel](https://pawlabs.org/breeds/welsh-springer-spaniel) (AKC 141) | – | 2026-12-16 |
 | 140 | [puli](https://pawlabs.org/breeds/puli) (AKC 177) | – | 2026-12-16 |
+| 141 | [polish-lowland-sheepdog](https://pawlabs.org/breeds/polish-lowland-sheepdog) (AKC 192) | – | 2026-12-16 |
+| 142 | [treeing-walker-coonhound](https://pawlabs.org/breeds/treeing-walker-coonhound) (AKC 143) | – | 2026-12-16 |
+| 143 | [wirehaired-vizsla](https://pawlabs.org/breeds/wirehaired-vizsla) (AKC 130) | – | 2026-12-16 |
+| 144 | [tibetan-mastiff](https://pawlabs.org/breeds/tibetan-mastiff) (AKC 142) | – | 2026-12-16 |
+| 145 | [kuvasz](https://pawlabs.org/breeds/kuvasz) (AKC 179) | – | 2026-12-16 |
