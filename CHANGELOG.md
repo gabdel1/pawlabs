@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-16 — Five breed rankings rebuilt from sources
+
+- **Rebuilt:** Best Dogs for Full-Time Workers, Best Dog Breeds for Teens, Best Hound Breeds for Family Life, Best Dog Breeds for Families with Toddlers, and Best Dogs for Cold Climates. The old rankings were ordered on PawLabs' own 1–10 scores; the cold-climate list even ranked the Sicilian Cirneco dell'Etna, and the hound list covered only the first eight hounds alphabetically.
+- Each ranking now explains its criteria and rests only on what the AKC, the Kennel Club and the breed clubs say, as recorded in the sourced breed profiles: for example, breed clubs that say a breed copes with being left while its owner works, or warn that it does not. Every pick ends with a sourced "think twice" drawback, and breeds the sources advise against are named with their reasons.
+- **New picks:** full-time workers, Lhasa Apso, Greyhound, Pekingese, Chow Chow, Chinese Shar-Pei, French Bulldog; teens, Labrador, Golden Retriever, Keeshond, Poodle, Portuguese Water Dog, Wirehaired Pointing Griffon, Boxer; hounds, Beagle, Whippet, Basset Hound, Portuguese Podengo Pequeno, Cirneco dell'Etna, Redbone, Treeing Walker and Black and Tan Coonhounds; toddlers, Keeshond, Collie, Standard Schnauzer, Cocker Spaniel, Icelandic Sheepdog, Golden Retriever, Labrador; cold climates, Bernese Mountain Dog, Norwegian Buhund, Bergamasco, Samoyed, Alaskan Malamute, Tibetan Terrier, Chesapeake Bay Retriever, American Water Spaniel.
+- `scripts/apply-comparison-rewrite.ts` can now replace a ranking's breed list along with its text. The toddler page's search title and description name the new top three.
+
 ## 2026-12-16 — Six most-visited comparisons, rewritten from sources
 
 - **Rewritten:** Golden Retriever vs Labrador Retriever, Cavalier King Charles Spaniel vs English Toy Spaniel, Beagle vs Dachshund, Cardigan vs Pembroke Welsh Corgi, American Water Spaniel vs Boykin Spaniel, and Smooth vs Wire Fox Terrier. Their November rewrites were not checked against sources; these replace them, using only facts from the sourced breed profiles.

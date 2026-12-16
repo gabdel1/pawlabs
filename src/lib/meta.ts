@@ -445,10 +445,10 @@ export function comparisonMetaDescription(comparison: Comparison, breeds: Breed[
  */
 const COMPARISON_SEO_OVERRIDES: Record<string, { title?: string; description?: string }> = {
   'best-dog-breeds-for-families-with-toddlers': {
-    title: 'Best Dog Breeds for Toddlers: 6 Ranked | PawLabs',
+    title: 'Best Dog Breeds for Toddlers: 7 Ranked | PawLabs',
     description:
-      'Golden Retriever, Labrador and Collie rank top three on kid tolerance, ' +
-      'low startle response and reliable recall. Six breeds ranked, with the drawbacks.',
+      'Keeshond, Collie and Standard Schnauzer top this ranking of breeds for toddlers, ' +
+      'based on AKC child ratings and what breed clubs say about them.',
   },
   'cardigan-welsh-corgi-vs-pembroke-welsh-corgi': {
     title: 'Cardigan vs Pembroke Welsh Corgi: Differences | PawLabs',
