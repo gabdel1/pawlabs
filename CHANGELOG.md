@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Labrador Retriever profile, checked against sources
+## 2026-12-16 — Cane Corso profile, checked against sources
+
+- Rewritten from the AKC and FCI standards, the AKC breed page, the Cane Corso Association of America, the OFA, studies on hip dysplasia, eye disorders and cherry eye, a 2017 lifespan study and McMillan et al. 2024.
+- **Height:** 23–27 → 23.5–27.5 in (AKC). **Weight:** 88–120 → 88–110 lb (FCI 40–50 kg; the AKC gives no figure).
+- **Energy:** 6/10 → 8/10 (AKC 4 of 5; "a mile in the morning and again in the evening").
+- New: the molosser history and 1970s revival, the club's warnings about dominance and experienced owners, the OFA and French hip results, eye disorders and cherry eye, and lifespan medians of 9.29 and 8.1 years.## 2026-12-16 — Labrador Retriever profile, checked against sources
 
 - Rewritten from the AKC and Kennel Club standards, breed pages and Breed Watch, the Labrador Retriever Club, the OFA, the VetCompass Labrador study, studies on the POMC deletion, exercise-induced collapse, centronuclear myopathy and cruciate ligament rupture, and McMillan et al. 2024.
 - **Height:** 21–24 → 21.5–24.5 in (AKC). **Lifespan:** 10–12 → 11–13 years (AKC; VetCompass median 12.0, McMillan 13.1).
