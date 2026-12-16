@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Berger Picard profile, checked against sources
+## 2026-12-16 — Miniature Bull Terrier profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Miniature Bull Terrier Club of America, the OFA, published studies and McMillan et al. 2024.
+- **Lifespan:** 11–14 → 11–13 years (AKC). **Energy:** 7/10 → 8/10 (AKC 4 of 5). **Barking:** 6/10 → 8/10 (AKC 5 of 5).
+- Shedding 4/10 and child-friendly 6/10 kept (AKC 2 and 3 of 5).
+- New: the ratter history and recognition dates, temperament with children and other dogs, puppy exercise and sudden lameness, training, the twice-yearly shed, the club's DNA tests, lens luxation, laryngeal paralysis and heart figures, Breed Watch, and the UK median lifespan of 12.2 years.## 2026-12-16 — Berger Picard profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Berger Picard Club of America and the OFA.
 - **Lifespan:** 12–15 → 12–13 years (AKC). **Barking:** 6/10 → 4/10 (AKC 2 of 5; the club says Picards are not excessive barkers).
