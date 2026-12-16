@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Glen of Imaal Terrier profile, checked against sources
+## 2026-12-16 — Sussex Spaniel profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Sussex Spaniel Club of America, the OFA, published research, the 2004 Kennel Club survey and McMillan et al. 2024.
+- **Lifespan:** 11–13 → 13–15 years (AKC; UK median 13.5). **Barking:** 5/10 → 7/10 (AKC 4 of 5; bred to bark to mark their position).
+- Energy 6/10, shedding 6/10 and child-friendly 7/10 kept. Size unchanged; the Kennel Club's larger standard is noted.
+- New: the Sussex history, temperament and resource guarding, puppy exercise limits, training and housetraining, coat care, PDP1, hip and elbow figures, and both lifespan studies.## 2026-12-16 — Glen of Imaal Terrier profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Glen of Imaal Terrier Club of America, the OFA, published studies and McMillan et al. 2024.
 - **Height:** 12–14 → 12.5–14 inches (AKC standard). **Barking:** 6/10 → 3/10 (AKC 2 of 5; the club says Glens are inclined not to bark much).
