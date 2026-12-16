@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Bergamasco Sheepdog profile, checked against sources
+## 2026-12-16 — Cirneco dell’Etna profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Cirneco dell’Etna Club of America, the OFA and published research.
+- **Weight:** 18–27 → 19–28 pounds (AKC breed page). **Lifespan:** 12–15 → 15–16 years (AKC). **Energy:** 7/10 → 6/10 (AKC 3 of 5). **Shedding:** 4/10 → 3/10 (AKC 1 of 5; the Kennel Club says it sheds).
+- Barking 3/10 and child-friendly 6/10 kept. Height unchanged.
+- New: the Sicilian history, temperament and prey drive, exercise and fencing, training, coat care, the club's health statement, OFA results, and the 2018 and 2024 genetic studies.## 2026-12-16 — Bergamasco Sheepdog profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Bergamasco Sheepdog Club of America and the OFA.
 - **Height:** 21–24 → 21–25 inches (AKC standard). **Barking:** 5/10 → 2/10 (AKC 1 of 5, "only to alert").
