@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Löwchen profile, checked against sources
+## 2026-12-16 — Norwegian Buhund profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Norwegian Buhund Club of America, the OFA and published research.
+- **Height:** 16–18 → 16–18½ inches (AKC standard). **Shedding:** 7/10 → 6/10 (AKC 3 of 5; heavy only during the yearly sheds).
+- Energy 8/10, barking 7/10 and child-friendly 7/10 kept. Weight and lifespan unchanged.
+- New: the farm-dog history, temperament, exercise, training, barking, grooming, CHIC tests, cataract and ataxia research, and OFA results.## 2026-12-16 — Löwchen profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Löwchen Club of America, the OFA, McMillan et al. 2024 and published research.
 - **Barking:** 6/10 → 5/10 (AKC 3 of 5).
