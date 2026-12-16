@@ -1,6 +1,10 @@
 # Changelog
 
-## 2026-12-16 — Great Pyrenees profile, checked against sources
+## 2026-12-16 — Greyhound profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Greyhound Club of America, the OFA, published studies and McMillan et al. 2024.
+- **Energy:** 6/10 → 7/10 (AKC 4 of 5, but it says Greyhounds are "perfectly happy to lounge around the house all day"; Kennel Club up to an hour a day). **Shedding:** 3/10 → 4/10 (AKC 2 of 5). **Barking:** 2/10 → 5/10 (AKC 3 of 5; the breed club says they can be "quite barky" at the fence).
+- New: show and racing populations, osteosarcoma, dental and anaesthesia findings, and UK median lifespans of 11.4 and 11.5 years.## 2026-12-16 — Great Pyrenees profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Great Pyrenees Club of America, the OFA, published studies and McMillan et al. 2024.
 - **Weight:** 85–160 → 85–140 lb (breed club). Energy 5/10 kept (AKC 3 of 5, but "not a highly active breed"; Kennel Club up to an hour a day). Shedding 8/10 kept (AKC 3 of 5, but it says Pyrs shed "with great enthusiasm"). Barking 6/10 kept (AKC 3 of 5, but the breed club calls Pyrs barkers, especially at night).

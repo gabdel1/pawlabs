@@ -5,21 +5,22 @@
   "model": "grok-4.20-0309-non-reasoning",
   "note": "Reviewed answer text. Edit freely — this file is the source of truth and is not regenerated on build.",
   "quick": {
-    "sheds": "Lightly, minimal dander",
-    "hypoallergenic": "Sometimes suggested",
-    "barks": "Rarely, very quiet"
+    "sheds": "Lightly",
+    "hypoallergenic": "No",
+    "barks": "Occasionally; more at the fence"
   },
   "answers": {
-    "children": "Greyhounds are moderately good with children. Their large but lean build and gentle temperament mean they tolerate calm interactions well, yet their independent nature and history as coursing hunters can make them aloof around boisterous play, preferring quiet companionship over rough handling.",
-    "other-pets": "Greyhounds do not reliably get along with other pets. Their high prey drive, originally developed for coursing hares and gazelles by sight, often triggers intense chasing of small animals, though they can coexist peacefully with cats or dogs raised alongside them from puppyhood.",
-    "exercise": "Greyhounds need 20 to 30 minutes of walking twice daily plus one or two weekly sprints. Bred for short bursts of exceptional speed rather than endurance, they become restless without opportunities to stretch their long legs in a secure area, though they settle calmly indoors afterward.",
-    "shedding": "No — Greyhounds shed lightly year-round. Their short smooth single coat produces minimal loose hair that rarely accumulates on furniture, making the low-maintenance coat a practical match for their lean athletic build developed for ancient coursing in the Middle East. (PawLabs shedding score: 3/10)",
-    "hypoallergenic": "Greyhounds have a short smooth coat that sheds lightly and produces minimal loose hair around the house. The sleek single-layer coat needs almost no grooming and rarely traps dander or debris. No breed is genuinely hypoallergenic yet this low-maintenance coat means Greyhounds are sometimes suggested to allergy sufferers. (PawLabs shedding score: 3/10)",
-    "training": "Greyhounds are not easy to train. Their independent streak and original purpose of coursing game by sight without human direction reduce biddability, so they respond best to patient methods that respect their sensitive, quiet nature instead of expecting eager compliance.",
-    "lifespan": "Greyhounds live 10 to 13 years. Their lean athletic build, developed over thousands of years for speed in ancient Egypt and the Middle East, supports reasonable health robustness, allowing many retired racers to enjoy calm indoor years when given appropriate quiet companionship.",
-    "size": "Greyhounds reach 60 to 70 lb and stand 27 to 30 in tall. The elegant long-legged proportions create a lean, sculpted presence that feels surprisingly lightweight for the height, suiting their calm indoor demeanor while reflecting their history as unmatched sprinters in coursing and racing.",
-    "barking": "Greyhounds do not bark much. Bred for silent pursuit in coursing and racing, their quiet temperament means they rarely vocalise even around strangers, offering a reserved indoor presence that aligns with their preference for gentle, independent companionship over alert duties.",
-    "apartment": "Yes — Greyhounds can live in an apartment. Their calm indoor demeanor and low energy once exercised allow them to lounge contentedly for hours, with minimal barking and a short smooth coat that adds to their suitability provided daily walks and secure sprint space are arranged.",
-    "first-time": "Greyhounds are not ideal as a first dog. Their high prey drive and independent nature demand experienced handling to manage recall and safe exercise, while their sensitive, reserved temperament requires understanding of the breed's need for quiet companionship rather than constant interaction."
-  }
+    "children": "Greyhounds are gentle and affectionate, but the AKC scores them 3 out of 5 with young children. The breed club says they are sensitive to the pokes, grabs and trips of small children and may react quickly, so supervise closely around toddlers. (PawLabs child-friendly score: 7/10)",
+    "other-pets": "Greyhounds usually enjoy other dogs, scoring 4 out of 5 with the AKC, and the breed club says they especially like another Greyhound's company. Most can live with house cats, the club says, but they were bred to chase, so outdoor cats and small animals are at risk.",
+    "exercise": "Greyhounds are happy to lounge indoors for much of the day, but the AKC says they need regular chances to run flat out safely, and only off the lead in a securely fenced area. The Kennel Club suggests up to an hour of exercise a day.",
+    "shedding": "Greyhounds shed lightly, scoring 2 out of 5 with the AKC, though the breed club says some shed more than others. The short coat needs only regular baths and a weekly rub with a damp cloth or hound glove. (PawLabs shedding score: 4/10)",
+    "hypoallergenic": "The Greyhound is not hypoallergenic and does not appear on the AKC's list of breeds for allergy sufferers. Its short coat sheds lightly, but the AKC says no dog is 100% hypoallergenic, so spend time with a Greyhound before committing.",
+    "training": "Greyhounds are sighthounds bred to decide for themselves, so the AKC says training can be frustrating without patience. Keep lessons short and gentle, never harsh, and socialise early with small animals and children. A reliable recall is hard to achieve, so use fences.",
+    "lifespan": "Greyhounds live 10 to 13 years according to the AKC, and two UK studies found medians of 11.4 and 11.5 years. Bone cancer, especially in retired racers, dental disease and bloat are among the main concerns, and Greyhounds recover slowly from some anaesthetics, so tell your vet the breed.",
+    "size": "The Greyhound is a large, lean dog: the AKC breed page gives 28 to 30 inches and 65 to 70 pounds for males, and 27 to 28 inches and 60 to 65 pounds for females. The breed club says males can weigh up to 85 pounds.",
+    "barking": "Greyhounds bark a moderate amount, scoring 3 out of 5 with the AKC. The breed club says they are not good guard dogs but can be quite barky and territorial at dogs or strangers passing their fenced yard. (PawLabs barking score: 5/10)",
+    "apartment": "A Greyhound can live in an apartment, and the breed club says it is possible for the right dog and owner, ideally an older, calmer dog, since puppies need more exercise. You will need a commitment to regular exercise and safe, fenced places to run.",
+    "first-time": "Greyhounds can suit first-time owners: they are quiet, clean, gentle and need little grooming. Owners must accept that the breed is hard to train to come back, must be fenced or leashed outdoors, and needs care around cats and small animals."
+  },
+  "revised": "2026-12-16: rewritten against the AKC, Kennel Club and FCI standards, the AKC breed page, the Greyhound Club of America, the OFA, published studies and McMillan et al. 2024. See the sources at the end of the profile."
 }
