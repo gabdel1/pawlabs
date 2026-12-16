@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Kuvasz profile, checked against sources
+## 2026-12-16 — Norwich Terrier profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Norwich Terrier Club of America, the OFA, published studies and McMillan et al. 2024.
+- **Energy:** 7/10 → 8/10 (AKC 4 of 5).
+- Shedding 4/10 kept below the AKC's 3 of 5 because the breed club says shedding is minimal with a hand-stripped coat. Barking 6/10 kept below the AKC's 4 of 5 because the club calls Norwich quieter than some other breeds. Child-friendly 7/10 is below the AKC's 5 of 5; flagged for review.
+- New: the Cambridge and Norwich history and the Norfolk split, temperament, exercise and prey drive, hand-stripping and dental care, CHIC tests, upper airway syndrome, paroxysmal dyskinesia, hip and kneecap figures, and the UK median lifespan of 14 years.## 2026-12-16 — Kuvasz profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Kuvasz Club of America, the OFA and published studies.
 - **Shedding:** 7/10 → 6/10 (AKC 3 of 5; the club describes two major shedding seasons). **Barking:** 6/10 → 5/10 (AKC 3 of 5).
