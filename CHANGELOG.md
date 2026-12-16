@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — American Eskimo Dog profile, checked against sources
+## 2026-12-16 — Tibetan Spaniel profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Tibetan Spaniel Club of America, the OFA, published studies and McMillan et al. 2024.
+- **Energy:** 5/10 → 6/10 (AKC 3 of 5). **Shedding:** 5/10 → 6/10 (AKC 3 of 5). **Barking:** 7/10 → 5/10 (AKC 3 of 5; the club says Tibbies do not bark unnecessarily).
+- Child-friendly 6/10 is below the AKC's 5 of 5; flagged for review.
+- New: the monastery history, the club's notes on children, other dogs, being alone and leads, grooming, CHIC tests, PRA, jaw-cyst and kneecap figures, and a UK median lifespan of 15.2 years.## 2026-12-16 — American Eskimo Dog profile, checked against sources
 
 - Rewritten from the AKC standard and breed page, the American Eskimo Dog Club of America, the OFA, published studies and McMillan et al. 2024. The Kennel Club and FCI do not recognise the breed.
 - **Barking:** 7/10 → 6/10. The AKC scores 3 of 5, but its standard calls the Eskie an excellent watchdog that barks at any stranger.

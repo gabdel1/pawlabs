@@ -5,21 +5,22 @@
   "model": "grok-4.20-0309-non-reasoning",
   "note": "Reviewed answer text. Edit freely — this file is the source of truth and is not regenerated on build.",
   "quick": {
-    "sheds": "Moderately, with seasonal increase",
-    "hypoallergenic": "No — silky shedding coat",
-    "barks": "Frequently as a watchdog"
+    "sheds": "Moderately, often twice a year",
+    "hypoallergenic": "No",
+    "barks": "With reason, to alert"
   },
   "answers": {
-    "children": "Tibetan Spaniels are moderately good with children when raised together. Their small 9-15 lb build and independent nature mean they can become overwhelmed by rough play or sudden movements, and their history as watchful monastery sentinels leaves them less tolerant of chaotic energy. Families therefore need calm, respectful youngsters who allow the dog its space on high perches. (PawLabs child-friendly score: 6/10)",
-    "other-pets": "Tibetan Spaniels usually get along with other pets if introduced carefully. Their alert and loyal temperament supports peaceful coexistence within the family pack, though their aloofness with strangers can extend to new animals and create initial tension. Owners often see them accept familiar household cats or dogs while remaining watchful.",
-    "exercise": "Tibetan Spaniels need 20 to 30 minutes of daily exercise. Two short walks plus indoor play keep their moderate energy satisfied, as their short legs and ancient companion role make them unsuited to long hikes or rough terrain. Without it they display sudden indoor zoomies and become restless.",
-    "shedding": "Yes — Tibetan Spaniels shed moderately year-round. Their medium silky coat with its lion-like mane around the neck traps loose hair on furniture and clothing, and the silky texture requires regular removal of undercoat to prevent mats. This means daily quick brushing becomes part of life with the breed.",
-    "hypoallergenic": "The Tibetan Spaniel has a medium silky coat that sheds moderately and spreads fine hairs around the house. Its lion-like mane around the neck requires regular grooming to prevent mats, especially behind the ears and on the feathering of the legs. No breed is genuinely hypoallergenic and the Tibetan Spaniel is not among those usually suggested to allergy sufferers. (PawLabs shedding score: 5/10)",
-    "training": "Tibetan Spaniels are moderately easy to train. They grasp what is being asked quickly enough, then decide whether to bother — a legacy of centuries spent as monastery watchdogs making their own judgements from a windowsill. Short sessions with something in it for them work; drilling does not, and they will simply walk away.",
-    "lifespan": "Tibetan Spaniels live 12-15 years. Their small build and moderate health robustness support a typical small-breed span, though their ancient Tibetan origins and watchful nature give no special immunity to the effects of weight gain or reduced activity in later life.",
-    "size": "Adult Tibetan Spaniels weigh 9-15 lb and stand 9-11 in tall. Their compact, sturdy proportions let them leap onto counters and the backs of sofas with surprising agility, creating a dog that feels both portable and ever-present as it surveys the household from its chosen high vantage points.",
-    "barking": "Tibetan Spaniels bark frequently. Bred as sentinels in Tibetan monasteries, they alert to any unusual sound or visitor with sharp, persistent barking that reflects their deeply loyal yet aloof temperament toward strangers. This watchdog instinct remains strong even in modern homes.",
-    "apartment": "Yes — Tibetan Spaniels adapt well to apartment living. Their moderate energy is satisfied by short daily walks, their small size makes them easy to manage indoors, and their independent nature allows them to settle on perches without needing constant attention, though barking at noises can disturb neighbours.",
-    "first-time": "Tibetan Spaniels are not the easiest choice for first-time owners. Their independent temperament, tendency toward separation anxiety, and stubbornness during training demand consistent patience and experience that novices may lack, while the strong watchdog instincts can produce more barking than a beginner expects."
-  }
+    "children": "Tibetan Spaniels score 5 out of 5 with young children on the AKC's scale. The breed club says children are drawn to them, but a Tibbie needs a home free from teasing, hitting or rough handling, even unintentional, so supervise young children. (PawLabs child-friendly score: 6/10)",
+    "other-pets": "Tibetan Spaniels score 3 out of 5 with other dogs on the AKC's scale. The breed club says most mix readily with other pets, though some bark frantically at strange dogs, and a few will even take on much larger ones.",
+    "exercise": "Tibetan Spaniels need moderate exercise, the AKC says: a daily walk, though they can keep up on long walks or jogs. A fenced yard is a must, and the breed club says never to let a Tibbie off the lead, however well it comes when called.",
+    "shedding": "Tibetan Spaniels shed a moderate amount: the AKC scores shedding 3 out of 5, and the breed club says they usually shed about twice a year, when daily brushing and combing stop mats. The coat needs no trimming. (PawLabs shedding score: 6/10)",
+    "hypoallergenic": "No, the Tibetan Spaniel is not hypoallergenic: it sheds, usually twice a year, and is not on the AKC's list of breeds for allergy sufferers. Anyone with dog allergies should spend time with adult Tibbies before committing. In the AKC's words, no dog is 100% hypoallergenic.",
+    "training": "Tibetan Spaniels are smart and eager to please, the AKC says, but have a very independent mind and decide if and when to do as asked. Start early, keep it fun and socialise puppies well; the breed club says Tibbies learn anything but are not obedient.",
+    "lifespan": "Tibetan Spaniels are one of the longest-lived breeds: a 2024 UK study found a median of 15.2 years, and the AKC gives 12 to 15. Ask breeders for eye and kneecap results, and have puppies checked for liver shunts before they go home, as the AKC advises.",
+    "size": "The Tibetan Spaniel is a small breed. The AKC standard asks for a height of about 10 inches and an ideal weight of 9 to 15 pounds, and the Kennel Club standard gives the same figures, about 25 cm and 4 to 7 kg.",
+    "barking": "Tibetan Spaniels bark with reason: the AKC scores barking 3 out of 5 and rates them 4 out of 5 as watchdogs. The breed club says they vigorously announce any unusual event or arrival but do not bark unnecessarily. (PawLabs barking score: 5/10)",
+    "apartment": "A Tibetan Spaniel suits apartment life well: the breed club says Tibbies are equally at home in an apartment or a stately home, and the Kennel Club lists a flat as suitable. A daily walk and plenty of company are what matter.",
+    "first-time": "A Tibetan Spaniel can suit a first-time owner who wants a companion rather than an obedient dog. It is small, adaptable and long-lived, but independent and aloof with strangers, and it needs to live at the centre of the family."
+  },
+  "revised": "2026-12-16: rewritten against the AKC, Kennel Club and FCI standards, the AKC breed page, the Tibetan Spaniel Club of America, the OFA, published studies and McMillan et al. 2024. See the sources at the end of the profile."
 }
