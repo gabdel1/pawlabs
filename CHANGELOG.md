@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Spinone Italiano profile, checked against sources
+## 2026-12-16 — Nederlandse Kooikerhondje profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Nederlandse Kooikerhondje Club of the United States, the OFA and published studies.
+- **Barking:** 5/10 → 4/10 (AKC 3 of 5, but the standard says "not noisy" and the club "not generally noisy").
+- Energy 8/10 and shedding 6/10 kept (AKC 4 and 3 of 5). Child-friendly 7/10 is above the AKC's 3 of 5 ("with supervision"); flagged for review.
+- New: the duck-decoy history and Walhalla revival, temperament, exercise, gentle training, grooming, CHIC tests, and patellar luxation, ENM, polymyositis and von Willebrand figures. No UK median lifespan is available for this breed.## 2026-12-16 — Spinone Italiano profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Spinone Club of America, the OFA, published studies and McMillan et al. 2024.
 - **Height:** 23–27 → 23–27.5 inches (AKC standard). **Weight:** 61–86 → 64–86 pounds (Kennel Club standard). **Shedding:** 4/10 → 6/10 (AKC 3 of 5).
