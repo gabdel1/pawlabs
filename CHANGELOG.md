@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Pumi profile, checked against sources
+## 2026-12-16 — Skye Terrier profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Skye Terrier Club of America, the OFA, McMillan et al. 2024 and published research.
+- **Weight:** 25–40 → 30–45 pounds (breed club females 30–32; AKC breed page males 35–45). **Shedding:** 5/10 → 6/10 (AKC 3 of 5). **Barking:** 6/10 → 5/10 (AKC 3 of 5, occasional).
+- Energy 6/10 and child-friendly 5/10 kept. Height and lifespan unchanged.
+- New: the Isle of Skye history, coat and colours, temperament, exercise and growth-plate advice, training, grooming, back and cancer risks, OFA results, the elbow, ABCB1 and liver studies, and the UK median lifespan of 12.4 years.## 2026-12-16 — Pumi profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Hungarian Pumi Club of America, the OFA and published research.
 - **Height:** 15–18 → 15–18½ inches (AKC standard). **Shedding:** 3/10 → 2/10 (AKC 1 of 5; the AKC and Kennel Club say the Pumi does not shed).

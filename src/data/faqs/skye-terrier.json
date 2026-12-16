@@ -5,21 +5,22 @@
   "model": "grok-4.20-0309-non-reasoning",
   "note": "Reviewed answer text. Edit freely — this file is the source of truth and is not regenerated on build.",
   "quick": {
-    "sheds": "Moderately, year-round",
-    "hypoallergenic": "No — long double coat",
-    "barks": "Moderately, often at strangers"
+    "sheds": "Moderately",
+    "hypoallergenic": "No",
+    "barks": "Occasionally"
   },
   "answers": {
-    "children": "Skye Terriers are moderately good with children when the children are gentle. Their small size and low-slung build make them vulnerable to rough play that can tug their long double coat, while their courageous independent nature leads them to snap rather than retreat if tolerance wears thin. The breed’s history of facing down larger animals reinforces this bold streak around energetic toddlers. (PawLabs child-friendly score: 5/10)",
-    "other-pets": "Skye Terriers do not always get along with other pets. Bred on the Isle of Skye to hunt vermin and small game such as foxes and badgers, they retain a strong prey drive that makes small animals risky companions, and their stubborn loyalty often favours one person over sharing attention with fellow dogs.",
-    "exercise": "Skye Terriers need two 30-minute walks daily. Their moderate energy and short-legged build suit steady neighbourhood sniffing rather than long hikes; when this level is not met the independent terrier becomes bored, tears up flower beds or barks persistently at imaginary quarry.",
-    "shedding": "Yes, Skye Terriers shed moderately year-round. Their long double coat with flowing hair traps loose undercoat and mats easily behind the ears and on the belly, so daily brushing is required to stop the elegant feathering from spreading hair across furniture despite the moderate shedding score.",
-    "hypoallergenic": "The Skye Terrier has a long double coat that sheds moderately and produces dander which can trigger allergies. That coat also mats easily if not brushed frequently, spreading hair and allergens around the home. No breed is genuinely hypoallergenic and the Skye Terrier is not among those usually suggested to allergy sufferers. (PawLabs shedding score: 5/10)",
-    "training": "Skye Terriers are not easy to train. Their intelligence is paired with stubborn independence bred into them for hunting vermin without constant direction, so they learn commands on their own terms and can appear aloof during sessions, demanding patient consistency from owners rather than quick biddability.",
-    "lifespan": "Skye Terriers live 12-14 years. Their small yet sturdy low-slung build from the rugged Isle of Skye supports reasonable health robustness, and the breed’s history as both tenacious hunters and elite companions shows they can maintain condition when their moderate energy and grooming needs are met consistently.",
-    "size": "Skye Terriers reach 25-40 lb and stand 9-10 in at the shoulder. This compact yet substantial build with a long body and short legs gives them a low centre of gravity that feels surprisingly solid for their height, allowing the courageous terrier to stand its ground despite the small stature.",
-    "barking": "Skye Terriers bark moderately. Their courageous nature and history of guarding Highland burrows against larger foes prompt sharp alerts at strangers or unusual sounds, while the independent streak can lead to persistent barking during long owner absences if boredom sets in.",
-    "apartment": "Skye Terriers can live in an apartment. Their small size, moderate energy satisfied by short walks and ability to lounge independently indoors suit compact homes, provided the high grooming demands of the long coat and tendency to bark at strangers are managed so noise does not disturb neighbours.",
-    "first-time": "Skye Terriers are not a good first dog. The high grooming demands of their long double coat combined with stubborn independence and aloofness toward strangers require experienced handling, patience and respect for the breed’s loyal yet courageous terrier character that does not readily yield to novice owners."
-  }
+    "children": "Skye Terriers score 3 out of 5 with young children on the AKC's scale, meaning with supervision. They are loyal and devoted to their own people but reserved by nature, and puppies' long backs need protecting from rough handling, jumps and stairs. (PawLabs child-friendly score: 5/10)",
+    "other-pets": "Skye Terriers score 3 out of 5 with other dogs on the AKC's scale. Bred to hunt vermin, they tend to chase small animals, the breed club says, so they do best with a fenced garden or lead walks and careful introductions.",
+    "exercise": "The Skye Terrier has minimal exercise needs, the AKC says, and is content with whatever activity suits its owner; even a short daily outing helps. The breed club advises waiting until puppies mature before long walks or strenuous activity. Skyes also enjoy play, agility and earthdog events.",
+    "shedding": "Skye Terriers shed moderately: the AKC scores shedding 3 out of 5. The long coat needs weekly brushing and combing to prevent mats but no clipping or scissoring, and a bath about once a month is usually enough. (PawLabs shedding score: 6/10)",
+    "hypoallergenic": "No, the Skye Terrier is not on the AKC's list of breeds for people with allergies, and the Kennel Club says the breed sheds. People with dog allergies should spend time with adult Skyes before deciding whether this long-coated terrier would suit them.",
+    "training": "Skye Terriers are very intelligent but strong-willed, the AKC says, and calmer than many terriers. They respond to consistent, positive training but withdraw from harsh methods, and need thorough socialisation from a very young age. Like all terriers they can be stubborn, but they are eager to please.",
+    "lifespan": "Skye Terriers live about 12 years: a 2024 UK study found a median of 12.4 years, and the AKC gives 12 to 14. Protect their long backs from jumps and stairs, and watch for signs of cancer, which the AKC highlights.",
+    "size": "The Skye Terrier is long and low: the AKC standard gives ideal heights of 10 inches for dogs and 9½ for bitches, with the body twice as long as it is tall. The breed club gives weights of 35 to 38 pounds for males and 30 to 32 for females.",
+    "barking": "Skye Terriers score 3 out of 5 for barking on the AKC's scale, meaning occasional barking. They are reserved and cautious with strangers, so they may let you know when someone unfamiliar arrives at the door or the gate. (PawLabs barking score: 5/10)",
+    "apartment": "Yes, a Skye Terrier can suit an apartment: the breed club says it can thrive in one if walked two or three times a day, and the AKC says its exercise needs are minimal. Puppies should avoid stairs and jumps to protect their backs.",
+    "first-time": "A Skye Terrier can suit a patient first-time owner: it is calm for a terrier and needs little exercise. But it is strong-willed, reserved with strangers, slow to mature, and needs weekly coat care and gentle, consistent training from an owner who understands terriers."
+  },
+  "revised": "2026-12-16: rewritten against the AKC, Kennel Club and FCI standards, the AKC breed page, the Skye Terrier Club of America, the OFA, McMillan et al. 2024 and published research. See the sources at the end of the profile."
 }
