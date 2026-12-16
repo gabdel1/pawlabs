@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Bearded Collie profile, checked against sources
+## 2026-12-16 — Boerboel profile, checked against sources
+
+- Rewritten from the AKC standard and breed page, the American Boerboel Club, the OFA and published studies. The Kennel Club and FCI do not recognise the breed.
+- **Weight:** 110–200 → 150–200 pounds (AKC breed page; the standard gives no weight). **Shedding:** 4/10 → 6/10 (AKC 3 of 5).
+- Energy 6/10 and barking 5/10 kept, matching the AKC's 3 of 5. Child-friendly 6/10 kept: the AKC scores 4 of 5, but the club warns it may be too much dog for a young family.
+- New: the South African history, temperament with dogs and strangers, training, coat care, hip, elbow, knee and lymphoma figures.## 2026-12-16 — Bearded Collie profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Bearded Collie Club of America, the OFA, published studies and McMillan et al. 2024.
 - **Barking:** 5/10 → 7/10. The AKC scores 5 of 5 ("very vocal"), but the breed club says Beardies are not yappy or continuous barkers, so the score sits below a straight conversion.
