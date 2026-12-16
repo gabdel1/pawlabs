@@ -5,21 +5,22 @@
   "model": "grok-4.20-0309-non-reasoning",
   "note": "Reviewed answer text. Edit freely — this file is the source of truth and is not regenerated on build.",
   "quick": {
-    "sheds": "Moderately, with heavy blows",
-    "hypoallergenic": "No — medium double coat",
-    "barks": "Moderately, often to alert"
+    "sheds": "Moderately, heavily twice a year",
+    "hypoallergenic": "No",
+    "barks": "As a guardian"
   },
   "answers": {
-    "children": "Kuvasz are moderately good with children they know. Their large powerful build and protective instincts from guarding Hungarian livestock mean they tolerate familiar toddlers with patient vigilance yet can be overwhelmed by rough or unfamiliar play, and their independent nature makes them less inclined to seek out constant interaction with kids.",
-    "other-pets": "Kuvasz can get along with other pets when raised together. Their history as independent livestock guardians against wolves and bears produces low prey drive toward household animals but their suspicion of strangers and same-sex tension with unfamiliar dogs often leads to aloofness or standoffish behaviour in multi-pet homes.",
-    "exercise": "Kuvasz need one to two hours of daily exercise. Long walks, hikes or patrolling a securely fenced yard suit their guardian heritage from the Carpathian Basin, and when this level is not met the independent breed grows restless and can become destructive by tearing at fences or property out of boredom.",
-    "shedding": "Yes — Kuvasz shed heavily. Their medium double coat produces substantial white hair that clings to furniture and clothing year-round with heavier seasonal blows, and the dense undercoat combined with the breed’s large size means regular vacuuming is essential in any home that contains one.",
-    "hypoallergenic": "The Kuvasz has a medium double coat that sheds noticeably and spreads white hairs across furniture and clothing. No breed is genuinely hypoallergenic, and the Kuvasz is not among those usually suggested to allergy sufferers because its dense undercoat releases dander with the seasonal blow. Owners must commit to regular grooming to manage the fallout in the home.",
-    "training": "Kuvasz are not easy to train. Their deep independence, inherited from making unsupervised decisions while guarding remote Hungarian flocks, combines with stubbornness and low biddability so they often evaluate commands before obeying, requiring firm consistent leadership rather than conventional reward-based methods.",
-    "lifespan": "Kuvasz live 10-12 years. Their large substantial build and robust frame developed for centuries of work protecting royal estates and flocks in Hungary support this typical working-dog range, with the breed’s history of revival after World War II showing that dedicated care helps maintain their natural health robustness.",
-    "size": "Kuvasz reach 70-115 lb and stand 26-30 in tall. The majestic white guardian possesses a solid, well-muscled frame with impressive substance that makes living with one feel like sharing space with a quiet watchful sentinel rather than a compact pet, reflecting its ancient role defending against bears and wolves.",
-    "barking": "Kuvasz bark moderately. Bred as self-reliant livestock guardians in the Hungarian countryside they alert with a deep resonant voice to strangers or perceived threats on the property yet remain relatively quiet indoors once the family is secure, aligning with their loyal but independent temperament.",
-    "apartment": "Kuvasz do not suit apartment living. Their large powerful build, high guarding drive and need for one to two hours of daily exercise plus mental work to prevent restlessness mean they settle poorly in small indoor spaces and their moderate barking can disturb neighbours in shared buildings.",
-    "first-time": "Kuvasz are not a good first dog. Their combination of strong protective instincts, deep suspicion of strangers and independent decision-making developed for unguarded flock work in Hungary demands firm consistent training and experienced handling that often overwhelms novices who expect a more biddable companion."
-  }
+    "children": "Kuvaszok score 3 out of 5 with young children on the AKC's scale, but their standard describes an extremely strong instinct to protect children. Kuvaszok are large and powerful, so as with any big guardian breed, supervise them around children. (PawLabs child-friendly score: 6/10)",
+    "other-pets": "Kuvaszok score 3 out of 5 with other dogs on the AKC's scale. Bred to guard livestock, a Kuvasz needs to be among its pack, human or animal, the breed club says, and the AKC says early socialisation and puppy classes are a must.",
+    "exercise": "The Kuvasz needs daily activity, the AKC says, and a fenced yard is essential; growing puppies need controlled exercise. The breed club recommends a 6-foot fence with self-locking gates, and says a Kuvasz must never be allowed to run loose.",
+    "shedding": "Kuvaszok shed a moderate amount: the AKC scores shedding 3 out of 5, and the breed club says many have two major shedding seasons a year. Otherwise the white double coat needs only weekly brushing and an occasional bath. (PawLabs shedding score: 6/10)",
+    "hypoallergenic": "No, the Kuvasz is not on the AKC's list of breeds for allergy sufferers. Its double coat sheds all year and heavily twice a year, so it is a poor choice for most people with dog allergies. It drools little, though.",
+    "training": "Kuvaszok are intelligent, determined and extremely devoted, the AKC says, but sensitive: they do not respond well to harsh or repetitive training. Training takes patience, as the breed matures slowly, and early socialisation and puppy classes are a must. Many stay juvenile until two or three.",
+    "lifespan": "Kuvaszok live 10 to 12 years according to the AKC. Ask breeders for hip and elbow results, a thyroid test and the degenerative myelopathy DNA test, and learn the signs of bloat, which large, deep-chested breeds risk. The OFA has found hip dysplasia in 17.6% of dogs X-rayed.",
+    "size": "The Kuvasz is a large breed. The AKC standard sets heights of 28 to 30 inches for males and 26 to 28 inches for females, with weights of approximately 100 to 115 pounds for males and 70 to 90 for females.",
+    "barking": "Kuvaszok bark a moderate amount: the AKC scores barking 3 out of 5 and rates them 5 out of 5 as watchdogs. As natural guardians they will protect family, house and property, and their standard calls them suspicious of strangers. (PawLabs barking score: 5/10)",
+    "apartment": "A Kuvasz is a poor fit for an apartment: it is a large livestock guardian that needs daily activity, and the breed club recommends a 6-foot fence. The Kennel Club lists a large house and large garden in the country.",
+    "first-time": "A Kuvasz is a challenge for a first-time owner: the AKC says its intelligence and determination can challenge a novice, and it matures slowly. It needs a secure 6-foot fence, patient training and plenty of family company, as it needs to be among its pack."
+  },
+  "revised": "2026-12-16: rewritten against the AKC, Kennel Club and FCI standards, the AKC breed page, the Kuvasz Club of America, the OFA and published studies. See the sources at the end of the profile."
 }

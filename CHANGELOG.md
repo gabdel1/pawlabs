@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Tibetan Mastiff profile, checked against sources
+## 2026-12-16 — Kuvasz profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Kuvasz Club of America, the OFA and published studies.
+- **Shedding:** 7/10 → 6/10 (AKC 3 of 5; the club describes two major shedding seasons). **Barking:** 6/10 → 5/10 (AKC 3 of 5).
+- Energy 6/10 and child-friendly 6/10 kept (AKC 3 of 5 each).
+- New: the Hungarian history, temperament and guarding, fencing, slow maturity and training, coat care, CHIC tests, and hip, elbow, thyroid and degenerative myelopathy figures. No UK median lifespan is available for this breed.## 2026-12-16 — Tibetan Mastiff profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the American Tibetan Mastiff Association, the OFA, published studies and McMillan et al. 2024.
 - **Weight:** 90–150 → 70–150 pounds (AKC: females 70–120). **Lifespan:** 10–14 → 10–12 years (AKC; the UK median of 13.3 years rests on only 22 deaths).
