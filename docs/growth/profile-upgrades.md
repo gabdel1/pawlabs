@@ -93,11 +93,11 @@ interest, then alphabetical).
 
 | # | Profile | Interest | Upgraded |
 |---|---|---|---|
-| 41 | [german-shorthaired-pointer](https://pawlabs.org/breeds/german-shorthaired-pointer) | 95 | |
-| 42 | [jack-russell-terrier](https://pawlabs.org/breeds/jack-russell-terrier) | 95 | |
-| 43 | [komondor](https://pawlabs.org/breeds/komondor) | 95 | |
-| 44 | [australian-shepherd](https://pawlabs.org/breeds/australian-shepherd) | 85 | |
-| 45 | [belgian-malinois](https://pawlabs.org/breeds/belgian-malinois) | 85 | |
+| 41 | [german-shorthaired-pointer](https://pawlabs.org/breeds/german-shorthaired-pointer) | 95 | 2026-12-16 |
+| 42 | [jack-russell-terrier](https://pawlabs.org/breeds/jack-russell-terrier) | 95 | 2026-12-16 |
+| 43 | [komondor](https://pawlabs.org/breeds/komondor) | 95 | 2026-12-16 |
+| 44 | [australian-shepherd](https://pawlabs.org/breeds/australian-shepherd) | 85 | 2026-12-16 |
+| 45 | [belgian-malinois](https://pawlabs.org/breeds/belgian-malinois) | 85 | 2026-12-16 |
 | 46 | [bernese-mountain-dog](https://pawlabs.org/breeds/bernese-mountain-dog) | 85 | |
 | 47 | [cane-corso](https://pawlabs.org/breeds/cane-corso) | 85 | |
 | 48 | [cavalier-king-charles-spaniel](https://pawlabs.org/breeds/cavalier-king-charles-spaniel) | 85 | |
