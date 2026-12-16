@@ -1,6 +1,10 @@
 # Changelog
 
-## 2026-12-16 — Saint Bernard profile, checked against sources
+## 2026-12-16 — Samoyed profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Samoyed Club of America, the OFA, published studies and McMillan et al. 2024.
+- **Height:** 19–23 in → 19–23.5 in (AKC standard). **Barking:** 6/10 → 8/10 (AKC 5 of 5, "very vocal"). **Shedding:** 9/10 → 8/10 (AKC 3 of 5, but the AKC also says Samoyeds "shed quite a bit all the time"). Energy 8/10 kept (AKC 4 of 5).
+- New: the breed's Siberian history, the club's advice on children, barking and roaming, CHIC tests, diabetes, kidney, glaucoma and hip figures, and a UK median lifespan of 13.1 years.## 2026-12-16 — Saint Bernard profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Saint Bernard Club of America, the OFA, published studies and McMillan et al. 2024.
 - **Energy:** 4/10 → 5/10 (AKC 3 of 5, but "only requires a moderate amount of exercise", one long walk or half-hour play a day). **Barking:** 3/10 → 2/10 (AKC 1 of 5). **Shedding:** 8/10 kept (AKC 3 of 5, but the breed club says "they shed a lot").
