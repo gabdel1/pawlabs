@@ -5,21 +5,22 @@
   "model": "grok-4.20-0309-non-reasoning",
   "note": "Reviewed answer text. Edit freely — this file is the source of truth and is not regenerated on build.",
   "quick": {
-    "sheds": "Moderately, year-round",
-    "hypoallergenic": "No — short smooth coat",
-    "barks": "Rarely, deep growl instead"
+    "sheds": "Year-round",
+    "hypoallergenic": "No",
+    "barks": "Rarely without a reason"
   },
   "answers": {
-    "children": "The Dogue de Bordeaux is moderately good with children. Its gentle demeanor with loved ones allows it to tolerate toddlers and lay its massive head in a child's lap, yet its sheer size and guardian instincts mean even a friendly nudge can knock a small child over. Living with one requires constant awareness of that power inside the home.",
-    "other-pets": "The Dogue de Bordeaux can get along with other pets when raised together. Its protective nature and wariness of strangers extend to unfamiliar animals, while its low prey drive from guardian roots reduces chasing, but same-sex tension can appear with other large dogs. Owners must introduce new pets carefully to avoid its stubborn suspicion taking over.",
-    "exercise": "The Dogue de Bordeaux needs 20 to 30 minutes of walking twice daily. Short bursts of yard play suit its low-energy build descended from estate guardians rather than endurance hunters, and unmet needs lead to boredom that surfaces as destructive chewing on furniture or doors. Its massive frame overheats quickly so activity must stay moderate.",
-    "shedding": "Yes — the Dogue de Bordeaux sheds moderately year-round. Its short smooth coat loses hair steadily and sticks to clothing and furniture, with heavier shedding during seasonal changes that demands regular vacuuming. The single-layer texture lacks feathering yet still traps loose hair in its deep wrinkles.",
-    "hypoallergenic": "The Dogue de Bordeaux has a short smooth coat that sheds moderately and spreads dander around the home. Its low grooming needs mean little brushing is required, yet the breed is not among those usually suggested to allergy sufferers because no breed is genuinely hypoallergenic. (PawLabs shedding score: 6/10)",
-    "training": "The Dogue de Bordeaux is not easy to train. Its stubborn independence rooted in guardian and protector work means it is slow to respond to commands and requires patient, consistent leadership rather than quick biddability. The breed's loyalty shines once it accepts the handler but its massive head and deliberate pace test novice handlers daily.",
-    "lifespan": "The Dogue de Bordeaux lives 5-8 years. Its short lifespan ties directly to the breed's massive build and low health robustness that have challenged French breeders since the 19th century. The heavy weight and guardian history place constant physical stress on joints and heart that limit its years with family.",
-    "size": "The Dogue de Bordeaux reaches 99-150 lb and stands 23-27 in tall. Its massive head and powerful substance make it feel like a silent bodyguard in the house, where even casual movement can clear coffee tables. Living with one means adapting furniture and routines around a dog that occupies significant floor space yet remains gentle with its people.",
-    "barking": "The Dogue de Bordeaux does not bark a lot. Bred as a guardian and protector it remains quiet unless a genuine threat appears, relying instead on its deep rumbling growl and imposing presence to deter intruders. This restraint fits its French Mastiff heritage of watching estates without unnecessary noise.",
-    "apartment": "The Dogue de Bordeaux can live in an apartment. Its low energy and couch-potato nature let it settle indoors after short walks, while minimal barking suits shared walls, although its 150-pound frame and drooling require extra cleaning and space management. The guardian temperament stays calm provided it receives daily mental focus.",
-    "first-time": "The Dogue de Bordeaux is not a good first dog. Its stubbornness, protective wariness of strangers and significant health challenges demand experience that novices rarely possess, especially when managing a 150-pound dog that shadows owners yet tests boundaries daily. The loyalty rewards committed handlers but overwhelms those new to the demands."
-  }
+    "children": "Dogues de Bordeaux score 3 out of 5 with young children on the AKC's scale. The breed club says a well-socialised Dogue de Bordeaux generally gets along with children but must always be supervised, as a minor bump can seriously injure a small child. (PawLabs child-friendly score: 6/10)",
+    "other-pets": "Dogues de Bordeaux score 3 out of 5 with other dogs on the AKC's scale. The breed club warns that the breed can be dog aggressive, often only once fully mature, and that males are less tolerant of other males; raising a puppy with other pets helps but is no guarantee.",
+    "exercise": "The Dogue de Bordeaux needs moderate exercise: the breed club asks for at least two good walks of 10 to 20 minutes a day, and the Kennel Club suggests up to an hour. The AKC says puppies should have only low-impact exercise until at least 18 months old.",
+    "shedding": "Dogues de Bordeaux shed year-round, the AKC says, and score 4 out of 5 for shedding; a rubber curry or shedding blade helps, and the breed club says brushing keeps it to a minimum. The drooling, scored 5 out of 5, is the bigger job. (PawLabs shedding score: 7/10)",
+    "hypoallergenic": "No, the Dogue de Bordeaux is not hypoallergenic: it sheds year-round and drools heavily, and it is not on the AKC's list of breeds for allergy sufferers. The AKC says no dog is 100% hypoallergenic, so people with dog allergies should spend time with the breed before committing.",
+    "training": "Socialisation and early obedience training are an absolute must for a Dogue de Bordeaux, the AKC says. It is a sensitive breed that needs trust, so avoid rough or heavy-handed methods: discipline should be firm and consistent without being harsh.",
+    "lifespan": "The AKC gives the Dogue de Bordeaux a life expectancy of only 5 to 8 years, and UK vet records found a median age at death of 7.7 years. Ask breeders for hip, elbow, shoulder and heart screening, and learn the signs of bloat.",
+    "size": "The Dogue de Bordeaux is a giant breed. The AKC standard asks for dogs of 23.5 to 27 inches weighing at least 110 pounds, and bitches of 23 to 26 inches weighing at least 99 pounds; the standard sets no upper weight.",
+    "barking": "Dogues de Bordeaux bark a moderate amount: the AKC scores barking 3 out of 5. The breed club says they bark to announce people arriving and at animals in the yard, but generally not without a reason or to excess. (PawLabs barking score: 3/10)",
+    "apartment": "A Dogue de Bordeaux is a poor fit for most apartments. The Kennel Club recommends a large house and garden, and the breed club says that if you do not have the space you should consider a smaller breed. Puppies also need to be kept off stairs.",
+    "first-time": "A Dogue de Bordeaux is a demanding choice for a first-time owner. The AKC says the breed is not for the timid or the very busy, and the breed club says it is not for every home; breeders generally recommend a female for first-time owners."
+  },
+  "revised": "2026-12-16: rewritten against the AKC, Kennel Club and FCI standards, the AKC breed page, the Dogue de Bordeaux Society of America, the OFA, published studies and McMillan et al. 2024. See the sources at the end of the profile."
 }

@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Wirehaired Pointing Griffon profile, checked against sources
+## 2026-12-16 — Dogue de Bordeaux profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Dogue de Bordeaux Society of America, the OFA, published studies and McMillan et al. 2024.
+- **Shedding:** 6/10 → 7/10. The AKC scores 4 of 5 and says the coat sheds year-round, but the club says brushing keeps it to a minimum.
+- Energy 4/10 kept, though the AKC scores 3 of 5: the club asks for only two 10–20-minute walks a day and the AKC limits puppies to low-impact exercise. Barking 3/10 kept, though the AKC scores 3 of 5: the club says the breed does not bark without a reason or to excess. Child-friendly 6/10 kept.
+- New: the Roman and French history, the club's warnings on children and other dogs, Breed Watch Category 3, health screening, and lifespan, heart, hip, elbow and cancer figures.## 2026-12-16 — Wirehaired Pointing Griffon profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the American Wirehaired Pointing Griffon Association, the club health statement and the OFA. The breed is not in McMillan et al. 2024.
 - **Weight:** minimum 50 → 35 pounds (AKC gives 35–50 for females). **Energy:** 8/10 → 9/10 (AKC 5 of 5).
