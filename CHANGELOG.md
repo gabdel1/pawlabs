@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Komondor profile, checked against sources
+## 2026-12-16 — Labrador Retriever profile, checked against sources
+
+- Rewritten from the AKC and Kennel Club standards, breed pages and Breed Watch, the Labrador Retriever Club, the OFA, the VetCompass Labrador study, studies on the POMC deletion, exercise-induced collapse, centronuclear myopathy and cruciate ligament rupture, and McMillan et al. 2024.
+- **Height:** 21–24 → 21.5–24.5 in (AKC). **Lifespan:** 10–12 → 11–13 years (AKC; VetCompass median 12.0, McMillan 13.1).
+- **Energy:** 8/10 → 10/10 (AKC 5 of 5). **Shedding:** 7/10 → 8/10 (AKC 4 of 5). **Barking:** 4/10 → 5/10 (AKC 3 of 5).
+- New: the St John's dog and Earl of Malmesbury history, Breed Watch concerns, the POMC appetite gene, chocolate Labs' shorter lifespan and more ear infections, and the CHIC tests.## 2026-12-16 — Komondor profile, checked against sources
 
 - Rewritten from the AKC and Kennel Club standards and breed pages, the Komondor Club of America, the OFA and a study on inherited cobalamin malabsorption.
 - **Weight:** 80–130 → 80–135 lb (UK standard: dogs up to 135 lb). **Energy:** 5/10 → 6/10 (AKC 3 of 5). **Barking:** 6/10 → 5/10 (AKC 3 of 5; the club says some bark constantly).
