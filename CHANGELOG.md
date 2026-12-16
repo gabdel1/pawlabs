@@ -1,6 +1,10 @@
 # Changelog
 
-## 2026-12-16 — Irish Wolfhound profile, checked against sources
+## 2026-12-16 — Keeshond profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Keeshond Club of America, the OFA, published studies and McMillan et al. 2024.
+- **Energy:** 6/10 → 7/10 (AKC 4 of 5; the Kennel Club suggests up to an hour a day). **Shedding:** 8/10 → 6/10 (AKC 3 of 5). **Barking:** 6/10 → 7/10 (AKC 4 of 5; "always ready to raise the alarm").
+- New: the breed's barge-dog history, primary hyperparathyroidism research, OFA figures and a UK median lifespan of 12.3 years.## 2026-12-16 — Irish Wolfhound profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Irish Wolfhound Club of America, the OFA, published studies and McMillan et al. 2024.
 - **Energy:** 5/10 → 6/10 (AKC 3 of 5). **Barking:** 3/10 → 2/10 (AKC 1 of 5, "only to alert").
