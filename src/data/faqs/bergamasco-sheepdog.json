@@ -5,21 +5,22 @@
   "model": "grok-4.20-0309-non-reasoning",
   "note": "Reviewed answer text. Edit freely — this file is the source of truth and is not regenerated on build.",
   "quick": {
-    "sheds": "Very little once corded",
-    "hypoallergenic": "No — dander still present",
-    "barks": "Low rumbling on alert"
+    "sheds": "Very little",
+    "hypoallergenic": "No",
+    "barks": "Only to alert"
   },
   "answers": {
-    "children": "Bergamasco Sheepdogs are moderately good with children thanks to their patient nature and sturdy medium build that tolerates rough play. Their protective instincts from guarding livestock in the Italian Alps make them watchful around small family members while their independent streak means they may walk away rather than engage endlessly. The breed's loyalty deepens bonds with household children once trust is earned.",
-    "other-pets": "Bergamasco Sheepdogs can get along with other pets when raised together but their protective instincts and wariness can create tension with unfamiliar animals. Bred to independently guard livestock they may view new dogs especially same-sex ones as intruders needing management. Their loyalty remains focused on their own family group rather than broad sociability.",
-    "exercise": "Bergamasco Sheepdogs need roughly an hour of exercise daily such as long walks over varied terrain that let them patrol and explore. Without this their intelligence leads to boredom and destructive behaviours like redesigning gardens or chewing fences. Their rugged build from Alpine herding suits steady trotting and hiking better than high-speed activities.",
-    "shedding": "Bergamasco Sheepdogs shed little once their long rough coat cords into felt-like mats. The unique corded texture evolved as protection in harsh Italian mountain winters and traps most loose hair inside the cords keeping the house relatively free of floating fur. Minimal shedding pairs with the coat's natural resilience.",
-    "hypoallergenic": "The Bergamasco Sheepdog’s corded coat sheds little and produces minimal loose hair around the house once fully formed. The matted, felt-like fur that evolved to shield the breed from Alpine winters and predators stays largely intact rather than floating free, though it still releases dander. No breed is genuinely hypoallergenic and the Bergamasco is not among those usually suggested to allergy sufferers.",
-    "training": "Bergamasco Sheepdogs are moderately easy to train because their high intelligence lets them solve problems quickly but their independence bred from managing flocks with little human direction makes them unwilling to obey pointless commands. They respond best when the task aligns with their protective and herding instincts rather than repetitive drills.",
-    "lifespan": "Bergamasco Sheepdogs live 13-15 years. Their hardy build developed for rugged Alpine work and overall health robustness support this range as they carry the resilience of ancient herding stock that withstood harsh conditions and long days guarding livestock with minimal issues.",
-    "size": "Bergamasco Sheepdogs reach 57-84 lb and stand 21-24 in tall at the shoulder. Their medium substantial frame feels solid and grounded in the home reflecting the sturdy proportions needed for independent herding and guarding in Italy's northern mountains where they had to navigate difficult terrain while protecting flocks.",
-    "barking": "Bergamasco Sheepdogs bark moderately and mainly give a low rumbling alert when strangers approach. Their protective instincts honed as livestock guardians in isolated Alpine regions make them watchful rather than noisy so they stay relatively quiet once the perceived threat is assessed.",
-    "apartment": "Bergamasco Sheepdogs can live in an apartment if given an hour of daily outdoor exercise and mental tasks to prevent boredom. Their calm independent nature helps them settle indoors without restlessness while their moderate barking from guarding instincts avoids constant noise once the environment feels secure.",
-    "first-time": "Bergamasco Sheepdogs are not ideal as a first dog because their independent nature and need for mental stimulation to avoid boredom demand an owner who understands working breeds. The loyalty and protective instincts that make them steadfast companions require consistent leadership to channel their intelligence and wariness of strangers effectively."
-  }
+    "children": "Bergamasco Sheepdogs score 3 out of 5 with young children on the AKC's scale. The breed club says they are patient with children and not prone to aggression, but as a herding breed, caution is needed with smaller children. (PawLabs child-friendly score: 6/10)",
+    "other-pets": "Bergamasco Sheepdogs score 3 out of 5 with other dogs on the AKC's scale. The breed club says adults do not always get along with adult dogs they do not know, though they tend to be wonderful with puppies; take care with other animals.",
+    "exercise": "Bergamasco Sheepdogs need only moderate daily exercise, the AKC says, but it should be shared with their owner, such as fetch, a brisk walk or a hike, rather than time alone in the garden; the Kennel Club's guide is up to one hour daily.",
+    "shedding": "Bergamasco Sheepdogs barely shed: the AKC scores shedding 1 out of 5, and the breed club says the coat does not 'throw' hair, though a few hairs turn up. Once the flocks are formed, no brushing is needed; never shave the coat. (PawLabs shedding score: 2/10)",
+    "hypoallergenic": "The Bergamasco Sheepdog is not on the AKC's hypoallergenic list, though the breed club says many people allergic to other dogs are not bothered by its coat. Pollen and dander can still cling to the flocks, so test your reaction first.",
+    "training": "Bergamasco Sheepdogs are highly intelligent and eager to please, the AKC says, but think independently and see themselves as partners. Explain what you want and why, and they will comply in their own way; early socialisation and puppy classes are recommended.",
+    "lifespan": "Bergamasco Sheepdogs live 13 to 15 years according to the AKC, and over 12 according to the Kennel Club; no published study covers the breed. Ask breeders for hip and elbow results, which the OFA's health programme requires; the breed club prefers PennHIP.",
+    "size": "The Bergamasco Sheepdog is a large herding dog. The AKC standard sets ideal heights of 23½ inches for dogs and 22 for bitches, within 21 to 25 inches, and weights of 70 to 84 pounds for males and 57 to 71 for females.",
+    "barking": "Bergamasco Sheepdogs score 1 out of 5 for barking on the AKC's scale, which describes them as barking only to alert. They are calm and patient but ever watchful, so expect them to let you know about visitors. (PawLabs barking score: 2/10)",
+    "apartment": "A Bergamasco Sheepdog is a poor fit for most apartments: the Kennel Club suggests a large house, and it is a big dog. The breed club says it must live indoors with its family rather than outdoors, and should not live in very hot, humid climates.",
+    "first-time": "A Bergamasco Sheepdog can suit a patient first-time owner, but the breed club says it is not the breed for everyone. Expect an independent thinker, hours of coat separation in the first year or two, mud carried indoors, and a dog that needs company."
+  },
+  "revised": "2026-12-16: rewritten against the AKC, Kennel Club and FCI standards, the AKC breed page, the Bergamasco Sheepdog Club of America and the OFA. See the sources at the end of the profile."
 }

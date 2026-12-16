@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Biewer Terrier profile, checked against sources
+## 2026-12-16 — Bergamasco Sheepdog profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Bergamasco Sheepdog Club of America and the OFA.
+- **Height:** 21–24 → 21–25 inches (AKC standard). **Barking:** 5/10 → 2/10 (AKC 1 of 5, "only to alert").
+- Energy 6/10, shedding 2/10 and child-friendly 6/10 kept. Weight and lifespan unchanged.
+- New: the Bergamo history, the three-hair coat and flocks, temperament, shared exercise, training, coat care, the club's health statement and OFA hip and elbow figures.## 2026-12-16 — Biewer Terrier profile, checked against sources
 
 - Rewritten from the revised 2026 AKC standard, the AKC breed page, the Biewer Terrier Club of America, the OFA and published research. The Kennel Club and FCI do not recognise the breed.
 - **Shedding:** 3/10 → 2/10 (AKC 1 of 5). **Barking:** 7/10 → 5/10 (AKC 3 of 5; the AKC says it is not a constant barker).
