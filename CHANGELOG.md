@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Lancashire Heeler profile, checked against sources
+## 2026-12-16 — Portuguese Podengo Pequeno profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Portuguese Podengo Pequenos of America, the OFA and published research.
+- **Shedding:** 4/10 → 6/10 (AKC 3 of 5; the Kennel Club says the breed sheds). **Barking:** 7/10 → 5/10 (AKC 3 of 5).
+- Energy 8/10 and child-friendly 6/10 kept. Size and lifespan unchanged.
+- New: the ancient history and how the Kennel Club and FCI classify the breed, both coat types, temperament, exercise, training, grooming, CHIC tests, OFA results, and the lens luxation study.## 2026-12-16 — Lancashire Heeler profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the United States Lancashire Heeler Club, the OFA, McMillan et al. 2024 and published research.
 - **Shedding:** 5/10 → 6/10 (AKC 3 of 5). **Barking:** 6/10 → 7/10 (AKC 4 of 5).
