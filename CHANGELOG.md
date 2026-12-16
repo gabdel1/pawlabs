@@ -1,6 +1,10 @@
 # Changelog
 
-## 2026-12-16 — Maltese profile, checked against sources
+## 2026-12-16 — Miniature Pinscher profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Miniature Pinscher Club of America, the OFA, published studies and McMillan et al. 2024.
+- **Energy:** 8/10 → 9/10 (AKC 5 of 5; the Kennel Club suggests up to 30 minutes a day). **Shedding:** 3/10 → 6/10 (AKC 3 of 5). **Barking:** 7/10 → 8/10 (AKC 5 of 5).
+- New: the breed's history and the Doberman myth, the breed club's view on children and beginners, OFA and MPS VI figures, and a UK median lifespan of 13.7 years.## 2026-12-16 — Maltese profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the American Maltese Association, the OFA, published studies and McMillan et al. 2024.
 - **Barking:** 6/10 → 5/10 (AKC 3 of 5). Energy 5/10 kept (AKC 3 of 5, but it says Maltese "require only occasional exercise"; Kennel Club up to 30 minutes a day).
