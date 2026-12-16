@@ -1,6 +1,10 @@
 # Changelog
 
-## 2026-12-16 — Leonberger profile, checked against sources
+## 2026-12-16 — Lhasa Apso profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the American Lhasa Apso Club (archived FAQ), published studies and McMillan et al. 2024.
+- **Shedding:** 3/10 → 2/10 (AKC 1 of 5). **Barking:** 7/10 → 5/10 (AKC 3 of 5; the breed club says Lhasas bark "only when there is a legitimate reason"). Energy 5/10 kept (AKC 3 of 5; "adept at self-exercise").
+- New: the breed's Tibetan history, the club's advice on children and being alone, dry eye, cherry eye and kneecap figures, and a UK median lifespan of 14 years.## 2026-12-16 — Leonberger profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Leonberger Club of America, the OFA, published studies and McMillan et al. 2024.
 - **Height:** 25–31 in → 25.5–31.5 in (AKC standard). **Shedding:** 9/10 → 8/10 (AKC 4 of 5, "shed a lot"). Energy 6/10 and barking 5/10 kept (AKC 3 of 5 each).

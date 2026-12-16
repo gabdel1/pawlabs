@@ -5,21 +5,22 @@
   "model": "grok-4.20-0309-non-reasoning",
   "note": "Reviewed answer text. Edit freely — this file is the source of truth and is not regenerated on build.",
   "quick": {
-    "sheds": "Lightly, with mats",
-    "hypoallergenic": "No — long matting coat",
-    "barks": "Frequently as watchdog"
+    "sheds": "Very little",
+    "hypoallergenic": "No dog is; sheds little",
+    "barks": "When there is a reason"
   },
   "answers": {
-    "children": "Lhasa Apsos can be good with children when raised together but their small 10-11 inch frame and independent nature leave little tolerance for rough play. Bred as watchful sentinels in Tibetan monasteries they often react with snaps if handled clumsily and their protective streak makes them selective about which family members earn their affection. (PawLabs child-friendly score: 6/10)",
-    "other-pets": "Lhasa Apsos get along with other pets when introduced carefully yet their alert watchdog background and low pet-friendly score can spark tension especially with same-sex dogs. The breed’s independent temperament means they prefer to rule their space rather than share it and may ignore or challenge housemates that invade their territory.",
-    "exercise": "Lhasa Apsos need 20-30 minutes of daily exercise split between short walks and indoor play. Without it their moderate energy builds into boredom-driven behaviours such as excessive barking or chewing on household items. Their sturdy small build and ancient Tibetan sentinel history suit calm backyard trots or gentle games far better than high-intensity runs.",
-    "shedding": "No — Lhasa Apsos shed lightly year-round. Their floor-length double coat with its straight heavy texture mats quickly especially behind the ears and under the legs trapping loose hair so daily brushing is required to stop it from collecting in clumps around the home.",
-    "hypoallergenic": "The Lhasa Apso has a long, flowing coat that sheds lightly and produces dander which can trigger allergies in the home. Its dense hair mats quickly without daily brushing and traps dust and pollen from monastery-like indoor environments. No breed is genuinely hypoallergenic and the Lhasa Apso is rarely suggested to allergy sufferers. (PawLabs shedding score: 3/10)",
-    "training": "Lhasa Apsos are not easy to train because their stubborn independent streak and original role as self-reliant monastery sentinels make them slow to see the point of commands. Their intelligence allows quick learning when motivated but the breed’s low trainability score shows they often choose to ignore requests rather than comply.",
-    "lifespan": "Lhasa Apsos live 12-15 years. Their compact build and long history as hardy Tibetan palace dogs contribute to this extended small-breed longevity while their health robustness supports steady ageing when grooming demands are met to prevent skin issues from the heavy coat.",
-    "size": "Lhasa Apsos reach 12-18 lb and stand 10-11 in tall. Their surprisingly solid substance for such a small frame gives them a sturdy feel under all that flowing coat making them more substantial lap dogs than fragile ornaments despite their compact height.",
-    "barking": "Lhasa Apsos bark a lot. Their ancient role as monastery watchdogs in Tibet drives sharp persistent alerts at any sound or movement and the breed’s high barking score reflects how readily they voice suspicion whether the intruder is a visitor or a passing leaf.",
-    "apartment": "Yes — Lhasa Apsos can live in apartments because their small 12-18 lb size and moderate energy let them settle indoors with brief daily walks. Their alert watchdog nature still produces frequent barking that may disturb neighbours while the long coat demands regular grooming to avoid mats in limited space.",
-    "first-time": "Lhasa Apsos are not a good first dog because their stubborn nature and high grooming demands require consistent patience that novices often lack. The breed’s independent temperament rooted in centuries as self-directed Tibetan sentinels means training feels like negotiation and the heavy coat quickly becomes overwhelming without prior experience."
-  }
+    "children": "Lhasa Apsos score 3 out of 5 with young children, according to the AKC. The breed club says Lhasas tend to attach to the adults in a family, and small dogs can be wary of unsteady, fast-moving pre-schoolers, so they suit calm, older children best. (PawLabs child-friendly score: 6/10)",
+    "other-pets": "Lhasa Apsos score 3 out of 5 with other dogs, according to the AKC, and the breed's guarding instinct makes early socialisation important. Introduce new dogs and pets gradually: the AKC standard describes the breed as assertive, and the breed club calls Lhasas guardians of their domain.",
+    "exercise": "The Lhasa Apso is adept at self-exercise, the AKC says, racing around an apartment, playing in a fenced yard or joining its owner on a brisk walk. The breed club says Lhasas usually don't need regular exercise to burn off nervous energy, though they enjoy short walks.",
+    "shedding": "Lhasa Apsos shed very little: the AKC scores shedding 1 out of 5 and the Kennel Club lists the breed as non-shedding. A long coat still needs regular brushing and a bath at least every two weeks, and must be dried fully to prevent mats. (PawLabs shedding score: 2/10)",
+    "hypoallergenic": "The Lhasa Apso is not on the AKC's hypoallergenic list, and the AKC says no dog is 100% hypoallergenic. The breed club says many people with allergies can live with Lhasas because they don't shed like shorthaired breeds, so meet one before committing.",
+    "training": "Lhasa Apsos are highly intelligent but sometimes compared to a wilful toddler, the AKC says. They learn what a trainer makes interesting, dislike repetitive drills and become stubborn if bullied, so keep sessions short, varied and positive, and socialise them early.",
+    "lifespan": "Lhasa Apsos are long-lived: the AKC gives 12 to 15 years, and a 2024 UK study found a median of 14. Hereditary kidney dysfunction is the most serious problem, the AKC says; dry eye, cherry eye, slipping kneecaps and PRA also occur.",
+    "size": "The Lhasa Apso is a small breed: the AKC standard asks for an ideal height of 10 to 11 inches at the shoulder, with females possibly slightly smaller. The AKC breed page gives a weight of 12 to 18 pounds.",
+    "barking": "Lhasa Apsos are alert watchdogs, scoring 5 out of 5 as watchdogs and 3 for barking with the AKC. The breed club says they tend to bark only when there is a legitimate reason and typically don't join in when neighbourhood dogs bark. (PawLabs barking score: 5/10)",
+    "apartment": "The Lhasa Apso suits apartment life: the Kennel Club lists a flat as suitable, and the AKC says Lhasas will happily race around an apartment to run off energy. The breed club adds that most cope well when left alone during the working day.",
+    "first-time": "A Lhasa Apso can suit a first-time owner who is patient and consistent. The AKC calls it a breed for creative, motivated people: it is independent, can be wary of strangers and needs regular coat care, but it is adaptable, quiet and long-lived."
+  },
+  "revised": "2026-12-16: rewritten against the AKC, Kennel Club and FCI standards, the AKC breed page, the American Lhasa Apso Club, published studies and McMillan et al. 2024. See the sources at the end of the profile."
 }
