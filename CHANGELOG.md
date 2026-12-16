@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Harrier profile, checked against sources
+## 2026-12-16 — Mudi profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Mudi Club of America, the OFA and published research.
+- **Height:** 15–18 → 15–18½ inches (AKC breed page). **Shedding:** 5/10 → 4/10 (AKC 2 of 5; the club says light to average). **Barking:** 6/10 → 7/10 (AKC 4 of 5; the club says the Mudi does like to bark).
+- Energy 9/10 and child-friendly 6/10 kept. Weight and lifespan unchanged.
+- New: the Hungarian history and post-war revival, temperament, exercise, training, barking, grooming, CHIC tests, OFA results, and the merle and inbreeding studies.## 2026-12-16 — Harrier profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Harrier Club of America, the OFA and published research.
 - **Shedding:** 5/10 → 6/10 (AKC 3 of 5). **Barking:** 6/10 → 8/10 (AKC 5 of 5; the breed club says Harriers can be talkative).
