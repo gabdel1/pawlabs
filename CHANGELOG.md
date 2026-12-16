@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-16 — Six most-visited comparisons, rewritten from sources
+
+- **Rewritten:** Golden Retriever vs Labrador Retriever, Cavalier King Charles Spaniel vs English Toy Spaniel, Beagle vs Dachshund, Cardigan vs Pembroke Welsh Corgi, American Water Spaniel vs Boykin Spaniel, and Smooth vs Wire Fox Terrier. Their November rewrites were not checked against sources; these replace them, using only facts from the sourced breed profiles.
+- The Corgi page's search description no longer says a Pembroke "usually" has almost no tail or promises an ear comparison; it now matches what the sources say (the AKC standard asks for a docked tail).
+
 ## 2026-12-16 — Five more searched-for comparisons, rewritten from sources
 
 - **Rewritten:** Cane Corso vs Siberian Husky, Cairn Terrier vs Yorkshire Terrier, Belgian Malinois vs Belgian Tervuren, Chesapeake Bay Retriever vs Labrador Retriever, and Afghan Hound vs Basset Hound.

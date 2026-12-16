@@ -453,8 +453,8 @@ const COMPARISON_SEO_OVERRIDES: Record<string, { title?: string; description?: s
   'cardigan-welsh-corgi-vs-pembroke-welsh-corgi': {
     title: 'Cardigan vs Pembroke Welsh Corgi: Differences | PawLabs',
     description:
-      'A Cardigan has a long, bushy tail; a Pembroke usually has almost none. See how the two ' +
-      'corgis differ in size, ears, colour, energy and barking.',
+      'A Cardigan has a long, brushy tail; the AKC standard asks for a docked Pembroke tail. ' +
+      'See how the two corgis differ in size, colour, shedding, barking and health.',
   },
 };
 
