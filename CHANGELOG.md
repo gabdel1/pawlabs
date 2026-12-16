@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Boerboel profile, checked against sources
+## 2026-12-16 — Saluki profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Saluki Club of America, the OFA, published studies and McMillan et al. 2024.
+- **Energy:** 7/10 → 8/10 (AKC 4 of 5). **Barking:** 3/10 → 5/10 (AKC 3 of 5).
+- Shedding 4/10 and child-friendly 6/10 kept, matching the AKC's 2 and 3 of 5.
+- New: the ancient history and unchanged standard, the club's notes on strangers, small pets, fencing and being alone, grooming, CHIC tests, thyroid and anaesthesia notes, and a UK median lifespan of 13.3 years.## 2026-12-16 — Boerboel profile, checked against sources
 
 - Rewritten from the AKC standard and breed page, the American Boerboel Club, the OFA and published studies. The Kennel Club and FCI do not recognise the breed.
 - **Weight:** 110–200 → 150–200 pounds (AKC breed page; the standard gives no weight). **Shedding:** 4/10 → 6/10 (AKC 3 of 5).
