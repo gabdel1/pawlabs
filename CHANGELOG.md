@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Neapolitan Mastiff profile, checked against sources
+## 2026-12-16 — Spinone Italiano profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Spinone Club of America, the OFA, published studies and McMillan et al. 2024.
+- **Height:** 23–27 → 23–27.5 inches (AKC standard). **Weight:** 61–86 → 64–86 pounds (Kennel Club standard). **Shedding:** 4/10 → 6/10 (AKC 3 of 5).
+- Energy 6/10 and barking 3/10 kept (AKC 3 and 2 of 5). Child-friendly 8/10 is above the AKC's 3 of 5; flagged for review.
+- New: the Piedmont history, temperament, low exercise needs, training, hand-stripping, CHIC tests, cerebellar ataxia, epilepsy, hip and elbow figures, and a UK median lifespan of 11.9 years.## 2026-12-16 — Neapolitan Mastiff profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the United States Neapolitan Mastiff Club, the OFA, published studies and McMillan et al. 2024.
 - **Shedding:** 5/10 → 6/10 (AKC 3 of 5). **Barking:** 6/10 → 2/10 (AKC 1 of 5, only to alert).
