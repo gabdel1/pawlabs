@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Miniature Bull Terrier profile, checked against sources
+## 2026-12-16 — Entlebucher Mountain Dog profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the National Entlebucher Mountain Dog Association, the OFA and published studies.
+- **Height:** 16–20 → 16.5–20.5 inches (AKC standard). **Lifespan:** 11–15 → 11–13 years (AKC). **Barking:** 7/10 → 5/10 (AKC 3 of 5; the club says an Entle usually barks for a reason).
+- Energy 9/10 and shedding 6/10 kept (AKC 5 and 3 of 5). Child-friendly 7/10 is above the AKC's 3 of 5; flagged for review.
+- New: the Swiss cattle-dog history, temperament with children, strangers and other dogs, exercise, training, grooming, CHIC tests, ectopic ureter and eye studies, and hip figures. No UK median lifespan is available for this breed.## 2026-12-16 — Miniature Bull Terrier profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Miniature Bull Terrier Club of America, the OFA, published studies and McMillan et al. 2024.
 - **Lifespan:** 11–14 → 11–13 years (AKC). **Energy:** 7/10 → 8/10 (AKC 4 of 5). **Barking:** 6/10 → 8/10 (AKC 5 of 5).
