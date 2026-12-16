@@ -151,16 +151,16 @@ score, so the order is alphabetical. Breeds not in that file come after these.
 
 | # | Profile | Interest | Upgraded |
 |---|---|---|---|
-| 81 | [leonberger](https://pawlabs.org/breeds/leonberger) | 45 | |
-| 82 | [lhasa-apso](https://pawlabs.org/breeds/lhasa-apso) | 45 | |
+| 81 | [leonberger](https://pawlabs.org/breeds/leonberger) | 45 | 2026-12-16 |
+| 82 | [lhasa-apso](https://pawlabs.org/breeds/lhasa-apso) | 45 | 2026-12-16 |
 | 83 | [maltese](https://pawlabs.org/breeds/maltese) | 45 | 2026-12-16 |
 | 84 | [miniature-pinscher](https://pawlabs.org/breeds/miniature-pinscher) | 45 | 2026-12-16 |
 | 85 | [newfoundland](https://pawlabs.org/breeds/newfoundland) | 45 | 2026-12-16 |
-| 86 | [norwegian-elkhound](https://pawlabs.org/breeds/norwegian-elkhound) | 45 | |
-| 87 | [nova-scotia-duck-tolling-retriever](https://pawlabs.org/breeds/nova-scotia-duck-tolling-retriever) | 45 | |
-| 88 | [old-english-sheepdog](https://pawlabs.org/breeds/old-english-sheepdog) | 45 | |
-| 89 | [papillon](https://pawlabs.org/breeds/papillon) | 45 | |
-| 90 | [pekingese](https://pawlabs.org/breeds/pekingese) | 45 | |
+| 86 | [norwegian-elkhound](https://pawlabs.org/breeds/norwegian-elkhound) | 45 | 2026-12-16 |
+| 87 | [nova-scotia-duck-tolling-retriever](https://pawlabs.org/breeds/nova-scotia-duck-tolling-retriever) | 45 | 2026-12-16 |
+| 88 | [old-english-sheepdog](https://pawlabs.org/breeds/old-english-sheepdog) | 45 | 2026-12-16 |
+| 89 | [papillon](https://pawlabs.org/breeds/papillon) | 45 | 2026-12-16 |
+| 90 | [pekingese](https://pawlabs.org/breeds/pekingese) | 45 | 2026-12-16 |
 | 91 | [portuguese-water-dog](https://pawlabs.org/breeds/portuguese-water-dog) | 45 | |
 | 92 | [rhodesian-ridgeback](https://pawlabs.org/breeds/rhodesian-ridgeback) | 45 | |
 | 93 | [saint-bernard](https://pawlabs.org/breeds/saint-bernard) | 45 | |
