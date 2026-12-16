@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Clumber Spaniel profile, checked against sources
+## 2026-12-16 — Black and Tan Coonhound profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the American Black and Tan Coonhound Club, the OFA and published research.
+- **Energy:** 8/10 → 6/10 (AKC 3 of 5; the AKC says the breed needs a moderate amount of exercise).
+- Shedding 6/10 and barking 7/10 kept (AKC 3 and 4 of 5). Child-friendly 7/10 is below the AKC's 5 of 5; flagged for review. Size and lifespan unchanged. The UK lifespan study does not report this breed.
+- New: the frontier history and 1945 AKC registration, temperament, exercise and fencing, training, coat care, CHIC tests, hip and ear figures, and the factor XIII finding.## 2026-12-16 — Clumber Spaniel profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Clumber Spaniel Club of America, the OFA, published studies and McMillan et al. 2024.
 - **Energy:** 5/10 → 6/10 (AKC 3 of 5). **Barking:** 3/10 → 2/10 (AKC 1 of 5).
