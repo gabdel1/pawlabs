@@ -1,6 +1,10 @@
 # Changelog
 
-## 2026-12-16 — Dachshund profile, checked against sources
+## 2026-12-16 — Cavalier King Charles Spaniel profile, checked against sources
+
+- Rewritten from the AKC and Kennel Club standards and breed pages, the American Cavalier King Charles Spaniel Club, VetCompass and Danish heart studies, four syringomyelia screening studies and McMillan et al. 2024.
+- **Energy:** 5/10 → 6/10 (AKC 3 of 5). **Shedding:** 5/10 → 4/10 (AKC 2 of 5). **Barking:** 3/10 → 5/10 (AKC 3 of 5).
+- New: the royal history and 1920s revival, mitral valve disease and syringomyelia figures, the Kennel Club's required tests and a lifespan median of 11.8 years.## 2026-12-16 — Dachshund profile, checked against sources
 
 - Rewritten from the AKC and Kennel Club standards and breed pages, the Dachshund Club of America, the UK Dachshund Breed Council, studies on disc disease, cord1 PRA and Lafora disease, and McMillan et al. 2024.
 - **Height:** 8–9 → 5–9 in and **weight:** 16–32 → 11–32 lb, covering both sizes as the AKC's own breed record does.
