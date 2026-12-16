@@ -132,11 +132,11 @@ share the same seed score, so the order within the batch is alphabetical.
 | 68 | [english-springer-spaniel](https://pawlabs.org/breeds/english-springer-spaniel) | 45 | 2026-12-16 |
 | 69 | [english-toy-spaniel](https://pawlabs.org/breeds/english-toy-spaniel) | 45 | 2026-12-16 |
 | 70 | [finnish-spitz](https://pawlabs.org/breeds/finnish-spitz) | 45 | 2026-12-16 |
-| 71 | [flat-coated-retriever](https://pawlabs.org/breeds/flat-coated-retriever) | 45 | |
-| 72 | [german-pinscher](https://pawlabs.org/breeds/german-pinscher) | 45 | |
-| 73 | [giant-schnauzer](https://pawlabs.org/breeds/giant-schnauzer) | 45 | |
-| 74 | [gordon-setter](https://pawlabs.org/breeds/gordon-setter) | 45 | |
-| 75 | [great-pyrenees](https://pawlabs.org/breeds/great-pyrenees) | 45 | |
+| 71 | [flat-coated-retriever](https://pawlabs.org/breeds/flat-coated-retriever) | 45 | 2026-12-16 |
+| 72 | [german-pinscher](https://pawlabs.org/breeds/german-pinscher) | 45 | 2026-12-16 |
+| 73 | [giant-schnauzer](https://pawlabs.org/breeds/giant-schnauzer) | 45 | 2026-12-16 |
+| 74 | [gordon-setter](https://pawlabs.org/breeds/gordon-setter) | 45 | 2026-12-16 |
+| 75 | [great-pyrenees](https://pawlabs.org/breeds/great-pyrenees) | 45 | 2026-12-16 |
 | 76 | [greyhound](https://pawlabs.org/breeds/greyhound) | 45 | |
 | 77 | [irish-setter](https://pawlabs.org/breeds/irish-setter) | 45 | |
 | 78 | [irish-wolfhound](https://pawlabs.org/breeds/irish-wolfhound) | 45 | |
