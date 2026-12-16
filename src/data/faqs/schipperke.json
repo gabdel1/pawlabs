@@ -5,21 +5,22 @@
   "model": "grok-4.20-0309-non-reasoning",
   "note": "Reviewed answer text. Edit freely — this file is the source of truth and is not regenerated on build.",
   "quick": {
-    "sheds": "Moderately, year-round",
-    "hypoallergenic": "No — double coat",
-    "barks": "Excessively when alert"
+    "sheds": "Moderately; heavily once or twice a year",
+    "hypoallergenic": "No",
+    "barks": "Yes, unless trained otherwise"
   },
   "answers": {
-    "children": "Schipperkes suit older, respectful children but are not ideal for very young or boisterous ones because their small 10-16 lb frame and quick temper lead them to snap when handled roughly. Bred as independent barge watchdogs, they play energetically yet prefer not to be treated as toys, and their alert, protective nature makes them wary around unpredictable movement. (PawLabs child-friendly score: 6/10)",
-    "other-pets": "Schipperkes can get along with other pets when raised together yet their strong prey drive from vermin-hunting days on Belgian barges often sparks chasing of smaller animals. Their independent and alert temperament creates occasional same-sex tension with unfamiliar dogs, while their compact size limits rough play.",
-    "exercise": "Schipperkes need 45 to 60 minutes of daily exercise split between brisk walks and yard play to burn off their high energy. Without it their curiosity turns to mischief such as digging or raiding bins, exactly as their history as agile canal patrollers would suggest. Puzzle toys also help tire their intelligent minds.",
-    "shedding": "Yes — Schipperkes shed moderately year-round with heavier seasonal blows because their medium double coat traps loose undercoat that works its way into carpets and furniture. The dense black coat, kept short on the body with longer feathering around the neck, demands regular brushing to prevent mats in the ruff.",
-    "hypoallergenic": "The Schipperke has a medium double coat that sheds moderately and releases dander into the home. No breed is genuinely hypoallergenic and the Schipperke is not among those usually suggested to allergy sufferers. Its alert, independent nature and tendency to follow a favourite person around the house mean the loose hair travels throughout living spaces.",
-    "training": "Schipperkes are not easy to train because their independent streak and stubbornness, inherited from barge watchdog duties, make them question commands and lose interest quickly. High intelligence helps them learn fast when motivated, yet their alert, self-directed mind often prefers patrolling over repetitive obedience work.",
-    "lifespan": "Schipperkes live 12-16 years. Their compact, sturdy build from centuries as agile Belgian canal dogs supports this range, while the profile notes only average health robustness with no specific vulnerabilities listed beyond the demands of their energetic and curious temperament.",
-    "size": "Adult Schipperkes stand 10-13 in tall and weigh 10-16 lb. This small, well-muscled frame feels surprisingly solid when it leans against a leg or stands guard, reflecting the compact yet powerful proportions developed for leaping around barges and chasing vermin without tiring.",
-    "barking": "Schipperkes bark a lot, especially at every sound or stranger, because they were bred as highly alert barge watchdogs whose job was to announce intruders on Belgian canals. Their sharp, insistent voice matches their curious and protective nature, often continuing until the perceived threat leaves.",
-    "apartment": "Schipperkes can live in apartments if their exercise and mental needs are met daily because their small size and adaptable nature suit compact homes. However their excessive barking, rooted in watchdog heritage, can disturb neighbours, and their high energy demands structured walks to prevent indoor chaos.",
-    "first-time": "Schipperkes are not a good first dog because their stubborn independence and high barking level require consistent, patient handling that novices often find frustrating. The combination of high energy, wariness of strangers and strong will from their Belgian working past demands experience to channel into a manageable companion."
-  }
+    "children": "Schipperkes score 3 out of 5 with young children on the AKC's scale, meaning with supervision. The breed club says that, introduced early, they get along well with children, but the FCI warns they may snap if someone approaches something they are guarding. (PawLabs child-friendly score: 6/10)",
+    "other-pets": "Schipperkes score 3 out of 5 with other dogs on the AKC's scale. They were bred as ratters with a stealthy, catlike hunting style, so pet rodents need to be kept safely apart, and early socialisation helps with other dogs and cats.",
+    "exercise": "Schipperkes are very active, busy little dogs, the AKC says, but a brisk daily walk or a romp in a fenced yard gives them the exercise they need; the Kennel Club suggests up to an hour a day. Keep them on lead outside fenced areas, because they love to explore.",
+    "shedding": "Schipperkes need only weekly brushing for most of the year, the AKC says, but they go through a shedding season once or twice a year, when the breed club says they shed profusely and need more frequent brushing. (PawLabs shedding score: 6/10)",
+    "hypoallergenic": "The Schipperke is not on the AKC's list of breeds for allergy sufferers. Its double coat sheds, heavily once or twice a year, and the AKC says no dog is 100% hypoallergenic, so people with dog allergies should spend time with a Schipperke first.",
+    "training": "Schipperkes have an independent nature and can be a challenge to train, the AKC says, but persistent, patient owners find they can learn almost anything. Start recall training early, and the breed club recommends puppy classes because Schipperkes may bolt out of doors and be slow to housebreak.",
+    "lifespan": "Schipperkes live 12 to 16 years according to the AKC, and a small 2024 UK study found a median of 14.2 years. Ask breeders for thyroid, kneecap, eye and hip results and an MPS IIIB DNA test, which prevents a fatal inherited disease.",
+    "size": "The Schipperke is a small breed. The AKC standard suggests 11 to 13 inches for males and 10 to 12 inches for bitches, the AKC breed page gives a weight of 10 to 16 pounds, and the Kennel Club about 12 to 16 pounds.",
+    "barking": "Schipperkes were bred as watchdogs, and the AKC says they can turn into barkers if not taught otherwise; the breed club calls them enthusiastic barkers without training. The AKC scores barking 4 out of 5, so teach a 'quiet' cue early. (PawLabs barking score: 7/10)",
+    "apartment": "The Schipperke adapts well to apartment life: the AKC says it is equally happy in an apartment or a house with a large yard, and the Kennel Club lists a flat as suitable. It still needs daily exercise and training to keep barking under control.",
+    "first-time": "A Schipperke can suit a patient first-time owner who will commit to training, but the AKC says its independent nature makes it a challenge to train, and the breed club warns about barking, bolting and slow housebreaking. Puppy classes help a great deal."
+  },
+  "revised": "2026-12-16: rewritten against the AKC, Kennel Club and FCI standards, the AKC breed page, the Schipperke Club of America, the OFA, published studies and McMillan et al. 2024. See the sources at the end of the profile."
 }

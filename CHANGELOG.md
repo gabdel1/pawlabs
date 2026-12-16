@@ -1,6 +1,10 @@
 # Changelog
 
-## 2026-12-16 — Samoyed profile, checked against sources
+## 2026-12-16 — Schipperke profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Schipperke Club of America, the OFA, published studies and McMillan et al. 2024.
+- **Energy:** 8/10 → 7/10 (AKC 3 of 5, but the AKC also calls Schipperkes "very active, energetic, and busy"). **Barking:** 8/10 → 7/10 (AKC 4 of 5). Shedding 6/10 kept (AKC 3 of 5).
+- New: the barge-dog history, the club's notes on children, barking and bolting, CHIC and DNA tests, MPS IIIB figures, and a UK median lifespan of 14.2 years (small sample).## 2026-12-16 — Samoyed profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Samoyed Club of America, the OFA, published studies and McMillan et al. 2024.
 - **Height:** 19–23 in → 19–23.5 in (AKC standard). **Barking:** 6/10 → 8/10 (AKC 5 of 5, "very vocal"). **Shedding:** 9/10 → 8/10 (AKC 3 of 5, but the AKC also says Samoyeds "shed quite a bit all the time"). Energy 8/10 kept (AKC 4 of 5).
