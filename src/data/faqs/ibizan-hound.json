@@ -5,21 +5,22 @@
   "model": "grok-4.20-0309-non-reasoning",
   "note": "Reviewed answer text. Edit freely — this file is the source of truth and is not regenerated on build. Shedding opener aligned to the answer.",
   "quick": {
-    "sheds": "Lightly, minimal dander",
-    "hypoallergenic": "No — short smooth coat",
-    "barks": "Rarely, only when excited"
+    "sheds": "Lightly",
+    "hypoallergenic": "No",
+    "barks": "When excited"
   },
   "answers": {
-    "children": "Ibizan Hounds are moderately good with children when raised together. Their athletic build, independent nature and high prey drive mean they can become overly excited around small children during play, and their history of hunting in packs on the Balearic Islands gives them a chase instinct that requires supervision with little ones. The breed bonds subtly rather than with constant affection.",
-    "other-pets": "Ibizan Hounds do not reliably get along with other pets. Their high prey drive, bred for hunting rabbits and small game over rocky terrain, makes them likely to chase cats and other small animals, while their aloof temperament can lead to tension with unfamiliar dogs.",
-    "exercise": "Ibizan Hounds need at least an hour of vigorous daily exercise. Bred for speed, agility and leaping across rough Balearic terrain while hunting, they become restless and prone to destructive digging or fence scaling without running, lure coursing or long hikes that stretch their lean athletic build.",
-    "shedding": "Yes — Ibizan Hounds shed moderately with short smooth coats that produce visible hair on furniture and clothing year round. The single-coat texture lacks the heavy undercoat of double-coated breeds so the hair is fine and short yet still requires regular removal to prevent accumulation in the home, and their low-maintenance coat aligns with the breed's overall easy-care profile from its utilitarian peasant origins.",
-    "hypoallergenic": "The Ibizan Hound has a short smooth coat that sheds lightly and produces minimal loose hair around the house. This low-maintenance single coat requires only occasional wiping to stay clean, fitting the breed's athletic build developed for hunting rabbits over rocky Balearic terrain. No breed is genuinely hypoallergenic yet the Ibizan Hound is not among those usually suggested to allergy sufferers.",
-    "training": "Ibizan Hounds are not easy to train. Their independent streak and intelligence, forged by centuries of hunting rabbits without constant human direction on the Balearic Islands, make them stubborn and less biddable than breeds developed for close partnership, so they respond best to patient, challenge-based methods that respect their athletic mind.",
-    "lifespan": "Ibizan Hounds live 11-14 years. Their hardy build and health robustness developed through peasant farming on rugged Spanish islands support a relatively long life for a medium sighthound, with the lean athletic frame and low-maintenance coat contributing to overall vitality when given appropriate exercise.",
-    "size": "Ibizan Hounds reach 45-65 lb and stand 22-27 in tall. Their elegant long-legged proportions and lean athletic build feel lightweight and graceful to live with, allowing bursts of exceptional speed while the medium size suits a dog that can leap and turn nimbly yet still fit comfortably in a vehicle or home.",
-    "barking": "Ibizan Hounds do not bark a lot. Bred as quiet hunters that rely on sight and speed rather than voice while pursuing game in packs across the Balearic Islands, they remain reserved and almost cat-like indoors, saving their voice for genuine excitement or alarm and staying generally silent compared with more vocal hounds.",
-    "apartment": "Ibizan Hounds can live in an apartment only with exceptional daily exercise. Their high energy, athletic leaps and independent nature mean they settle quietly indoors once exercised but become destructive or restless without at least an hour of running, and their aloof watchdog tendencies add minimal noise once the prey drive is satisfied.",
-    "first-time": "Ibizan Hounds are not a good first dog. Their independent intelligence, high prey drive and need for structured athletic outlets demand an experienced owner who can manage the aloof temperament and stubborn recall failures that stem from their history of self-reliant hunting on rocky Spanish terrain."
-  }
+    "children": "Ibizan Hounds score 3 out of 5 with young children on the AKC's scale, while the AKC standard calls the breed even-tempered, affectionate and an excellent family pet. They are large, fast sighthounds, so supervise them with small children. (PawLabs child-friendly score: 6/10)",
+    "other-pets": "Ibizan Hounds score 5 out of 5 with other dogs on the AKC's scale, but have a very strong prey drive. The breed club says households with cats, rabbits, poultry or other small pets need to think carefully before taking one on.",
+    "exercise": "Ibizan Hounds are very athletic and need a lot of exercise, the AKC says, such as vigorous daily play or long walks twice a day. Many can jump five or six feet from a standstill, so a tall, secure fence is essential; the Kennel Club recommends over two hours daily.",
+    "shedding": "Ibizan Hounds shed lightly: the AKC scores shedding 2 out of 5. The breed club says both the smooth and wire coats shed, but need only an occasional bath and brushing. Check the upright ears weekly and brush the teeth often. (PawLabs shedding score: 4/10)",
+    "hypoallergenic": "No, the Ibizan Hound is not on the AKC's list of breeds for allergy sufferers. Both its smooth and wire coats shed, though lightly, so people with dog allergies should meet adult Ibizans before deciding whether the breed suits them.",
+    "training": "Ibizan Hounds are versatile and trainable, the AKC says, and excel at lure coursing, obedience, agility, rally and tracking. But a hound in pursuit will not hear you, the breed club warns, so most cannot be trusted off lead in an unfenced area.",
+    "lifespan": "Ibizan Hounds live 11 to 14 years according to the AKC. Ask breeders for the five CHIC tests: hips, eyes, a BAER hearing test, thyroid and heart. The breed club also lists seizures, allergies and bloat among its health concerns.",
+    "size": "The Ibizan Hound is a large, slender sighthound. The AKC standard sets heights of 23½ to 27½ inches for males and 22½ to 26 inches for females, with average weights of 50 and 45 pounds; the FCI standard is taller.",
+    "barking": "Ibizan Hounds bark at things that excite them and may give voice during a chase, the breed club says, but are not usually persistent barkers indoors. The AKC scores barking 3 out of 5 and rates them 3 out of 5 as watchdogs. (PawLabs barking score: 5/10)",
+    "apartment": "An Ibizan Hound is hard to keep in an apartment: it needs a lot of exercise and a safe, tall-fenced space to run, and the Kennel Club lists a large house and large garden. The breed club also advises against it if you are away for long stretches.",
+    "first-time": "An Ibizan Hound can suit a first-time owner who is ready for a sighthound: plenty of exercise, a tall, secure fence, a lead outside it, and patience with a sensitive, independent dog. The breed club says it is not for those who want a dog that lives to obey."
+  },
+  "revised": "2026-12-16: rewritten against the AKC, Kennel Club and FCI standards, the AKC breed page, the Ibizan Hound Club of the United States, the OFA and published studies. See the sources at the end of the profile."
 }

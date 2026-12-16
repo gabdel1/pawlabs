@@ -1,6 +1,11 @@
 # Changelog
 
-## 2026-12-16 — Norfolk Terrier profile, checked against sources
+## 2026-12-16 — Ibizan Hound profile, checked against sources
+
+- Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the Ibizan Hound Club of the United States, the OFA and published studies.
+- **Height:** 22–27 → 22.5–27.5 inches (AKC standard). **Weight:** 45–65 → 45–50 pounds (the AKC's average weights; no source supports 65). **Energy:** 8/10 → 9/10 (AKC 5 of 5).
+- Shedding 4/10, barking 5/10 and child-friendly 6/10 kept (AKC 2, 3 and 3 of 5).
+- New: the Phoenician and Ibiza history, temperament, jumping and fencing, prey drive and off-lead safety, coat care, the five CHIC tests and their results, leishmaniosis and cerebellar disease. No UK median lifespan is available for this breed.## 2026-12-16 — Norfolk Terrier profile, checked against sources
 
 - Rewritten from the AKC, Kennel Club and FCI standards, the AKC breed page, the UK Norfolk Terrier Club, the Norfolk Terrier Club of America, the OFA, published studies and McMillan et al. 2024.
 - **Energy:** 7/10 → 8/10 (AKC 4 of 5). **Barking:** 6/10 → 7/10 (AKC 4 of 5). **Shedding:** 3/10 → 4/10, level with the Norwich Terrier, which has the same AKC score (3 of 5) and the same hand-stripped coat.
