@@ -137,8 +137,8 @@ share the same seed score, so the order within the batch is alphabetical.
 | 73 | [giant-schnauzer](https://pawlabs.org/breeds/giant-schnauzer) | 45 | 2026-12-16 |
 | 74 | [gordon-setter](https://pawlabs.org/breeds/gordon-setter) | 45 | 2026-12-16 |
 | 75 | [great-pyrenees](https://pawlabs.org/breeds/great-pyrenees) | 45 | 2026-12-16 |
-| 76 | [greyhound](https://pawlabs.org/breeds/greyhound) | 45 | |
-| 77 | [irish-setter](https://pawlabs.org/breeds/irish-setter) | 45 | |
-| 78 | [irish-wolfhound](https://pawlabs.org/breeds/irish-wolfhound) | 45 | |
+| 76 | [greyhound](https://pawlabs.org/breeds/greyhound) | 45 | 2026-12-16 |
+| 77 | [irish-setter](https://pawlabs.org/breeds/irish-setter) | 45 | 2026-12-16 |
+| 78 | [irish-wolfhound](https://pawlabs.org/breeds/irish-wolfhound) | 45 | 2026-12-16 |
 | 79 | [japanese-chin](https://pawlabs.org/breeds/japanese-chin) | 45 | |
-| 80 | [keeshond](https://pawlabs.org/breeds/keeshond) | 45 | |
+| 80 | [keeshond](https://pawlabs.org/breeds/keeshond) | 45 | 2026-12-16 |
