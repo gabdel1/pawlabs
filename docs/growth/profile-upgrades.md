@@ -127,11 +127,11 @@ share the same seed score, so the order within the batch is alphabetical.
 | 63 | [brittany-spaniel](https://pawlabs.org/breeds/brittany-spaniel) | 45 | 2026-12-16 |
 | 64 | [cocker-spaniel](https://pawlabs.org/breeds/cocker-spaniel) | 45 | 2026-12-16 |
 | 65 | [curly-coated-retriever](https://pawlabs.org/breeds/curly-coated-retriever) | 45 | 2026-12-16 |
-| 66 | [dalmatian](https://pawlabs.org/breeds/dalmatian) | 45 | |
-| 67 | [english-setter](https://pawlabs.org/breeds/english-setter) | 45 | |
-| 68 | [english-springer-spaniel](https://pawlabs.org/breeds/english-springer-spaniel) | 45 | |
-| 69 | [english-toy-spaniel](https://pawlabs.org/breeds/english-toy-spaniel) | 45 | |
-| 70 | [finnish-spitz](https://pawlabs.org/breeds/finnish-spitz) | 45 | |
+| 66 | [dalmatian](https://pawlabs.org/breeds/dalmatian) | 45 | 2026-12-16 |
+| 67 | [english-setter](https://pawlabs.org/breeds/english-setter) | 45 | 2026-12-16 |
+| 68 | [english-springer-spaniel](https://pawlabs.org/breeds/english-springer-spaniel) | 45 | 2026-12-16 |
+| 69 | [english-toy-spaniel](https://pawlabs.org/breeds/english-toy-spaniel) | 45 | 2026-12-16 |
+| 70 | [finnish-spitz](https://pawlabs.org/breeds/finnish-spitz) | 45 | 2026-12-16 |
 | 71 | [flat-coated-retriever](https://pawlabs.org/breeds/flat-coated-retriever) | 45 | |
 | 72 | [german-pinscher](https://pawlabs.org/breeds/german-pinscher) | 45 | |
 | 73 | [giant-schnauzer](https://pawlabs.org/breeds/giant-schnauzer) | 45 | |
