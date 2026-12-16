@@ -1,8 +1,9 @@
 # Changelog
 
-## 2026-12-16 — Five searched-for comparisons, rewritten from sources
+## 2026-12-16 — Four searched-for comparisons, rewritten from sources
 
-- **Rewritten:** German Shorthaired vs German Wirehaired Pointer, Whippet vs French Bulldog, Anatolian Shepherd Dog vs Bernese Mountain Dog, Bedlington Terrier vs Jack Russell Terrier, and American Staffordshire vs Kerry Blue vs Airedale Terrier. These are the head-to-head comparisons with the most Google impressions that had not been rewritten before.
+- **Rewritten:** German Shorthaired vs German Wirehaired Pointer, Whippet vs French Bulldog, Anatolian Shepherd Dog vs Bernese Mountain Dog, and Bedlington Terrier vs Jack Russell Terrier. These are the head-to-head comparisons with the most Google impressions that had not been rewritten before.
+- The American Staffordshire vs Kerry Blue vs Airedale Terrier article was rewritten in the CMS too, but it stays retired: the site builds no page for it and its address still redirects to the terrier family ranking.
 - Each now draws only on the sourced breed profiles: AKC ratings and standards, Kennel Club information, breed clubs, OFA statistics and published studies, with a sources list at the end. The old template text, which compared breeds on PawLabs scores, is gone.
 - Titles are shortened to the breed names. New script: `scripts/apply-comparison-rewrite.ts`, which checks the CMS record has not changed since the draft was made.
 
