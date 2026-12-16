@@ -245,3 +245,8 @@ rank from each breed's AKC page, in brackets). Interest is shown as "–".
 | 163 | [irish-red-and-white-setter](https://pawlabs.org/breeds/irish-red-and-white-setter) (AKC 162) | – | 2026-12-16 |
 | 164 | [american-foxhound](https://pawlabs.org/breeds/american-foxhound) (AKC 188) | – | 2026-12-16 |
 | 165 | [cesky-terrier](https://pawlabs.org/breeds/cesky-terrier) (AKC 197) | – | 2026-12-16 |
+| 166 | [finnish-lapphund](https://pawlabs.org/breeds/finnish-lapphund) (AKC 127) | – | 2026-12-16 |
+| 167 | [field-spaniel](https://pawlabs.org/breeds/field-spaniel) (AKC 148) | – | 2026-12-16 |
+| 168 | [glen-of-imaal-terrier](https://pawlabs.org/breeds/glen-of-imaal-terrier) (AKC 165) | – | 2026-12-16 |
+| 169 | [sussex-spaniel](https://pawlabs.org/breeds/sussex-spaniel) (AKC 175) | – | 2026-12-16 |
+| 170 | [otterhound](https://pawlabs.org/breeds/otterhound) (AKC 189) | – | 2026-12-16 |
