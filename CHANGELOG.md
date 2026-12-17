@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-17 — About page describes the sourced method
+
+- The About page's "How we research a breed" section now describes how profiles are actually built since the December rewrite: kennel club pages and AKC ratings, breed clubs, published health studies, a sources list on every profile, both figures shown where sources disagree, and trait scores checked against the AKC's ratings.
+- The "actively cleaning up first-person profiles" paragraph is updated: that work is finished.
+- The German Shorthaired Pointer's search description now attributes the two-hours-a-day figure to the Kennel Club instead of stating it flat.
+
 ## 2026-12-16 — Search titles and descriptions for seven searched comparisons
 
 - Search Console showed people searching for these pairs and seeing PawLabs around positions 5–12, but rarely clicking: English Toy Spaniel vs Cavalier (about 170 impressions, 0 clicks), Boykin vs American Water Spaniel, German Shorthaired vs Wirehaired Pointer, Beagle vs Dachshund, Cairn vs Yorkie, Golden vs Labrador and Kerry Blue vs Airedale. Their generic search descriptions ("Side-by-side trait scores, with the verdict") are replaced with hand-written ones that state the page's own answer; the English Toy Spaniel one leads with its British name, King Charles Spaniel, which is what many searchers type.

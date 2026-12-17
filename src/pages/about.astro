@@ -24,7 +24,7 @@ const toc = [
 <ContentPage
   title="About PawLabs"
   metaTitle="About PawLabs — Who We Are and How We Research Breeds"
-  description={`PawLabs is an independent dog breed encyclopedia. ${breedCount} breed profiles scored on 14 traits, researched from kennel club standards and veterinary sources. Here's who writes it and how.`}
+  description={`PawLabs is an independent dog breed encyclopedia. ${breedCount} breed profiles scored on 14 traits, researched from kennel club, breed club and published health sources. Here's who writes it and how.`}
   canonicalUrl="/about"
   lede={`An independent breed encyclopedia. ${breedCount} profiles, each scored on the same 14 traits, so you can compare breeds on something firmer than a feeling.`}
   jsonLd={aboutPageJsonLd(breedCount)}
@@ -70,28 +70,37 @@ const toc = [
   </p>
 
   <h2 id="how-we-research">How we research a breed</h2>
-  <p>Each profile is built from the same source hierarchy, in this order:</p>
+  <p>
+    Every breed profile was rewritten in December 2026 from named, published sources, and each one
+    lists those sources at the bottom of the page so you can check them. In order of weight:
+  </p>
   <ol>
     <li>
-      <strong>Published kennel club breed standards.</strong> The recognised standards define what a
-      breed is meant to be — size, coat, structure, original working purpose, described temperament.
-      This is where the structural facts come from.
+      <strong>Kennel club breed standards and breed pages.</strong> The American Kennel Club and The
+      Kennel Club (UK) define size, coat, structure and original purpose, and the AKC publishes its own
+      1–5 ratings for traits such as shedding, energy and how a breed is with young children.
     </li>
     <li>
-      <strong>Veterinary and breed-health reference sources.</strong> Lifespan ranges and the
-      conditions a breed is predisposed to are drawn from veterinary literature and breed health
-      surveys, not from anecdote.
+      <strong>National breed clubs.</strong> The clubs that look after each breed publish health
+      advice, care notes and plain warnings about who the breed does not suit. Where a club says a
+      breed is a poor match for toddlers or flats, the profile says so too.
     </li>
     <li>
-      <strong>The breed's working history.</strong> What a breed was bred to do explains most of what
-      it is like to live with. A dog bred to run all day is not going to be satisfied by a walk
-      around the block, whatever a listicle says.
+      <strong>Published health studies.</strong> Lifespans and health conditions come from breed health
+      surveys and peer-reviewed research, such as the 2024 UK study of lifespan across breeds and the
+      VetCompass studies of dogs seen in first-opinion vet practices.
     </li>
   </ol>
   <p>
-    The 14 trait scores are assigned against that source material and deliberately spread across the
-    range. If everything scored 8 out of 10 the scores would be worthless, so a breed that is genuinely
-    hard to train gets a low trainability score and we say why.
+    Where good sources disagree — two lifespan figures, or a club and a kennel club rating a breed
+    differently — the profile gives both rather than quietly picking one. If a fact is not in a source
+    we have read, it is not on the page.
+  </p>
+  <p>
+    The 14 trait scores (1–10) are checked against the AKC's published ratings. Child-friendliness
+    follows the AKC rating directly. Where another score departs from the AKC's number, the profile
+    explains why, usually because the AKC's own description or the breed club says something the
+    number does not capture.
   </p>
 
   <h2 id="how-we-use-ai">How we use AI</h2>
@@ -117,12 +126,11 @@ const toc = [
     do not claim veterinary standing we do not have.
   </p>
   <p>
-    One thing we are actively cleaning up: some older profiles are written in a first-person voice
-    that reads like lived experience with a particular dog. That was a drafting style we have since
-    dropped, because a research team should not write as though it has personally owned every breed.
-    Newer profiles describe what breed data and owner reports show, in the second person. If you spot
-    an older one that still reads the wrong way, <a href="/contact#corrections">tell us</a> and we
-    will rewrite it.
+    Older versions of some profiles were written in a first-person voice that read like lived
+    experience with a particular dog. That style is gone: a research team should not write as though
+    it has personally owned every breed. Profiles now describe what the sources show. If you spot a
+    page that still reads the wrong way, <a href="/contact#corrections">tell us</a> and we will
+    rewrite it.
   </p>
 
   <h2 id="editorial-standards">Editorial standards</h2>

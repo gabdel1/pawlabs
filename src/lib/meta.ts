@@ -519,7 +519,7 @@ const BREED_SEO_OVERRIDES: Record<string, { title?: string; description?: string
   'german-shorthaired-pointer': {
     title: 'German Shorthaired Pointer: Exercise & Care | PawLabs',
     description:
-      'A GSP needs two hours a day, every day. Exercise, shedding and trainability scored, plus whether this gundog works in a family home or only a working one.',
+      'The Kennel Club suggests more than two hours of exercise a day for a GSP. Exercise, shedding and trainability scored, plus the homes this gundog suits.',
   },
   'belgian-sheepdog': {
     title: 'Belgian Sheepdog: Temperament, Energy & Care | PawLabs',
