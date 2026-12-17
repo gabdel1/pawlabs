@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-17 — Last 16 template comparisons rewritten from sources
+
+- The 16 comparison pages still on the old template are rewritten from the two breeds' sourced profiles: Aussie vs Miniature American Shepherd, Belgian Malinois vs German Shepherd, Bloodhound vs Redbone Coonhound, Chihuahua vs Papillon, Doberman vs Rottweiler, English vs Welsh Springer Spaniel, English Toy Spaniel vs Japanese Chin, Flat-Coated vs Golden Retriever, Golden Retriever vs Toller, Greyhound vs Scottish Deerhound, Komondor vs Newfoundland, Komondor vs Rottweiler, Miniature vs Standard Schnauzer, Pekingese vs Shih Tzu, Redbone Coonhound vs Rhodesian Ridgeback, Silky Terrier vs Yorkshire Terrier. Every indexable comparison and ranking is now sourced.
+- AKC ratings are given out of 5; no 1–10 scores are compared. Each page ends with a sources list.
+- Miniature Schnauzer profile: the triglyceride study (63 of 192 dogs) is dated 2007, matching the paper it cites (Xenoulis et al., PubMed 18196730), not 2008.
+
 ## 2026-12-17 — About page describes the sourced method
 
 - The About page's "How we research a breed" section now describes how profiles are actually built since the December rewrite: kennel club pages and AKC ratings, breed clubs, published health studies, a sources list on every profile, both figures shown where sources disagree, and trait scores checked against the AKC's ratings.
