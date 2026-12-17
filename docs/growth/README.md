@@ -42,6 +42,7 @@ Code cannot seed a community. These need a real person with a real account.
 - **Send the chocolate widget before mid-December.** "My dog ate chocolate"
   peaks in the last ten days of December. Drafts in [outreach.md](outreach.md).
 - **Pins uploaded** (about 2026-12-13, when Pinterest's crawler fetched about 2,500 pin images and pages in a day). Pin links carry `?from=pinterest`, so visits from pins can be counted in the nginx log.
+  On 2026-12-17 the board had 100 of the 201 pins (99 published, the Saluki scheduled). `pinterest/breed-pins-missing.csv` holds the other 101, seven a day from 2026-12-18 to 2027-01-01.
 - **Have a native speaker read the Hebrew pages.** They were translated
   carefully but not checked by a Hebrew-speaking vet or editor.
 
