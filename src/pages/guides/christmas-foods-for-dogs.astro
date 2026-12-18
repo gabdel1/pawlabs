@@ -31,7 +31,7 @@ const faqs = [
   {
     question: 'Are mince pies and Christmas pudding dangerous for dogs?',
     answer:
-      'Yes. Both contain raisins, sultanas or currants, and there is no known safe amount of these for dogs: some dogs develop sudden kidney failure after a small quantity. Christmas pudding and Christmas cake often contain alcohol as well. Phone your vet if your dog eats any, even if it seems fine.',
+      'Yes. Both contain raisins, sultanas or currants, which can cause kidney failure in dogs. The Merck Veterinary Manual puts the risk at more than about one grape or raisin per 4.5 kg (10 lb) of body weight, but the amount of the suspected toxin varies from fruit to fruit. Christmas pudding and Christmas cake often contain alcohol as well. Phone your vet if your dog eats any, even if it seems fine.',
   },
   {
     question: 'Can dogs eat turkey bones?',
@@ -118,9 +118,12 @@ const jsonLd = JSON.stringify({
         <h3>Mince pies, Christmas pudding, Christmas cake and stollen</h3>
         <p>
           All of these contain raisins, sultanas or currants, as do panettone and most fruit cakes.
-          Grapes and dried grapes can cause sudden kidney failure in dogs, and there is no known safe
-          amount: some dogs eat a lot with no effect, others become seriously ill after a few. Because
-          you cannot tell in advance which kind of dog yours is, treat any amount as an emergency.
+          Grapes and dried grapes can cause kidney failure in dogs. The likely cause is tartaric acid,
+          which dogs cannot clear from their kidneys the way other species can. The Merck Veterinary
+          Manual puts the risk at more than about one grape or raisin per 4.5 kg (10 lb) of body
+          weight. The amount of tartaric acid varies
+          from fruit to fruit, which is why some dogs eat a lot with no effect and others become ill
+          after a few. Treat any amount as a reason to phone the vet.
           Christmas pudding and cake often contain alcohol too.
         </p>
 
@@ -143,9 +146,9 @@ const jsonLd = JSON.stringify({
 
         <h3>Macadamia nuts</h3>
         <p>
-          A common ingredient in Christmas biscuits and nut selections. They can cause weakness
-          (especially in the back legs), wobbliness, tremors and a high temperature. Dogs usually recover
-          with treatment, but it still needs a vet.
+          A common ingredient in Christmas biscuits and nut selections. They can cause weakness,
+          wobbliness, vomiting, tremors and a high temperature, usually within 12 hours. Most dogs
+          recover within one to three days, but phone your vet anyway.
         </p>
 
         <h3>Alcohol</h3>
@@ -174,10 +177,10 @@ const jsonLd = JSON.stringify({
         <p>
           If you want your dog to share the day, a few pieces of plain cooked turkey breast, with no skin,
           bones, seasoning or gravy, are fine for most dogs. So are small amounts of plain cooked
-          carrots, green beans, parsnips and plain boiled potato, without butter or salt. Brussels sprouts
+          carrots, green beans and plain boiled potato, without butter or salt. Brussels sprouts
           are safe but may make the rest of the afternoon less pleasant for everyone. Keep the total
-          small, and take it out of the dog's normal food for the day: a sudden rich meal is the most
-          common cause of a Boxing Day upset stomach.
+          small, and take it out of the dog's normal food for the day: rich food the dog
+          is not used to can upset its stomach, and extra fat can trigger pancreatitis.
         </p>
 
         <h2 id="decorations">Under the tree and around the house</h2>
@@ -195,13 +198,14 @@ const jsonLd = JSON.stringify({
             large amounts.
           </li>
           <li>
-            <strong>Holly, mistletoe and poinsettia</strong> usually cause vomiting, drooling or an upset
+            <strong>Holly, mistletoe and poinsettia</strong> usually cause vomiting, diarrhoea or an upset
             stomach rather than serious poisoning, but holly and mistletoe berries are worth keeping well
             out of reach.
           </li>
           <li>
-            <strong>Antifreeze</strong> tastes sweet and is extremely dangerous even in small amounts.
-            Mop up drips on the drive or in the garage straight away.
+            <strong>Antifreeze</strong> contains ethylene glycol, and a few tablespoons can kill a
+            10 kg dog. Some dogs will drink it, so mop up drips on the drive or in the garage straight
+            away.
           </li>
           <li>
             <strong>Presents with food in them</strong>: a dog will find the chocolate in a wrapped box
@@ -229,6 +233,15 @@ const jsonLd = JSON.stringify({
           Have the packaging to hand if you can, and know roughly how much your dog weighs. Do not try to
           make your dog sick unless a vet tells you to.
         </p>
+
+        <h2 id="sources">Sources</h2>
+        <ul>
+          <li>Merck Veterinary Manual: <a href="https://www.merckvetmanual.com/toxicology/food-hazards/chocolate-toxicosis-in-animals" rel="noopener">chocolate</a>, <a href="https://www.merckvetmanual.com/toxicology/food-hazards/grape-raisin-and-tamarind-vitis-spp-tamarindus-spp-toxicosis-in-dogs" rel="noopener">grapes and raisins</a>, <a href="https://www.merckvetmanual.com/toxicology/food-hazards/garlic-and-onion-allium-spp-toxicosis-in-animals" rel="noopener">garlic and onion</a>, <a href="https://www.merckvetmanual.com/toxicology/food-hazards/xylitol-toxicosis-in-dogs" rel="noopener">xylitol</a>, <a href="https://www.merckvetmanual.com/toxicology/food-hazards/macadamia-nut-toxicosis-in-dogs" rel="noopener">macadamia nuts</a> and <a href="https://www.merckvetmanual.com/toxicology/food-hazards/bread-dough-toxicosis-in-animals" rel="noopener">bread dough</a> (all reviewed 2024), <a href="https://www.merckvetmanual.com/toxicology/ethylene-glycol-toxicosis/ethylene-glycol-toxicosis-in-animals" rel="noopener">ethylene glycol</a> and <a href="https://www.merckvetmanual.com/digestive-system/the-exocrine-pancreas/pancreatitis-in-dogs-and-cats" rel="noopener">pancreatitis</a></li>
+          <li>US Food and Drug Administration: <a href="https://www.fda.gov/consumers/consumer-updates/paws-xylitol-its-dangerous-dogs" rel="noopener">Paws off xylitol</a></li>
+          <li>ASPCA Animal Poison Control Center: <a href="https://www.aspca.org/pet-care/animal-poison-control/people-foods-avoid-feeding-your-pets" rel="noopener">people foods to avoid feeding your pets</a>, and its entries for <a href="https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/holly" rel="noopener">holly</a>, <a href="https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/mistletoe-american" rel="noopener">mistletoe</a> and <a href="https://www.aspca.org/pet-care/animal-poison-control/toxic-and-non-toxic-plants/poinsettia" rel="noopener">poinsettia</a></li>
+          <li>Pet Poison Helpline: <a href="https://www.petpoisonhelpline.com/poison/batteries/" rel="noopener">batteries</a>, <a href="https://www.petpoisonhelpline.com/poison/tinsel/" rel="noopener">tinsel</a> and <a href="https://www.petpoisonhelpline.com/poison/homemade-play-dough/" rel="noopener">salt dough</a></li>
+          <li>American Kennel Club: <a href="https://www.akc.org/expert-advice/nutrition/can-dogs-eat-turkey/" rel="noopener">can dogs eat turkey?</a>, for cooked bones, skin and plain turkey meat; <a href="https://www.akc.org/expert-advice/nutrition/fruits-vegetables-dogs-can-and-cant-eat/" rel="noopener">fruits and vegetables dogs can and can't eat</a>, <a href="https://www.akc.org/expert-advice/nutrition/can-dogs-eat-potatoes/" rel="noopener">potatoes</a> and <a href="https://www.akc.org/expert-advice/nutrition/can-dogs-eat-brussels-sprouts/" rel="noopener">Brussels sprouts</a></li>
+        </ul>
 
         <h2 id="faq">Questions</h2>
         {faqs.map((f) => (

@@ -27,28 +27,28 @@ const LOW_SHEDDING = breeds
   .slice(0, 12);
 
 const description =
-  'No dog breed is truly hypoallergenic. What the label really means, why low-shedding breeds help some people and not others, and how to test whether a breed suits you before you commit.';
+  'No dog breed is truly hypoallergenic. What a 2012 study found when it measured allergen on breeds sold as hypoallergenic, and how to test whether a dog suits you before you commit.';
 
 const faqs = [
   {
     question: 'Are any dog breeds truly hypoallergenic?',
     answer:
-      'No. Every dog produces the proteins that cause allergic reactions, and no breed has been shown to be free of them. Some breeds shed far less hair and dander into a home, which reduces exposure — that is what the label is really describing.',
+      'No. Every dog produces the proteins that cause allergic reactions. A 2012 Dutch study measured the main dog allergen, Can f 1, in the coats and homes of breeds sold as hypoallergenic and found no evidence for the label: their coats carried more of it than other breeds, and the air in their homes carried no less.',
   },
   {
     question: 'What actually causes a dog allergy?',
     answer:
-      'Proteins found mainly in saliva, urine and dander — the flakes of skin a dog sheds constantly. Hair itself is not the allergen; it is a carrier. That is why a heavy-shedding dog spreads more of the allergen around a house, and why a low-shedding one spreads less without being allergen-free.',
+      'Proteins in a dog\'s dander (dead skin cells), saliva and urine. Hair itself is not the allergen; it collects dander and carries it around the house.',
   },
   {
     question: 'Does a low-shedding coat help allergy sufferers?',
     answer:
-      'Often, but not reliably. Less hair loose in the house means less dander distributed with it, which is enough for some people. Others react to the same dog regardless. Individual dogs within a breed also vary, so the only honest test is time spent with the specific dog.',
+      'Some people find they tolerate certain breeds better than others, but the measurements do not back the coat as the reason. In the 2012 study the differences between breeds were small next to the differences between dogs of the same breed, so the only honest test is time spent with the specific dog.',
   },
   {
     question: 'How can you tell whether a breed will suit your allergies?',
     answer:
-      'Spend several hours with adult dogs of that breed, ideally more than once and in their own home rather than a brief meeting outdoors. Reactions build with exposure, so a short introduction can be misleading. Speaking to an allergist first is sensible if the reaction has ever been severe.',
+      'Spend several hours with adult dogs of that breed, ideally more than once and in their own home rather than a brief meeting outdoors. A short introduction tells you little. Speaking to an allergist first is sensible if the reaction has ever been severe.',
   },
 ];
 
@@ -97,22 +97,24 @@ const jsonLd = JSON.stringify({
       <div class="glass-card rounded-2xl p-6 sm:p-8 breed-prose breed-prose-top">
         <h2 id="hypoallergenic">Why no breed is allergy-free</h2>
         <p>
-          The allergens are proteins — principally <strong>Can f 1</strong> and its relatives —
-          produced in a dog's saliva, urine and skin. Every dog produces them. A dog that sheds
-          very little still licks itself, still grows and sheds skin cells, and still leaves those
-          proteins on your furniture.
+          The allergens are proteins in a dog's dander (dead skin cells), saliva and urine, the
+          main one being <strong>Can f 1</strong>. Every dog produces them. Hair is not the allergen
+          itself; it collects dander and carries it around the house.
         </p>
         <p>
-          What varies is how much of it ends up circulating in your house. Hair is the vehicle:
-          dander rides on it. A breed that drops its coat continuously distributes allergen through
-          every room; one whose hair keeps growing and is removed by brushing and clipping keeps
-          far more of it contained. For some people that difference is the whole ballgame. For
-          others it changes nothing at all.
+          The usual explanation for "hypoallergenic" breeds is that a coat which keeps growing,
+          instead of shedding, keeps the dander on the dog. When researchers at Utrecht University
+          tested that in 2012, it did not hold up. They measured Can f 1 on 196 dogs of breeds sold
+          as hypoallergenic (Labradoodles, Poodles, Spanish Water Dogs and Airedale Terriers) and 160
+          other dogs, and in dust and air in their homes. The "hypoallergenic" dogs had more allergen
+          in their coats, not less. Floor dust was lower in Labradoodle homes only, and the air in
+          the homes showed no difference between breeds. Differences between breeds were small next
+          to the differences between individual dogs of the same breed.
         </p>
         <p>
-          This is why the honest phrasing is "often recommended for allergy sufferers" rather than
-          "hypoallergenic", and why two people can give you flatly contradictory accounts of the
-          same breed.
+          Some allergy sufferers do find they tolerate certain dogs better than others. The study
+          suggests that is about the individual dog, not its breed or coat, which is why two people
+          can give you flatly contradictory accounts of the same breed.
         </p>
 
         <div class="legal-callout not-prose">
@@ -127,8 +129,8 @@ const jsonLd = JSON.stringify({
 
         <h2>Breeds most often suggested for allergy sufferers</h2>
         <p>
-          These are the breeds we have profiled that shed least. Low shedding is the only part of
-          this anyone can measure — it is not a promise about your own reaction.
+          These are the breeds we have profiled that shed least. That means less hair to vacuum; as
+          the study above shows, it is not a promise about your own reaction.
         </p>
         <ul>
           {LOW_SHEDDING.map((b) => (
@@ -141,16 +143,17 @@ const jsonLd = JSON.stringify({
         </ul>
         <p>
           A test worth doing before committing: spend a few hours with adult dogs of the breed, more
-          than once, indoors where they live. Reactions build with exposure, so ten minutes in a car
-          park proves very little.
+          than once, indoors where they live, and with the dog you are thinking of taking home if you
+          can. Ten minutes in a car park proves very little.
         </p>
 
         <h2 id="socialisation">What a temperament score can and cannot tell you</h2>
         <p>
           Our trait ratings describe what a breed is typically like — the tendencies it was bred for
           and that owners consistently report. They cannot describe your dog, because how an
-          individual turns out depends heavily on what happened to it between three and sixteen
-          weeks old, and on the training it has had since.
+          individual turns out depends heavily on what happened to it in its first three months, which
+          vets who specialise in behaviour call the primary window for socialisation, and on the
+          training it has had since.
         </p>
         <p>
           A breed rated highly for tolerance of children can still be a poor choice if it was never
@@ -163,15 +166,25 @@ const jsonLd = JSON.stringify({
         <h2 id="lifespan">What lifespan figures mean</h2>
         <p>
           The ranges on our breed pages are typical spans reported for healthy dogs of that breed.
-          They are averages, and averages hide a lot: within one breed the difference between the
-          shortest and longest lives is usually larger than the difference between breeds.
+          They are averages, and averages hide a lot: a median lifespan means half the dogs in the
+          study lived longer and half did not.
         </p>
         <p>
-          The factors that move an individual dog within that range are mostly the ones an owner
-          controls — body condition above all, alongside dental care, appropriate exercise and
-          catching problems early. Keeping a dog lean is the single most effective intervention
-          available, and it is free.
+          Some of what moves an individual dog within that range is in an owner's hands, and body
+          condition is the best-studied part. In a Purina study, 48 Labrador Retrievers were paired
+          from eight weeks old and one of each pair was fed 25% less than the other for life. The
+          leaner dogs lived longer and developed the signs of chronic disease later. Keeping a dog
+          lean costs nothing.
         </p>
+
+        <h2 id="sources">Sources</h2>
+        <ul>
+          <li>Vredegoor DW et al. <a href="https://pubmed.ncbi.nlm.nih.gov/22728082/" rel="noopener">Can f 1 levels in hair and homes of different dog breeds: lack of evidence to describe any dog breed as hypoallergenic</a>. Journal of Allergy and Clinical Immunology, 2012</li>
+          <li>Asthma and Allergy Foundation of America: <a href="https://aafa.org/allergies/types-of-allergies/pet-dog-cat-allergies/" rel="noopener">pet allergies</a></li>
+          <li>American Kennel Club: <a href="https://www.akc.org/dog-breeds/hypoallergenic-dogs/" rel="noopener">hypoallergenic dogs</a></li>
+          <li>American Veterinary Society of Animal Behavior: <a href="https://avsab.org/wp-content/uploads/2019/01/Puppy-Socialization-Position-Statement-FINAL.pdf" rel="noopener">position statement on puppy socialization</a></li>
+          <li>Kealy RD et al. <a href="https://pubmed.ncbi.nlm.nih.gov/11991408/" rel="noopener">Effects of diet restriction on life span and age-related changes in dogs</a>. Journal of the American Veterinary Medical Association, 2002</li>
+        </ul>
 
         <h2>Common questions</h2>
         {faqs.map((faq) => (

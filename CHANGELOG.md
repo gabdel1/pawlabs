@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-18 — Sources on the two guides
+
+- Christmas foods for dogs: every hazard now traces to the Merck Veterinary Manual, the FDA, the ASPCA, Pet Poison Helpline or the AKC, listed at the end of the page. Grapes and raisins now give Merck's rough risk threshold and the tartaric acid finding instead of "no known safe amount"; the unsupported "antifreeze tastes sweet" became the lethal dose; macadamia, holly, vegetable and rich-meal lines trimmed to what the sources say.
+- Hypoallergenic dogs: rewritten around the 2012 Utrecht study (Vredegoor et al.), which found more Can f 1 on the coats of "hypoallergenic" breeds and no difference in home air. The coat-containment explanation is gone. Socialisation now follows the AVSAB statement, and the leanness point cites the Purina Labrador study instead of calling it "the single most effective intervention".
+
 ## 2026-12-17 — Last 16 template comparisons rewritten from sources
 
 - The 16 comparison pages still on the old template are rewritten from the two breeds' sourced profiles: Aussie vs Miniature American Shepherd, Belgian Malinois vs German Shepherd, Bloodhound vs Redbone Coonhound, Chihuahua vs Papillon, Doberman vs Rottweiler, English vs Welsh Springer Spaniel, English Toy Spaniel vs Japanese Chin, Flat-Coated vs Golden Retriever, Golden Retriever vs Toller, Greyhound vs Scottish Deerhound, Komondor vs Newfoundland, Komondor vs Rottweiler, Miniature vs Standard Schnauzer, Pekingese vs Shih Tzu, Redbone Coonhound vs Rhodesian Ridgeback, Silky Terrier vs Yorkshire Terrier. Every indexable comparison and ranking is now sourced.
