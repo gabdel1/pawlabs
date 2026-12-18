@@ -30,9 +30,11 @@ interface Props {
   metaTitle?: string;
   description: string;
   faqs: { question: string; answer: string }[];
+  /** Published sources behind the figures, listed at the end of the page. `label` may hold inline HTML. */
+  sources?: { href: string; label: string; note?: string }[];
 }
 
-const { tool, metaTitle, description, faqs } = Astro.props;
+const { tool, metaTitle, description, faqs, sources = [] } = Astro.props;
 
 const related = TOOLS.filter((t) => t.slug !== tool.slug).slice(0, 4);
 
@@ -93,6 +95,17 @@ const breadcrumbs = [
             </details>
           ))}
         </div>
+      </section>
+    )}
+
+    {sources.length > 0 && (
+      <section class="tool-section tool-prose" id="sources">
+        <h2 class="tool-h2">Sources</h2>
+        <ul>
+          {sources.map((src) => (
+            <li><a href={src.href} rel="noopener" set:html={src.label} />{src.note ? `, ${src.note}` : ''}</li>
+          ))}
+        </ul>
       </section>
     )}
 

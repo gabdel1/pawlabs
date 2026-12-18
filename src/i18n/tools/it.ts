@@ -560,7 +560,6 @@ export const it: LocaleStrings = {
       'Compare uno scolo verde o nero prima del primo cucciolo',
       'C’è perdita di sangue fresco, oppure dolore e sofferenza evidenti',
       'È passato il giorno 65 dall’ovulazione, o il 70 dalla monta, senza segni di parto',
-      'Si vede un cucciolo nel canale del parto e non esce entro 10 minuti',
     ],
     intro: [
       'Contata dall’ovulazione, la gravidanza della cagna è molto costante: 63 giorni, con uno o due di margine. Contata dalla monta varia molto di più, tra 56 e 70 giorni, perché la cagna può essere montata diversi giorni prima di ovulare.',

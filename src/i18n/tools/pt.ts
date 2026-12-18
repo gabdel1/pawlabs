@@ -524,7 +524,6 @@ export const pt: LocaleStrings = {
       'aparecer secreção verde ou preta antes do primeiro filhote',
       'houver sangramento vivo, ou dor e sofrimento evidentes',
       'passar do dia 65 a partir da ovulação, ou do dia 70 a partir do cruzamento, sem sinais de parto',
-      'um filhote estiver visível no canal do parto e não nascer em 10 minutos',
     ],
     intro: [
       'Contada a partir da ovulação, a gestação da cadela é muito regular: 63 dias, com um ou dois de margem. Contada a partir do cruzamento, varia bem mais, de 56 a 70 dias, porque a cadela pode ser coberta vários dias antes de ovular.',

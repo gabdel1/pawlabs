@@ -546,7 +546,6 @@ export const fr: LocaleStrings = {
       'un écoulement vert ou noir apparaît avant le premier chiot',
       'des saignements de sang frais, ou une douleur et une détresse évidentes, apparaissent',
       "le 65e jour après l'ovulation, ou le 70e après la saillie, est dépassé sans signe de travail",
-      'un chiot est visible dans la filière pelvienne mais ne sort pas dans les 10 minutes',
     ],
     intro: [
       "Comptée à partir de l'ovulation, la gestation de la chienne est très régulière : 63 jours, à un ou deux jours près. Comptée à partir de la saillie, elle varie beaucoup plus, de 56 à 70 jours, car la chienne peut être saillie plusieurs jours avant d'ovuler.",

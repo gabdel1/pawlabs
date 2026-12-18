@@ -547,7 +547,6 @@ export const es: LocaleStrings = {
       'Aparece un flujo verde o negro antes del primer cachorro',
       'Hay sangrado de sangre fresca, o dolor y angustia evidentes',
       'Ha pasado el día 65 desde la ovulación, o el 70 desde la monta, sin signos de parto',
-      'Se ve un cachorro en el canal del parto y no sale en 10 minutos',
     ],
     intro: [
       'Contada desde la ovulación, la gestación canina es muy constante: 63 días con uno o dos de margen. Contada desde la monta varía mucho más, entre 56 y 70 días, porque la perra puede ser montada varios días antes de ovular.',

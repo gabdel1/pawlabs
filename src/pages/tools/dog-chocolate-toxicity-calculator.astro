@@ -70,9 +70,17 @@ const faqs = [
       'It contains almost no theobromine, so methylxanthine poisoning is unlikely. That is not the same as safe: the fat and sugar can cause significant stomach upset, and in larger amounts pancreatitis, which is serious in its own right. Wrappers and foil bring their own risk of obstruction.',
   },
 ];
+const sources = [
+  { href: "https://www.merckvetmanual.com/toxicology/food-hazards/chocolate-toxicosis-in-animals", label: "Merck Veterinary Manual: chocolate toxicosis in animals", note: "for the methylxanthine content of each type and the dose bands" },
+  { href: "https://www.merckvetmanual.com/toxicology/food-hazards/xylitol-toxicosis-in-dogs", label: "Merck Veterinary Manual: xylitol toxicosis in dogs" },
+  { href: "https://www.merckvetmanual.com/toxicology/food-hazards/garlic-and-onion-allium-spp-toxicosis-in-animals", label: "Merck Veterinary Manual: garlic and onion toxicosis" },
+  { href: "https://www.merckvetmanual.com/toxicology/food-hazards/macadamia-nut-toxicosis-in-dogs", label: "Merck Veterinary Manual: macadamia nut toxicosis in dogs" },
+  { href: "https://www.merckvetmanual.com/toxicology/food-hazards/bread-dough-toxicosis-in-animals", label: "Merck Veterinary Manual: bread dough toxicosis" },
+  { href: "https://www.merckvetmanual.com/toxicology/toxicoses-from-human-analgesics/toxicoses-from-human-analgesics-in-animals", label: "Merck Veterinary Manual: toxicoses from human painkillers" },
+];
 ---
 
-<ToolPage tool={tool} metaTitle="Dog Chocolate Toxicity Calculator by Weight | PawLabs" description={description} faqs={faqs}>
+<ToolPage tool={tool} sources={sources} metaTitle="Dog Chocolate Toxicity Calculator by Weight | PawLabs" description={description} faqs={faqs}>
   <div slot="tool">
     <!-- Emergency numbers come before the calculator, deliberately. Someone
          whose dog just ate a box of chocolates should not have to fill in a

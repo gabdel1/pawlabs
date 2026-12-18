@@ -146,5 +146,4 @@ export const WHELPING_RED_FLAGS = [
   'Green or black discharge before the first puppy arrives',
   'Fresh bleeding, or obvious pain and distress',
   'Past day 65 from ovulation, or day 70 from mating, with no sign of labour',
-  'A puppy visible in the birth canal but not delivered within 10 minutes',
 ];

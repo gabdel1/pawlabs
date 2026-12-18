@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-18 — Sources on the calculators
+
+- The five calculators (dog age, chocolate toxicity, food, pregnancy, puppy weight) now end with a Sources list: the Merck Veterinary Manual, AKC, PetMD, Montoya et al. 2023, AAHA 2021, Cornell, and the WALTHAM charts with Salt et al. 2017. The puppy weight calculator previously cited only the paper inline.
+- Removed the pregnancy red flag "puppy visible in the birth canal but not delivered within 10 minutes" in all seven languages. Neither Merck nor Cornell gives that limit; the 30-minute strong-contractions warning covers the case.
+
 ## 2026-12-18 — Sources on the two guides
 
 - Christmas foods for dogs: every hazard now traces to the Merck Veterinary Manual, the FDA, the ASPCA, Pet Poison Helpline or the AKC, listed at the end of the page. Grapes and raisins now give Merck's rough risk threshold and the tartaric acid finding instead of "no known safe amount"; the unsupported "antifreeze tastes sweet" became the lethal dose; macadamia, holly, vegetable and rich-meal lines trimmed to what the sources say.

@@ -41,9 +41,14 @@ const defaultTable = ageTable('medium');
 // The same goes for the answer itself: what the script shows for the defaults.
 const initial = dogAgeToHuman(3, 'medium');
 const initialBand = bandFor('medium');
+const sources = [
+  { href: "https://www.akc.org/expert-advice/health/how-to-calculate-dog-years-to-human-years/", label: "American Kennel Club: how to calculate dog years to human years", note: "quoting the American Veterinary Medical Association's guideline for the first two years" },
+  { href: "https://www.petmd.com/dog/general-health/how-old-is-my-dog-in-human-years", label: "PetMD: how old is my dog in human years?", note: "for the yearly rates by size" },
+  { href: "https://www.frontiersin.org/journals/veterinary-science/articles/10.3389/fvets.2023.1082102/full", label: "Montoya M et al. <em>Life expectancy tables for dogs and cats derived from clinical data</em>. Frontiers in Veterinary Science, 2023", note: "for average lifespan by size" },
+];
 ---
 
-<ToolPage tool={tool} description={description} faqs={faqs}>
+<ToolPage tool={tool} sources={sources} description={description} faqs={faqs}>
   <div slot="tool" class="tool-card-shell tool-split">
     <div class="tool-fields">
       <div class="tool-field">

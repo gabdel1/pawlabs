@@ -45,9 +45,13 @@ const faqs = [
       'Feed it for two to three weeks and then check body condition rather than the scale alone. You should be able to feel the ribs easily under a thin covering, see a waist from above, and see the belly tuck up from the side. If not, adjust by about 10% and reassess after another fortnight.',
   },
 ];
+const sources = [
+  { href: "https://www.merckvetmanual.com/multimedia/table/daily-maintenance-energy-requirements-for-dogs-and-cats", label: "Merck Veterinary Manual: daily maintenance energy requirements for dogs and cats", note: "for the resting energy formula and the puppy and adult factors" },
+  { href: "https://www.aaha.org/wp-content/uploads/globalassets/02-guidelines/2021-nutrition-and-weight-management/resourcepdfs/nutritiongl_box1.pdf", label: "AAHA 2021 Nutrition and Weight Management Guidelines, box 1", note: "for the ranges the other factors are checked against" },
+];
 ---
 
-<ToolPage tool={tool} description={description} faqs={faqs}>
+<ToolPage tool={tool} sources={sources} description={description} faqs={faqs}>
   <div slot="tool" class="tool-card-shell tool-split">
     <div class="tool-fields">
       <div class="tool-field">

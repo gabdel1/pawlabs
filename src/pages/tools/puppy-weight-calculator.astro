@@ -38,9 +38,13 @@ const faqs = [
       'Pick the size class that matches what you expect the adult dog to be, based on the parents if you have seen them. If you have no idea, our <a href="/what-breed-is-my-dog">photo breed identifier</a> will suggest which breeds your puppy resembles, and each breed profile lists its adult weight range.',
   },
 ];
+const sources = [
+  { href: "https://www.waltham.com/resources/puppy-growth-charts", label: "WALTHAM puppy growth charts", note: "from which the median growth curves were measured" },
+  { href: "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0182064", label: "Salt C et al. <em>Growth standard charts for monitoring bodyweight in dogs of different sizes</em>. PLOS ONE, 2017", note: "the study behind the charts" },
+];
 ---
 
-<ToolPage tool={tool} description={description} faqs={faqs}>
+<ToolPage tool={tool} sources={sources} description={description} faqs={faqs}>
   <div slot="tool" class="tool-card-shell tool-split">
     <div class="tool-fields">
       <div class="tool-field">

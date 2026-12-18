@@ -547,7 +547,6 @@ export const de: LocaleStrings = {
       'vor dem ersten Welpen grüner oder schwarzer Ausfluss auftritt',
       'frische Blutungen oder deutliche Schmerzen und Not auftreten',
       'Tag 65 nach dem Eisprung oder Tag 70 nach dem Deckakt ohne Anzeichen der Geburt überschritten ist',
-      'ein Welpe im Geburtskanal sichtbar ist, aber nicht innerhalb von 10 Minuten geboren wird',
     ],
     intro: [
       'Ab dem Eisprung gerechnet ist die Trächtigkeit der Hündin sehr konstant: 63 Tage, plus oder minus ein bis zwei. Ab dem Deckakt gerechnet schwankt sie viel stärker, zwischen 56 und 70 Tagen, weil die Hündin schon Tage vor dem Eisprung gedeckt werden kann.',

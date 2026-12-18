@@ -41,9 +41,14 @@ const faqs = [
       'Not much for the first five weeks — overfeeding early does not help. From around week six the demand climbs steeply, and most vets advise switching to a puppy or performance food fed in more frequent, smaller meals, because there is progressively less room for a full stomach. Avoid large-breed puppy food, whose calcium balance is wrong for a pregnant dog. Nursing then places the highest energy demand of her life.',
   },
 ];
+const sources = [
+  { href: "https://www.vet.cornell.edu/departments/riney-canine-health-center/canine-health-information/normal-whelping-process", label: "Cornell Riney Canine Health Center: the normal whelping process", note: "for the 63 ± 7 day window, the temperature drop and the time between puppies" },
+  { href: "https://www.merckvetmanual.com/management-and-nutrition/management-of-reproduction-dogs-and-cats/whelping-and-queening-in-bitches-and-queens", label: "Merck Veterinary Manual: whelping and queening", note: "for gestation length from ovulation and the temperature drop" },
+  { href: "https://www.merckvetmanual.com/management-and-nutrition/management-of-reproduction-dogs-and-cats/labor-delivery-and-postpartum-care-in-bitches-and-queens", label: "Merck Veterinary Manual: labor, delivery and postpartum care", note: "for the stages of labour and when labour has gone wrong" },
+];
 ---
 
-<ToolPage tool={tool} description={description} faqs={faqs}>
+<ToolPage tool={tool} sources={sources} description={description} faqs={faqs}>
   <div slot="tool" class="tool-card-shell tool-split">
     <div class="tool-fields">
       <div class="tool-field">
