@@ -1,0 +1,130 @@
+---
+import ContentPage from '../layouts/ContentPage.astro';
+import { policyPageJsonLd } from '../lib/seo';
+import { CONTACT_EMAIL, CONTENT_DISCLAIMER } from '../lib/site';
+
+/** Last substantive revision of these terms. */
+const TERMS_UPDATED = '2026-12-18';
+
+const toc = [
+  { id: 'summary', label: 'The short version' },
+  { id: 'not-advice', label: 'Not veterinary advice' },
+  { id: 'tools', label: 'Calculators, quiz and photo identifier' },
+  { id: 'using', label: 'Using the site' },
+  { id: 'content', label: 'Our content and the widgets' },
+  { id: 'links', label: 'Links, ads and affiliates' },
+  { id: 'liability', label: 'Liability' },
+  { id: 'changes', label: 'Changes to these terms' },
+  { id: 'contact', label: 'Contact' },
+];
+---
+
+<ContentPage
+  title="Terms of Use"
+  metaTitle="Terms of Use | PawLabs"
+  description="The terms for using PawLabs: what the breed profiles and tools are for, what they are not, how you may use our content and widgets, and how to reach us."
+  canonicalUrl="/terms"
+  lede="What this site is for, what it is not, and the few rules for using it."
+  updated={TERMS_UPDATED}
+  jsonLd={policyPageJsonLd('Terms of Use', '/terms', 'The terms for using PawLabs, its breed profiles, tools and widgets.')}
+  toc={toc}
+>
+  <h2 id="summary">The short version</h2>
+  <div class="legal-callout">
+    <p>
+      PawLabs is free to read and use. It is general information about dog breeds and dog care, not
+      veterinary advice, and the tools give estimates, not diagnoses. If your dog may have eaten
+      something dangerous or seems unwell, phone a vet. You may quote and link to our pages; please
+      do not copy them wholesale. By using the site you agree to these terms.
+    </p>
+  </div>
+
+  <h2 id="not-advice">Not veterinary advice</h2>
+  <p>{CONTENT_DISCLAIMER}</p>
+  <p>
+    We research our breed profiles, comparisons and guides from published sources and list them on
+    each page, and we correct mistakes
+    when we find them or are told about them. Even so, sources disagree, breeds vary, and every dog
+    is an individual. Nothing on this site replaces an examination by a vet who knows your dog.
+  </p>
+
+  <h2 id="tools">Calculators, quiz and photo identifier</h2>
+  <ul>
+    <li>
+      <strong>Calculators</strong> (age, weight, food, pregnancy, chocolate toxicity and the rest) work
+      from published averages and formulas. They give an estimate for a typical dog, not a
+      measurement of yours. The chocolate toxicity checker in particular is a guide to how urgent a
+      call is, not a reason to skip one: phone your vet whatever it says.
+    </li>
+    <li>
+      <strong>The Breed Match quiz</strong> scores your answers against the breeds we have profiled
+      and uses AI to write up the result. It is a starting point for your own research, not a
+      promise that a breed will suit you.
+    </li>
+    <li>
+      <strong>"What breed is my dog?"</strong> uses AI to suggest breeds from a photo. It can be wrong,
+      it is not a DNA test, and it cannot tell you anything about your dog's health. Only upload
+      photos you have the right to share, and avoid photos that show people's faces. How photos are
+      handled is set out in the <a href="/privacy">Privacy Policy</a>.
+    </li>
+  </ul>
+
+  <h2 id="using">Using the site</h2>
+  <p>You are welcome to read, share and link to anything here. When you use the site, please do not:</p>
+  <ul>
+    <li>copy pages or large parts of them to publish elsewhere, or republish our breed data as your own;</li>
+    <li>scrape the site in bulk or send automated traffic that slows it down for other readers;</li>
+    <li>try to get around the limits on the quiz and the photo identifier, which are there because each use costs us an AI request;</li>
+    <li>use our email address to send spam, or use anything here to break the law.</li>
+  </ul>
+  <p>
+    We may block traffic that does these things. We may also change, pause or remove any page or tool
+    at any time, for example to fix a mistake.
+  </p>
+
+  <h2 id="content">Our content and the widgets</h2>
+  <p>
+    The text, images, data and tools on PawLabs belong to PawLabs unless a page says otherwise.
+    Breed standards, studies and other sources we cite belong to their owners, and we link to them
+    so you can read them in full.
+  </p>
+  <p>
+    You may quote a short extract from a page, for example in a blog post, a forum answer or an
+    article, as long as you link to the page you quoted. For anything more, email us first.
+  </p>
+  <p>
+    The <a href="/embed">embeddable widgets</a> are free to put on your own site, including a
+    commercial one, as long as you keep the credit line we give you with the code. We may change how
+    the widgets work or stop offering them.
+  </p>
+
+  <h2 id="links">Links, ads and affiliates</h2>
+  <p>
+    We link to other sites, mostly the sources behind our pages. We do not control those sites and
+    are not responsible for what they say or do. The site may show ads and carry affiliate links;
+    the <a href="/affiliate-disclosure">Affiliate Disclosure</a> explains how that works and what it
+    does not affect, and the <a href="/privacy">Privacy Policy</a> explains the cookies involved.
+  </p>
+
+  <h2 id="liability">Liability</h2>
+  <p>
+    PawLabs is provided free and as it is. We work to keep it accurate and available, but we do not
+    promise that every page is complete, current or free of errors, or that the site will always be
+    online. As far as the law allows, we are not liable for any loss or damage that comes from
+    relying on the site instead of on a vet or other professional. Nothing in these terms limits any
+    rights you have that the law does not allow to be limited.
+  </p>
+
+  <h2 id="changes">Changes to these terms</h2>
+  <p>
+    If we change these terms, we will update this page and the date at the top. Using the site after
+    a change means you accept the new version.
+  </p>
+
+  <h2 id="contact">Contact</h2>
+  <p>
+    Questions about these terms, permission requests and corrections go to
+    <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. To report a mistake on a page, see
+    <a href="/contact#corrections">how to report a correction</a>.
+  </p>
+</ContentPage>
