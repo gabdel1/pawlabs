@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-21 — Daily comparisons written from sourced profiles
+
+- The daily comparison job (Mon/Wed/Fri) now writes from the two breeds' sourced profiles and FAQ answers only, and checks each draft before saving: every number must appear in the profiles, links must be breed pages or the profiles' sources, a Sources section is required, no scores or first-person claims. One retry, then nothing is saved and the failure is emailed.
+- Roundup styles are no longer generated. The timer is back on after being paused on 2026-12-16 and 2026-12-21.
+
 ## 2026-12-21 — New guide: which dog breeds are most anxious
 
 - /guides/anxious-dog-breeds, written from the University of Helsinki survey of 13,715 dogs (Salonen et al. 2020, Scientific Reports, with Supplementary Tables S1 and S7) and its follow-up on non-social fear (Hakanen et al. 2020). It covers how common each anxiety trait is, which of the 14 studied breeds and mixed breeds stood out, age and sex, environment, and the study's limits.
