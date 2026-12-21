@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-21 — Portuguese vs Spanish Water Dog rewritten; daily comparison job paused
+
+- The Portuguese Water Dog vs Spanish Water Dog page, published by the daily job on 18 December in the old template, is rewritten from the two breeds' sourced profiles, with AKC ratings out of 5 and a sources list.
+- The daily comparison timer is paused again so it publishes no more template pages.
+
 ## 2026-12-18 — Sources on the calculators
 
 - The five calculators (dog age, chocolate toxicity, food, pregnancy, puppy weight) now end with a Sources list: the Merck Veterinary Manual, AKC, PetMD, Montoya et al. 2023, AAHA 2021, Cornell, and the WALTHAM charts with Salt et al. 2017. The puppy weight calculator previously cited only the paper inline.
