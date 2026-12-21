@@ -171,6 +171,13 @@ const quickAnswers = [
 ].filter((row): row is { label: string; value: string; href: string | null } => row !== null);
 const faqJsonLd = breedFaqJsonLd(faqs, breed.slug);
 const pageSchemas = faqJsonLd ? [jsonLd, faqJsonLd] : [jsonLd];
+
+/** Breeds with results in the Helsinki anxiety study (Salonen et al. 2020), linked to its guide. */
+const ANXIETY_STUDY_BREEDS = new Set([
+  'bernese-mountain-dog', 'border-collie', 'collie', 'finnish-lapphund', 'german-shepherd-dog',
+  'labrador-retriever', 'lagotto-romagnolo', 'miniature-schnauzer', 'shetland-sheepdog',
+  'soft-coated-wheaten-terrier', 'spanish-water-dog', 'staffordshire-bull-terrier',
+]);
 ---
 
 <Layout
@@ -461,6 +468,9 @@ const pageSchemas = faqJsonLd ? [jsonLd, faqJsonLd] : [jsonLd];
                     identical on every page, which is the thing being fixed. */}
                 {faqs.some((f) => f.id === 'faq-hypoallergenic') && (
                   <> <a href="/guides/hypoallergenic-dogs" class="underline underline-offset-2 text-brand-700">Hypoallergenic dogs, explained</a></>
+                )}
+                {ANXIETY_STUDY_BREEDS.has(breed.slug) && (
+                  <> <a href="/guides/anxious-dog-breeds#breeds" class="underline underline-offset-2 text-brand-700">How anxious the {breed.name} was in a study of 13,700 dogs</a></>
                 )}
               </p>
               <div class="divide-y divide-ink/5">

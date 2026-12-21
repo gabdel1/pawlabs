@@ -1,0 +1,295 @@
+---
+/**
+ * Which dog breeds are most anxious, from the University of Helsinki's survey
+ * of 13,715 Finnish dogs (Salonen et al. 2020, Scientific Reports) and its
+ * follow-up on non-social fear (Hakanen et al. 2020).
+ *
+ * Searches for "nervous dog breeds", "skittish dog breeds" and "anxious dog
+ * breeds" had no page answering them. Every figure here is from the paper,
+ * its Supplementary Tables S1 and S7, or the follow-up's abstract. Breed
+ * results exist only for the 14 breeds (and mixed breeds) with 200+ dogs, so
+ * the page names no other breeds as anxious or calm.
+ */
+import Layout from '../../layouts/Layout.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import PageStage from '../../components/PageStage.astro';
+import { SITE_URL } from '../../lib/seo';
+import { AlertTriangle } from 'lucide-astro';
+
+const PATH = '/guides/anxious-dog-breeds';
+const title = 'Which Dog Breeds Are Most Anxious? What a Study of 13,700 Dogs Found';
+const description =
+  'A University of Helsinki study of 13,715 dogs found large breed differences in fear, noise sensitivity, aggression and other anxieties. Which breeds stood out, how common each problem is, and what the study cannot tell you.';
+
+/** Share of all 13,715 dogs with a high level of each trait (Supplementary Table S1). */
+const PREVALENCE = [
+  { trait: 'Noise sensitivity', pct: '32.4%', note: 'fear of fireworks alone 25.8%' },
+  { trait: 'Fear of people, dogs or new situations', pct: '28.6%', note: 'other dogs 16.5%, strangers 14.7%' },
+  { trait: 'Fear of surfaces and heights', pct: '23.5%', note: '' },
+  { trait: 'Inattention', pct: '19.1%', note: '' },
+  { trait: 'Compulsive behaviour', pct: '16.0%', note: 'self-biting most common, 6.3%' },
+  { trait: 'Hyperactivity and impulsivity', pct: '15.0%', note: '' },
+  { trait: 'Aggression', pct: '14.2%', note: 'toward family 6.4%, strangers 5.9%' },
+  { trait: 'Separation-related behaviour', pct: '5.5%', note: '' },
+];
+
+const faqs = [
+  {
+    question: 'Which dog breed is the most anxious?',
+    answer:
+      'No single breed came out highest on everything. Among the 14 breeds with enough dogs in the University of Helsinki study, the Lagotto Romagnolo was most often afraid of thunder (33.5%), the Spanish Water Dog most often afraid of strangers (27.5%) and of other dogs (26.7%), the Rough Collie most often afraid of surfaces and heights (38.7%), and the Miniature Schnauzer most often aggressive toward strangers (10.6%). Mixed-breed dogs had the highest rates of noise sensitivity and general fear.',
+  },
+  {
+    question: 'Which dog breeds are the least anxious?',
+    answer:
+      'In the same study the Labrador Retriever had the lowest rates of general fear (17.6%), fear of thunder (7.3%) and aggression (4.1%). The Staffordshire Bull Terrier was least often afraid of strangers (1.5%) and least often showed separation-related behaviour (1.5%), and German Shepherds were least often noise sensitive (19.7%). Only 14 breeds were compared, so breeds outside that list were not ranked.',
+  },
+  {
+    question: 'What is the most common fear in dogs?',
+    answer:
+      'Noise sensitivity. In the study 32.4% of dogs were highly fearful of at least one noise, and fear of fireworks was the most common single fear, at 25.8%. Over half the noise-sensitive dogs (53%) were afraid of more than one noise.',
+  },
+  {
+    question: 'Are mixed-breed dogs more anxious than purebreds?',
+    answer:
+      'In this study they had the highest rates of noise sensitivity (50.2%), general fear (44.5%) and aggression (24.4%). The authors suggest one possible reason: many mixed-breed dogs in their sample were likely rescues, and a poor early life could explain the difference. The study did not test that.',
+  },
+];
+
+const jsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      '@id': `${SITE_URL}${PATH}#article`,
+      headline: title,
+      description,
+      url: `${SITE_URL}${PATH}`,
+      publisher: { '@type': 'Organization', name: 'PawLabs', url: SITE_URL },
+      citation: [
+        'https://www.nature.com/articles/s41598-020-59837-z',
+        'https://www.nature.com/articles/s41598-020-70722-7',
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${SITE_URL}${PATH}#faq`,
+      mainEntity: faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.question,
+        acceptedAnswer: { '@type': 'Answer', text: f.answer },
+      })),
+    },
+  ],
+});
+---
+
+<Layout
+  title={`${title} | PawLabs`}
+  description={description}
+  ogTitle="Which dog breeds are most anxious?"
+  canonicalUrl={PATH}
+  ogType="article"
+  jsonLd={[jsonLd]}
+>
+  <Nav />
+
+  <main id="content" class="min-h-screen bg-surface">
+    <PageStage flush width="60rem" art="group-herding" tint="#dde8e0" title="Which dog breeds are most anxious?" items={[{ label: 'Home', href: '/' }, { label: 'Anxious dog breeds' }]}>
+      <p>
+        A University of Helsinki study asked the owners of 13,715 dogs in Finland about seven kinds
+        of anxiety. Breeds differed a great deal, but not in the way most lists of "nervous breeds"
+        suggest.
+      </p>
+    </PageStage>
+
+    <article class="max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+      <div class="glass-card rounded-2xl p-6 sm:p-8 breed-prose breed-prose-top">
+        <h2 id="study">The study</h2>
+        <p>
+          In 2020 researchers at the University of Helsinki published the answers of the owners of
+          13,715 dogs from 264 breeds to a detailed online questionnaire. It covered seven
+          anxiety-related traits: noise sensitivity, fear (of strangers, other dogs and new
+          situations), fear of surfaces and heights, inattention and hyperactivity, compulsive
+          behaviour, aggression, and separation-related behaviour. Dogs were counted as having a
+          trait when their owners reported its signs often, mostly judged by frequency rather than
+          severity.
+        </p>
+        <p>
+          To compare breeds fairly, the researchers only looked at breeds with more than 200 dogs.
+          Fourteen breeds and mixed-breed dogs qualified, from 200 Staffordshire Bull Terriers to
+          538 Finnish Lapphunds. Every breed result on this page comes from those 15 groups.
+        </p>
+
+        <h2 id="how-common">How common anxiety is</h2>
+        <p>
+          Very. Almost three in four dogs, 72.5%, had at least one of the problems at a high level.
+          These are the shares for each trait across all 13,715 dogs:
+        </p>
+        <table class="w-full text-sm text-left not-prose my-4">
+          <thead>
+            <tr class="text-ink-muted border-b border-ink/10">
+              <th scope="col" class="py-2 pr-2 font-semibold">Trait</th>
+              <th scope="col" class="py-2 pr-2 font-semibold text-right">Dogs</th>
+              <th scope="col" class="py-2 font-semibold">Detail</th>
+            </tr>
+          </thead>
+          <tbody>
+            {PREVALENCE.map((row) => (
+              <tr class="border-b border-ink/5 text-ink-light">
+                <th scope="row" class="py-2 pr-2 font-semibold text-ink">{row.trait}</th>
+                <td class="py-2 pr-2 text-right whitespace-nowrap">{row.pct}</td>
+                <td class="py-2">{row.note}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p>
+          Fears tend to come together. Over half the noise-sensitive dogs (53%) were afraid of more
+          than one noise, and 38% of fearful dogs were afraid of more than one thing. Aggressive dogs
+          were 3.2 times more often fearful than other dogs, which the authors read as a sign that
+          aggression is often driven by fear.
+        </p>
+
+        <h2 id="breeds">Which breeds stood out</h2>
+        <p>
+          Breeds differed on every trait, often by several times. A breed's figure is still a share
+          of its dogs, not a description of each one: even in the Spanish Water Dog, the breed most
+          often afraid of strangers, nearly three in four dogs were not.
+        </p>
+        <h3>Noise</h3>
+        <p>
+          Noise sensitivity was most common in the
+          <a href="/breeds/lagotto-romagnolo">Lagotto Romagnolo</a>, the
+          <a href="/breeds/soft-coated-wheaten-terrier">Soft Coated Wheaten Terrier</a> and mixed
+          breeds, which had the highest rate at 50.2%. A third of Lagottos (33.5%) were highly
+          afraid of thunder, against 7.3% of <a href="/breeds/labrador-retriever">Labrador
+          Retrievers</a>. <a href="/breeds/german-shepherd-dog">German Shepherds</a> were the least
+          often noise sensitive, at 19.7%, and <a href="/breeds/miniature-schnauzer">Miniature
+          Schnauzers</a> and <a href="/breeds/staffordshire-bull-terrier">Staffordshire Bull
+          Terriers</a> were also less often noise sensitive than other breeds. Labradors were the
+          breed most often afraid of gunshots (24.7%), and the Bernese Mountain Dog the least (6.2%).
+        </p>
+        <h3>Strangers, other dogs and new situations</h3>
+        <p>
+          General fear was most common in the <a href="/breeds/spanish-water-dog">Spanish Water
+          Dog</a>, the <a href="/breeds/shetland-sheepdog">Shetland Sheepdog</a> and mixed breeds
+          (44.5%), and least common in the Labrador (17.6%). Spanish Water Dogs had the highest rates
+          of fear of strangers (27.5%) and of other dogs (26.7%). Staffordshire Bull Terriers were
+          the least often afraid of strangers (1.5%) and <a href="/breeds/bernese-mountain-dog">Bernese
+          Mountain Dogs</a> the least often afraid of other dogs (3.3%).
+        </p>
+        <h3>Surfaces and heights</h3>
+        <p>
+          Fear of surfaces and heights ranged from 15.3% of
+          <a href="/breeds/border-collie">Border Collies</a> to 38.7% of Rough
+          <a href="/breeds/collie">Collies</a>.
+        </p>
+        <h3>Hyperactivity, inattention and compulsions</h3>
+        <p>
+          Hyperactivity and impulsivity were most common in mixed breeds (23.0%), German Shepherds,
+          Spanish Water Dogs and Staffordshire Bull Terriers, and least common in Rough Collies (8.9%)
+          and Miniature Schnauzers. Inattention was rarest in Spanish Water Dogs (8.0%) and Border
+          Collies and most common in mixed breeds, <a href="/breeds/finnish-lapphund">Finnish
+          Lapphunds</a> and Lapponian Herders. The authors note that owners of breeds seen as hard to
+          train may rate a dog that is not easily motivated by food or praise as inattentive.
+        </p>
+        <p>
+          Compulsive behaviour ranged from 7.8% of Miniature Schnauzers to 23.0% of German
+          Shepherds. The type differed by breed: 9.5% of Staffordshire Bull Terriers chased their
+          tails, while no Lagotto in the study did, and Border Collies had the highest rates of
+          staring (2.6%) and of snapping at flies or chasing lights (4.1%). The authors link the
+          staring to the intense eye Border Collies were bred to use on livestock.
+        </p>
+        <h3>Aggression</h3>
+        <p>
+          Aggression was most common in mixed breeds (24.4%) and Miniature Schnauzers, and least
+          common in Labradors (4.1%). The gap was widest toward strangers: 10.6% of Miniature
+          Schnauzers against 0.4% of Labradors. Miniature Schnauzers also had the highest rate of
+          aggression toward their own family, 12.2%, and it was also common in Lagottos.
+        </p>
+        <h3>Being left alone</h3>
+        <p>
+          Separation-related behaviour was the rarest trait overall. It ranged from 1.5% of
+          Staffordshire Bull Terriers to 8.1% of mixed breeds. Mixed breeds were the most likely to
+          be destructive or toilet indoors when left, and Wheaten Terriers the most likely to bark,
+          drool or pant (4.8%).
+        </p>
+
+        <div class="legal-callout not-prose">
+          <p class="flex gap-2 items-start text-sm">
+            <AlertTriangle class="w-4 h-4 shrink-0 mt-0.5" />
+            <span>
+              If your own dog is fearful, aggressive or distressed when left alone, start with your
+              vet, who can look for a medical cause and refer you to a qualified behaviourist.
+            </span>
+          </p>
+        </div>
+
+        <h2 id="mixed-breeds">Mixed breeds</h2>
+        <p>
+          Mixed-breed dogs had the highest rates of noise sensitivity, general fear, aggression,
+          hyperactivity and separation-related behaviour of any group. The authors offer one possible
+          explanation, which the study did not test: many of the mixed-breed dogs in the sample were
+          probably rescues, and a poor start in life and bad experiences could account for more
+          anxiety.
+        </p>
+
+        <h2 id="age-sex">Age and sex</h2>
+        <p>
+          Males were more often aggressive and hyperactive, and females more often fearful. Noise
+          sensitivity, especially fear of thunder, became more common with age, as did fear of
+          surfaces and heights. Hyperactivity, tail chasing and destructiveness when alone were more
+          common in young dogs, and general fear peaked between 4 and 8 years.
+        </p>
+
+        <h2 id="environment">What else was linked to fear</h2>
+        <p>
+          A follow-up study by the same team looked at fear of noises, new situations, and surfaces
+          and heights. Dogs with frequent fears of this kind had, on average, been socialised less as
+          puppies, were more often neutered, had less experienced owners, lived without another dog,
+          took part less often in activities or training, and lived in more urban places. Small
+          breeds also tended to be more fearful. These are associations from a survey, not proven
+          causes, but the authors conclude that socialisation, the company of other dogs and doing
+          things with their owners may improve dogs' wellbeing.
+        </p>
+
+        <h2 id="limits">What the study cannot tell you</h2>
+        <ul>
+          <li>Only 14 breeds had enough dogs to compare, so a breed missing from this page was not found to be calm; it simply was not measured.</li>
+          <li>The owners volunteered, mostly through social media and breed clubs, so the dogs may not represent all dogs in Finland, let alone elsewhere.</li>
+          <li>The answers are owners' reports, and dogs were mostly placed by how often signs appeared, not how severe they were.</li>
+          <li>The authors found that traditional breed groups poorly reflect behaviour, so a result for one herding breed or terrier says little about another.</li>
+        </ul>
+        <p>
+          The authors do conclude that the breed differences point to a strong genetic part to canine
+          anxiety, and that breeding from calm, non-anxious dogs could reduce it. When choosing a
+          puppy, meeting the parents and asking how they react to strangers, other dogs and noise is
+          the practical version of that advice.
+        </p>
+
+        <h2 id="sources">Sources</h2>
+        <ul>
+          <li>Salonen M et al. <a href="https://www.nature.com/articles/s41598-020-59837-z" rel="noopener">Prevalence, comorbidity, and breed differences in canine anxiety in 13,700 Finnish pet dogs</a>. Scientific Reports, 2020, including Supplementary Tables S1 and S7</li>
+          <li>Hakanen E et al. <a href="https://www.nature.com/articles/s41598-020-70722-7" rel="noopener">Active and social life is associated with lower non-social fearfulness in pet dogs</a>. Scientific Reports, 2020</li>
+        </ul>
+
+        <h2 id="faq">Questions</h2>
+        {faqs.map((f) => (
+          <div class="mb-4">
+            <h3>{f.question}</h3>
+            <p>{f.answer}</p>
+          </div>
+        ))}
+      </div>
+
+      <p class="text-sm text-ink-muted mt-6">
+        This page is general information, not veterinary or behavioural advice. If you are worried
+        about your own dog, talk to a vet.
+      </p>
+    </article>
+  </main>
+
+  <Footer />
+</Layout>

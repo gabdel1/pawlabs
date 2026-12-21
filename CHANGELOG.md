@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-21 — New guide: which dog breeds are most anxious
+
+- /guides/anxious-dog-breeds, written from the University of Helsinki survey of 13,715 dogs (Salonen et al. 2020, Scientific Reports, with Supplementary Tables S1 and S7) and its follow-up on non-social fear (Hakanen et al. 2020). It covers how common each anxiety trait is, which of the 14 studied breeds and mixed breeds stood out, age and sex, environment, and the study's limits.
+- The 12 studied breeds that have profiles link to it from their FAQ section.
+
 ## 2026-12-21 — Portuguese vs Spanish Water Dog rewritten; daily comparison job paused
 
 - The Portuguese Water Dog vs Spanish Water Dog page, published by the daily job on 18 December in the old template, is rewritten from the two breeds' sourced profiles, with AKC ratings out of 5 and a sources list.

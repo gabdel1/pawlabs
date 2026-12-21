@@ -59,6 +59,7 @@ const STATIC_ROUTES: Record<string, string> = {
   '/donate': 'src/pages/donate.astro',
   '/tools': 'src/pages/tools/index.astro',
   '/guides/hypoallergenic-dogs': 'src/pages/guides/hypoallergenic-dogs.astro',
+  '/guides/anxious-dog-breeds': 'src/pages/guides/anxious-dog-breeds.astro',
   '/guides/christmas-foods-for-dogs': 'src/pages/guides/christmas-foods-for-dogs.astro',
 };
 
