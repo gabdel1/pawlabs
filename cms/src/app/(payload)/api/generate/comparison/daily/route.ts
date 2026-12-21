@@ -1,14 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getPayload } from 'payload'
 import configPromise from '@payload-config'
-import {
-  generateBreedComparison,
-  type BreedForComparison,
-} from '../../../../../../lib/generate-comparison'
-import { generateRoundup, type RoundupBreed } from '../../../../../../lib/generate-roundup'
+import { generateSourcedComparison, type SourcedBreed } from '../../../../../../lib/generate-sourced-comparison'
+import { BANNED_PHRASES } from '../../../../../../lib/comparison-shapes'
 import { clientIp, extractApiKey, rateLimit, verifyApiKey } from '../../../../../../lib/api-key'
 import { confusable, pairKey, rankPairs, type PairBreed } from '../../../../../../lib/comparison-pairs'
-import { ANGLES, scoreForAngle, inAnglePool } from '../../../../../../lib/content-styles'
 import { findDuplicate, type DuplicateMatch } from '../../../../../../lib/comparison-overlap'
 
 /**
@@ -219,31 +215,17 @@ export async function POST(req: NextRequest) {
       reason = `No plan item due — fell back to best remaining pair. ${ranked[0].reason}`
     }
 
-    // ── Resolve the breeds this article needs ────────────────────────
-    const byId = new Map(allBreeds.map((b) => [b.id, b]))
-    let breeds: PairBreed[] = plannedBreedIds.map((id) => byId.get(id)).filter((b): b is PairBreed => !!b)
-    // Angle keys may be "angle" or "angle::breedGroup" for group-scoped roundups.
-    const baseAngleKey = angleKey?.split('::')[0]
-    const angleGroup = angleKey?.includes('::') ? angleKey.split('::')[1] : undefined
-    const angle = baseAngleKey ? ANGLES.find((a) => a.key === baseAngleKey) : undefined
-
-    if (style === 'best-for') {
-      if (!angle) throw new Error(`Plan item references unknown angle "${angleKey}"`)
-      const scopeGroup = angleGroup ?? breedGroup
-      const pool = (scopeGroup ? allBreeds.filter((b) => b.breedGroup === scopeGroup) : allBreeds)
-        .filter((b) => inAnglePool(b, angle))
-      // Shortlisted now, not at plan time, so picks track the latest ratings.
-      breeds = pool
-        .map((b) => ({ b, s: scoreForAngle(b.traits, b.size, angle) }))
-        .filter((x) => x.s > 0)
-        .sort((x, y) => y.s - x.s)
-        .slice(0, 6)
-        .map((x) => x.b)
-    } else if (style === 'group-roundup') {
-      breeds = allBreeds.filter((b) => b.breedGroup === breedGroup).slice(0, 8)
+    // Roundups ("best dogs for ...") are researched and written by hand now;
+    // the job only writes head-to-heads and three-ways, from sourced profiles.
+    if (style !== 'head-to-head' && style !== 'three-way') {
+      throw new SkippedPlanItemError(`Skipped: ${style} pages are no longer generated; they are written by hand from sources.`)
     }
 
-    const minimum = style === 'head-to-head' ? 2 : style === 'three-way' ? 3 : 4
+    // ── Resolve the breeds this article needs ────────────────────────
+    const byId = new Map(allBreeds.map((b) => [b.id, b]))
+    const breeds: PairBreed[] = plannedBreedIds.map((id) => byId.get(id)).filter((b): b is PairBreed => !!b)
+
+    const minimum = style === 'head-to-head' ? 2 : 3
     if (breeds.length < minimum) {
       throw new Error(`Style ${style} needs ${minimum} breeds, resolved ${breeds.length}`)
     }
@@ -278,12 +260,7 @@ export async function POST(req: NextRequest) {
       title: d.title as string,
       breeds: (d.breeds ?? []).map((b: any) => String(typeof b === 'object' && b ? b.id : b)),
     }))
-    const plannedTopic =
-      style === 'best-for' && angle
-        ? `best ${angleGroup ?? breedGroup ?? ''} dogs for ${angle.label}`
-        : style === 'group-roundup'
-          ? `${breedGroup} breeds ranked`
-          : breeds.map((b) => b.name).join(' vs ')
+    const plannedTopic = breeds.map((b) => b.name).join(' vs ')
     const plannedDuplicate = findDuplicate(
       { slug: plannedTopic, title: plannedTopic, breeds: breeds.map((b) => b.id) },
       existingPages,
@@ -307,26 +284,24 @@ export async function POST(req: NextRequest) {
     }
 
     // ── Write it ─────────────────────────────────────────────────────
-    let article: { title: string; slug: string; summary: string; content: string; verdict: string }
-
-    if (style === 'best-for' || style === 'group-roundup') {
-      const roundupBreeds: RoundupBreed[] = breeds.map((b) => ({
-        id: b.id, name: b.name, slug: b.slug, size: b.size,
-        breedGroup: b.breedGroup, traits: b.traits,
-      }))
-      article = await generateRoundup({
-        angleLabel: angle?.label ?? `${breedGroup} breeds`,
-        intent: angle?.intent ?? `Someone weighing up the ${breedGroup} group as a whole.`,
-        breeds: roundupBreeds,
-        breedGroup: style === 'group-roundup' ? breedGroup : undefined,
-      })
-    } else {
-      const forModel: BreedForComparison[] = breeds.map((b) => ({
-        id: b.id, name: b.name, slug: b.slug, petType: b.petType,
-        breedGroup: b.breedGroup, size: b.size, traits: b.traits,
-      }))
-      article = await generateBreedComparison(forModel, criteria)
-    }
+    // Each breed's full record, for its sourced profile article.
+    const full = await payload.find({
+      collection: 'breeds',
+      where: { id: { in: breeds.map((b) => Number(b.id)) } },
+      limit: breeds.length, depth: 0,
+    })
+    const fullById = new Map((full.docs as Record<string, any>[]).map((d) => [String(d.id), d]))
+    const sourced: SourcedBreed[] = breeds.map((b) => {
+      const d = fullById.get(b.id) ?? {}
+      return {
+        name: b.name, slug: b.slug, breedGroup: b.breedGroup, size: b.size,
+        heightMin: d.heightMin, heightMax: d.heightMax, weightMin: d.weightMin, weightMax: d.weightMax,
+        lifeExpectancyMin: d.lifeExpectancyMin, lifeExpectancyMax: d.lifeExpectancyMax,
+        article: d.article,
+      }
+    })
+    // Throws if the draft fails the fact check twice; nothing is saved then.
+    const article = await generateSourcedComparison(sourced, new Set(allBreeds.map((b) => b.slug)), BANNED_PHRASES)
 
     const generatedDuplicate = findDuplicate(
       { slug: article.slug || article.title, title: article.title, breeds: breeds.map((b) => b.id) },
