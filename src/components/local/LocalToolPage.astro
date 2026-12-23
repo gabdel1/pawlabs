@@ -10,6 +10,7 @@
 import Layout from '../../layouts/Layout.astro';
 import Logo from '../Logo.astro';
 import LocalTool from './LocalTool.astro';
+import FeedingTable from '../FeedingTable.astro';
 import PageStage from '../PageStage.astro';
 import ToolCard from '../ToolCard.astro';
 import { toolBySlug } from '../../lib/tools/registry';
@@ -107,6 +108,27 @@ const ARTICLES_HEADING: Record<string, string> = { it: 'Articoli in italiano' };
     <div class="tool-body">
       <section class="tool-body tool-prose">
         {t.intro.map((p) => <p>{p}</p>)}
+        {toolKey === 'food' && (
+          <>
+            <h2 class="tool-h2">{locale.food.byWeight.h}</h2>
+            <p>{locale.food.byWeight.p.replace('{kcal}', '360')}</p>
+            <FeedingTable
+              weightHead={locale.food.byWeight.weight}
+              columns={[
+                { key: 'neutered', label: locale.food.byWeight.neutered },
+                { key: 'intact', label: locale.food.byWeight.intact },
+                { key: 'puppy-older', label: locale.food.byWeight.puppy },
+              ]}
+              weights={[2, 3, 5, 7, 10, 15, 20, 25, 30, 40, 50, 60]}
+              unit="kg"
+              unitLabel={locale.food.byWeight.kg}
+              amountLabel={locale.food.byWeight.gram}
+              kcalLabel={locale.food.byWeight.kcal}
+              density={360}
+              numberLocale={locale.htmlLang}
+            />
+          </>
+        )}
         {(t.sections ?? []).map((sec) => (
           <Fragment>
             <h2 class="tool-h2">{sec.h}</h2>

@@ -266,6 +266,7 @@ export const es: LocaleStrings = {
     grams: 'Gramos de este pienso al día',
     meals: 'Tomas al día',
     perMeal: 'por toma',
+    byWeight: {"h": "Cuánta comida dar a un perro según su peso: tabla", "p": "La tabla usa la misma fórmula que la calculadora, para un pienso con {kcal} kcal por 100 g. Si en tu saco aparece otra cifra, introdúcela arriba. Es la cantidad para todo el día, no por toma, y es un punto de partida: dos perros del mismo peso pueden necesitar un 30 % más o menos. Para un cachorro, usa su peso actual.", "weight": "Peso del perro", "neutered": "Adulto esterilizado", "intact": "Adulto sin esterilizar", "puppy": "Cachorro desde los 4 meses", "gram": "g", "kcal": "kcal", "kg": "kg"},
     intro: [
       'El cálculo parte del requerimiento energético en reposo, 70 × (peso en kg)^0,75, y lo multiplica por un factor según la etapa de vida y la actividad. Es la misma fórmula que usan los veterinarios como punto de partida.',
       'Es un punto de partida, no una receta. Dos perros del mismo peso pueden necesitar hasta un 30 % más o menos. Ajusta la ración según su condición corporal: deberías notarle las costillas con facilidad bajo una capa fina de grasa y verle la cintura desde arriba.',

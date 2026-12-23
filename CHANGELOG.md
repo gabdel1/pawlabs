@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-23 — Feeding charts by weight, in seven languages
+
+- The dog food calculator pages now carry a feeding chart by body weight, computed at build time by the calculator's own code. Search Console shows people searching "by weight" in Hebrew and English.
+- The Hebrew page's title uses the everyday word for food, which is the one people search.
+- The daily comparison writer may no longer write about "the profile" outside the Sources section; the two published pages that did were corrected.
+
 ## 2026-12-23 — Three retired pairs restored, one new pair, queue reordered
 
 - Neapolitan vs Tibetan Mastiff, Cavalier vs Tibetan Spaniel and Gordon vs Irish Red and White Setter are back as sourced pages; each had earned a click at position 6-11 before it was redirected to a group ranking.

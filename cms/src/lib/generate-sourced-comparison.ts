@@ -98,7 +98,7 @@ export function breedMaterial(b: SourcedBreed): string {
 
 const SYSTEM_PROMPT = `You write breed comparison pages for PawLabs, an independent dog breed encyclopedia whose pages are built only from named sources. You are given the full research profile of each breed. Your page helps someone choose between the breeds.
 
-THE ONE RULE: every fact on the page must come from the profiles you are given. Do not add anything from your own knowledge: no figures, health conditions, history, origins, behaviours, coat details, costs or claims that the profiles do not state. If the profiles say nothing about a topic for one of the breeds, either leave the topic out or say plainly that its profile does not cover it. Never fill a gap.
+THE ONE RULE: every fact on the page must come from the profiles you are given. Do not add anything from your own knowledge: no figures, health conditions, history, origins, behaviours, coat details, costs or claims that the profiles do not state. If the profiles say nothing about a topic for one of the breeds, leave that breed out of the topic, or leave the topic out. Never fill a gap. Readers do not see the profiles as you do, so never write about them outside the Sources section (no "its profile does not cover cats").
 
 FIGURES
 - Copy every figure exactly as the profiles give it, in the same units (inches, pounds, years, percentages). Do not convert units, round, average, add up or work out differences. "17–23 inches" stays "17–23 inches"; never add centimetres or kilograms.
@@ -180,7 +180,12 @@ export function checkDraft(
   // 4. No scores out of 10 or 5 slipped in.
   if (/\b\d+(?:\.\d+)?\s*(?:\/|out of)\s*(?:10|5)\b/i.test(text)) problems.push('the page quotes a score or rating')
 
-  // 5. Long enough to be worth a page.
+  // 5. No talk about the source material outside the Sources section.
+  const body = plain((sourcesAt < 0 ? draft.content : draft.content.slice(0, sourcesAt)) + ' ' + draft.verdict)
+  const aboutProfile = body.match(/[^.]*\bprofiles?(?:'s|')?\b[^.]*\b(?:cover|mention|say|says|state|evidence)\b[^.]*\.|\bprofiles' evidence\b/i)
+  if (aboutProfile) problems.push(`the page talks about the profiles instead of the dogs: "${aboutProfile[0].trim().slice(0, 160)}"`)
+
+  // 6. Long enough to be worth a page.
   const words = plain(draft.content).split(/\s+/).filter(Boolean).length
   if (words < 700) problems.push(`the content is only ${words} words`)
 

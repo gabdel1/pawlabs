@@ -1,0 +1,54 @@
+---
+/**
+ * How much to feed by body weight, worked out at build time with the same
+ * dailyCalories() the calculator runs, so the table and the tool always agree.
+ * Metric pages answer in grams at `kcal100` kcal per 100 g; the English page
+ * answers in cups at `kcalCup` kcal per cup.
+ */
+import { dailyCalories, LB_PER_KG } from '../lib/tools/calories';
+
+interface Props {
+  weightHead: string;
+  /** Column heading per profile key from lib/tools/calories.ts. */
+  columns: { key: string; label: string }[];
+  weights: number[];
+  unit: 'lb' | 'kg';
+  unitLabel: string;
+  amountLabel: string;
+  kcalLabel: string;
+  density: number;
+  numberLocale: string;
+}
+const { weightHead, columns, weights, unit, unitLabel, amountLabel, kcalLabel, density, numberLocale } = Astro.props;
+
+const cell = (weight: number, key: string) => {
+  const { mer } = dailyCalories(unit === 'kg' ? weight * LB_PER_KG : weight, key);
+  const amount = unit === 'kg' ? Math.round((mer / density) * 100 / 5) * 5 : Math.round((mer / density) * 10) / 10;
+  return { mer: mer.toLocaleString(numberLocale), amount: amount.toLocaleString(numberLocale), label: amount === 1 && amountLabel === 'cups' ? 'cup' : amountLabel };
+};
+---
+
+<div class="tool-table-wrap">
+  <table class="tool-table feeding-table">
+    <thead><tr><th>{weightHead}</th>{columns.map((c) => <th>{c.label}</th>)}</tr></thead>
+    <tbody>
+      {weights.map((w) => (
+        <tr>
+          <td><strong><bdi>{w.toLocaleString(numberLocale)} {unitLabel}</bdi></strong></td>
+          {columns.map((c) => {
+            const v = cell(w, c.key);
+            return <td><strong><bdi>{v.amount} {v.label}</bdi></strong><br /><bdi>{v.mer} {kcalLabel}</bdi></td>;
+          })}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+<style>
+  /* Four short columns fit a phone, so drop the shared minimum width. */
+  .feeding-table { min-width: 0; }
+  @media (max-width: 40rem) {
+    .feeding-table th, .feeding-table td { padding: 0.55rem 0.35rem; font-size: 0.8rem; }
+  }
+</style>

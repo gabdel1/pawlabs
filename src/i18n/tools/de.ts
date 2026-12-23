@@ -266,6 +266,7 @@ export const de: LocaleStrings = {
     grams: 'Gramm dieses Futters pro Tag',
     meals: 'Mahlzeiten pro Tag',
     perMeal: 'pro Mahlzeit',
+    byWeight: {"h": "Futtermenge nach Gewicht: Tabelle", "p": "Die Tabelle ist mit derselben Formel berechnet wie der Rechner, für Trockenfutter mit {kcal} kcal pro 100 g. Steht auf Ihrem Sack ein anderer Wert, geben Sie ihn oben ein. Die Menge gilt für den ganzen Tag, nicht pro Mahlzeit, und ist ein Ausgangspunkt: Zwei gleich schwere Hunde können 30 % mehr oder weniger brauchen. Bei Welpen zählt das aktuelle Gewicht.", "weight": "Gewicht des Hundes", "neutered": "Erwachsen, kastriert", "intact": "Erwachsen, nicht kastriert", "puppy": "Welpe ab 4 Monaten", "gram": "g", "kcal": "kcal", "kg": "kg"},
     intro: [
       'Die Rechnung geht vom Ruheenergiebedarf aus, 70 × (Gewicht in kg)^0,75, und multipliziert ihn mit einem Faktor für Lebensphase und Aktivität. Dieselbe Formel dient Tierärzten als Ausgangspunkt.',
       'Es ist ein Ausgangspunkt, kein Rezept. Zwei gleich schwere Hunde können bis zu 30 % mehr oder weniger brauchen. Passen Sie die Menge an die Körperkondition an: Die Rippen sollten sich unter einer dünnen Fettschicht leicht ertasten lassen, und von oben sollte eine Taille sichtbar sein.',

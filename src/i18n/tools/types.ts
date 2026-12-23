@@ -98,6 +98,8 @@ export interface LocaleStrings {
     grams: string;
     meals: string;
     perMeal: string;
+    /** The feeding-by-weight table. `{kcal}` in the text is the assumed energy density. */
+    byWeight: { h: string; p: string; weight: string; neutered: string; intact: string; puppy: string; gram: string; kcal: string; kg: string };
   };
 
   chocolate: PageText & {

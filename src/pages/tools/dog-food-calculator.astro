@@ -1,6 +1,7 @@
 ---
 import ToolPage from '../../components/ToolPage.astro';
 import UnitSwitch from '../../components/UnitSwitch.astro';
+import FeedingTable from '../../components/FeedingTable.astro';
 import { toolBySlug } from '../../lib/tools/registry';
 import { PROFILES, BODY_CONDITION, GRAMS_PER_CUP, dailyCalories } from '../../lib/tools/calories';
 
@@ -105,6 +106,28 @@ const sources = [
   </div>
 
   <section class="tool-body tool-prose">
+    <h2 class="tool-h2">Dog feeding chart by weight</h2>
+    <p>
+      This chart uses the same formula as the calculator, for a dry food with 380 kcal a cup. If your
+      bag gives another figure, enter it above. The amounts are for the whole day, not per meal, and
+      they are a starting point. For a puppy, use its weight today and check again as it grows.
+    </p>
+    <FeedingTable
+      weightHead="Dog's weight"
+      columns={[
+        { key: 'neutered', label: 'Neutered adult' },
+        { key: 'intact', label: 'Intact adult' },
+        { key: 'puppy-older', label: 'Puppy over 4 months' },
+      ]}
+      weights={[5, 10, 15, 20, 30, 40, 50, 60, 70, 80, 100, 120]}
+      unit="lb"
+      unitLabel="lb"
+      amountLabel="cups"
+      kcalLabel="kcal"
+      density={380}
+      numberLocale="en-US"
+    />
+
     <h2 class="tool-h2">The formula, and why it is not linear</h2>
     <p>
       Energy needs scale with body surface area rather than weight, so the standard veterinary

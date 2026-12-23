@@ -281,6 +281,7 @@ export const it: LocaleStrings = {
     grams: 'Grammi di queste crocchette al giorno',
     meals: 'Pasti al giorno',
     perMeal: 'a pasto',
+    byWeight: {"h": "Quanto cibo dare al cane in base al peso: tabella", "p": "La tabella usa la stessa formula del calcolatore, per crocchette da {kcal} kcal per 100 g. Se sul tuo sacco trovi un altro valore, inseriscilo sopra. È la quantità per tutto il giorno, non per pasto, ed è un punto di partenza: due cani dello stesso peso possono aver bisogno del 30% in più o in meno. Per un cucciolo usa il peso attuale.", "weight": "Peso del cane", "neutered": "Adulto sterilizzato", "intact": "Adulto non sterilizzato", "puppy": "Cucciolo dai 4 mesi", "gram": "g", "kcal": "kcal", "kg": "kg"},
     intro: [
       'Il calcolo parte dal fabbisogno energetico a riposo, 70 × (peso in kg)^0,75, e lo moltiplica per un fattore che dipende dalla fase della vita e dall’attività. È la stessa formula che i veterinari usano come punto di partenza.',
       'È un punto di partenza, non una ricetta. Due cani dello stesso peso possono aver bisogno fino al 30 % in più o in meno. Regola la razione in base alla condizione corporea: dovresti sentire le costole facilmente sotto un sottile strato di grasso e vedere il punto vita guardandolo dall’alto.',

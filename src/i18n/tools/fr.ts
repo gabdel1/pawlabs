@@ -266,6 +266,7 @@ export const fr: LocaleStrings = {
     grams: 'Grammes de cet aliment par jour',
     meals: 'Repas par jour',
     perMeal: 'par repas',
+    byWeight: {"h": "Quelle quantité de croquettes selon le poids : tableau", "p": "Le tableau utilise la même formule que le calculateur, pour des croquettes à {kcal} kcal pour 100 g. Si votre sac indique une autre valeur, saisissez-la plus haut. C'est la quantité pour toute la journée, pas par repas, et c'est un point de départ : deux chiens de même poids peuvent avoir besoin de 30 % de plus ou de moins. Pour un chiot, prenez son poids actuel.", "weight": "Poids du chien", "neutered": "Adulte stérilisé", "intact": "Adulte non stérilisé", "puppy": "Chiot dès 4 mois", "gram": "g", "kcal": "kcal", "kg": "kg"},
     intro: [
       "Le calcul part du besoin énergétique au repos, 70 × (poids en kg)^0,75, multiplié par un coefficient selon l'étape de vie et l'activité. C'est la formule que les vétérinaires utilisent comme point de départ.",
       "C'est un point de départ, pas une ordonnance. Deux chiens de même poids peuvent avoir besoin de 30 % de plus ou de moins. Ajustez la ration selon l'état corporel : les côtes doivent se sentir facilement sous une fine couche de graisse, et la taille doit être visible vue de dessus.",

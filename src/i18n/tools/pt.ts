@@ -269,6 +269,7 @@ export const pt: LocaleStrings = {
     grams: 'Gramas desta ração por dia',
     meals: 'Refeições por dia',
     perMeal: 'por refeição',
+    byWeight: {"h": "Quantidade de ração por peso do cachorro: tabela", "p": "A tabela usa a mesma fórmula da calculadora, para uma ração com {kcal} kcal por 100 g. Se o seu pacote mostrar outro valor, digite-o acima. É a quantidade para o dia inteiro, não por refeição, e é um ponto de partida: dois cães do mesmo peso podem precisar de 30% a mais ou a menos. Para um filhote, use o peso atual.", "weight": "Peso do cachorro", "neutered": "Adulto castrado", "intact": "Adulto não castrado", "puppy": "Filhote a partir de 4 meses", "gram": "g", "kcal": "kcal", "kg": "kg"},
     intro: [
       'O cálculo parte da necessidade energética em repouso, 70 × (peso em kg)^0,75, multiplicada por um fator conforme a fase da vida e a atividade. É a mesma fórmula que os veterinários usam como ponto de partida.',
       'É um ponto de partida, não uma receita. Dois cães do mesmo peso podem precisar de até 30 % a mais ou a menos. Ajuste a porção pela condição corporal: as costelas devem ser sentidas com facilidade sob uma camada fina de gordura, e a cintura deve aparecer vista de cima.',

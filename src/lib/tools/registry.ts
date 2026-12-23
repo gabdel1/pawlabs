@@ -65,7 +65,7 @@ export const TOOLS: ToolDef[] = [
     slug: 'dog-food-calculator',
     ogImage: '/og/dog-food-calculator.png',
     shortName: 'Food & calorie calculator',
-    title: 'Dog Food Calculator: How Much Should I Feed My Dog?',
+    title: 'Dog Food Calculator and Feeding Chart by Weight',
     h1: 'How much should your dog eat?',
     lede: 'The feeding guide on the bag is written for an average dog that does not exist. This uses the formula vets use, then converts it into cups of your actual food.',
     cardBlurb: 'Daily calories from the standard veterinary formula, converted into cups and meals.',

@@ -542,7 +542,7 @@
 .tool-table-wrap { overflow-x: auto; margin: 1rem 0; }
 .tool-table { width: 100%; border-collapse: collapse; min-width: 30rem; }
 .tool-result .tool-table { min-width: 0; }
-.tool-table th, .tool-table td { padding: 0.65rem 0.8rem; text-align: left; font-size: 0.88rem; border-bottom: 1px solid rgba(10, 15, 26, 0.07); }
+.tool-table th, .tool-table td { padding: 0.65rem 0.8rem; text-align: start; font-size: 0.88rem; border-bottom: 1px solid rgba(10, 15, 26, 0.07); }
 .tool-table th { font-family: var(--font-display); font-weight: 700; font-size: 0.86rem; color: var(--color-ink-light); background: rgba(10, 15, 26, 0.02); }
 .tool-table td { color: var(--color-ink-light); }
 /* Chocolate by weight. Fits a phone without scrolling: the strongest kinds are
