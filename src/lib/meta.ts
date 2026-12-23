@@ -457,8 +457,9 @@ const COMPARISON_SEO_OVERRIDES: Record<string, { title?: string; description?: s
       "The Norfolk Terrier, Maltese and Toy Fox Terrier lead six small dogs for frequent travelers. Plus airline cabin rules, car sickness and border paperwork.",
   },
   'best-dog-breeds-for-homes-with-other-pets': {
+    title: 'Dogs Good With Cats and Other Dogs: 8 Breeds | PawLabs',
     description:
-      "For a home with a dog and a cat, the Coton de Tulear has the clearest backing. Eight breeds ranked, plus those whose own clubs warn about cats and small pets.",
+      "The Cavalier, Golden Retriever and Coton de Tulear lead eight breeds that suit homes with cats and other dogs. See which to avoid and how to introduce them.",
   },
   'best-dogs-active-families-older-kids': {
     description:
@@ -481,8 +482,9 @@ const COMPARISON_SEO_OVERRIDES: Record<string, { title?: string; description?: s
       "The Golden Retriever leads seven friendly, easy-to-train breeds for a first dog. See the coat, exercise and health demands to weigh before you choose one.",
   },
   'best-dogs-for-full-time-workers': {
+    title: 'Best Dogs for Full-Time Workers: 6 Breeds | PawLabs',
     description:
-      "Which dogs cope while you work? Six calm breeds led by the Lhasa Apso, plus the popular breeds whose own clubs warn against leaving them alone all day.",
+      "No dog should be left all day, but some cope better than others. Six breeds for full-time workers, led by the Lhasa Apso, and the breeds that need company.",
   },
   'best-dogs-for-home-security': {
     description:

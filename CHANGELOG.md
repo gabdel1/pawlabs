@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-23 — Full-time workers and homes with other pets rebuilt on evidence
+
+- Full-time workers: the page now opens with how long a dog can be left (RSPCA four hours, AKC article four to six) and no longer says that no source covers Greyhounds alone. The Staffordshire Bull Terrier (lowest rate of separation-related behaviour in a survey of 13,715 dogs) and Gordon Setter join; the Shar-Pei and French Bulldog move to a mention.
+- Homes with other pets: the page said no source covers Labradors and cats, but the AKC lists nine breeds that are good with cats, Labrador included. Now ranked on that list, AKC scores with other dogs and breed club statements. Labrador, Basset, Beagle and Papillon join; Havanese, Keeshond, Toller and Bernese move to a mention. Adds two studies of dogs that fight at home and steps for introducing a cat.
+
 ## 2026-12-23 — Table figures checked against the breed profiles
 
 - Compared the height, weight and life span fields of all 201 breeds with their profiles and the AKC breed pages. Corrected 35 figures on 32 breeds that no source in the profile supported, such as the German Shepherd's life span (9–13 → 12–14 years) and the Tibetan Mastiff's height (24–30 → 24–29 inches). The list, with the source of each, is in `data/rewrites/breed-figures-2026-12-23.json`.
