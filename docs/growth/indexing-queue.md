@@ -207,3 +207,6 @@ https://pawlabs.org/compare/best-dog-breeds-for-families-with-toddlers
 
 https://pawlabs.org/compare/best-dogs-active-families-older-kids
 https://pawlabs.org/compare/best-low-energy-dogs-sofa-companions
+https://pawlabs.org/compare/best-dogs-for-households-with-teenagers
+https://pawlabs.org/compare/herding-breeds-ranked-for-family-life
+https://pawlabs.org/compare/terrier-breeds-ranked-for-family-life

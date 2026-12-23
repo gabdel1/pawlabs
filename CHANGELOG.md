@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-23 — Behaviour research added to family rankings; Collie moved down
+
+- New evidence: two University of Helsinki studies (13,715 and 9,270 dogs) that compare breeds on aggression and fear. In both, the Rough Collie is among the highest for aggression (about 10% toward its own family) and the Smooth Collie among the lowest. The second paper's Supplementary Table S1 appears to have the two collie rows swapped: its counts do not fit its own odds ratios, chart or text, nor the first paper. The pages follow the text and charts.
+- Herding ranking: Icelandic Sheepdog is now first; the Collie drops from first to seventh.
+- Terrier ranking: Staffordshire Bull Terrier rises to third, Cesky Terrier joins, and the Miniature Schnauzer (highest rate of aggression) moves to a mention.
+- Teenagers ranking: rebuilt with two studies of teenagers and dogs. The Boxer moves above the Wirehaired Pointing Griffon.
+- Corrections to two pages published earlier the same day: the Collie leaves the toddlers ranking (it was second), and the Golden Retriever replaces the Poodle at the top for first-time owners, because the smaller Poodles also had high odds of aggression.
+
 ## 2026-12-23 — Ranking tables open in ranking order
 
 - The comparison table on ranking pages opened sorted by its first trait, so it showed a different order from the page. It now opens in ranking order, with a Ranking button to go back to it. Pages whose numbered headings do not match the table's breeds keep the old behaviour.

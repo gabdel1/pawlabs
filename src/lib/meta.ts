@@ -479,9 +479,9 @@ const COMPARISON_SEO_OVERRIDES: Record<string, { title?: string; description?: s
       "The Bernese Mountain Dog and Norwegian Buhund lead eight breeds that thrive in cold or were bred for snow and icy water. Includes a small pick for a flat.",
   },
   'best-dogs-for-first-time-owners': {
-    title: 'Best Dogs for First-Time Owners: 8 Breeds | PawLabs',
+    title: "Best Dogs for First-Time Owners: 8 Breeds | PawLabs",
     description:
-      "The Poodle, Golden Retriever and Papillon lead eight breeds the AKC recommends for a first dog. See the daily work, the cautions and which breeds to avoid.",
+      "The Golden Retriever, Poodle and Papillon lead eight breeds the AKC recommends for a first dog. See the daily work, the cautions and which breeds to avoid.",
   },
   'best-dogs-for-full-time-workers': {
     title: 'Best Dogs for Full-Time Workers: 6 Breeds | PawLabs',
@@ -493,8 +493,9 @@ const COMPARISON_SEO_OVERRIDES: Record<string, { title?: string; description?: s
       "Seven watchdogs and guard dogs, from the Doberman and Rottweiler to the friendly Keeshond, with the training and socialising each breed club says it needs.",
   },
   'best-dogs-for-households-with-teenagers': {
+    title: "Best Dogs for Teenagers: 7 Breeds Ranked | PawLabs",
     description:
-      "The Labrador, Golden Retriever and Keeshond lead seven breeds for homes with teens: easy to train, playful and good with visitors. See the catch for each.",
+      "The Labrador, Golden Retriever and Keeshond lead seven breeds for teenagers. See how many teens really walk the dog, and the catch with each breed.",
   },
   'best-dogs-for-low-grooming': {
     description:
@@ -554,8 +555,9 @@ const COMPARISON_SEO_OVERRIDES: Record<string, { title?: string; description?: s
       "The Papillon, Toy Fox Terrier and Miniature Schnauzer lead eight small breeds that learn quickly, with the barking, grooming and health catches to know.",
   },
   'herding-breeds-ranked-for-family-life': {
+    title: "Best Herding Dogs for Families: 8 Ranked | PawLabs",
     description:
-      "The Collie and Old English Sheepdog lead eight herding breeds for family life. How each rates with children, and which ones nip, bark or need hours of exercise.",
+      "The Icelandic Sheepdog leads eight herding breeds for families. See why research moved the Collie down, and which breeds nip, bark or need experienced owners.",
   },
   'lowest-shedding-dogs-for-allergy-sufferers': {
     description:
@@ -570,8 +572,9 @@ const COMPARISON_SEO_OVERRIDES: Record<string, { title?: string; description?: s
       "Golden or Labrador first? Seven sporting breeds ranked for family life, including three spaniels, with the exercise, grooming and health demands of each.",
   },
   'terrier-breeds-ranked-for-family-life': {
+    title: "Best Terriers for Families: 8 Breeds Ranked | PawLabs",
     description:
-      "The Border Terrier and Rat Terrier both score 5 out of 5 with young children. Eight terriers ranked for families, with cautions on prey drive and barking.",
+      "The Border Terrier leads eight terriers ranked for families. See what research says about Staffords and Miniature Schnauzers, and which dig, bark or chase.",
   },
   'toy-breeds-ranked-family-life': {
     description:
@@ -582,9 +585,9 @@ const COMPARISON_SEO_OVERRIDES: Record<string, { title?: string; description?: s
       "The Standard Schnauzer and Newfoundland lead eight Working Group breeds for families, plus the guardian breeds whose clubs want experienced owners.",
   },
   'best-dog-breeds-for-families-with-toddlers': {
-    title: 'Best Dogs for Families With Toddlers: 8 | PawLabs',
+    title: "Best Dogs for Families With Toddlers: 7 | PawLabs",
     description:
-      "The Keeshond, Collie and Chinook lead eight breeds for homes with toddlers. See which popular breeds come with a warning, and the safety rules that matter most.",
+      "The Keeshond and Golden Retriever lead seven breeds for homes with toddlers. See which popular breeds come with a warning, and the safety rules to follow.",
   },
   'cavalier-king-charles-spaniel-vs-english-toy-spaniel-comparison': {
     title: "English Toy Spaniel vs Cavalier King Charles | PawLabs",
