@@ -462,8 +462,9 @@ const COMPARISON_SEO_OVERRIDES: Record<string, { title?: string; description?: s
       "The Cavalier, Golden Retriever and Coton de Tulear lead eight breeds that suit homes with cats and other dogs. See which to avoid and how to introduce them.",
   },
   'best-dogs-active-families-older-kids': {
+    title: 'Best Dogs for Active Families: 8 Breeds Ranked | PawLabs',
     description:
-      "Eight energetic, trainable family dogs for active homes, from the Wirehaired Pointing Griffon to the Vizsla, and what kennel and breed clubs warn about each.",
+      "The Vizsla, German Shorthaired Pointer and six more breeds for active families with older kids, checked against AKC lists, club advice and research on teens.",
   },
   'best-dogs-apartment-living-no-yard': {
     description:
@@ -531,8 +532,9 @@ const COMPARISON_SEO_OVERRIDES: Record<string, { title?: string; description?: s
       "The Beagle and Whippet both score 5 out of 5 with children on the AKC's scale. Eight hounds ranked for family life, with their noise, fencing and lead needs.",
   },
   'best-low-energy-dogs-sofa-companions': {
+    title: 'Best Low-Energy Dogs: 8 Calm Breeds Ranked | PawLabs',
     description:
-      "Happy on the couch: the Cavalier, Greyhound and Skye Terrier lead seven breeds that are calm at home or need only modest exercise, with the catch for each.",
+      "Only two AKC breeds score as low as 2 out of 5 for energy. Eight calm dogs that need an hour a day or less, from the Cavalier to the Saint Bernard, ranked.",
   },
   'best-non-sporting-breeds-family-life': {
     description:

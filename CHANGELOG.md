@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-23 — Active families and low-energy rankings rebuilt on evidence
+
+- Active families with older kids: now checked against five AKC lists (family, kids, active owners, hiking, running) and two studies of teenagers and dogs. The Vizsla moves to first, because its club prefers homes with no children under 12. Portuguese Water Dog and Brittany join; the Chinook and Entlebucher move to a mention.
+- Low-energy dogs: the page did not use the AKC's calm breeds guide and ranked the Basset Hound last, though it has the joint lowest AKC energy score. Basset is now second; Tibetan Spaniel, Whippet, Saint Bernard and Clumber Spaniel join; Skye drops to seventh; Biewer, Chow Chow and Neapolitan Mastiff move to a mention. Adds a UK survey of how much 12,314 dogs are walked and a study of overweight dogs. Fixes a sentence that ended midway.
+
 ## 2026-12-23 — First-time owners and toddlers rankings rebuilt on evidence
 
 - First-time owners: the page said only two ranked breeds had a source recommending them for beginners, but the AKC lists nine breeds for first-time owners. Now ranked from that list plus the Golden Retriever. Papillon, Shih Tzu, Whippet and English Springer Spaniel join; Biewer, Havanese and Bichon move to a mention, and the page explains why the Boxer and Wheaten Terrier are not ranked.
