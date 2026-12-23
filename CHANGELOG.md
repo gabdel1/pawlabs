@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-23 — Three retired pairs restored, one new pair, queue reordered
+
+- Neapolitan vs Tibetan Mastiff, Cavalier vs Tibetan Spaniel and Gordon vs Irish Red and White Setter are back as sourced pages; each had earned a click at position 6-11 before it was redirected to a group ranking.
+- New: Airedale vs Irish Terrier, which Search Console shows people searching for.
+- The daily queue now starts with less common pairs. Those reach positions 6-10; pairs like Golden vs Labrador sit at 35-50.
+
 ## 2026-12-23 — Fireworks guide, a guides hub, and links to every guide
 
 - /guides/dogs-and-fireworks: what helped, from Riemer's survey of 1,225 owners, with the New Year's Eve drug trial, the video study of fear signs, and practical steps from the PDSA, Dogs Trust and the AKC.
