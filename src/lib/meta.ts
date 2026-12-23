@@ -529,8 +529,9 @@ const COMPARISON_SEO_OVERRIDES: Record<string, { title?: string; description?: s
       "Drawn from Kennel Club listings for 181 breeds: seven that suit a small house, a small garden and close neighbours, led by the quiet, calm Whippet.",
   },
   'best-hound-breeds-for-family-life': {
+    title: "Best Hounds for Families: 8 Breeds Ranked | PawLabs",
     description:
-      "The Beagle and Whippet both score 5 out of 5 with children on the AKC's scale. Eight hounds ranked for family life, with their noise, fencing and lead needs.",
+      "The Beagle and Whippet lead eight hounds ranked for families. See which are quiet, which will bay at the neighbours, and the fence and lead each one needs.",
   },
   'best-low-energy-dogs-sofa-companions': {
     title: 'Best Low-Energy Dogs: 8 Calm Breeds Ranked | PawLabs',
@@ -538,8 +539,9 @@ const COMPARISON_SEO_OVERRIDES: Record<string, { title?: string; description?: s
       "Only two AKC breeds score as low as 2 out of 5 for energy. Eight calm dogs that need an hour a day or less, from the Cavalier to the Saint Bernard, ranked.",
   },
   'best-non-sporting-breeds-family-life': {
+    title: "Best Non-Sporting Dogs for Families: 8 | PawLabs",
     description:
-      "The Keeshond, Coton de Tulear and Bichon Frise lead eight Non-Sporting breeds ranked for family life on AKC ratings with children, barking and training.",
+      "The Keeshond leads eight Non-Sporting breeds ranked for families. See what research says about smaller Poodles, and which breeds bark or need daily brushing.",
   },
   'best-toy-dogs-cold-climates': {
     title: 'Best Toy Dogs for Cold Winters: 5 Ranked | PawLabs',
@@ -568,8 +570,9 @@ const COMPARISON_SEO_OVERRIDES: Record<string, { title?: string; description?: s
       "The Whippet leads seven breeds that rarely bark, with the yodels, grunts and alert barks that can still come through a shared wall. Good for night workers.",
   },
   'sporting-breeds-ranked-family-life': {
+    title: "Best Sporting Dogs for Families: 8 Ranked | PawLabs",
     description:
-      "Golden or Labrador first? Seven sporting breeds ranked for family life, including three spaniels, with the exercise, grooming and health demands of each.",
+      "Golden or Labrador first? Eight sporting breeds ranked for families, with what behaviour research found and the exercise, grooming and health demands of each.",
   },
   'terrier-breeds-ranked-for-family-life': {
     title: "Best Terriers for Families: 8 Breeds Ranked | PawLabs",
@@ -577,12 +580,14 @@ const COMPARISON_SEO_OVERRIDES: Record<string, { title?: string; description?: s
       "The Border Terrier leads eight terriers ranked for families. See what research says about Staffords and Miniature Schnauzers, and which dig, bark or chase.",
   },
   'toy-breeds-ranked-family-life': {
+    title: "Best Toy Dogs for Families: 7 Breeds Ranked | PawLabs",
     description:
-      "The Cavalier and Havanese lead seven toy breeds ranked for families, with what each club says about young children and how easily tiny dogs get hurt.",
+      "The Cavalier and Havanese lead seven toy breeds ranked for families. See how easily tiny dogs get hurt, and what research found about small dogs and aggression.",
   },
   'working-group-breeds-family-life-ranking': {
+    title: "Best Working Dogs for Families: 8 Ranked | PawLabs",
     description:
-      "The Standard Schnauzer and Newfoundland lead eight Working Group breeds for families, plus the guardian breeds whose clubs want experienced owners.",
+      "The Standard Schnauzer and Newfoundland lead eight Working breeds for families. See the drool, size and lifespan trade-offs, and which guardians to avoid.",
   },
   'best-dog-breeds-for-families-with-toddlers': {
     title: "Best Dogs for Families With Toddlers: 7 | PawLabs",

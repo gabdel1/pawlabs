@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-23 — Five more breed group rankings checked against AKC lists and research
+
+- Working, Non-Sporting, Sporting, Toy and Hound rankings now say which breeds are on the AKC's family and kids lists, and what the two Finnish behaviour studies found. Each page says plainly which ranked breeds the studies did not cover.
+- Working: Chinook rises to third. Non-Sporting: American Eskimo Dog rises above the Poodle, and the page now recommends a Standard. Sporting: Irish Setter joins at third, and UK vet data on aggression in English Cocker Spaniels is added. Toy: Biewer Terrier rises to third, with a new section on small dogs and aggression. Hound: order unchanged; the page now says there is no good breed research on hounds.
+- Fixed a dead link to the American Cavalier King Charles Spaniel Club on the Cavalier profile and two comparison pages.
+
 ## 2026-12-23 — Behaviour research added to family rankings; Collie moved down
 
 - New evidence: two University of Helsinki studies (13,715 and 9,270 dogs) that compare breeds on aggression and fear. In both, the Rough Collie is among the highest for aggression (about 10% toward its own family) and the Smooth Collie among the lowest. The second paper's Supplementary Table S1 appears to have the two collie rows swapped: its counts do not fit its own odds ratios, chart or text, nor the first paper. The pages follow the text and charts.
