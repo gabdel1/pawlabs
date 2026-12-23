@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-23 — First-time owners and toddlers rankings rebuilt on evidence
+
+- First-time owners: the page said only two ranked breeds had a source recommending them for beginners, but the AKC lists nine breeds for first-time owners. Now ranked from that list plus the Golden Retriever. Papillon, Shih Tzu, Whippet and English Springer Spaniel join; Biewer, Havanese and Bichon move to a mention, and the page explains why the Boxer and Wheaten Terrier are not ranked.
+- Toddlers: opens with safety, and now checks each breed against the AKC's list of 25 breeds for kids. Chinook joins at third. Adds listed breeds whose clubs warn about toddlers, RSPCA safety rules and three studies of children and dogs.
+
 ## 2026-12-23 — Full-time workers and homes with other pets rebuilt on evidence
 
 - Full-time workers: the page now opens with how long a dog can be left (RSPCA four hours, AKC article four to six) and no longer says that no source covers Greyhounds alone. The Staffordshire Bull Terrier (lowest rate of separation-related behaviour in a survey of 13,715 dogs) and Gordon Setter join; the Shar-Pei and French Bulldog move to a mention.

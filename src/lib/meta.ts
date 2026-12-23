@@ -478,8 +478,9 @@ const COMPARISON_SEO_OVERRIDES: Record<string, { title?: string; description?: s
       "The Bernese Mountain Dog and Norwegian Buhund lead eight breeds that thrive in cold or were bred for snow and icy water. Includes a small pick for a flat.",
   },
   'best-dogs-for-first-time-owners': {
+    title: 'Best Dogs for First-Time Owners: 8 Breeds | PawLabs',
     description:
-      "The Golden Retriever leads seven friendly, easy-to-train breeds for a first dog. See the coat, exercise and health demands to weigh before you choose one.",
+      "The Poodle, Golden Retriever and Papillon lead eight breeds the AKC recommends for a first dog. See the daily work, the cautions and which breeds to avoid.",
   },
   'best-dogs-for-full-time-workers': {
     title: 'Best Dogs for Full-Time Workers: 6 Breeds | PawLabs',
@@ -579,10 +580,9 @@ const COMPARISON_SEO_OVERRIDES: Record<string, { title?: string; description?: s
       "The Standard Schnauzer and Newfoundland lead eight Working Group breeds for families, plus the guardian breeds whose clubs want experienced owners.",
   },
   'best-dog-breeds-for-families-with-toddlers': {
-    title: 'Best Dog Breeds for Toddlers: 7 Ranked | PawLabs',
+    title: 'Best Dogs for Families With Toddlers: 8 | PawLabs',
     description:
-      'Keeshond, Collie and Standard Schnauzer top this ranking of breeds for toddlers, ' +
-      'based on AKC child ratings and what breed clubs say about them.',
+      "The Keeshond, Collie and Chinook lead eight breeds for homes with toddlers. See which popular breeds come with a warning, and the safety rules that matter most.",
   },
   'cavalier-king-charles-spaniel-vs-english-toy-spaniel-comparison': {
     title: "English Toy Spaniel vs Cavalier King Charles | PawLabs",
