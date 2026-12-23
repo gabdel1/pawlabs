@@ -12,8 +12,8 @@ visited again between 1 and 5 December, it indexed 12.
 Day 1 is new and changed pages; the fireworks guide matters most, because its
 season ends on New Year's Eve. After that come the profiles, highest search
 interest first, using the relative scores in `data/search-demand.json` (a seed
-estimate, not measured volume), then alphabetically. Ten a day clears the list
-in 13 days.
+estimate, not measured volume), then alphabetically. Ten a day clears those
+in 13 days. Day 14 holds the rankings rebuilt on 2026-12-23.
 
 The days start again from 1 here and replace the 2026-12-07 list. A profile
 requested before 17 December is worth requesting again, because its text has
@@ -187,3 +187,12 @@ https://pawlabs.org/breeds/treeing-walker-coonhound
 https://pawlabs.org/breeds/welsh-springer-spaniel
 https://pawlabs.org/breeds/wirehaired-vizsla
 https://pawlabs.org/breeds/xoloitzcuintli
+
+## Day 14
+
+https://pawlabs.org/compare/best-toy-dogs-cold-climates
+https://pawlabs.org/compare/best-dogs-for-older-owners-low-energy
+https://pawlabs.org/compare/best-dogs-for-people-who-travel
+https://pawlabs.org/compare/best-dogs-for-hot-climates
+https://pawlabs.org/it/razze-di-cani-per-climi-caldi
+https://pawlabs.org/it/razze-di-cani-senza-toelettatura

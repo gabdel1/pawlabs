@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-23 — Travel ranking: Coton corrected; older owners banner removed
+
+- The travel page said no source mentions the Coton and travel. The AKC says Cotons adapt well to travel; the entry now says so and links to it.
+- The older owners page no longer shows its old banner, which pictured breeds the page does not recommend. The image stays in the media library.
+
 ## 2026-12-23 — Toy dogs in winter and older owners rebuilt on evidence
 
 - Older owners: the page said no source speaks to older owners, but the AKC publishes a list of 12 breeds for them. The ranking now starts from that list and adds US and Irish research on falls. The Pomeranian replaces the Maltese; the Coton moves to first.
