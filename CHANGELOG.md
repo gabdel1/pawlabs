@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-23 — Rankings: an unsupported claim removed, real snippets, visible update dates
+
+- 29 rankings opened by saying no kennel club ranks breeds for that purpose. The AKC does publish lists for apartments, guard dogs, families and hiking, so those four pages now link to its list, and the claim is gone from the rest.
+- 31 rankings have a hand-written meta description in place of a generated line about traits. The hot climates and travel pages also have shorter search titles.
+- The date at the top of a comparison is now the last revision, matching the byline at the foot.
+
 ## 2026-12-23 — Hot climates and travel rankings rebuilt on evidence
 
 - Hot climates: the page said no kennel club ranks breeds for heat, but the AKC lists 12. The ranking now starts from that list and checks it against the 2020 UK study of heat-related illness in 905,543 dogs. Greyhound and Great Dane are left out because of that study. New: nine higher-risk breeds with their odds, what triggers heat illness, and how to cool a dog.

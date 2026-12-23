@@ -446,6 +446,134 @@ export function comparisonMetaDescription(comparison: Comparison, breeds: Breed[
  * are not always the same string.
  */
 const COMPARISON_SEO_OVERRIDES: Record<string, { title?: string; description?: string }> = {
+  // Rankings (2026-12-23): the generated line named breeds and traits but never
+  // said what the page answers. Each of these restates the page's own text.
+  'best-dogs-for-hot-climates': {
+    title: "Best Dogs for Hot Climates: 7 Breeds Ranked | PawLabs",
+    description:
+      "The AKC's hot-weather breeds, checked against UK vet records on 905,543 dogs. Seven that suit the heat, nine at higher risk of heatstroke, and how to cool one.",
+  },
+  'best-dogs-for-people-who-travel': {
+    title: "Best Dogs for Travel: 6 Small Breeds Ranked | PawLabs",
+    description:
+      "The Norfolk Terrier, Maltese and Toy Fox Terrier lead six small dogs for frequent travelers. Plus airline cabin rules, car sickness and border paperwork.",
+  },
+  'best-dog-breeds-for-homes-with-other-pets': {
+    description:
+      "For a home with a dog and a cat, the Coton de Tulear has the clearest backing. Eight breeds ranked, plus those whose own clubs warn about cats and small pets.",
+  },
+  'best-dogs-active-families-older-kids': {
+    description:
+      "Eight energetic, trainable family dogs for active homes, from the Wirehaired Pointing Griffon to the Vizsla, and what kennel and breed clubs warn about each.",
+  },
+  'best-dogs-apartment-living-no-yard': {
+    description:
+      "Eight breeds that suit a flat, bark little and need only modest exercise, led by the Coton de Tulear, Lhasa Apso and Maltese, with the catch for each one.",
+  },
+  'best-dogs-for-agility-obedience-scent-work': {
+    description:
+      "The Border Collie, Sheltie and Poodle lead eight breeds that excel at agility, obedience, rally, tracking or scent work, with what each asks of its owner.",
+  },
+  'best-dogs-for-cold-climates': {
+    description:
+      "The Bernese Mountain Dog and Norwegian Buhund lead eight breeds that thrive in cold or were bred for snow and icy water. Includes a small pick for a flat.",
+  },
+  'best-dogs-for-first-time-owners': {
+    description:
+      "The Golden Retriever leads seven friendly, easy-to-train breeds for a first dog. See the coat, exercise and health demands to weigh before you choose one.",
+  },
+  'best-dogs-for-full-time-workers': {
+    description:
+      "Which dogs cope while you work? Six calm breeds led by the Lhasa Apso, plus the popular breeds whose own clubs warn against leaving them alone all day.",
+  },
+  'best-dogs-for-home-security': {
+    description:
+      "Seven watchdogs and guard dogs, from the Doberman and Rottweiler to the friendly Keeshond, with the training and socialising each breed club says it needs.",
+  },
+  'best-dogs-for-households-with-teenagers': {
+    description:
+      "The Labrador, Golden Retriever and Keeshond lead seven breeds for homes with teens: easy to train, playful and good with visitors. See the catch for each.",
+  },
+  'best-dogs-for-low-grooming': {
+    description:
+      "Eight breeds that need only a weekly brush and an occasional bath, from the Cirneco dell’Etna to the Whippet, and which of these easy coats still shed.",
+  },
+  'best-dogs-for-nervous-anxious-owners': {
+    description:
+      "Gentle, even-tempered dogs that are easy to live with: the Cavalier, Golden Retriever and Coton de Tulear lead seven breeds, with the drawbacks of each.",
+  },
+  'best-dogs-for-older-owners-low-energy': {
+    description:
+      "Six small, affectionate dogs with modest exercise needs, led by the Cavalier, Coton de Tulear and American Hairless Terrier, with grooming and health costs.",
+  },
+  'best-dogs-for-runners-and-hikers': {
+    description:
+      "Eight breeds whose kennel or breed clubs name running, hiking or endurance, from the Entlebucher to the Dalmatian, with cautions on young joints and recall.",
+  },
+  'best-dogs-for-rural-properties': {
+    description:
+      "The Border Collie and Australian Cattle Dog lead seven herding breeds for farms and stock work, with what their clubs say about nipping, fencing and jobs.",
+  },
+  'best-dogs-for-therapy-assistance-work': {
+    description:
+      "The Labrador leads eight breeds whose clubs name therapy, service or guide work. Why the individual dog and its training matter more than the breed.",
+  },
+  'best-dogs-small-houses-terraces': {
+    description:
+      "Six breeds the Kennel Club lists for a small house, led by the Cesky Terrier, with how much each one barks and walks, and why a terrace never replaces walks.",
+  },
+  'best-hound-breeds-for-family-life': {
+    description:
+      "The Beagle and Whippet both score 5 out of 5 with children on the AKC's scale. Eight hounds ranked for family life, with their noise, fencing and lead needs.",
+  },
+  'best-low-energy-dogs-sofa-companions': {
+    description:
+      "Happy on the couch: the Cavalier, Greyhound and Skye Terrier lead seven breeds that are calm at home or need only modest exercise, with the catch for each.",
+  },
+  'best-non-sporting-breeds-family-life': {
+    description:
+      "The Keeshond, Coton de Tulear and Bichon Frise lead eight Non-Sporting breeds ranked for family life on AKC ratings with children, barking and training.",
+  },
+  'best-toy-dogs-cold-climates': {
+    description:
+      "Which toy dogs cope with a harsh winter? Five with some evidence behind them, led by the Papillon and Pomeranian, and the toy breeds that feel the cold.",
+  },
+  'dogs-lowest-chronic-health-risks': {
+    description:
+      "The Lakeland Terrier, Lancashire Heeler and Jack Russell lead eight breeds with long lifespans in UK studies and few known problems. What to test for in each.",
+  },
+  'easiest-small-dogs-to-train-for-beginners': {
+    description:
+      "The Papillon, Toy Fox Terrier and Miniature Schnauzer lead eight small breeds that learn quickly, with the barking, grooming and health catches to know.",
+  },
+  'herding-breeds-ranked-for-family-life': {
+    description:
+      "The Collie and Old English Sheepdog lead eight herding breeds for family life. How each rates with children, and which ones nip, bark or need hours of exercise.",
+  },
+  'lowest-shedding-dogs-for-allergy-sufferers': {
+    description:
+      "The hairless Xolo, American Hairless Terrier and Poodle lead eight dogs that shed little or not at all. The grooming each needs, and why none is allergy-proof.",
+  },
+  'quietest-dog-breeds-thin-walls-night-shifts': {
+    description:
+      "The Whippet leads seven breeds that rarely bark, with the yodels, grunts and alert barks that can still come through a shared wall. Good for night workers.",
+  },
+  'sporting-breeds-ranked-family-life': {
+    description:
+      "Golden or Labrador first? Seven sporting breeds ranked for family life, including three spaniels, with the exercise, grooming and health demands of each.",
+  },
+  'terrier-breeds-ranked-for-family-life': {
+    description:
+      "The Border Terrier and Rat Terrier both score 5 out of 5 with young children. Eight terriers ranked for families, with cautions on prey drive and barking.",
+  },
+  'toy-breeds-ranked-family-life': {
+    description:
+      "The Cavalier and Havanese lead seven toy breeds ranked for families, with what each club says about young children and how easily tiny dogs get hurt.",
+  },
+  'working-group-breeds-family-life-ranking': {
+    description:
+      "The Standard Schnauzer and Newfoundland lead eight Working Group breeds for families, plus the guardian breeds whose clubs want experienced owners.",
+  },
   'best-dog-breeds-for-families-with-toddlers': {
     title: 'Best Dog Breeds for Toddlers: 7 Ranked | PawLabs',
     description:
