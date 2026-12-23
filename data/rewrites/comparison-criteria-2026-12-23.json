@@ -1,0 +1,357 @@
+{
+  "note": "Traits shown in each ranking table, so every table includes the score its page is about.",
+  "pages": {
+    "best-dog-breeds-for-families-with-toddlers": {
+      "old": [
+        "trainability",
+        "easyGrooming",
+        "barkingControl",
+        "healthRobustness",
+        "intelligence"
+      ],
+      "new": [
+        "childFriendly",
+        "trainability",
+        "easyGrooming",
+        "barkingControl",
+        "healthRobustness"
+      ]
+    },
+    "best-dog-breeds-for-homes-with-other-pets": {
+      "old": [
+        "lowShedding",
+        "easyGrooming",
+        "watchdogAbility",
+        "barkingControl",
+        "energyLevel"
+      ],
+      "new": [
+        "petFriendly",
+        "lowShedding",
+        "easyGrooming",
+        "watchdogAbility",
+        "barkingControl"
+      ]
+    },
+    "best-low-energy-dogs-sofa-companions": {
+      "old": [
+        "easyGrooming",
+        "childFriendly",
+        "lowShedding",
+        "watchdogAbility",
+        "barkingControl"
+      ],
+      "new": [
+        "energyLevel",
+        "easyGrooming",
+        "childFriendly",
+        "lowShedding",
+        "watchdogAbility"
+      ]
+    },
+    "best-dogs-active-families-older-kids": {
+      "old": [
+        "watchdogAbility",
+        "trainability",
+        "easyGrooming",
+        "lowShedding",
+        "petFriendly"
+      ],
+      "new": [
+        "childFriendly",
+        "energyLevel",
+        "watchdogAbility",
+        "trainability",
+        "easyGrooming"
+      ]
+    },
+    "lowest-shedding-dogs-for-allergy-sufferers": {
+      "old": [
+        "easyGrooming",
+        "watchdogAbility",
+        "energyLevel",
+        "barkingControl",
+        "adaptability"
+      ],
+      "new": [
+        "lowShedding",
+        "easyGrooming",
+        "watchdogAbility",
+        "energyLevel",
+        "barkingControl"
+      ]
+    },
+    "best-dogs-for-low-grooming": {
+      "old": [
+        "watchdogAbility",
+        "barkingControl",
+        "trainability",
+        "petFriendly",
+        "apartmentFriendly"
+      ],
+      "new": [
+        "easyGrooming",
+        "watchdogAbility",
+        "barkingControl",
+        "trainability",
+        "petFriendly"
+      ]
+    },
+    "best-dogs-for-home-security": {
+      "old": [
+        "easyGrooming",
+        "trainability",
+        "healthRobustness",
+        "lowShedding",
+        "energyLevel"
+      ],
+      "new": [
+        "watchdogAbility",
+        "easyGrooming",
+        "trainability",
+        "healthRobustness",
+        "lowShedding"
+      ]
+    },
+    "best-dogs-for-runners-and-hikers": {
+      "old": [
+        "easyGrooming",
+        "lowShedding",
+        "watchdogAbility",
+        "trainability",
+        "barkingControl"
+      ],
+      "new": [
+        "energyLevel",
+        "easyGrooming",
+        "lowShedding",
+        "watchdogAbility",
+        "trainability"
+      ]
+    },
+    "quietest-dog-breeds-thin-walls-night-shifts": {
+      "old": [
+        "energyLevel",
+        "easyGrooming",
+        "watchdogAbility",
+        "trainability",
+        "petFriendly"
+      ],
+      "new": [
+        "barkingControl",
+        "energyLevel",
+        "easyGrooming",
+        "watchdogAbility",
+        "trainability"
+      ]
+    },
+    "best-dogs-apartment-living-no-yard": {
+      "old": [
+        "lowShedding",
+        "watchdogAbility",
+        "easyGrooming",
+        "energyLevel",
+        "trainability"
+      ],
+      "new": [
+        "apartmentFriendly",
+        "barkingControl",
+        "lowShedding",
+        "watchdogAbility",
+        "easyGrooming"
+      ]
+    },
+    "best-dogs-small-houses-terraces": {
+      "old": [
+        "easyGrooming",
+        "healthRobustness",
+        "lowShedding",
+        "watchdogAbility",
+        "barkingControl"
+      ],
+      "new": [
+        "barkingControl",
+        "apartmentFriendly",
+        "easyGrooming",
+        "healthRobustness",
+        "lowShedding"
+      ]
+    },
+    "best-dogs-for-agility-obedience-scent-work": {
+      "old": [
+        "lowShedding",
+        "watchdogAbility",
+        "easyGrooming",
+        "childFriendly",
+        "petFriendly"
+      ],
+      "new": [
+        "trainability",
+        "lowShedding",
+        "watchdogAbility",
+        "easyGrooming",
+        "childFriendly"
+      ]
+    },
+    "best-dogs-for-therapy-assistance-work": {
+      "old": [
+        "lowShedding",
+        "easyGrooming",
+        "watchdogAbility",
+        "energyLevel",
+        "trainability"
+      ],
+      "new": [
+        "trainability",
+        "childFriendly",
+        "lowShedding",
+        "easyGrooming",
+        "watchdogAbility"
+      ]
+    },
+    "best-dogs-for-first-time-owners": {
+      "old": [
+        "lowShedding",
+        "easyGrooming",
+        "watchdogAbility",
+        "trainability",
+        "intelligence"
+      ],
+      "new": [
+        "trainability",
+        "lowShedding",
+        "easyGrooming",
+        "watchdogAbility",
+        "intelligence"
+      ]
+    },
+    "best-dogs-for-nervous-anxious-owners": {
+      "old": [
+        "watchdogAbility",
+        "easyGrooming",
+        "lowShedding",
+        "trainability",
+        "childFriendly"
+      ],
+      "new": [
+        "trainability",
+        "watchdogAbility",
+        "easyGrooming",
+        "lowShedding",
+        "childFriendly"
+      ]
+    },
+    "best-hound-breeds-for-family-life": {
+      "old": [
+        "easyGrooming",
+        "energyLevel",
+        "barkingControl",
+        "watchdogAbility",
+        "lowShedding"
+      ],
+      "new": [
+        "childFriendly",
+        "easyGrooming",
+        "energyLevel",
+        "barkingControl",
+        "watchdogAbility"
+      ]
+    },
+    "herding-breeds-ranked-for-family-life": {
+      "old": [
+        "easyGrooming",
+        "watchdogAbility",
+        "trainability",
+        "childFriendly",
+        "petFriendly"
+      ],
+      "new": [
+        "childFriendly",
+        "easyGrooming",
+        "watchdogAbility",
+        "trainability",
+        "petFriendly"
+      ]
+    },
+    "sporting-breeds-ranked-family-life": {
+      "old": [
+        "easyGrooming",
+        "lowShedding",
+        "energyLevel",
+        "watchdogAbility",
+        "trainability"
+      ],
+      "new": [
+        "childFriendly",
+        "easyGrooming",
+        "lowShedding",
+        "energyLevel",
+        "watchdogAbility"
+      ]
+    },
+    "terrier-breeds-ranked-for-family-life": {
+      "old": [
+        "easyGrooming",
+        "lowShedding",
+        "watchdogAbility",
+        "energyLevel",
+        "petFriendly"
+      ],
+      "new": [
+        "childFriendly",
+        "easyGrooming",
+        "lowShedding",
+        "watchdogAbility",
+        "energyLevel"
+      ]
+    },
+    "working-group-breeds-family-life-ranking": {
+      "old": [
+        "lowShedding",
+        "easyGrooming",
+        "watchdogAbility",
+        "energyLevel",
+        "childFriendly"
+      ],
+      "new": [
+        "childFriendly",
+        "lowShedding",
+        "easyGrooming",
+        "watchdogAbility",
+        "energyLevel"
+      ]
+    },
+    "best-non-sporting-breeds-family-life": {
+      "old": [
+        "energyLevel",
+        "lowShedding",
+        "easyGrooming",
+        "watchdogAbility",
+        "trainability"
+      ],
+      "new": [
+        "childFriendly",
+        "energyLevel",
+        "lowShedding",
+        "easyGrooming",
+        "watchdogAbility"
+      ]
+    },
+    "toy-breeds-ranked-family-life": {
+      "old": [
+        "watchdogAbility",
+        "barkingControl",
+        "childFriendly",
+        "easyGrooming",
+        "lowShedding"
+      ],
+      "new": [
+        "childFriendly",
+        "watchdogAbility",
+        "barkingControl",
+        "easyGrooming",
+        "lowShedding"
+      ]
+    }
+  }
+}

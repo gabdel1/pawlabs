@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-23 — Ranking tables open in ranking order
+
+- The comparison table on ranking pages opened sorted by its first trait, so it showed a different order from the page. It now opens in ranking order, with a Ranking button to go back to it. Pages whose numbered headings do not match the table's breeds keep the old behaviour.
+- 22 ranking tables now include the score the page is about: child friendliness for toddlers and family rankings, pet friendliness for homes with other pets, shedding for allergies, watchdog ability for home security. The full list is in data/rewrites/comparison-criteria-2026-12-23.json.
+
 ## 2026-12-23 — Active families and low-energy rankings rebuilt on evidence
 
 - Active families with older kids: now checked against five AKC lists (family, kids, active owners, hiking, running) and two studies of teenagers and dogs. The Vizsla moves to first, because its club prefers homes with no children under 12. Portuguese Water Dog and Brittany join; the Chinook and Entlebucher move to a mention.

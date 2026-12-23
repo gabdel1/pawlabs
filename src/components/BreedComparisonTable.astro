@@ -5,9 +5,13 @@ import { formatRange } from '../lib/range';
 interface Props {
   breeds: Breed[];
   selectedCriteria?: string[];
+  /** The breeds are in the page's own ranking order: open in that order. */
+  ranked?: boolean;
+  /** On low-energy pages the calmest breed is the best fit, so sort energy upwards. */
+  lowEnergyFirst?: boolean;
 }
 
-const { breeds, selectedCriteria = [] } = Astro.props;
+const { breeds, selectedCriteria = [], ranked = false, lowEnergyFirst = false } = Astro.props;
 
 const DEFAULT_CRITERIA = [
   'lowShedding',
@@ -85,10 +89,19 @@ const criteriaLabels: Record<string, string> = {
 <section class="breed-compare-shell" data-breed-compare>
   <div class="breed-compare-head">
     <h2 class="breed-compare-title">Breed Comparison Table</h2>
-    <p class="breed-compare-subtitle">Tap any criterion to sort and spotlight the strongest fit for your lifestyle.</p>
+    <p class="breed-compare-subtitle">
+      {ranked
+        ? 'Shown in ranking order. Tap a trait to sort by its score instead.'
+        : 'Tap any criterion to sort and spotlight the strongest fit for your lifestyle.'}
+    </p>
   </div>
 
   <div class="criterion-pills" role="tablist" aria-label="Comparison criteria">
+    {ranked && (
+      <button type="button" class="criterion-pill is-active" data-criterion="ranking" aria-selected="true">
+        Ranking
+      </button>
+    )}
     {activeCriteria.map((criterion) => (
       <button
         type="button"
@@ -115,8 +128,8 @@ const criteriaLabels: Record<string, string> = {
         </tr>
       </thead>
       <tbody>
-        {tableBreeds.map((breed) => (
-          <tr data-breed-row data-breed={breed.name}>
+        {tableBreeds.map((breed, index) => (
+          <tr data-breed-row data-breed={breed.name} data-rank={index + 1} class:list={{ 'is-winner': ranked && index === 0 }}>
             <th scope="row">
               <a href={`/breeds/${breed.slug}`} class="breed-link">{breed.name}</a>
             </th>
@@ -145,7 +158,7 @@ const criteriaLabels: Record<string, string> = {
   </div>
     <p class="breed-compare-note">Sizes and life spans come from the American Kennel Club, the Kennel Club in the UK or the breed's own club. Studies sometimes find shorter or longer lives: see each breed's profile.</p>
 
-  <script is:inline define:vars={{ criteria: activeCriteria }}>
+  <script is:inline define:vars={{ criteria: activeCriteria, ranked, lowEnergyFirst }}>
     const root = document.currentScript?.closest('[data-breed-compare]');
     if (root) {
       const table = root.querySelector('[data-breed-table]');
@@ -157,16 +170,19 @@ const criteriaLabels: Record<string, string> = {
         if (!tbody) return;
 
         const rows = Array.from(tbody.querySelectorAll('[data-breed-row]'));
-        const ranked = rows
+        const sorted = rows
           .map((row) => {
+            // Ranking order counts down from first place.
+            if (criterion === 'ranking') return { row, value: -Number(row.getAttribute('data-rank')) };
             const cell = row.querySelector(`[data-cell-criterion="${criterion}"]`);
             const raw = cell?.getAttribute('data-value');
-            const value = raw ? Number(raw) : -1;
+            let value = raw ? Number(raw) : -1;
+            if (raw && lowEnergyFirst && criterion === 'energyLevel') value = 11 - value;
             return { row, value };
           })
           .sort((a, b) => b.value - a.value);
 
-        ranked.forEach(({ row }, idx) => {
+        sorted.forEach(({ row }, idx) => {
           tbody.appendChild(row);
           row.classList.toggle('is-winner', idx === 0);
         });
@@ -194,7 +210,8 @@ const criteriaLabels: Record<string, string> = {
       });
 
       const defaultCriterion = criteria[0];
-      if (defaultCriterion && pills[0]) {
+      // A ranking page is already in order; other tables open on the first criterion.
+      if (!ranked && defaultCriterion && pills[0]) {
         pills[0].classList.add('is-active');
         pills[0].setAttribute('aria-selected', 'true');
         sortByCriterion(defaultCriterion);
