@@ -12,6 +12,7 @@ import ToolCard from '../components/ToolCard.astro';
 import Art from '../components/Art.astro';
 import art from '../lib/site-art.json';
 import { TOOLS } from '../lib/tools/registry';
+import { GUIDES } from '../lib/guides';
 import { getBreeds, getComparisons, getMediaUrl, BREED_GROUP_LABELS, SIZE_LABELS } from '../lib/payload';
 import { responsiveImg } from '../lib/responsive-image';
 import type { Media } from '../lib/payload';
@@ -170,6 +171,21 @@ const methodology = [
 
       <div class="home-tools">
         {TOOLS.map((tool, i) => <ToolCard tool={tool} href={`/tools/${tool.slug}?from=home`} large={i < 2} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- Guides. Seasonal ones come first in lib/guides.ts. -->
+  <section class="bg-white pb-20 sm:pb-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-8 sm:mb-10">
+        <h2 class="display-heading display-fluid-lg text-ink">Guides from the research.</h2>
+        <a href="/guides" class="shrink-0 inline-flex items-center gap-1.5 font-bold text-brand-700 hover:text-brand-900 transition-colors">
+          All guides <ArrowUpRight class="w-4 h-4" />
+        </a>
+      </div>
+      <div class="grid gap-4 sm:grid-cols-2">
+        {GUIDES.map((g) => <ToolCard tool={g} href={`/guides/${g.slug}`} cta="Read" large />)}
       </div>
     </div>
   </section>

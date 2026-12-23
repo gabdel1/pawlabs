@@ -1,0 +1,60 @@
+/**
+ * The guides, in the order they are listed: seasonal ones first.
+ *
+ * One list feeds the /guides hub, the footer of every page, the homepage and
+ * llms.txt. Before it existed each guide was linked only from wherever someone
+ * remembered to link it; the Christmas guide had one inbound link two days
+ * before Christmas. Add a guide here and it is linked everywhere. It also
+ * needs a line in STATIC_ROUTES in scripts/compute-lastmod.ts.
+ *
+ * The field names match what ToolCard needs, so guides reuse its card.
+ */
+export interface Guide {
+  slug: string;
+  title: string;
+  shortName: string;
+  cardBlurb: string;
+  /** Picture from public/art. */
+  art: string;
+  tint: string;
+  accent: string;
+}
+
+export const GUIDES: Guide[] = [
+  {
+    slug: 'dogs-and-fireworks',
+    title: 'Dogs and fireworks: what actually helps',
+    shortName: 'Dogs and Fireworks',
+    cardBlurb: 'What worked for 1,225 owners, what did not, and what to do on the night.',
+    art: 'group-hound',
+    tint: '#f6e3b8',
+    accent: 'var(--color-brand-800)',
+  },
+  {
+    slug: 'christmas-foods-for-dogs',
+    title: 'What can dogs eat at Christmas?',
+    shortName: 'Christmas Foods for Dogs',
+    cardBlurb: 'What to keep off the plate, and what is fine to share.',
+    art: 'christmas',
+    tint: '#f8d8d0',
+    accent: 'var(--color-brand-800)',
+  },
+  {
+    slug: 'anxious-dog-breeds',
+    title: 'Which dog breeds are most anxious?',
+    shortName: 'Most Anxious Dog Breeds',
+    cardBlurb: 'Breed by breed results from a study of 13,700 dogs.',
+    art: 'group-herding',
+    tint: '#dde8e0',
+    accent: 'var(--color-brand-800)',
+  },
+  {
+    slug: 'hypoallergenic-dogs',
+    title: 'Hypoallergenic dogs: what the label actually means',
+    shortName: 'Hypoallergenic Dogs',
+    cardBlurb: 'What researchers found when they measured the allergens.',
+    art: 'group-non-sporting',
+    tint: '#e6d8ef',
+    accent: 'var(--color-brand-800)',
+  },
+];

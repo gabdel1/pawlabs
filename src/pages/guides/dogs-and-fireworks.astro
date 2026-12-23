@@ -1,0 +1,287 @@
+---
+/**
+ * Dogs and fireworks: what helps, ranked by evidence.
+ *
+ * Most pages on this give the same undifferentiated list of tips. This one
+ * leads with Riemer's survey of 1,225 owners, which asked what they had tried
+ * and whether it worked, and says plainly where popular products did no better
+ * than a placebo would. Treatment figures are from the abstract of the study's
+ * preprint (doi 10.1101/663294); the journal version is linked beside it.
+ * Practical steps are ones the PDSA, Dogs Trust or the AKC give. No drug doses.
+ */
+import Layout from '../../layouts/Layout.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import PageStage from '../../components/PageStage.astro';
+import { SITE_URL } from '../../lib/seo';
+import { Phone } from 'lucide-astro';
+
+const PATH = '/guides/dogs-and-fireworks';
+const title = 'Dogs and Fireworks: What Actually Helps a Scared Dog';
+const description =
+  "How to help a dog scared of fireworks on New Year's Eve, July 4th or Bonfire Night: what worked for 1,225 owners, what did not, and what to do before, during and after.";
+
+/** Share of owners who had used each treatment and said it helped. */
+const TREATMENTS = [
+  { name: 'Treats or play straight after each bang', pct: 'Over 70%', n: '694' },
+  { name: 'Prescription medication from a vet', pct: '69%', n: '202' },
+  { name: 'Relaxation training', pct: '69%', n: '433' },
+  { name: 'Training with noise recordings', pct: '55%', n: '377' },
+  { name: 'Pressure vests', pct: '44%', n: '300' },
+  { name: 'Pheromones, herbal products, supplements, essential oils, homeopathy, Bach flowers', pct: '27–35%', n: '183–316 each' },
+];
+
+const faqs = [
+  {
+    question: 'Should you comfort a dog that is scared of fireworks?',
+    answer:
+      'Yes. The PDSA, Dogs Trust and the American Kennel Club all say to comfort a dog that comes to you for reassurance. Stay calm, and use a soothing voice and slow strokes. If your dog would rather hide, let it.',
+  },
+  {
+    question: 'What can a vet give a dog for fireworks?',
+    answer:
+      "There are prescription medicines for noise fear. In a trial on New Year's Eve, 72% of dogs given dexmedetomidine gel had a good or excellent response, against 37% on a placebo. Which one suits your dog is a decision for your vet, so ask well before the fireworks, and never give a medicine that was not prescribed for your dog.",
+  },
+  {
+    question: 'Do calming treats and pheromones work for fireworks?',
+    answer:
+      'The evidence is weak. In a survey of 1,225 dog owners, 27 to 35% of those who had used pheromones, herbal products or supplements said they helped, which the researcher noted is no higher than you would expect from a placebo.',
+  },
+  {
+    question: 'How long does it take a dog to recover from fireworks?',
+    answer:
+      'Almost three-quarters of fearful dogs in the survey were back to normal by the next morning. About 10% took up to a day, 12% up to a week, and just over 3% took several weeks or months.',
+  },
+  {
+    question: 'Do dogs grow out of being scared of fireworks?',
+    answer:
+      'Do not count on it. Owners in the survey reported fears getting better and getting worse. Most affected dogs became fearful early, at a median age of one year, and training before a fear starts had a large protective effect.',
+  },
+];
+
+const jsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      '@id': `${SITE_URL}${PATH}#article`,
+      headline: title,
+      description,
+      url: `${SITE_URL}${PATH}`,
+      datePublished: '2026-12-23',
+      publisher: { '@type': 'Organization', name: 'PawLabs', url: SITE_URL },
+      citation: [
+        'https://doi.org/10.1016/j.jveb.2020.04.005',
+        'https://doi.org/10.1371/journal.pone.0218150',
+        'https://doi.org/10.1136/vr.104045',
+        'https://doi.org/10.1038/s41598-020-72841-7',
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${SITE_URL}${PATH}#faq`,
+      mainEntity: faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.question,
+        acceptedAnswer: { '@type': 'Answer', text: f.answer },
+      })),
+    },
+  ],
+});
+---
+
+<Layout
+  title={`${title} | PawLabs`}
+  description={description}
+  ogTitle="Dogs and fireworks: what actually helps"
+  canonicalUrl={PATH}
+  ogImage="/og/dogs-and-fireworks.png"
+  ogType="article"
+  jsonLd={[jsonLd]}
+>
+  <Nav />
+
+  <main id="content" class="min-h-screen bg-surface">
+    <PageStage flush width="60rem" art="group-hound" tint="#dde3ec" title="Dogs and fireworks: what actually helps" items={[{ label: 'Home', href: '/' }, { label: 'Guides', href: '/guides' }, { label: 'Dogs and fireworks' }]}>
+      <p>
+        A researcher asked 1,225 dog owners what they had tried for firework fear and whether it
+        worked. The most successful technique needs nothing but treats, and some of the most popular products
+        did no better than you would expect from a placebo.
+      </p>
+    </PageStage>
+
+    <article class="max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+      <div class="glass-card rounded-2xl p-6 sm:p-8 breed-prose breed-prose-top">
+        <h2 id="short-answer">The short answer</h2>
+        <ul>
+          <li><strong>Before:</strong> if your dog panics, phone your vet now. Medication needs a prescription and has to be sorted out in advance.</li>
+          <li><strong>During:</strong> stay in with your dog, close the curtains, put on music or the TV, and give a really good treat straight after every bang.</li>
+          <li><strong>If your dog wants comfort, give it.</strong> If it wants to hide, let it.</li>
+          <li><strong>Outside:</strong> walk before dark and keep your dog on a lead, even in the garden. Frightened dogs bolt.</li>
+        </ul>
+
+        <h2 id="what-works">What worked for 1,225 owners</h2>
+        <p>
+          Stefanie Riemer of the University of Bern asked owners which treatments they had used and
+          whether they thought each one helped. This is the share who said yes:
+        </p>
+        <table class="w-full text-sm text-left not-prose my-4">
+          <thead>
+            <tr class="text-ink-muted border-b border-ink/10">
+              <th scope="col" class="py-2 pr-4 font-semibold">Treatment</th>
+              <th scope="col" class="py-2 pr-4 font-semibold">Said it helped</th>
+              <th scope="col" class="py-2 font-semibold">Owners who tried it</th>
+            </tr>
+          </thead>
+          <tbody>
+            {TREATMENTS.map((row) => (
+              <tr class="border-b border-ink/5 text-ink-light">
+                <th scope="row" class="py-2 pr-4 font-semibold text-ink">{row.name}</th>
+                <td class="py-2 pr-4 whitespace-nowrap">{row.pct}</td>
+                <td class="py-2">{row.n}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p>
+          The last row is the surprise. Pheromone diffusers, calming supplements and herbal remedies
+          are widely recommended, including by some of the charities quoted below, but the study notes
+          that their success rates are no higher than a placebo effect would produce. They may be worth
+          trying alongside something else. They are not a plan on their own for a dog that panics.
+        </p>
+        <p>
+          These are owners' opinions rather than a controlled trial, so read the order as a guide and
+          not the exact percentages.
+        </p>
+
+        <h2 id="treat-after-bang">The treat-after-the-bang method</h2>
+        <p>
+          Trainers call this counterconditioning. Every time there is a bang, something your dog loves
+          follows it, so the noise starts to predict good things.
+        </p>
+        <ul>
+          <li>Have small pieces of your dog's favourite food ready before the fireworks start.</li>
+          <li>Bang first, then treat, straight away. Do it for every bang you can.</li>
+          <li>A game or a favourite toy works too, if your dog would rather play.</li>
+          <li>If your dog is too frightened to eat, stop offering and let it hide or stay close to you. Loss of appetite is one of the signs of fear Dogs Trust lists.</li>
+        </ul>
+        <p>
+          In the same survey, feeding or playing with the dog during fireworks was the only thing owners
+          did on the night that was linked to the fear improving over time. Hiding places, closed
+          curtains, music and petting were not linked to improvement, though they can still make the
+          evening easier.
+        </p>
+
+        <h2 id="before">Before the fireworks</h2>
+        <ul>
+          <li><strong>Talk to your vet early</strong> if your dog has panicked before. They can check for a medical cause, prescribe something for the night or refer you to a behaviourist.</li>
+          <li><strong>Check the microchip details and the collar tag</strong> are up to date.</li>
+          <li><strong>Check fences, gates, doors and windows</strong> for ways out.</li>
+          <li><strong>Make a den</strong> where your dog already goes when worried: behind the sofa, under a table or in an open crate, with blankets over it and water nearby. Never shut your dog in.</li>
+          <li><strong>Start the music or TV a few days ahead</strong> so it is familiar by the night.</li>
+        </ul>
+
+        <h2 id="on-the-night">On the night</h2>
+        <ul>
+          <li>Give a longer walk in daylight and be home well before dark.</li>
+          <li>Close the curtains and leave the lights on to hide the flashes.</li>
+          <li>Do not leave your dog alone, and do not take it to a display.</li>
+          <li>For toilet breaks, wait for a gap and go out together with your dog on a lead.</li>
+          <li>Give any prescribed medicine when the label says. Many have to be given before the fireworks begin.</li>
+          <li>Never punish a dog for barking, chewing or having an accident while frightened. It adds to the fear.</li>
+        </ul>
+
+        <div class="legal-callout not-prose">
+          <p class="flex gap-2 items-start text-sm">
+            <Phone class="w-4 h-4 shrink-0 mt-0.5" />
+            <span>
+              Never give your dog human medicine or another pet's prescription to calm it down. If your
+              dog has eaten something it should not have in the confusion, phone a vet straight away.
+            </span>
+          </p>
+        </div>
+
+        <h2 id="medication">What medication can do</h2>
+        <p>
+          The best evidence comes from New Year's Eve itself. In a trial of 182 dogs with a history of
+          firework fear, neither the owners nor the researchers knew which dogs had dexmedetomidine gel
+          and which had a placebo. Owners rated the effect good or excellent for 72% of the dogs given
+          the drug and 37% of those given the placebo. Three of the study's five authors worked for a
+          drug company, Orion Pharma.
+        </p>
+        <p>
+          In the owner survey, 74% of those whose dogs had been prescribed the same gel (sold as Sileo)
+          said it helped, and 91% said so of alprazolam. Both are prescription medicines, and your vet
+          needs to choose one that is safe for your dog.
+        </p>
+
+        <h2 id="signs">Signs your dog is frightened</h2>
+        <p>
+          Some are obvious: shaking, barking, pacing, hiding, trying to escape. Others are easy to miss.
+          When researchers compared videos of the same dogs on New Year's Eve and on a quiet evening, the
+          clearest difference was ears pulled backwards, followed by moving around more and panting. Most
+          of the dogs did not vocalise or hide at all, so a quiet dog is not necessarily a calm one.
+        </p>
+
+        <h2 id="after">Afterwards</h2>
+        <p>
+          Almost three-quarters of fearful dogs were back to normal by the next morning. About 10% needed
+          up to a day, 12% up to a week, and just over 3% several weeks or even months. Go back to your
+          usual routine, keep your dog on a lead for late walks while there are still stray fireworks
+          about, and speak to your vet if the fear is severe or has appeared suddenly, since pain or
+          illness can be behind it.
+        </p>
+
+        <h2 id="next-time">Getting ready for next time</h2>
+        <p>
+          The quiet months are when you can change things. Play firework recordings so softly that your dog
+          notices but does not react, follow them with treats, and turn the volume up a little at a time
+          over weeks or months. If your dog shows any worry, stop and go back to a quieter level.
+        </p>
+        <p>
+          It matters most for dogs that are not afraid yet. Owners were asked how far they agreed that
+          fireworks strongly compromise their dog's welfare, from one (disagree strongly) to five (agree
+          strongly). The typical answer was one for dogs trained as puppies, two for dogs trained as
+          adults before any fear appeared, and four for dogs with no such training. Only about a quarter of owners had done either.
+        </p>
+
+        <h2 id="which-dogs">Which dogs are most likely to be afraid?</h2>
+        <p>
+          It is common: 52% of the dogs in the survey were affected, although owners of fearful dogs may
+          have been keener to answer. In a separate Finnish study of 13,715 dogs, 25.8% were highly
+          fearful of fireworks, from 11.0% of <a href="/breeds/labrador-retriever">Labrador
+          Retrievers</a> to 44.0% of mixed breeds. The guide to
+          <a href="/guides/anxious-dog-breeds">the most anxious dog breeds</a> has the rest of those
+          results. Dogs that fear fireworks very often fear thunder and gunshots too.
+        </p>
+
+        <h2 id="sources">Sources</h2>
+        <ul>
+          <li>Riemer S. <a href="https://doi.org/10.1016/j.jveb.2020.04.005" rel="noopener">Effectiveness of treatments for firework fears in dogs</a>. Journal of Veterinary Behavior, 2020. Figures here are from the abstract of the <a href="https://doi.org/10.1101/663294" rel="noopener">preprint</a></li>
+          <li>Riemer S. <a href="https://doi.org/10.1371/journal.pone.0218150" rel="noopener">Not a one-way road: severity, progression and prevention of firework fears in dogs</a>. PLOS ONE, 2019</li>
+          <li>Korpivaara M et al. <a href="https://pubmed.ncbi.nlm.nih.gov/28213531/" rel="noopener">Dexmedetomidine oromucosal gel for noise-associated acute anxiety and fear in dogs</a>. Veterinary Record, 2017 (abstract)</li>
+          <li>Gähwiler S et al. <a href="https://doi.org/10.1038/s41598-020-72841-7" rel="noopener">Fear expressions of dogs during New Year fireworks: a video analysis</a>. Scientific Reports, 2020 (abstract)</li>
+          <li>Salonen M et al. <a href="https://www.nature.com/articles/s41598-020-59837-z" rel="noopener">Prevalence, comorbidity, and breed differences in canine anxiety in 13,700 Finnish pet dogs</a>. Scientific Reports, 2020</li>
+          <li>PDSA: <a href="https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/other-veterinary-advice/dogs-and-fireworks" rel="noopener">Dogs and fireworks</a></li>
+          <li>Dogs Trust: <a href="https://www.dogstrust.org.uk/dog-advice/life-with-your-dog/seasonal/fireworks" rel="noopener">Supporting your dog during fireworks</a></li>
+          <li>American Kennel Club: <a href="https://www.akc.org/expert-advice/training/how-to-keep-your-dog-calm-during-fireworks/" rel="noopener">How to keep your dog calm during fireworks</a></li>
+        </ul>
+
+        <h2 id="faq">Questions</h2>
+        {faqs.map((f) => (
+          <div class="mb-4">
+            <h3>{f.question}</h3>
+            <p>{f.answer}</p>
+          </div>
+        ))}
+      </div>
+
+      <p class="text-sm text-ink-muted mt-6">
+        This page is general information, not veterinary advice. Your vet knows your dog and should have
+        the final say on treatment.
+      </p>
+    </article>
+  </main>
+
+  <Footer />
+</Layout>

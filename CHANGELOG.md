@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-23 — Fireworks guide, a guides hub, and links to every guide
+
+- /guides/dogs-and-fireworks: what helped, from Riemer's survey of 1,225 owners, with the New Year's Eve drug trial, the video study of fear signs, and practical steps from the PDSA, Dogs Trust and the AKC.
+- /guides was a 404 and the Christmas guide had one inbound link. src/lib/guides.ts now lists the guides and feeds the new hub, the footer, the homepage and llms.txt.
+- Share images for the hub and the guides that had none.
+
 ## 2026-12-21 — Daily comparisons written from sourced profiles
 
 - The daily comparison job (Mon/Wed/Fri) now writes from the two breeds' sourced profiles and FAQ answers only, and checks each draft before saving: every number must appear in the profiles, links must be breed pages or the profiles' sources, a Sources section is required, no scores or first-person claims. One retry, then nothing is saved and the failure is emailed.

@@ -11,6 +11,7 @@
 import Logo from './Logo.astro';
 import { CONTACT_EMAIL } from '../lib/site';
 import { TOOLS } from '../lib/tools/registry';
+import { GUIDES } from '../lib/guides';
 import { Heart, Mail } from 'lucide-astro';
 import { DONATE_ENABLED } from '../lib/donate';
 
@@ -41,6 +42,13 @@ const columns = [
   {
     title: 'Calculators',
     links: TOOLS.map((t) => ({ href: `/tools/${t.slug}`, label: t.shortName })),
+  },
+  {
+    title: 'Guides',
+    links: [
+      ...GUIDES.map((g) => ({ href: `/guides/${g.slug}`, label: g.shortName })),
+      { href: '/guides', label: 'All Guides' },
+    ],
   },
   {
     title: 'About',
@@ -106,7 +114,7 @@ const columns = [
       </div>
 
       <!-- Link columns -->
-      <div class="md:col-span-7 lg:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-8">
+      <div class="md:col-span-7 lg:col-span-8 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-8">
         {columns.map((col) => (
           <nav aria-label={col.title}>
             <h2 class="font-display font-bold text-white text-base mb-3.5">

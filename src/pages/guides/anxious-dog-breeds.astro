@@ -90,13 +90,14 @@ const jsonLd = JSON.stringify({
   description={description}
   ogTitle="Which dog breeds are most anxious?"
   canonicalUrl={PATH}
+  ogImage="/og/anxious-dog-breeds.png"
   ogType="article"
   jsonLd={[jsonLd]}
 >
   <Nav />
 
   <main id="content" class="min-h-screen bg-surface">
-    <PageStage flush width="60rem" art="group-herding" tint="#dde8e0" title="Which dog breeds are most anxious?" items={[{ label: 'Home', href: '/' }, { label: 'Anxious dog breeds' }]}>
+    <PageStage flush width="60rem" art="group-herding" tint="#dde8e0" title="Which dog breeds are most anxious?" items={[{ label: 'Home', href: '/' }, { label: 'Guides', href: '/guides' }, { label: 'Anxious dog breeds' }]}>
       <p>
         A University of Helsinki study asked the owners of 13,715 dogs in Finland about seven kinds
         of anxiety. Breeds differed a great deal, but not in the way most lists of "nervous breeds"
@@ -170,6 +171,8 @@ const jsonLd = JSON.stringify({
           Schnauzers</a> and <a href="/breeds/staffordshire-bull-terrier">Staffordshire Bull
           Terriers</a> were also less often noise sensitive than other breeds. Labradors were the
           breed most often afraid of gunshots (24.7%), and the Bernese Mountain Dog the least (6.2%).
+          If your own dog is one of them, see <a href="/guides/dogs-and-fireworks">what actually helps
+          with fireworks</a>.
         </p>
         <h3>Strangers, other dogs and new situations</h3>
         <p>

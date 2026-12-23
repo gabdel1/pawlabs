@@ -8,7 +8,8 @@ import { ArrowRight } from 'lucide-astro';
 import type { ToolDef } from '../lib/tools/registry';
 
 interface Props {
-  tool: ToolDef;
+  /** A calculator, or a guide from lib/guides.ts: anything with these fields. */
+  tool: Pick<ToolDef, 'slug' | 'shortName' | 'cardBlurb' | 'tint' | 'accent' | 'art'>;
   href?: string;
   /** Translated name and blurb, on the pages that need them. */
   name?: string;

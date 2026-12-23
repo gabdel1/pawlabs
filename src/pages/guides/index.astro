@@ -1,0 +1,71 @@
+---
+/** /guides — the hub, so every guide has a parent page and a crawlable link. */
+import Layout from '../../layouts/Layout.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import PageStage from '../../components/PageStage.astro';
+import ToolCard from '../../components/ToolCard.astro';
+import { GUIDES } from '../../lib/guides';
+import { SITE_URL } from '../../lib/seo';
+import '../../styles/tools.css';
+
+const description =
+  'Dog guides written from published studies and veterinary references: fireworks, Christmas foods, anxious breeds and what hypoallergenic really means.';
+
+const itemList = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Dog Guides',
+  url: `${SITE_URL}/guides`,
+  description,
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: GUIDES.length,
+    itemListElement: GUIDES.map((g, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      url: `${SITE_URL}/guides/${g.slug}`,
+      name: g.title,
+    })),
+  },
+});
+---
+
+<Layout
+  title="Dog Guides: Fireworks, Foods, Anxiety and Allergies | PawLabs"
+  description={description}
+  ogTitle="Dog guides, written from the research"
+  canonicalUrl="/guides"
+  ogImage="/og/guides.png"
+  jsonLd={[itemList]}
+>
+  <Nav />
+
+  <main id="content" class="tool-main" style="--tint: #dde3ec; --accent: var(--color-brand-800)">
+    <PageStage art="group-sporting" tint="#dde3ec" title="Dog guides, written from the research" items={[{ label: 'Home', href: '/' }, { label: 'Guides' }]}>
+      <p>
+        Longer answers to questions where the common advice and the evidence do not always match.
+        Each guide lists the studies and veterinary references it is based on.
+      </p>
+    </PageStage>
+
+    <section class="tool-hero" aria-label="Guides">
+      <div class="tool-hub">
+        {GUIDES.map((g) => (
+          <ToolCard tool={g} href={`/guides/${g.slug}`} cta="Read" heading="h2" large />
+        ))}
+      </div>
+    </section>
+
+    <section class="tool-section tool-prose">
+      <h2 class="tool-h2">Looking for something else?</h2>
+      <p>
+        Every <a href="/breeds">breed profile</a> covers health, exercise, grooming and temperament for
+        that breed, <a href="/compare">comparisons</a> set breeds side by side, and the
+        <a href="/tools">calculators</a> work out age, food, adult weight, due dates and chocolate risk.
+      </p>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>

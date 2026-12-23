@@ -14,6 +14,7 @@ import { getBreeds, getComparisons } from '../lib/payload';
 import { withoutRetired } from '../lib/retired';
 import { isNoindexed, traitRankingPagesNoindexed } from '../lib/noindex';
 import { TOOLS } from '../lib/tools/registry';
+import { GUIDES } from '../lib/guides';
 import { SHOWN_TRAITS, TRAIT_MEANING, TRAIT_PAGES } from '../lib/trait-rankings';
 
 const SITE = 'https://pawlabs.org';
@@ -47,6 +48,10 @@ export const GET: APIRoute = async () => {
     `- [What breed is my dog?](${SITE}/what-breed-is-my-dog): upload a photo, get the breeds the dog most resembles. A guess from appearance, not a DNA result. Photos are not stored.`,
     `- [Breed match quiz](${SITE}/quiz): ten questions, matched against every breed.`,
     ...TOOLS.map((t) => `- [${t.shortName}](${SITE}/tools/${t.slug}): ${t.cardBlurb}`),
+    '',
+    '## Guides',
+    '',
+    ...GUIDES.map((g) => `- [${g.title}](${SITE}/guides/${g.slug}): ${g.cardBlurb}`),
     '',
     '## Breed profiles',
     '',
