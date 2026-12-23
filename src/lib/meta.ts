@@ -503,8 +503,9 @@ const COMPARISON_SEO_OVERRIDES: Record<string, { title?: string; description?: s
       "Gentle, even-tempered dogs that are easy to live with: the Cavalier, Golden Retriever and Coton de Tulear lead seven breeds, with the drawbacks of each.",
   },
   'best-dogs-for-older-owners-low-energy': {
+    title: 'Best Dogs for Seniors: 6 Small Breeds Ranked | PawLabs',
     description:
-      "Six small, affectionate dogs with modest exercise needs, led by the Cavalier, Coton de Tulear and American Hairless Terrier, with grooming and health costs.",
+      "The AKC names 12 breeds for older owners. Six small, easy dogs ranked against health records and research on falls, led by the Coton de Tulear and Cavalier.",
   },
   'best-dogs-for-runners-and-hikers': {
     description:
@@ -535,8 +536,9 @@ const COMPARISON_SEO_OVERRIDES: Record<string, { title?: string; description?: s
       "The Keeshond, Coton de Tulear and Bichon Frise lead eight Non-Sporting breeds ranked for family life on AKC ratings with children, barking and training.",
   },
   'best-toy-dogs-cold-climates': {
+    title: 'Best Toy Dogs for Cold Winters: 5 Ranked | PawLabs',
     description:
-      "Which toy dogs cope with a harsh winter? Five with some evidence behind them, led by the Papillon and Pomeranian, and the toy breeds that feel the cold.",
+      "Which toy dogs cope with a cold winter? Five ranked, led by the Coton de Tulear and Papillon, the breeds that feel the cold most, and how cold is too cold.",
   },
   'dogs-lowest-chronic-health-risks': {
     description:

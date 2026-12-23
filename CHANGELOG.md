@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-23 — Toy dogs in winter and older owners rebuilt on evidence
+
+- Older owners: the page said no source speaks to older owners, but the AKC publishes a list of 12 breeds for them. The ranking now starts from that list and adds US and Irish research on falls. The Pomeranian replaces the Maltese; the Coton moves to first.
+- Toy dogs in winter: every toy breed's AKC page and source pages were searched for statements on cold. The Coton de Tulear and Bichon Frise replace the Biewer Terrier and Affenpinscher. Adds when it is too cold and the signs to watch for.
+
 ## 2026-12-23 — Italian low-grooming page retranslated
 
 - The page was still the old text, with owner reports and breeds the sourced English page no longer ranks. It is now a translation of the current English page.
