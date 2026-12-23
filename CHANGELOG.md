@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-23 — Italian low-grooming page retranslated
+
+- The page was still the old text, with owner reports and breeds the sourced English page no longer ranks. It is now a translation of the current English page.
+
 ## 2026-12-23 — Rankings: an unsupported claim removed, real snippets, visible update dates
 
 - 29 rankings opened by saying no kennel club ranks breeds for that purpose. The AKC does publish lists for apartments, guard dogs, families and hiking, so those four pages now link to its list, and the claim is gone from the rest.
