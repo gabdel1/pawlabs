@@ -10,6 +10,7 @@ import { getBreeds, getMediaUrl, BREED_GROUP_LABELS, SIZE_LABELS, PET_TYPE_LABEL
 import { responsiveImg } from '../../lib/responsive-image';
 import { breedsListJsonLd } from '../../lib/seo';
 import type { Media } from '../../lib/payload';
+import { formatRange } from '../../lib/range';
 import { Search, ChevronRight, Dog, Cat, PawPrint, Star as StarIcon, LayoutGrid, List, Ruler, Weight, Clock } from 'lucide-astro';
 const breeds = await getBreeds();
 
@@ -179,12 +180,8 @@ function traitTextColor(val: number): string {
             const groupLabel = breed.breedGroup ? BREED_GROUP_LABELS[breed.breedGroup] ?? breed.breedGroup : null;
             const isDog = breed.petType === 'dog';
             const sizeLabel = breed.size ? SIZE_LABELS[breed.size] ?? breed.size : null;
-            const lifespan = breed.lifeExpectancyMin && breed.lifeExpectancyMax
-              ? `${breed.lifeExpectancyMin}–${breed.lifeExpectancyMax}yr`
-              : null;
-            const weight = breed.weightMin && breed.weightMax
-              ? `${breed.weightMin}–${breed.weightMax}lb`
-              : null;
+            const lifespan = formatRange(breed.lifeExpectancyMin, breed.lifeExpectancyMax, 'yr');
+            const weight = formatRange(breed.weightMin, breed.weightMax, 'lb');
 
             return (
               <a

@@ -21,6 +21,7 @@ import type { Breed, Media } from '../../lib/payload';
 import { comparisonsListJsonLd } from '../../lib/seo';
 import { isNoindexed } from '../../lib/noindex';
 import { withoutRetired } from '../../lib/retired';
+import { formatRange } from '../../lib/range';
 import { ArrowUpRight, Search } from 'lucide-astro';
 
 const breeds = await getBreeds();
@@ -74,8 +75,8 @@ const breedData = breeds.map(b => ({
   slug: b.slug,
   group: b.breedGroup ? BREED_GROUP_LABELS[b.breedGroup] ?? b.breedGroup : '',
   size: b.size ? SIZE_LABELS[b.size] ?? b.size : '—',
-  weight: b.weightMin && b.weightMax ? `${b.weightMin}-${b.weightMax} lb` : '—',
-  lifespan: b.lifeExpectancyMin && b.lifeExpectancyMax ? `${b.lifeExpectancyMin}-${b.lifeExpectancyMax} yrs` : '—',
+  weight: formatRange(b.weightMin, b.weightMax, ' lb') ?? '—',
+  lifespan: formatRange(b.lifeExpectancyMin, b.lifeExpectancyMax, ' yrs') ?? '—',
   image: getMediaUrl(b.image as Media),
   criteria: derive(b),
 }));

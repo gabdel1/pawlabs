@@ -13,8 +13,10 @@ in the last column and add a line to `CHANGELOG.md`.
 ## What an upgrade means
 
 1. **Numbers from a source.** Height and weight from the AKC standard (or the Kennel
-   Club or FCI one where the AKC is silent); lifespan from a published study where one
-   covers the breed, otherwise the breed club. Fix the CMS fields, the article and
+   Club or FCI one where the AKC is silent); lifespan fields from the AKC,
+   or the breed club where it gives its own range, so tables compare like with like;
+   study medians go in the article. If a source gives only a limit or one figure, leave
+   the other end empty or repeat the figure; never invent a range. Fix the CMS fields, the article and
    `src/data/faqs/<slug>.json` together, so they agree.
 2. **Nothing unsupported.** Remove claims no source backs: what "owners report",
    exact exercise minutes, health percentages without a study. `scan-first-person`
@@ -23,7 +25,10 @@ in the last column and add a line to `CHANGELOG.md`.
    look-alike breeds people confuse it with; the opening paragraph should answer the
    most common one.
 4. **Sources at the end**, linked, as on the corgi comparison.
-5. **Rebuild and check** with the deploy recipe in `COMMANDS.md`, then leave the URL
+5. **Redraw the share card** if a size, life span or group changed:
+   `npx tsx scripts/generate-breed-og-cards.ts --force --only=<slug>`, and commit it.
+   Pins redraw themselves on the next build.
+6. **Rebuild and check** with the deploy recipe in `COMMANDS.md`, then leave the URL
    for the daily indexing-request task. Do not request indexing from here.
 
 ## Order

@@ -170,8 +170,8 @@ export interface GrowthRow {
   label: string;
   /** Percentage of adult weight reached. */
   percent: number;
-  lb: [string, string];
-  kg: [string, string];
+  lb: string[];
+  kg: string[];
 }
 
 const CHART_AGES: [weeks: number, label: string][] = [
@@ -183,22 +183,28 @@ const shortWeight = (n: number) => (n < 10 ? String(Math.round(n * 10) / 10) : S
  * Typical puppy weights for a breed, from its adult range and the same curves
  * the calculator uses. Null where one range covers several sizes of dog
  * (Poodle, American Eskimo Dog), because the rows would describe none of them.
+ * A breed with only a limit or a single figure gets one number a row, and
+ * `prefix` says how to read it.
  */
 export function breedGrowthChart(minLb?: number | null, maxLb?: number | null) {
-  if (!minLb || !maxLb || (maxLb / minLb >= 3 && maxLb >= 15)) return null;
-  const cls = classForAdultWeight((minLb + maxLb) / 2);
+  if (!minLb && !maxLb) return null;
+  if (minLb && maxLb && maxLb / minLb >= 3 && maxLb >= 15) return null;
+  const adult = [...new Set([minLb, maxLb].filter((n): n is number => !!n))];
+  const prefix = adult.length === 2 ? '' : minLb && maxLb ? 'about ' : maxLb ? 'up to ' : 'at least ';
+  const cls = classForAdultWeight(adult.reduce((a, b) => a + b, 0) / adult.length);
   const row = (label: string, fraction: number): GrowthRow => {
-    const lb = [minLb * fraction, maxLb * fraction];
+    const lb = adult.map((n) => n * fraction);
     return {
       label,
       percent: Math.round(fraction * 100),
-      lb: [shortWeight(lb[0]), shortWeight(lb[1])],
-      kg: [shortWeight(lb[0] / 2.20462), shortWeight(lb[1] / 2.20462)],
+      lb: lb.map(shortWeight),
+      kg: lb.map((n) => shortWeight(n / 2.20462)),
     };
   };
   const matureMonths = Math.round(cls.matureWeeks / 4.345);
   return {
     cls,
+    prefix,
     matureMonths,
     rows: [...CHART_AGES.map(([weeks, label]) => row(label, fractionAt(cls, weeks))), row('Adult', 1)],
   };

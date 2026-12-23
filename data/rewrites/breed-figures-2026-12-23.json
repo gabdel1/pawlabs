@@ -1,0 +1,460 @@
+{
+  "note": "Table figures that no source in the breed profile supported, corrected to one that does. Applied by scripts/apply-breed-figures.ts.",
+  "changes": [
+    {
+      "slug": "belgian-malinois",
+      "field": "lifeExpectancy",
+      "old": [
+        12,
+        14
+      ],
+      "new": [
+        10,
+        12
+      ],
+      "source": "breed club; the AKC's 14–16 is contradicted by the club and by a UK median of 12"
+    },
+    {
+      "slug": "berger-picard",
+      "field": "height",
+      "old": [
+        21,
+        26
+      ],
+      "new": [
+        21.5,
+        25.5
+      ],
+      "source": "AKC"
+    },
+    {
+      "slug": "biewer-terrier",
+      "field": "lifeExpectancy",
+      "old": [
+        12,
+        16
+      ],
+      "new": [
+        16,
+        16
+      ],
+      "source": "AKC"
+    },
+    {
+      "slug": "borzoi",
+      "field": "height",
+      "old": [
+        26,
+        32
+      ],
+      "new": [
+        26,
+        null
+      ],
+      "source": "AKC minimum for females"
+    },
+    {
+      "slug": "chihuahua",
+      "field": "lifeExpectancy",
+      "old": [
+        12,
+        16
+      ],
+      "new": [
+        14,
+        16
+      ],
+      "source": "AKC"
+    },
+    {
+      "slug": "chihuahua",
+      "field": "weight",
+      "old": [
+        2,
+        6
+      ],
+      "new": [
+        4,
+        6
+      ],
+      "source": "Kennel Club preferred weight; both standards cap it at 6"
+    },
+    {
+      "slug": "dogue-de-bordeaux",
+      "field": "weight",
+      "old": [
+        99,
+        150
+      ],
+      "new": [
+        99,
+        null
+      ],
+      "source": "AKC minimum for females; no upper limit"
+    },
+    {
+      "slug": "french-bulldog",
+      "field": "weight",
+      "old": [
+        16,
+        28
+      ],
+      "new": [
+        24,
+        28
+      ],
+      "source": "Kennel Club ideal weights; the AKC caps it at 28"
+    },
+    {
+      "slug": "german-shepherd-dog",
+      "field": "lifeExpectancy",
+      "old": [
+        9,
+        13
+      ],
+      "new": [
+        12,
+        14
+      ],
+      "source": "AKC"
+    },
+    {
+      "slug": "german-shorthaired-pointer",
+      "field": "lifeExpectancy",
+      "old": [
+        10,
+        14
+      ],
+      "new": [
+        10,
+        12
+      ],
+      "source": "AKC and breed club"
+    },
+    {
+      "slug": "golden-retriever",
+      "field": "height",
+      "old": [
+        21,
+        24
+      ],
+      "new": [
+        21.5,
+        24
+      ],
+      "source": "AKC"
+    },
+    {
+      "slug": "great-swiss-mountain-dog",
+      "field": "height",
+      "old": [
+        23,
+        28.5
+      ],
+      "new": [
+        23.5,
+        28.5
+      ],
+      "source": "AKC"
+    },
+    {
+      "slug": "irish-water-spaniel",
+      "field": "lifeExpectancy",
+      "old": [
+        10,
+        12
+      ],
+      "new": [
+        12,
+        13
+      ],
+      "source": "AKC"
+    },
+    {
+      "slug": "komondor",
+      "field": "height",
+      "old": [
+        25,
+        31
+      ],
+      "new": [
+        25.5,
+        null
+      ],
+      "source": "AKC minimum for females"
+    },
+    {
+      "slug": "leonberger",
+      "field": "lifeExpectancy",
+      "old": [
+        7,
+        9
+      ],
+      "new": [
+        7,
+        8
+      ],
+      "source": "AKC 7, breed club around 8"
+    },
+    {
+      "slug": "lowchen",
+      "field": "weight",
+      "old": [
+        9,
+        18
+      ],
+      "new": [
+        15,
+        15
+      ],
+      "source": "AKC, about 15"
+    },
+    {
+      "slug": "newfoundland",
+      "field": "lifeExpectancy",
+      "old": [
+        9,
+        11
+      ],
+      "new": [
+        9,
+        10
+      ],
+      "source": "AKC"
+    },
+    {
+      "slug": "norwegian-elkhound",
+      "field": "height",
+      "old": [
+        19,
+        21
+      ],
+      "new": [
+        19.5,
+        20.5
+      ],
+      "source": "AKC"
+    },
+    {
+      "slug": "norwich-terrier",
+      "field": "height",
+      "old": [
+        9,
+        10
+      ],
+      "new": [
+        null,
+        10
+      ],
+      "source": "AKC limit"
+    },
+    {
+      "slug": "norwich-terrier",
+      "field": "weight",
+      "old": [
+        10,
+        12
+      ],
+      "new": [
+        12,
+        12
+      ],
+      "source": "AKC, about 12"
+    },
+    {
+      "slug": "pekingese",
+      "field": "weight",
+      "old": [
+        7,
+        14
+      ],
+      "new": [
+        null,
+        14
+      ],
+      "source": "AKC limit"
+    },
+    {
+      "slug": "russian-toy",
+      "field": "weight",
+      "old": [
+        3,
+        6.5
+      ],
+      "new": [
+        null,
+        6.5
+      ],
+      "source": "AKC limit"
+    },
+    {
+      "slug": "sealyham-terrier",
+      "field": "height",
+      "old": [
+        10,
+        12
+      ],
+      "new": [
+        10.5,
+        12
+      ],
+      "source": "AKC about 10.5, Kennel Club limit 12"
+    },
+    {
+      "slug": "silky-terrier",
+      "field": "weight",
+      "old": [
+        8,
+        10
+      ],
+      "new": [
+        10,
+        11
+      ],
+      "source": "breed club; AKC around 10"
+    },
+    {
+      "slug": "smooth-fox-terrier",
+      "field": "height",
+      "old": [
+        14,
+        15.5
+      ],
+      "new": [
+        null,
+        15.5
+      ],
+      "source": "AKC limit"
+    },
+    {
+      "slug": "spinone-italiano",
+      "field": "height",
+      "old": [
+        23,
+        27.5
+      ],
+      "new": [
+        22.5,
+        27.5
+      ],
+      "source": "AKC standard"
+    },
+    {
+      "slug": "standard-schnauzer",
+      "field": "height",
+      "old": [
+        17,
+        20
+      ],
+      "new": [
+        17.5,
+        19.5
+      ],
+      "source": "AKC"
+    },
+    {
+      "slug": "tibetan-mastiff",
+      "field": "height",
+      "old": [
+        24,
+        30
+      ],
+      "new": [
+        24,
+        29
+      ],
+      "source": "AKC"
+    },
+    {
+      "slug": "tibetan-spaniel",
+      "field": "height",
+      "old": [
+        9,
+        11
+      ],
+      "new": [
+        10,
+        10
+      ],
+      "source": "AKC, about 10"
+    },
+    {
+      "slug": "welsh-terrier",
+      "field": "weight",
+      "old": [
+        20,
+        22
+      ],
+      "new": [
+        20,
+        21
+      ],
+      "source": "Kennel Club and FCI; AKC average 20"
+    },
+    {
+      "slug": "welsh-terrier",
+      "field": "height",
+      "old": [
+        14,
+        15.5
+      ],
+      "new": [
+        null,
+        15.5
+      ],
+      "source": "Kennel Club and FCI limit"
+    },
+    {
+      "slug": "whippet",
+      "field": "height",
+      "old": [
+        19,
+        22
+      ],
+      "new": [
+        18,
+        22
+      ],
+      "source": "AKC"
+    },
+    {
+      "slug": "wire-fox-terrier",
+      "field": "height",
+      "old": [
+        14,
+        15.5
+      ],
+      "new": [
+        null,
+        15.5
+      ],
+      "source": "AKC limit"
+    },
+    {
+      "slug": "wirehaired-vizsla",
+      "field": "height",
+      "old": [
+        21,
+        25
+      ],
+      "new": [
+        21.5,
+        25
+      ],
+      "source": "AKC"
+    },
+    {
+      "slug": "yorkshire-terrier",
+      "field": "weight",
+      "old": [
+        4,
+        7
+      ],
+      "new": [
+        null,
+        7
+      ],
+      "source": "AKC and Kennel Club limit"
+    }
+  ]
+}

@@ -26,6 +26,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
+import { formatRange } from '../src/lib/range';
 
 const API = process.env.PAYLOAD_API_URL || 'http://127.0.0.1:3000/api';
 const SITE = 'https://pawlabs.org';
@@ -57,6 +58,7 @@ interface Breed {
   slug: string;
   shortDescription?: string;
   size?: string;
+  updatedAt?: string;
   weightMin?: number;
   weightMax?: number;
   lifeExpectancyMin?: number;
@@ -129,8 +131,10 @@ function panelSvg(breed: Breed): string {
 
   const facts: string[] = [];
   if (breed.size) facts.push(SIZE_LABELS[breed.size] ?? breed.size);
-  if (breed.weightMin && breed.weightMax) facts.push(`${breed.weightMin}–${breed.weightMax} lb`);
-  if (breed.lifeExpectancyMin && breed.lifeExpectancyMax) facts.push(`${breed.lifeExpectancyMin}–${breed.lifeExpectancyMax} yrs`);
+  const weight = formatRange(breed.weightMin, breed.weightMax, ' lb');
+  if (weight) facts.push(weight);
+  const life = formatRange(breed.lifeExpectancyMin, breed.lifeExpectancyMax, ' yrs');
+  if (life) facts.push(life);
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
   <rect width="${W}" height="${H}" fill="#1B525C"/>
@@ -164,7 +168,9 @@ async function renderPins() {
     const source = filename ? path.join(MEDIA_DIR, filename) : null;
     if (!source || !fs.existsSync(source)) { noPhoto++; continue; }
     const out = path.join(OUT_DIR, `${breed.slug}.jpg`);
-    if (fs.existsSync(out) && !force) { skipped++; continue; }
+    // Pins print scores and sizes, so redraw one when its breed has been edited since.
+    const current = fs.existsSync(out) && fs.statSync(out).mtimeMs > Date.parse(breed.updatedAt ?? '');
+    if (current && !force) { skipped++; continue; }
 
     const photo = await sharp(source).resize(W, W, { fit: 'cover', position: 'centre' }).toBuffer();
     const info = await sharp(Buffer.from(panelSvg(breed)))

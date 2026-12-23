@@ -79,7 +79,10 @@ function faqText(slug: string): string {
 }
 
 const range = (min?: number | null, max?: number | null, unit = '') =>
-  min == null && max == null ? 'not given' : min === max || max == null ? `${min}${unit}` : `${min}–${max}${unit}`
+  min == null && max == null ? 'not given'
+    : min == null ? `up to ${max}${unit}`
+    : max == null ? `${min}${unit} and up`
+    : min === max ? `${min}${unit}` : `${min}–${max}${unit}`
 
 /** Everything the model may use about one breed, as one block of text. */
 export function breedMaterial(b: SourcedBreed): string {

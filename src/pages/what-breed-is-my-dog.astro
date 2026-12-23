@@ -22,6 +22,7 @@ import { responsiveImg } from '../lib/responsive-image';
 import { withoutRetired } from '../lib/retired';
 import { breedIdentifierJsonLd } from '../lib/seo';
 import { DONATE_ENABLED } from '../lib/donate';
+import { formatRange } from '../lib/range';
 import { ImagePlus, ShieldCheck, Timer, PawPrint, Camera, Sun, Maximize, Dog } from 'lucide-astro';
 
 const breeds = (await getBreeds()).filter((b) => b.petType === 'dog');
@@ -231,7 +232,7 @@ const pageDataJson = JSON.stringify(pageData).replace(/</g, '\\u003c');
                 return (
                   <a href={`/breeds/${breed.slug}`}>
                     {url && <img {...responsiveImg(url, '(min-width: 800px) 240px, 46vw')} alt={breed.name} loading="lazy" />}
-                    <span>{breed.name}<small>{breed.weightMin}–{breed.weightMax} lb</small></span>
+                    <span>{breed.name}<small>{formatRange(breed.weightMin, breed.weightMax, ' lb')}</small></span>
                   </a>
                 );
               })}
@@ -303,6 +304,7 @@ const pageDataJson = JSON.stringify(pageData).replace(/</g, '\\u003c');
 
   <script>
     import { preparePhoto, takePendingPhoto } from '../lib/photo';
+    import { formatRange } from '../lib/range';
 
     type Card = {
       slug: string;
@@ -463,8 +465,10 @@ const pageDataJson = JSON.stringify(pageData).replace(/</g, '\\u003c');
     function meta(c: Card): string {
       const parts: string[] = [];
       if (c.breedGroup) parts.push(`${DATA.groupLabels[c.breedGroup] ?? c.breedGroup} group`);
-      if (c.weightMin && c.weightMax) parts.push(`${c.weightMin}-${c.weightMax} lb`);
-      if (c.lifeExpectancyMin && c.lifeExpectancyMax) parts.push(`${c.lifeExpectancyMin}-${c.lifeExpectancyMax} yrs`);
+      const weight = formatRange(c.weightMin, c.weightMax, ' lb');
+      if (weight) parts.push(weight);
+      const life = formatRange(c.lifeExpectancyMin, c.lifeExpectancyMax, ' yrs');
+      if (life) parts.push(life);
       return parts.join(' · ');
     }
 

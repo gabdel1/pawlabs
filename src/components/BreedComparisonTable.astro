@@ -1,5 +1,6 @@
 ---
 import type { Breed } from '../lib/payload';
+import { formatRange } from '../lib/range';
 
 interface Props {
   breeds: Breed[];
@@ -22,8 +23,8 @@ const activeCriteria = selectedCriteria.length > 0 ? selectedCriteria : DEFAULT_
 
 const tableBreeds = breeds.map((breed) => {
   const traits = breed.traits || {};
-  const weightRange = breed.weightMin && breed.weightMax ? `${breed.weightMin}-${breed.weightMax} lb` : '—';
-  const lifespan = breed.lifeExpectancyMin && breed.lifeExpectancyMax ? `${breed.lifeExpectancyMin}-${breed.lifeExpectancyMax} yrs` : '—';
+  const weightRange = formatRange(breed.weightMin, breed.weightMax, ' lb') ?? '—';
+  const lifespan = formatRange(breed.lifeExpectancyMin, breed.lifeExpectancyMax, ' yrs') ?? '—';
 
   const score = (key: keyof NonNullable<Breed['traits']>) => {
     const value = traits[key];
@@ -142,6 +143,7 @@ const criteriaLabels: Record<string, string> = {
       </tbody>
     </table>
   </div>
+    <p class="breed-compare-note">Sizes and life spans come from the American Kennel Club, the Kennel Club in the UK or the breed's own club. Studies sometimes find shorter or longer lives: see each breed's profile.</p>
 
   <script is:inline define:vars={{ criteria: activeCriteria }}>
     const root = document.currentScript?.closest('[data-breed-compare]');
@@ -342,6 +344,13 @@ const criteriaLabels: Record<string, string> = {
   .score-low {
     background: #fff0f0;
     color: #a23b3b;
+  }
+
+  .breed-compare-note {
+    margin-top: 0.75rem;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: #4b6169;
   }
 
   .is-active-col {

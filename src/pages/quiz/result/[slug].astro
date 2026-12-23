@@ -19,6 +19,7 @@ import { responsiveImg } from '../../../lib/responsive-image';
 import type { Breed, Media } from '../../../lib/payload';
 import { breadcrumbJsonLd } from '../../../lib/seo';
 import { SITE_URL } from '../../../lib/site';
+import { formatRange } from '../../../lib/range';
 import { Sparkles, ArrowUpRight, PawPrint } from 'lucide-astro';
 
 export async function getStaticPaths() {
@@ -37,6 +38,7 @@ const cardUrl = `/share/${breed.slug}.jpg`;
 
 const groupLabel = breed.breedGroup ? BREED_GROUP_LABELS[breed.breedGroup] ?? breed.breedGroup : null;
 const sizeLabel = breed.size ? SIZE_LABELS[breed.size] ?? breed.size : null;
+const lifespan = formatRange(breed.lifeExpectancyMin, breed.lifeExpectancyMax, ' yrs');
 
 // Higher is better, so the two "cost" traits are inverted for display — the
 // same convention the breed profile uses.
@@ -127,9 +129,9 @@ const description =
             <div class="flex flex-wrap gap-2">
               {sizeLabel && <span class="badge bg-surface text-ink-light border border-ink/5">{sizeLabel}</span>}
               {groupLabel && <span class="badge bg-surface text-ink-light border border-ink/5">{groupLabel}</span>}
-              {breed.lifeExpectancyMin && breed.lifeExpectancyMax && (
+              {lifespan && (
                 <span class="badge bg-surface text-ink-light border border-ink/5">
-                  {breed.lifeExpectancyMin}–{breed.lifeExpectancyMax} yrs
+                  {lifespan}
                 </span>
               )}
             </div>

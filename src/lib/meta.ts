@@ -23,6 +23,7 @@
  */
 
 import type { Breed, Comparison } from './payload';
+import { formatRange } from './range';
 import { BREED_GROUP_LABELS } from './traits';
 
 /** Google truncates around 60; stay strictly under. */
@@ -224,11 +225,8 @@ export function breedMetaDescription(breed: Breed): string {
     : null;
 
   const weight =
-    breed.weightMin && breed.weightMax ? `${breed.weightMin}-${breed.weightMax} lb` : null;
-  const life =
-    breed.lifeExpectancyMin && breed.lifeExpectancyMax
-      ? `${breed.lifeExpectancyMin}-${breed.lifeExpectancyMax} yr`
-      : null;
+    formatRange(breed.weightMin, breed.weightMax, ' lb', '-');
+  const life = formatRange(breed.lifeExpectancyMin, breed.lifeExpectancyMax, ' yr', '-');
 
   // Openers, longest first.
   const openers = [`${name} temperament, `, `${name}: `];

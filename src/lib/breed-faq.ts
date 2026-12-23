@@ -27,6 +27,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import type { Breed } from './payload';
+import { formatRange } from './range';
 import type { FamilyRoundupLink } from './meta';
 
 /** The eleven questions, in the order they appear on the page. */
@@ -268,7 +269,8 @@ export function buildBreedFaqs(breed: Breed, options: BreedFaqOptions = {}): Bre
   }
 
   // ── Lifespan ──────────────────────────────────────────
-  if (breed.lifeExpectancyMin && breed.lifeExpectancyMax) {
+  const life = formatRange(breed.lifeExpectancyMin, breed.lifeExpectancyMax, ' years');
+  if (life) {
     const health = trait(breed, 'healthRobustness');
     const healthNote = health !== null
       ? ` We rate the breed ${health}/10 for general health robustness${health <= 4 ? ', so budget for the possibility of ongoing veterinary costs' : ''}.`
@@ -277,20 +279,20 @@ export function buildBreedFaqs(breed: Breed, options: BreedFaqOptions = {}): Bre
       id: 'faq-lifespan',
       key: 'lifespan',
       question: `What is the average lifespan of the ${name}?`,
-      answer: `The ${name} typically lives ${breed.lifeExpectancyMin}–${breed.lifeExpectancyMax} years.${healthNote} Individual lifespan depends heavily on genetics, weight management and veterinary care.`,
+      answer: `The ${name} typically lives ${life}.${healthNote} Individual lifespan depends heavily on genetics, weight management and veterinary care.`,
     });
   }
 
   // ── Size ──────────────────────────────────────────────
-  if (breed.weightMin && breed.weightMax) {
-    const height = breed.heightMin && breed.heightMax
-      ? ` and stands roughly ${breed.heightMin}–${breed.heightMax} inches at the shoulder`
-      : '';
+  const weight = formatRange(breed.weightMin, breed.weightMax, ' lbs');
+  if (weight) {
+    const tall = formatRange(breed.heightMin, breed.heightMax, ' inches');
+    const height = tall ? ` and stands ${tall} at the shoulder` : '';
     faqs.push({
       id: 'faq-size',
       key: 'size',
       question: `How big does the ${name} get?`,
-      answer: `A full-grown ${name} usually weighs ${breed.weightMin}–${breed.weightMax} lbs${height}. That places it in the ${breed.size ?? 'medium'} size band. Males generally sit at the upper end of both ranges.`,
+      answer: `A full-grown ${name} usually weighs ${weight}${height}. That places it in the ${breed.size ?? 'medium'} size band. Males generally sit at the upper end of both ranges.`,
     });
   }
 

@@ -17,6 +17,7 @@ import { getBreeds, getComparisons, getMediaUrl, BREED_GROUP_LABELS, SIZE_LABELS
 import { responsiveImg } from '../lib/responsive-image';
 import type { Media } from '../lib/payload';
 import { websiteJsonLd, organizationJsonLd } from '../lib/seo';
+import { formatRange } from '../lib/range';
 import {
   ArrowUpRight, Sparkles, Scale, BookOpen, HeartPulse, ScrollText,
 } from 'lucide-astro';
@@ -214,12 +215,8 @@ const methodology = [
             const imageUrl = getMediaUrl(breed.image as Media);
             const groupLabel = breed.breedGroup ? BREED_GROUP_LABELS[breed.breedGroup] ?? breed.breedGroup : null;
             const sizeLabel = breed.size ? SIZE_LABELS[breed.size] ?? breed.size : null;
-            const lifespan = breed.lifeExpectancyMin && breed.lifeExpectancyMax
-              ? `${breed.lifeExpectancyMin}-${breed.lifeExpectancyMax}y`
-              : null;
-            const weight = breed.weightMin && breed.weightMax
-              ? `${breed.weightMin}-${breed.weightMax}lb`
-              : null;
+            const lifespan = formatRange(breed.lifeExpectancyMin, breed.lifeExpectancyMax, 'y');
+            const weight = formatRange(breed.weightMin, breed.weightMax, 'lb');
             const avgScore = averageTraitScore(breed);
 
             return (

@@ -51,6 +51,8 @@ check('  ... 100.5 lb is large', classForAdultWeight(100.5).key, 'large');
 check('curves never fall and end at 1', GROWTH_CLASSES.every((c) => c.curve.every(([, f], i) => i === 0 || f >= c.curve[i - 1][1]) && c.curve.at(-1)![0] === c.matureWeeks && c.curve.at(-1)![1] === 1), true);
 check('breed chart ends at the adult range', breedGrowthChart(20, 30)!.rows.at(-1)!.lb.join('-'), '20-30');
 check('no chart for a breed with several sizes', breedGrowthChart(6, 70), null);
+check('a weight limit gives one number a row', [breedGrowthChart(null, 7)!.prefix, breedGrowthChart(null, 7)!.rows.at(-1)!.lb.join('-')].join(''), 'up to 7');
+check('one adult weight is not shown as a range', [breedGrowthChart(15, 15)!.prefix, breedGrowthChart(15, 15)!.rows.at(-1)!.lb.join('-')].join(''), 'about 15');
 check('young pup flagged low confidence', predictAdultWeight(5, 8, 'medium').confidence, 'low');
 check('older pup flagged good', predictAdultWeight(50, 30, 'large').confidence, 'good');
 

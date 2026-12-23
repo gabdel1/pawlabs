@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-23 — Table figures checked against the breed profiles
+
+- Compared the height, weight and life span fields of all 201 breeds with their profiles and the AKC breed pages. Corrected 35 figures on 32 breeds that no source in the profile supported, such as the German Shepherd's life span (9–13 → 12–14 years) and the Tibetan Mastiff's height (24–30 → 24–29 inches). The list, with the source of each, is in `data/rewrites/breed-figures-2026-12-23.json`.
+- Where a standard sets only a limit or gives one figure, pages now say so ("up to 7 lb", "99 lb and up", "16 years") instead of inventing the other end. Applies to tables, profiles, puppy weight charts, share cards and pins.
+- The comparison table says where its sizes and life spans come from.
+- Redrew the breed share cards: 80 of 201 still showed figures from before the profile upgrades. Pins now redraw themselves when a breed is edited.
+
 ## 2026-12-23 — Therapy work and small houses rebuilt on evidence
 
 - Therapy and service work: the page left out the Golden Retriever and Poodle because their profiles did not mention the work. Three studies and two AKC lists do. The ranking now starts from those, says which job each breed suits, and explains the legal difference between service and therapy dogs. Golden Retriever, Poodle, German Shepherd Dog, Collie and Greyhound join; Pointer, Keeshond, Wheaten, Sheltie and Chinook move to a mention.

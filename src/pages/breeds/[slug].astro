@@ -21,6 +21,7 @@ import { breedGrowthChart } from '../../lib/tools/puppy-weight';
 import { responsiveImg } from '../../lib/responsive-image';
 import { breedModified } from '../../lib/site';
 import type { Breed, Comparison, Media } from '../../lib/payload';
+import { formatRange } from '../../lib/range';
 import { Dog, Cat, Star as StarIcon, Scale, ArrowUpRight } from 'lucide-astro';
 
 export async function getStaticPaths() {
@@ -147,6 +148,9 @@ const faqs = buildBreedFaqs(breed, { familyRoundup });
 const written = writtenFaqs(breed.slug);
 const hasFaq = (id: string) => faqs.some((f) => f.id === id);
 
+const heightText = formatRange(breed.heightMin, breed.heightMax, '"');
+const weightText = formatRange(breed.weightMin, breed.weightMax, ' lb');
+const lifeText = formatRange(breed.lifeExpectancyMin, breed.lifeExpectancyMax, ' years');
 const quickAnswers = [
   written?.quick?.sheds && hasFaq('faq-shedding')
     ? { label: 'Sheds', value: written.quick.sheds, href: '#faq-shedding' } : null,
@@ -154,17 +158,17 @@ const quickAnswers = [
     ? { label: 'Hypoallergenic', value: written.quick.hypoallergenic, href: '#faq-hypoallergenic' } : null,
   written?.quick?.barks && hasFaq('faq-barking')
     ? { label: 'Barks', value: written.quick.barks, href: '#faq-barking' } : null,
-  breed.weightMin && breed.weightMax
+  weightText
     ? {
         label: 'Size',
-        value: `${breed.weightMin}–${breed.weightMax} lb${sizeLabel ? `, ${sizeLabel.toLowerCase()}` : ''}`,
+        value: `${weightText}${sizeLabel ? `, ${sizeLabel.toLowerCase()}` : ''}`,
         href: hasFaq('faq-size') ? '#faq-size' : null,
       }
     : null,
-  breed.lifeExpectancyMin && breed.lifeExpectancyMax
+  lifeText
     ? {
         label: 'Lifespan',
-        value: `${breed.lifeExpectancyMin}–${breed.lifeExpectancyMax} years`,
+        value: lifeText,
         href: hasFaq('faq-lifespan') ? '#faq-lifespan' : null,
       }
     : null,
@@ -249,22 +253,22 @@ const ANXIETY_STUDY_BREEDS = new Set([
 
             {/* Quick Stats */}
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
-              {breed.heightMin && breed.heightMax && (
+              {heightText && (
                 <div class="text-center p-3 rounded-xl bg-white/60 border border-ink/5">
                   <div class="text-xs font-bold uppercase text-ink-muted tracking-wider mb-1">Height</div>
-                  <div class="font-display font-bold text-ink text-sm">{breed.heightMin}"–{breed.heightMax}"</div>
+                  <div class="font-display font-bold text-ink text-sm">{heightText}</div>
                 </div>
               )}
-              {breed.weightMin && breed.weightMax && (
+              {weightText && (
                 <div class="text-center p-3 rounded-xl bg-white/60 border border-ink/5">
                   <div class="text-xs font-bold uppercase text-ink-muted tracking-wider mb-1">Weight</div>
-                  <div class="font-display font-bold text-ink text-sm">{breed.weightMin}–{breed.weightMax} lbs</div>
+                  <div class="font-display font-bold text-ink text-sm">{weightText}</div>
                 </div>
               )}
-              {breed.lifeExpectancyMin && breed.lifeExpectancyMax && (
+              {lifeText && (
                 <div class="text-center p-3 rounded-xl bg-white/60 border border-ink/5">
                   <div class="text-xs font-bold uppercase text-ink-muted tracking-wider mb-1">Life Span</div>
-                  <div class="font-display font-bold text-ink text-sm">{breed.lifeExpectancyMin}–{breed.lifeExpectancyMax} yrs</div>
+                  <div class="font-display font-bold text-ink text-sm">{lifeText}</div>
                 </div>
               )}
               {breed.origin && (
@@ -389,7 +393,7 @@ const ANXIETY_STUDY_BREEDS = new Set([
             <section id="puppy-weight" class="glass-card rounded-2xl p-6 sm:p-8 scroll-mt-28 reveal reveal-delay-3">
               <h2 class="font-display font-bold text-ink text-xl mb-3">{breed.name} puppy weight chart</h2>
               <p class="text-sm text-ink-light leading-relaxed mb-4">
-                At 8 weeks, a typical {breed.name} puppy weighs {growth.rows[0].lb.join('–')} lb. By 6 months that is {growth.rows[3].lb.join('–')} lb,
+                At 8 weeks, a typical {breed.name} puppy weighs {growth.prefix}{growth.rows[0].lb.join('–')} lb. By 6 months that is {growth.prefix}{growth.rows[3].lb.join('–')} lb,
                 and most reach their adult weight at around {growth.matureMonths} months.
               </p>
               <table class="w-full text-sm text-left">
@@ -405,16 +409,16 @@ const ANXIETY_STUDY_BREEDS = new Set([
                   {growth.rows.map((row) => (
                     <tr class="border-b border-ink/5 text-ink-light">
                       <th scope="row" class="py-2 pr-2 font-semibold text-ink whitespace-nowrap">{row.label}</th>
-                      <td class="py-2 pr-2 whitespace-nowrap">{row.lb.join('–')}</td>
-                      <td class="py-2 pr-2 whitespace-nowrap">{row.kg.join('–')}</td>
+                      <td class="py-2 pr-2 whitespace-nowrap">{growth.prefix}{row.lb.join('–')}</td>
+                      <td class="py-2 pr-2 whitespace-nowrap">{growth.prefix}{row.kg.join('–')}</td>
                       <td class="py-2 text-right">{row.percent}%</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
               <p class="text-sm text-ink-light leading-relaxed mt-4">
-                These are estimates: the breed's adult range combined with <a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0182064" rel="noopener" class="underline underline-offset-2 text-brand-700">published growth curves</a> for
-                dogs of its size, not weights recorded from {breed.name} puppies. Females tend to be nearer the lower number. If your puppy
+                These are estimates: the breed's adult weight combined with <a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0182064" rel="noopener" class="underline underline-offset-2 text-brand-700">published growth curves</a> for
+                dogs of its size, not weights recorded from {breed.name} puppies.{growth.prefix ? '' : ' Females tend to be nearer the lower number.'} If your puppy
                 stops gaining or its weight changes pace suddenly, ask your vet.
               </p>
               <p class="text-sm font-semibold mt-3">

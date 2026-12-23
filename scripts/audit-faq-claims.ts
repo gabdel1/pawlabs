@@ -100,7 +100,7 @@ for (const file of fs.readdirSync(DATA).filter((f) => f.endsWith('.json'))) {
         unit.startsWith('lb') || unit.startsWith('pound') ? [breed.weightMin, breed.weightMax]
         : unit.startsWith('in') ? [breed.heightMin, breed.heightMax]
         : [breed.lifeExpectancyMin, breed.lifeExpectancyMax];
-      if (pair[0] === undefined) continue;
+      if (pair[0] == null || pair[1] == null) continue;
       if (Number(lo) !== pair[0] || Number(hi) !== pair[1]) {
         add(data.slug, key, 'check', `quotes ${lo}-${hi} ${unit}, record says ${pair[0]}-${pair[1]}`, m[0]);
       }

@@ -21,6 +21,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
+import { formatRange } from '../src/lib/range';
 
 const API = process.env.PAYLOAD_API_URL || 'http://127.0.0.1:3000/api';
 const MEDIA_DIR = path.resolve(process.cwd(), 'public/media');
@@ -103,10 +104,10 @@ function panelSvg(breed: Breed): string {
   const facts: string[] = [];
   if (breed.breedGroup) facts.push(`${GROUP_LABELS[breed.breedGroup] ?? breed.breedGroup} group`);
   if (breed.size) facts.push(`${SIZE_LABELS[breed.size] ?? breed.size} breed`);
-  if (breed.weightMin && breed.weightMax) facts.push(`${breed.weightMin}–${breed.weightMax} lb`);
-  if (breed.lifeExpectancyMin && breed.lifeExpectancyMax) {
-    facts.push(`${breed.lifeExpectancyMin}–${breed.lifeExpectancyMax} year lifespan`);
-  }
+  const weight = formatRange(breed.weightMin, breed.weightMax, ' lb');
+  if (weight) facts.push(weight[0].toUpperCase() + weight.slice(1));
+  const life = formatRange(breed.lifeExpectancyMin, breed.lifeExpectancyMax, ' year lifespan');
+  if (life) facts.push(life);
 
   const factsY = nameStart + (nameLines.length - 1) * lead + 62;
   const factLines = facts
