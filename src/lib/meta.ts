@@ -516,12 +516,14 @@ const COMPARISON_SEO_OVERRIDES: Record<string, { title?: string; description?: s
       "The Border Collie and Australian Cattle Dog lead seven herding breeds for farms and stock work, with what their clubs say about nipping, fencing and jobs.",
   },
   'best-dogs-for-therapy-assistance-work': {
+    title: 'Best Therapy and Service Dogs: 8 Breeds | PawLabs',
     description:
-      "The Labrador leads eight breeds whose clubs name therapy, service or guide work. Why the individual dog and its training matter more than the breed.",
+      "Labradors, Golden Retrievers and Poodles lead eight breeds for therapy and service work, based on studies of working dogs. See which job each breed suits.",
   },
   'best-dogs-small-houses-terraces': {
+    title: 'Best Dogs for Small Houses and Gardens: 7 Ranked | PawLabs',
     description:
-      "Six breeds the Kennel Club lists for a small house, led by the Cesky Terrier, with how much each one barks and walks, and why a terrace never replaces walks.",
+      "Drawn from Kennel Club listings for 181 breeds: seven that suit a small house, a small garden and close neighbours, led by the quiet, calm Whippet.",
   },
   'best-hound-breeds-for-family-life': {
     description:

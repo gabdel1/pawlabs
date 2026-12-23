@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-23 — Therapy work and small houses rebuilt on evidence
+
+- Therapy and service work: the page left out the Golden Retriever and Poodle because their profiles did not mention the work. Three studies and two AKC lists do. The ranking now starts from those, says which job each breed suits, and explains the legal difference between service and therapy dogs. Golden Retriever, Poodle, German Shepherd Dog, Collie and Greyhound join; Pointer, Keeshond, Wheaten, Sheltie and Chinook move to a mention.
+- Small houses: chosen from the Kennel Club's home, garden and exercise listings for 181 breeds, with extra weight on barking. The Whippet and Dandie Dinmont join; the Barbet, listed for the country, leaves.
+
 ## 2026-12-23 — Travel ranking: Coton corrected; older owners banner removed
 
 - The travel page said no source mentions the Coton and travel. The AKC says Cotons adapt well to travel; the entry now says so and links to it.

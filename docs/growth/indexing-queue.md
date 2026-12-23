@@ -196,3 +196,5 @@ https://pawlabs.org/compare/best-dogs-for-people-who-travel
 https://pawlabs.org/compare/best-dogs-for-hot-climates
 https://pawlabs.org/it/razze-di-cani-per-climi-caldi
 https://pawlabs.org/it/razze-di-cani-senza-toelettatura
+https://pawlabs.org/compare/best-dogs-for-therapy-assistance-work
+https://pawlabs.org/compare/best-dogs-small-houses-terraces
