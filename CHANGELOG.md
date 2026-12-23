@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-23 — Hot climates and travel rankings rebuilt on evidence
+
+- Hot climates: the page said no kennel club ranks breeds for heat, but the AKC lists 12. The ranking now starts from that list and checks it against the 2020 UK study of heat-related illness in 905,543 dogs. Greyhound and Great Dane are left out because of that study. New: nine higher-risk breeds with their odds, what triggers heat illness, and how to cool a dog.
+- Travel: the Cavalier is out (3.45 times a Labrador's odds of heat illness, heart disease) and the Papillon is in. New: cabin carrier rules, car sickness research, flying, and US, UK and EU border rules, checked on 23 December 2026.
+- The Italian hot-climates page was still the old unsourced text and ranked the Bergamasco. It is now a translation of the new English page.
+
 ## 2026-12-23 — Feeding charts by weight, in seven languages
 
 - The dog food calculator pages now carry a feeding chart by body weight, computed at build time by the calculator's own code. Search Console shows people searching "by weight" in Hebrew and English.
