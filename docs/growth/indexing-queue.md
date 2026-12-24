@@ -6,23 +6,103 @@ From Search Console's "Crawled - currently not indexed" report, read on
 2026-12-17 went live, so Google is still judging the old text. Finnish Spitz and
 Cesky Terrier were visited on or after 16 December and are left off.
 
-Requests are worth making. Of the 16 profiles on the 2026-11-30 list that Google
+Requests may help, but nobody has tested it here. Of the 16 profiles on the 2026-11-30 list that Google
 visited again between 1 and 5 December, it indexed 12.
+There was no comparison group, so some may have come back without being asked.
 
-Day 1 is new and changed pages; the fireworks guide matters most, because its
-season ends on New Year's Eve. After that come the profiles, highest search
-interest first, using the relative scores in `data/search-demand.json` (a seed
-estimate, not measured volume), then alphabetically. Ten a day clears those
-in 13 days. Day 14 holds the rankings rebuilt on 2026-12-23.
+After the test come the days: new and changed pages first, then the profiles,
+highest search interest first (the relative scores in `data/search-demand.json`,
+a seed estimate, not measured volume), then the rebuilt rankings. The list is a
+snapshot and does not update itself.
 
-The days start again from 1 here and replace the 2026-12-07 list. A profile
-requested before 17 December is worth requesting again, because its text has
-changed since. The list is a snapshot and does not update itself.
+## The test (do this first)
 
-## Before New Year's Eve (do this first)
+Does asking Google to come back make any difference? On 2026-12-24, 40 rare
+breeds that Google had not visited since their rewrite were split at random.
+Ask for the first 20, leave the other 20 alone, and compare them after 21 days.
 
-https://pawlabs.org/guides/dogs-scared-of-fireworks-by-breed
-https://pawlabs.org/guides/dogs-scared-of-thunder-by-breed
+Asking for one page more than once does not help, so ask once.
+
+### Request, first day
+
+https://pawlabs.org/breeds/canaan-dog
+https://pawlabs.org/breeds/cirneco-dell-etna
+https://pawlabs.org/breeds/clumber-spaniel
+https://pawlabs.org/breeds/entlebucher-mountain-dog
+https://pawlabs.org/breeds/irish-red-and-white-setter
+https://pawlabs.org/breeds/irish-water-spaniel
+https://pawlabs.org/breeds/kerry-blue-terrier
+https://pawlabs.org/breeds/lakeland-terrier
+https://pawlabs.org/breeds/lancashire-heeler
+https://pawlabs.org/breeds/miniature-bull-terrier
+
+### Request, second day
+
+https://pawlabs.org/breeds/mudi
+https://pawlabs.org/breeds/norwegian-buhund
+https://pawlabs.org/breeds/portuguese-podengo-pequeno
+https://pawlabs.org/breeds/schipperke
+https://pawlabs.org/breeds/sealyham-terrier
+https://pawlabs.org/breeds/silky-terrier
+https://pawlabs.org/breeds/sussex-spaniel
+https://pawlabs.org/breeds/toy-fox-terrier
+https://pawlabs.org/breeds/welsh-springer-spaniel
+https://pawlabs.org/breeds/xoloitzcuintli
+
+### Do not request before 2027-01-15
+
+https://pawlabs.org/breeds/american-hairless-terrier
+https://pawlabs.org/breeds/american-water-spaniel
+https://pawlabs.org/breeds/belgian-laekenois
+https://pawlabs.org/breeds/bergamasco-sheepdog
+https://pawlabs.org/breeds/curly-coated-retriever
+https://pawlabs.org/breeds/dandie-dinmont-terrier
+https://pawlabs.org/breeds/grand-basset-griffon-vendeen
+https://pawlabs.org/breeds/great-swiss-mountain-dog
+https://pawlabs.org/breeds/ibizan-hound
+https://pawlabs.org/breeds/manchester-terrier
+https://pawlabs.org/breeds/miniature-american-shepherd
+https://pawlabs.org/breeds/nederlandse-kooikerhondje
+https://pawlabs.org/breeds/norwegian-lundehund
+https://pawlabs.org/breeds/petit-basset-griffon-vendeen
+https://pawlabs.org/breeds/plott-hound
+https://pawlabs.org/breeds/polish-lowland-sheepdog
+https://pawlabs.org/breeds/pyrenean-shepherd
+https://pawlabs.org/breeds/tibetan-spaniel
+https://pawlabs.org/breeds/treeing-walker-coonhound
+https://pawlabs.org/breeds/wirehaired-vizsla
+
+### Only check: Google came back to these by itself between 17 and 24 December
+
+https://pawlabs.org/breeds/alaskan-malamute
+https://pawlabs.org/breeds/american-english-coonhound
+https://pawlabs.org/breeds/biewer-terrier
+https://pawlabs.org/breeds/bluetick-coonhound
+https://pawlabs.org/breeds/boykin-spaniel
+https://pawlabs.org/breeds/chihuahua
+https://pawlabs.org/breeds/english-foxhound
+https://pawlabs.org/breeds/german-pinscher
+https://pawlabs.org/breeds/italian-greyhound
+https://pawlabs.org/breeds/otterhound
+https://pawlabs.org/breeds/pointer
+https://pawlabs.org/breeds/shih-tzu
+https://pawlabs.org/breeds/smooth-fox-terrier
+https://pawlabs.org/breeds/spanish-water-dog
+https://pawlabs.org/breeds/swedish-vallhund
+
+### Reading the result, on 2027-01-15 or later
+
+Look up all 55 in Search Console and count how many of each group are indexed.
+
+- The requested group is at least five ahead of the other: requests work, carry
+  on with the days below, starting with the 20 that were left alone.
+- It is not: stop making requests. They are not what is holding the pages back.
+- Fewer than 8 of the 15 are indexed: Google has read the new text and still
+  says no, so the doubt is more likely about the whole site than about any page.
+
+The fireworks and thunder guides came off this list because Google read both
+again on 2026-12-24. Pages from all three groups were taken out of the days
+below, which is why some days are short.
 
 ## Day 1
 
@@ -47,7 +127,6 @@ https://pawlabs.org/breeds/bernese-mountain-dog
 https://pawlabs.org/breeds/border-collie
 https://pawlabs.org/breeds/boxer
 https://pawlabs.org/breeds/bulldog
-https://pawlabs.org/breeds/chihuahua
 https://pawlabs.org/breeds/doberman-pinscher
 
 ## Day 3
@@ -60,17 +139,12 @@ https://pawlabs.org/breeds/havanese
 https://pawlabs.org/breeds/mastiff
 https://pawlabs.org/breeds/pembroke-welsh-corgi
 https://pawlabs.org/breeds/shiba-inu
-https://pawlabs.org/breeds/shih-tzu
 https://pawlabs.org/breeds/siberian-husky
 
 ## Day 4
 
 https://pawlabs.org/breeds/yorkshire-terrier
-https://pawlabs.org/breeds/american-english-coonhound
-https://pawlabs.org/breeds/boykin-spaniel
-https://pawlabs.org/breeds/swedish-vallhund
 https://pawlabs.org/breeds/afghan-hound
-https://pawlabs.org/breeds/alaskan-malamute
 https://pawlabs.org/breeds/basenji
 https://pawlabs.org/breeds/basset-hound
 https://pawlabs.org/breeds/bichon-frise
@@ -85,14 +159,12 @@ https://pawlabs.org/breeds/cardigan-welsh-corgi
 https://pawlabs.org/breeds/chinese-shar-pei
 https://pawlabs.org/breeds/chow-chow
 https://pawlabs.org/breeds/cocker-spaniel
-https://pawlabs.org/breeds/curly-coated-retriever
 https://pawlabs.org/breeds/english-setter
 https://pawlabs.org/breeds/english-springer-spaniel
 
 ## Day 6
 
 https://pawlabs.org/breeds/english-toy-spaniel
-https://pawlabs.org/breeds/german-pinscher
 https://pawlabs.org/breeds/gordon-setter
 https://pawlabs.org/breeds/irish-setter
 https://pawlabs.org/breeds/japanese-chin
@@ -107,22 +179,15 @@ https://pawlabs.org/breeds/newfoundland
 https://pawlabs.org/breeds/nova-scotia-duck-tolling-retriever
 https://pawlabs.org/breeds/pekingese
 https://pawlabs.org/breeds/samoyed
-https://pawlabs.org/breeds/schipperke
 https://pawlabs.org/breeds/scottish-terrier
 https://pawlabs.org/breeds/soft-coated-wheaten-terrier
 https://pawlabs.org/breeds/staffordshire-bull-terrier
 https://pawlabs.org/breeds/west-highland-white-terrier
 https://pawlabs.org/breeds/affenpinscher
-https://pawlabs.org/breeds/american-hairless-terrier
 
 ## Day 8
 
-https://pawlabs.org/breeds/american-water-spaniel
 https://pawlabs.org/breeds/australian-terrier
-https://pawlabs.org/breeds/belgian-laekenois
-https://pawlabs.org/breeds/bergamasco-sheepdog
-https://pawlabs.org/breeds/biewer-terrier
-https://pawlabs.org/breeds/bluetick-coonhound
 https://pawlabs.org/breeds/boerboel
 https://pawlabs.org/breeds/borzoi
 https://pawlabs.org/breeds/bouvier-des-flandres
@@ -130,68 +195,28 @@ https://pawlabs.org/breeds/brussels-griffon
 
 ## Day 9
 
-https://pawlabs.org/breeds/canaan-dog
 https://pawlabs.org/breeds/chinese-crested
-https://pawlabs.org/breeds/cirneco-dell-etna
-https://pawlabs.org/breeds/clumber-spaniel
-https://pawlabs.org/breeds/dandie-dinmont-terrier
 https://pawlabs.org/breeds/dogo-argentino
 https://pawlabs.org/breeds/dogue-de-bordeaux
-https://pawlabs.org/breeds/english-foxhound
-https://pawlabs.org/breeds/entlebucher-mountain-dog
 https://pawlabs.org/breeds/german-wirehaired-pointer
 
 ## Day 10
 
-https://pawlabs.org/breeds/grand-basset-griffon-vendeen
-https://pawlabs.org/breeds/great-swiss-mountain-dog
-https://pawlabs.org/breeds/ibizan-hound
 https://pawlabs.org/breeds/icelandic-sheepdog
-https://pawlabs.org/breeds/irish-red-and-white-setter
-https://pawlabs.org/breeds/irish-water-spaniel
-https://pawlabs.org/breeds/italian-greyhound
-https://pawlabs.org/breeds/kerry-blue-terrier
-https://pawlabs.org/breeds/lakeland-terrier
-https://pawlabs.org/breeds/lancashire-heeler
 
 ## Day 11
 
-https://pawlabs.org/breeds/manchester-terrier
-https://pawlabs.org/breeds/miniature-american-shepherd
-https://pawlabs.org/breeds/miniature-bull-terrier
-https://pawlabs.org/breeds/mudi
 https://pawlabs.org/breeds/neapolitan-mastiff
-https://pawlabs.org/breeds/nederlandse-kooikerhondje
 https://pawlabs.org/breeds/norfolk-terrier
-https://pawlabs.org/breeds/norwegian-buhund
-https://pawlabs.org/breeds/norwegian-lundehund
-https://pawlabs.org/breeds/otterhound
 
 ## Day 12
 
 https://pawlabs.org/breeds/parson-russell-terrier
-https://pawlabs.org/breeds/petit-basset-griffon-vendeen
-https://pawlabs.org/breeds/plott-hound
-https://pawlabs.org/breeds/pointer
-https://pawlabs.org/breeds/polish-lowland-sheepdog
-https://pawlabs.org/breeds/portuguese-podengo-pequeno
-https://pawlabs.org/breeds/pyrenean-shepherd
-https://pawlabs.org/breeds/sealyham-terrier
-https://pawlabs.org/breeds/silky-terrier
-https://pawlabs.org/breeds/smooth-fox-terrier
 
 ## Day 13
 
-https://pawlabs.org/breeds/spanish-water-dog
-https://pawlabs.org/breeds/sussex-spaniel
 https://pawlabs.org/breeds/tibetan-mastiff
-https://pawlabs.org/breeds/tibetan-spaniel
 https://pawlabs.org/breeds/tibetan-terrier
-https://pawlabs.org/breeds/toy-fox-terrier
-https://pawlabs.org/breeds/treeing-walker-coonhound
-https://pawlabs.org/breeds/welsh-springer-spaniel
-https://pawlabs.org/breeds/wirehaired-vizsla
-https://pawlabs.org/breeds/xoloitzcuintli
 
 ## Day 14
 
@@ -228,7 +253,6 @@ https://pawlabs.org/breeds/golden-retriever
 https://pawlabs.org/breeds/german-shepherd-dog
 https://pawlabs.org/breeds/miniature-schnauzer
 https://pawlabs.org/breeds/poodle
-https://pawlabs.org/breeds/chihuahua
 https://pawlabs.org/breeds/border-collie
 https://pawlabs.org/breeds/pembroke-welsh-corgi
 https://pawlabs.org/breeds/collie
@@ -244,7 +268,6 @@ https://pawlabs.org/breeds/finnish-lapphund
 https://pawlabs.org/breeds/lagotto-romagnolo
 https://pawlabs.org/breeds/shetland-sheepdog
 https://pawlabs.org/breeds/soft-coated-wheaten-terrier
-https://pawlabs.org/breeds/spanish-water-dog
 https://pawlabs.org/breeds/staffordshire-bull-terrier
 
 ## Day 18
@@ -280,13 +303,11 @@ https://pawlabs.org/breeds/australian-shepherd
 https://pawlabs.org/breeds/siberian-husky
 https://pawlabs.org/breeds/samoyed
 https://pawlabs.org/breeds/cardigan-welsh-corgi
-https://pawlabs.org/breeds/swedish-vallhund
 https://pawlabs.org/breeds/nova-scotia-duck-tolling-retriever
 https://pawlabs.org/breeds/cavalier-king-charles-spaniel
 https://pawlabs.org/breeds/havanese
 https://pawlabs.org/breeds/french-bulldog
 https://pawlabs.org/breeds/papillon
-https://pawlabs.org/breeds/tibetan-spaniel
 
 ## Day 21
 
@@ -316,12 +337,9 @@ https://pawlabs.org/breeds/english-springer-spaniel
 
 ## Day 23
 
-https://pawlabs.org/breeds/welsh-springer-spaniel
-https://pawlabs.org/breeds/schipperke
 https://pawlabs.org/breeds/australian-terrier
 https://pawlabs.org/breeds/akita
 https://pawlabs.org/breeds/beagle
-https://pawlabs.org/breeds/nederlandse-kooikerhondje
 https://pawlabs.org/breeds/newfoundland
 https://pawlabs.org/breeds/bullmastiff
 https://pawlabs.org/breeds/german-wirehaired-pointer

@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-24 — Honest accuracy and bar scales, and head-to-heads linked higher up
+
+- The identifier's answer on accuracy quoted "about three times in four". That came from the site's own profile pictures, some of them generated, so it said nothing about visitors' photos. The figure is gone until there is a test on real, labelled photos.
+- Breed pages with a head-to-head link to it in one line under the header (the two newest).
+- Bars for fear of fireworks and thunder now run from 0 to 100%, on the guides, the breed pages and the pictures. They stopped at 60% or 45%, which made half the dogs look like nearly all of them.
+- Links copied or shared from the site carry `?from=share-<network>`, so the server log shows which shares bring visits. Canonical addresses are unchanged.
+- The outreach drafts no longer suggest the photo tool for rescue listings.
+
 ## 2026-12-24 — Comparison articles get their own picture
 
 - Microsoft's news feed (MSN and the Edge new tab page) loaded the site's logo for about 132,000 different addresses between 10 and 24 December, soon after its robot read two comparison articles. All but two articles offered it only the generic site picture. Each now has one showing its first two breeds, in link previews and structured data (`scripts/generate-compare-cards.ts`, run in prebuild).

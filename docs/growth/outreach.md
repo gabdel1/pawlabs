@@ -31,12 +31,11 @@ link; taking part in guessing threads without one is still worth your time.
 What makes this work is your own dog and an honest miss. A post that only
 shows it being right reads as an advert.
 
-### Breed and rescue groups on Facebook
+### Not for rescue listings
 
-> Admins, remove if not allowed. I made a free tool that guesses a dog's breed
-> mix from a photo. It might be useful for listings where the breed is anyone's
-> guess. It's a guess from looks, not a DNA test, and it says so. No sign-up, photos aren't kept.
-> https://pawlabs.org/what-breed-is-my-dog?from=facebook
+Do not suggest the photo tool for naming the breed on a rescue listing. It
+guesses from looks, its accuracy on everyday photos has not been measured, and
+a wrong breed on a listing can cost a dog a home.
 
 ### Short video (15–25 seconds)
 

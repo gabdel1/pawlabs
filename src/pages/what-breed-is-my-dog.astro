@@ -75,7 +75,7 @@ const morePairs = MORE_PAIRS.map((slugs) => ({ names: slugs.map((slug) => bySlug
 const faqs = [
   {
     question: 'How accurate is the dog breed identifier?',
-    answer: `It is a best guess from appearance, and it is most reliable on a clear photo of a purebred dog. In our own testing on clear photos of known breeds, the right breed was among the results about three times in four. Mixed breeds, puppies, unusual angles and breeds that closely resemble each other are harder, which is why it shows several likely breeds rather than a single answer.`,
+    answer: `It is a best guess from appearance, and it is most reliable on a clear photo of a purebred dog. It has not been measured on a large set of everyday photos, so there is no accuracy figure to quote. Mixed breeds, puppies, unusual angles and breeds that closely resemble each other are harder, which is why it shows several likely breeds rather than a single answer.`,
   },
   {
     question: "Can a photo tell me my dog's real breed mix?",
@@ -765,9 +765,9 @@ const pageDataJson = JSON.stringify(pageData).replace(/</g, '\\u003c');
         : `My dog looks like ${withArticle(top.name)} (${top.percent}%). What breed is yours?`;
     }
 
-    function shareLink(r: Result): string {
+    function shareLink(r: Result, network: string): string {
       const { slug } = r.matches[0];
-      return DATA.sharePages.includes(slug) ? `${DATA.shareUrl}/${slug}` : DATA.shareUrl;
+      return `${DATA.sharePages.includes(slug) ? `${DATA.shareUrl}/${slug}` : DATA.shareUrl}?from=share-${network}`;
     }
 
     /** The picture on show. Drawn before anyone taps Share: phones only open the share sheet straight after a tap. */
@@ -810,7 +810,7 @@ const pageDataJson = JSON.stringify(pageData).replace(/</g, '\\u003c');
     }
 
     function sharePanel(r: Result): HTMLElement {
-      const link = shareLink(r);
+      const link = (network: string) => shareLink(r, network);
       const text = shareText(r);
       const panel = el('section', 'bid-share');
       panel.id = 'bid-share';
@@ -853,9 +853,9 @@ const pageDataJson = JSON.stringify(pageData).replace(/</g, '\\u003c');
       const links = el('div', 'bid-share-links');
       const enc = encodeURIComponent;
       for (const [label, method, href] of [
-        ['Facebook', 'facebook', `https://www.facebook.com/sharer/sharer.php?u=${enc(link)}`],
-        ['WhatsApp', 'whatsapp', `https://api.whatsapp.com/send?text=${enc(`${text} ${link}`)}`],
-        ['X', 'x', `https://twitter.com/intent/tweet?text=${enc(text)}&url=${enc(link)}`],
+        ['Facebook', 'facebook', `https://www.facebook.com/sharer/sharer.php?u=${enc(link('facebook'))}`],
+        ['WhatsApp', 'whatsapp', `https://api.whatsapp.com/send?text=${enc(`${text} ${link('whatsapp')}`)}`],
+        ['X', 'x', `https://twitter.com/intent/tweet?text=${enc(text)}&url=${enc(link('x'))}`],
       ]) {
         const a = el('a', 'bid-share-link', label);
         a.href = href;
@@ -867,11 +867,11 @@ const pageDataJson = JSON.stringify(pageData).replace(/</g, '\\u003c');
       links.append(
         button('Copy link', 'bid-share-link', async (b) => {
           try {
-            await navigator.clipboard.writeText(link);
+            await navigator.clipboard.writeText(link('copy'));
             track('breed_id_share', { method: 'copy_link' });
             flash(b, 'Copied');
           } catch {
-            window.prompt('Copy this link:', link);
+            window.prompt('Copy this link:', link('copy'));
           }
         }),
       );
@@ -889,7 +889,7 @@ const pageDataJson = JSON.stringify(pageData).replace(/</g, '\\u003c');
           files: [new File([blob], cardName(r), { type: 'image/jpeg' })],
           title: 'What breed is my dog?',
           text: shareText(r, dna),
-          url: shareLink(r),
+          url: shareLink(r, 'phone'),
         });
         track('breed_id_share', { method: dna ? 'native_dna' : 'native_image' });
       } catch (e) {

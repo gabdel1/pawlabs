@@ -14,7 +14,7 @@ interface Props {
 const { slug, name } = Astro.props;
 const results = noiseResultsFor(slug);
 const several = results.length > 1;
-const SCALE = 60;
+const SCALE = 100;
 const NOISES = [
   { key: 'fireworks', label: 'Fireworks', href: '/guides/dogs-scared-of-fireworks-by-breed' },
   { key: 'thunder', label: 'Thunder', href: '/guides/dogs-scared-of-thunder-by-breed' },

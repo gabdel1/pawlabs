@@ -313,13 +313,14 @@ const pickerData = JSON.stringify({ breeds: breedData, articles }).replace(/</g,
 
     shareButton.addEventListener('click', async () => {
       const label = 'Copy link to this comparison';
+      const link = `${window.location.origin}/compare?breeds=${selected.join(',')}&from=share-copy`;
       try {
-        await navigator.clipboard.writeText(window.location.href);
+        await navigator.clipboard.writeText(link);
         shareButton.textContent = 'Copied';
         (window as any).gtag?.('event', 'share', { method: 'copy_link', content_type: 'comparison', item_id: selected.join(',') });
         window.setTimeout(() => (shareButton.textContent = label), 2200);
       } catch {
-        window.prompt('Copy this link:', window.location.href);
+        window.prompt('Copy this link:', link);
       }
     });
 

@@ -2,8 +2,8 @@
 /**
  * Share row for a quiz match or a breed's noise card.
  *
- * All five targets point at the one URL passed in, so a
- * share from any network lands on the same real page. Copy-link falls back to a
+ * All five targets point at the one URL passed in, tagged ?from=share-<network>
+ * so the server log shows which shares bring visits. Copy-link falls back to a
  * hidden input + execCommand where the async clipboard API is unavailable
  * (older Safari, and any non-secure context).
  */
@@ -25,36 +25,37 @@ const { url, breedName, imageUrl, text: customText, class: className = '' } = As
 const text = customText ?? `My perfect dog breed is the ${breedName}! 🐾 Find yours with the PawLabs breed quiz:`;
 
 const enc = encodeURIComponent;
+const tagged = (network: string) => `${url}?from=share-${network}`;
 
 const targets = [
   {
     key: 'x',
     label: 'X',
-    href: `https://twitter.com/intent/tweet?text=${enc(text)}&url=${enc(url)}`,
+    href: `https://twitter.com/intent/tweet?text=${enc(text)}&url=${enc(tagged('x'))}`,
     brand: 'hover:bg-ink hover:text-white hover:border-ink',
   },
   {
     key: 'facebook',
     label: 'Facebook',
-    href: `https://www.facebook.com/sharer/sharer.php?u=${enc(url)}`,
+    href: `https://www.facebook.com/sharer/sharer.php?u=${enc(tagged('facebook'))}`,
     brand: 'hover:bg-[#1877F2] hover:text-white hover:border-[#1877F2]',
   },
   {
     key: 'whatsapp',
     label: 'WhatsApp',
-    href: `https://api.whatsapp.com/send?text=${enc(`${text} ${url}`)}`,
+    href: `https://api.whatsapp.com/send?text=${enc(`${text} ${tagged('whatsapp')}`)}`,
     brand: 'hover:bg-[#25D366] hover:text-white hover:border-[#25D366]',
   },
   {
     key: 'pinterest',
     label: 'Pinterest',
-    href: `https://pinterest.com/pin/create/button/?url=${enc(url)}&description=${enc(text)}${imageUrl ? `&media=${enc(imageUrl)}` : ''}`,
+    href: `https://pinterest.com/pin/create/button/?url=${enc(tagged('pinterest'))}&description=${enc(text)}${imageUrl ? `&media=${enc(imageUrl)}` : ''}`,
     brand: 'hover:bg-[#E60023] hover:text-white hover:border-[#E60023]',
   },
 ];
 ---
 
-<div class={`share-buttons flex flex-wrap gap-2.5 ${className}`} data-share-url={url}>
+<div class={`share-buttons flex flex-wrap gap-2.5 ${className}`} data-share-url={tagged('copy')}>
   <button type="button" class="share-copy inline-flex items-center gap-2 rounded-full border border-ink/10 bg-surface-raised px-4 py-2.5 text-sm font-bold text-ink transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-400 hover:text-brand-700">
     <Link2 class="w-4 h-4 share-copy-icon" />
     <Check class="w-4 h-4 share-copy-done hidden" />

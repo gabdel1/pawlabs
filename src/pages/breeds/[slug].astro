@@ -64,6 +64,15 @@ const otherBreedCount = allBreeds.length - 1;
 const growth = breed.petType === 'dog' ? breedGrowthChart(breed.weightMin, breed.weightMax) : null;
 const imageUrl = getMediaUrl(breed.image as Media);
 
+/** Head-to-heads with one other breed, for the line under the header. The two newest are enough. */
+const headToHeads = (featuredIn ?? [])
+  .filter((c) => comparisonBreedIds(c).length === 2)
+  .flatMap((c) => {
+    const other = allBreeds.find((b) => b.id !== breed.id && comparisonBreedIds(c).includes(String(b.id)));
+    return other ? [{ slug: c.slug, name: other.name }] : [];
+  })
+  .slice(0, 2);
+
 /**
  * Share image: a 1200x630 card, not the square photo.
  *
@@ -303,8 +312,16 @@ const ANXIETY_STUDY_BREEDS = new Set([
           source="breed-profile"
           heading={`Does your dog look like ${/^[AEIOU]/i.test(breed.name) ? 'an' : 'a'} ${breed.name}?`}
           label="Upload a photo"
-          class="mb-8 reveal"
+          class={headToHeads.length ? 'mb-4 reveal' : 'mb-8 reveal'}
         />
+      )}
+      {headToHeads.length > 0 && (
+        <p class="mb-8 text-ink-light">
+          Torn between two breeds? See the {breed.name} side by side with the{' '}
+          {headToHeads.map((h, i) => (
+            <Fragment>{i > 0 && ' or the '}<a href={`/compare/${h.slug}`} class="font-semibold text-brand-700 underline underline-offset-2">{h.name}</a></Fragment>
+          ))}.
+        </p>
       )}
 
       <!-- Main Content Grid -->

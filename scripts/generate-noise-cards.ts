@@ -26,8 +26,8 @@ const TALL_DIR = path.join(ROOT, 'public/pins/noise');
 const CSV_FILE = path.join(ROOT, 'docs/growth/pinterest/noise-pins.csv');
 const INPUTS = [import.meta.filename, ...['firework', 'thunder'].map((k) => path.join(ROOT, `src/data/${k}-fear.json`))];
 
-/** The percentage a full bar stands for. */
-const SCALE = 60;
+/** The percentage a full bar stands for. The whole track is every dog, so half full means half the dogs. */
+const SCALE = 100;
 
 const args = process.argv.slice(2);
 const arg = (name: string) => args.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3);

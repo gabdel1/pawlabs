@@ -132,7 +132,7 @@ const jsonLd = JSON.stringify({
           line is the average for all dogs, {avg}%. {above.length} breeds are clearly above it and {below.length} clearly below. For
           the others, the survey cannot say.
         </p>
-        <FearTable rows={data.breeds} average={avg} scale={45} caption="Share of dogs often afraid of thunder, by breed" />
+        <FearTable rows={data.breeds} average={avg} caption="Share of dogs often afraid of thunder, by breed" />
         <p>
           The likely range (a 95% interval) shows how far chance alone could move each figure. Breeds
           whose ranges overlap a lot should be read as level.

@@ -1801,15 +1801,15 @@ const petCopy: Record<string, { emoji: string; label: string; blurb: string }> =
 
       // Every network points at the same stable result page, which is what
       // carries the og tags and the share card.
-      const resultUrl = `${window.location.origin}/quiz/result/${top.slug}`;
+      const resultUrl = (network: string) => `${window.location.origin}/quiz/result/${top.slug}?from=share-${network}`;
       const cardUrl = `${window.location.origin}/share/${top.slug}.jpg`;
       const shareText = `My perfect dog breed is the ${top.name}! 🐾 Find yours with the PawLabs breed quiz:`;
       const e = encodeURIComponent;
       const shareTargets = [
-        { key: 'x', label: 'X', href: `https://twitter.com/intent/tweet?text=${e(shareText)}&url=${e(resultUrl)}` },
-        { key: 'facebook', label: 'Facebook', href: `https://www.facebook.com/sharer/sharer.php?u=${e(resultUrl)}` },
-        { key: 'whatsapp', label: 'WhatsApp', href: `https://api.whatsapp.com/send?text=${e(`${shareText} ${resultUrl}`)}` },
-        { key: 'pinterest', label: 'Pinterest', href: `https://pinterest.com/pin/create/button/?url=${e(resultUrl)}&description=${e(shareText)}&media=${e(cardUrl)}` },
+        { key: 'x', label: 'X', href: `https://twitter.com/intent/tweet?text=${e(shareText)}&url=${e(resultUrl('x'))}` },
+        { key: 'facebook', label: 'Facebook', href: `https://www.facebook.com/sharer/sharer.php?u=${e(resultUrl('facebook'))}` },
+        { key: 'whatsapp', label: 'WhatsApp', href: `https://api.whatsapp.com/send?text=${e(`${shareText} ${resultUrl('whatsapp')}`)}` },
+        { key: 'pinterest', label: 'Pinterest', href: `https://pinterest.com/pin/create/button/?url=${e(resultUrl('pinterest'))}&description=${e(shareText)}&media=${e(cardUrl)}` },
       ];
 
       resultsMount.innerHTML = `
@@ -1931,18 +1931,18 @@ const petCopy: Record<string, { emoji: string; label: string; blurb: string }> =
             await navigator.share({
               title: 'PawLabs Breed Match',
               text: shareText,
-              url: resultUrl,
+              url: resultUrl('phone'),
             });
           } else {
             // clipboard API needs a secure context — fall back if unavailable.
-            await navigator.clipboard.writeText(resultUrl);
+            await navigator.clipboard.writeText(resultUrl('copy'));
             confirmCopied();
           }
           track('quiz_share', { method: 'native_or_copy', breed: top.name });
         } catch (err) {
           // AbortError just means the user dismissed the share sheet.
           if ((err as Error)?.name === 'AbortError') return;
-          window.prompt('Copy this link:', resultUrl);
+          window.prompt('Copy this link:', resultUrl('copy'));
         }
       });
 
