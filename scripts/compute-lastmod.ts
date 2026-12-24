@@ -62,6 +62,7 @@ const STATIC_ROUTES: Record<string, string> = {
   '/guides/dogs-and-fireworks': 'src/pages/guides/dogs-and-fireworks.astro',
   '/guides/dogs-scared-of-fireworks-by-breed': 'src/pages/guides/dogs-scared-of-fireworks-by-breed.astro',
   '/guides/dogs-scared-of-thunder-by-breed': 'src/pages/guides/dogs-scared-of-thunder-by-breed.astro',
+  '/guides/zurich-and-new-york-dogs': 'src/pages/guides/zurich-and-new-york-dogs.astro',
   '/guides/hypoallergenic-dogs': 'src/pages/guides/hypoallergenic-dogs.astro',
   '/guides/anxious-dog-breeds': 'src/pages/guides/anxious-dog-breeds.astro',
   '/guides/christmas-foods-for-dogs': 'src/pages/guides/christmas-foods-for-dogs.astro',

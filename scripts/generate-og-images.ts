@@ -170,6 +170,14 @@ const CARDS: CardSpec[] = [
     textWidth: 560,
   },
   {
+    name: 'zurich-and-new-york-dogs',
+    title: 'Which dogs live in Zurich and New York?',
+    subtitle: 'Counted from both cities’ dog registers.',
+    art: 'group-toy',
+    ground: '#F3DFE3',
+    textWidth: 560,
+  },
+  {
     name: 'guides',
     title: 'Dog guides, written from the research',
     subtitle: 'Fireworks, foods, anxiety and allergies.',

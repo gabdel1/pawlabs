@@ -75,4 +75,13 @@ export const GUIDES: Guide[] = [
     tint: '#e6d8ef',
     accent: 'var(--color-brand-800)',
   },
+  {
+    slug: 'zurich-and-new-york-dogs',
+    title: 'Which dogs live in Zurich and New York?',
+    shortName: 'Zurich and New York Dogs',
+    cardBlurb: 'Breeds rising and fading, counted from both cities’ dog registers.',
+    art: 'group-toy',
+    tint: '#f3dfe3',
+    accent: 'var(--color-brand-800)',
+  },
 ];

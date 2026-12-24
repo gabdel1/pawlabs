@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-24 — Which dogs live in Zurich and New York
+
+- New guide, `/guides/zurich-and-new-york-dogs`: 24 breeds and poodle crosses in Zurich's register from 2014 to 2025, beside New York's 2026 licence records. The counts are downloadable (`/data/city-dogs.csv`), and so is the script that makes them (`public/data/count-city-dogs.py`).
+- Zurich renamed breeds in 2025, so old and new names are added together. Its 87 small "Pudelpointers" of 2014 are counted as poodles.
+
 ## 2026-12-24 — Honest accuracy and bar scales, and head-to-heads linked higher up
 
 - The identifier's answer on accuracy quoted "about three times in four". That came from the site's own profile pictures, some of them generated, so it said nothing about visitors' photos. The figure is gone until there is a test on real, labelled photos.

@@ -1,0 +1,237 @@
+---
+/**
+ * Breeds in the dog registers of Zurich (2014 to 2025) and New York (2026).
+ *
+ * src/data/city-dogs.json is written by public/data/count-city-dogs.py, which
+ * visitors can download. Its header lists the counting rules. To update: run it,
+ * copy the JSON over, and check every number in the prose below; they are typed.
+ */
+import Layout from '../../layouts/Layout.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import PageStage from '../../components/PageStage.astro';
+import { SITE_URL } from '../../lib/seo';
+import data from '../../data/city-dogs.json';
+
+const PATH = '/guides/zurich-and-new-york-dogs';
+const CSV = '/data/city-dogs.csv';
+const CODE = '/data/count-city-dogs.py';
+const ZURICH = 'https://data.stadt-zuerich.ch/dataset/sid_stapo_hundebestand_od1001';
+const NEW_YORK = 'https://data.cityofnewyork.us/Health/NYC-Dog-Licensing-Dataset/nu7n-tubp';
+const title = 'Which Dogs Live in Zurich and New York?';
+const description =
+  'Counted from both cities’ open dog registers: poodle crosses in Zurich went from 79 to 577 in eleven years, the Lagotto tripled and Westies halved. With New York alongside.';
+
+const n = (v: number) => v.toLocaleString('en-GB');
+const zTotal = data.zurich.total.at(-1)!;
+const share = (v: number, total: number) => (v / total) * 100;
+
+const breed = (slug: string) => data.breeds.find((b) => b.slug === slug)!;
+const panels = [
+  { name: 'Poodle crosses', values: data.zurich.poodleCrosses },
+  { name: 'Pomeranian and small spitz', values: breed('pomeranian').zurich },
+  { name: 'Lagotto Romagnolo', values: breed('lagotto-romagnolo').zurich },
+  { name: 'French Bulldog', values: breed('french-bulldog').zurich },
+  { name: 'West Highland White Terrier', values: breed('west-highland-white-terrier').zurich },
+  { name: 'Cairn Terrier', values: breed('cairn-terrier').zurich },
+].map((p) => {
+  const top = Math.max(...p.values);
+  const points = p.values.map((v, i) => [4 + (i * 192) / (p.values.length - 1), 66 - (v / top) * 58]);
+  return { ...p, first: p.values[0], last: p.values.at(-1)!, line: points.map((c) => c.map((x) => x.toFixed(1)).join(',')).join(' '), end: points.at(-1)! };
+});
+
+const rows = data.breeds
+  .map((b) => {
+    const first = b.zurich[0];
+    const last = b.zurich.at(-1)!;
+    return { ...b, first, last, change: Math.round((last / first - 1) * 100), z: share(last, zTotal), ny: share(b.newYork, data.newYork.total) };
+  })
+  .sort((a, b) => b.last - a.last);
+const widest = 5;
+
+const jsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      '@id': `${SITE_URL}${PATH}#article`,
+      headline: title,
+      description,
+      url: `${SITE_URL}${PATH}`,
+      datePublished: '2026-12-24',
+      publisher: { '@type': 'Organization', name: 'PawLabs', url: SITE_URL },
+      citation: [ZURICH, NEW_YORK],
+    },
+    {
+      '@type': 'Dataset',
+      '@id': `${SITE_URL}${PATH}#dataset`,
+      name: 'Dog breeds in Zurich, 2014 to 2025, and New York, 2026',
+      description:
+        'Registered dogs of 24 breeds and of poodle crosses in the city of Zurich for each year from 2014 to 2025, and in New York City licence records for 2026. Renamed breeds are added together.',
+      url: `${SITE_URL}${PATH}`,
+      creator: { '@type': 'Organization', name: 'PawLabs', url: SITE_URL },
+      isBasedOn: [ZURICH, NEW_YORK],
+      spatialCoverage: ['Zurich, Switzerland', 'New York City, United States'],
+      temporalCoverage: '2014/2026',
+      license: 'https://creativecommons.org/licenses/by/4.0/',
+      distribution: { '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: `${SITE_URL}${CSV}` },
+    },
+  ],
+});
+---
+
+<Layout
+  title={`${title} | PawLabs`}
+  description={description}
+  ogTitle="Which dogs live in Zurich and New York?"
+  canonicalUrl={PATH}
+  ogImage="/og/zurich-and-new-york-dogs.png"
+  ogType="article"
+  jsonLd={[jsonLd]}
+>
+  <Nav />
+
+  <main id="content" class="min-h-screen bg-surface">
+    <PageStage flush width="60rem" art="group-toy" tint="#f3dfe3" title="Which dogs live in Zurich and New York?" items={[{ label: 'Home', href: '/' }, { label: 'Guides', href: '/guides' }, { label: 'Zurich and New York' }]}>
+      <p>
+        Both cities publish their dog registers. Zurich's goes back to 2014, so it shows breeds coming
+        and going. New York's shows how different two cities can be.
+      </p>
+    </PageStage>
+
+    <article class="max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+      <div class="glass-card rounded-2xl p-6 sm:p-8 breed-prose breed-prose-top">
+        <h2 id="short-answer">What the registers show</h2>
+        <ul>
+          <li><strong>Poodle crosses took off in Zurich.</strong> There were 79 in 2014 and 577 in 2025, about one dog in 17. New York has more still: about one in 12.</li>
+          <li><strong>The Lagotto is a Zurich dog.</strong> This curly Italian truffle dog tripled, from 48 to 144. It is 1.4% of Zurich's dogs and 0.09% of New York's.</li>
+          <li><strong>Pomeranians and other small spitz quadrupled</strong> in Zurich, from 81 to 340.</li>
+          <li><strong>Westies and Cairns are fading.</strong> West Highland White Terriers fell from 100 to 52 and Cairn Terriers from 52 to 17, while the number of dogs in the city rose 45%.</li>
+          <li><strong>The poodle leads in both cities</strong> once its sizes are added together and crosses are left out: 4.4% of dogs in Zurich and 4.6% in New York.</li>
+        </ul>
+
+        <h2 id="zurich">Eleven years in Zurich</h2>
+        <p>
+          Zurich had {n(data.zurich.total[0])} registered dogs at the end of 2014 and {n(zTotal)} at the end of 2025. Each
+          small chart starts at zero and has its own scale, so compare the shapes and read the size from
+          the numbers.
+        </p>
+        <div class="cd-panels not-prose">
+          {panels.map((p) => (
+            <figure class="cd-panel">
+              <figcaption>{p.name}</figcaption>
+              <svg viewBox="0 0 200 70" role="img" aria-label={`${p.name}: ${p.first} dogs in 2014, ${p.last} in 2025`}>
+                <line x1="4" x2="196" y1="66" y2="66" class="cd-base" />
+                <polyline points={p.line} class="cd-line" />
+                <circle cx={p.end[0]} cy={p.end[1]} r="4" class="cd-dot" />
+              </svg>
+              <p><span>2014: {p.first}</span><span>2025: <strong>{p.last}</strong></span></p>
+            </figure>
+          ))}
+        </div>
+        <p>
+          The French Bulldog shows the other pattern: it doubled, peaked in 2023 and has slipped since.
+        </p>
+
+        <h2 id="table">Both cities, breed by breed</h2>
+        <p>
+          The bars show each breed's share of all dogs in the city: Zurich at the end of 2025 above, New
+          York in 2026 below. Only dogs recorded as a single breed are counted here.
+        </p>
+        <div class="not-prose">
+          <p class="cd-key"><span><i class="cd-z" />Zurich, {n(zTotal)} dogs</span><span><i class="cd-ny" />New York, {n(data.newYork.total)} dogs</span></p>
+          <table class="cd-table">
+            <caption class="sr-only">Registered dogs by breed in Zurich and New York</caption>
+            <thead>
+              <tr>
+                <th scope="col">Breed</th>
+                <th scope="col">Share of the city's dogs</th>
+                <th scope="col" class="cd-num">Zurich, 2014 to 2025</th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((b) => (
+                <tr>
+                  <th scope="row"><a href={`/breeds/${b.slug}`}>{b.name}</a></th>
+                  <td>
+                    <span class="cd-row" title={`Zurich: ${n(b.last)} dogs`}><span class="cd-track"><span class="cd-bar cd-z" style={`width:${((b.z / widest) * 100).toFixed(1)}%`} /></span><span class="cd-pct"><span class="sr-only">Zurich </span>{b.z.toFixed(1)}%</span></span>
+                    <span class="cd-row" title={`New York: ${n(b.newYork)} dogs`}><span class="cd-track"><span class="cd-bar cd-ny" style={`width:${((b.ny / widest) * 100).toFixed(1)}%`} /></span><span class="cd-pct"><span class="sr-only">New York </span>{b.ny < 0.1 ? b.ny.toFixed(2) : b.ny.toFixed(1)}%</span></span>
+                  </td>
+                  <td class="cd-num">{b.first} to {b.last}<span>{b.change > 0 ? `+${b.change}%` : b.change < 0 ? `−${-b.change}%` : 'about the same'}</span></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p>
+          One gap has a legal reason. Pit bull types and their crosses make up {share(data.newYork.pitBullTypes, data.newYork.total).toFixed(1)}% of New York's
+          records. The canton of Zurich has
+          <a href="https://www.zh.ch/de/umwelt-tiere/tiere/haustiere-heimtiere/hunde/verbotene-hunderassen.html" rel="noopener">banned them since 2010</a>, and
+          added the Rottweiler in January 2025.
+        </p>
+
+        <h2 id="method">How the counting was done</h2>
+        <ul>
+          <li><strong>One breed only.</strong> A dog with a second breed recorded counts as a cross, not as either breed. Counting by the first breed alone gives higher totals: 641 Labradors in Zurich, for example, against {breed('labrador-retriever').zurich.at(-1)} here.</li>
+          <li><strong>Old and new names added together.</strong> Zurich changed systems in 2025 and renamed many breeds. "Lagotto Romagnolo" became "Wasserhund der Romagna", so on its own the old name looks as if it died out.</li>
+          <li><strong>Mislabelled poodles.</strong> In 2014 the register lists 88 Pudelpointers, a large gun dog, but marks 87 of them as small, and many as apricot, white or silver. They are counted as poodles. Without that step the poodle's rise would look much steeper than it was.</li>
+          <li><strong>Licences are not dogs.</strong> New York lists licence periods, so a renewal appears twice. Records with the same name, birth year, breed and postcode count once.</li>
+        </ul>
+
+        <h2 id="limits">What this cannot tell you</h2>
+        <ul>
+          <li>The breed is what the register says, not the result of a DNA test. Zurich lists {n(1322)} dogs as undetermined, and New York lists {n(data.newYork.unknown)} as unknown.</li>
+          <li>Zurich now records a second breed far more often: for 24% of dogs in 2025 against 9% in 2014. Part of the rise in poodle crosses may be better record keeping, and some breeds in the table may look lower for the same reason. Poodle crosses still grew faster than crosses as a whole.</li>
+          <li>New York's data covers licensed dogs only, so any dog without a licence is missing.</li>
+          <li>Small numbers jump about. The Cairn Terrier's fall is 35 dogs.</li>
+        </ul>
+
+        <h2 id="use">Use the figures</h2>
+        <p>
+          <a href={CSV} download="city-dogs.csv">Download the counts (CSV)</a> or
+          <a href={CODE} download="count-city-dogs.py">the Python script that made them</a>. It fetches both
+          registers and needs nothing installed besides Python. Both are free to reuse under the
+          <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">Creative Commons Attribution 4.0</a>
+          licence, with a link to this page.
+        </p>
+
+        <h2 id="sources">Sources</h2>
+        <ul>
+          <li><a href={ZURICH} rel="noopener">Hundebestände der Stadt Zürich, seit 2014</a>, city police dog register, Open Data Zürich (public domain, CC0). Counts are for 31 December of each year.</li>
+          <li><a href={NEW_YORK} rel="noopener">NYC Dog Licensing Dataset</a>, Department of Health and Mental Hygiene, NYC Open Data. Records for {data.newYork.year}, as updated in July {data.newYork.year}.</li>
+        </ul>
+      </div>
+    </article>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  .cd-panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 1.25rem 0; }
+  @media (min-width: 640px) { .cd-panels { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .cd-panel { margin: 0; padding: 0.75rem; border-radius: 0.75rem; background: color-mix(in srgb, var(--color-ink) 3%, transparent); display: flex; flex-direction: column; }
+  .cd-panel figcaption { font-size: 0.8rem; font-weight: 600; color: var(--color-ink); line-height: 1.3; min-height: 2.6em; }
+  .cd-panel svg { width: 100%; height: auto; margin: 0.25rem 0; overflow: visible; }
+  .cd-panel p { display: flex; justify-content: space-between; margin: 0; font-size: 0.75rem; color: var(--color-ink-muted); font-variant-numeric: tabular-nums; }
+  .cd-panel strong { color: var(--color-ink); }
+  .cd-base { stroke: color-mix(in srgb, var(--color-ink) 18%, transparent); stroke-width: 1; }
+  .cd-line { fill: none; stroke: var(--color-brand-700); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .cd-dot { fill: var(--color-brand-700); }
+  .cd-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; margin: 0.5rem 0 1.25rem; }
+  .cd-table th, .cd-table td { text-align: left; padding: 0.5rem 0.75rem 0.5rem 0; vertical-align: top; }
+  .cd-table thead th { color: var(--color-ink-muted); font-weight: 600; border-bottom: 1px solid color-mix(in srgb, var(--color-ink) 12%, transparent); }
+  .cd-table tbody tr { border-bottom: 1px solid color-mix(in srgb, var(--color-ink) 6%, transparent); }
+  .cd-table tbody th { font-weight: 600; width: 32%; }
+  .cd-table tbody th a { color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-brand-300); text-underline-offset: 3px; }
+  .cd-row { display: flex; align-items: center; gap: 0.5rem; }
+  .cd-track { flex: 1; height: 8px; min-width: 3rem; }
+  .cd-bar { display: block; height: 8px; min-width: 2px; border-radius: 0 4px 4px 0; }
+  .cd-z { background: var(--color-brand-600); }
+  .cd-ny { background: #B8650F; }
+  .cd-pct { width: 3rem; text-align: right; font-size: 0.78rem; color: var(--color-ink); font-variant-numeric: tabular-nums; }
+  .cd-table .cd-num { text-align: right; padding-right: 0; font-variant-numeric: tabular-nums; }
+  .cd-num span { display: block; font-size: 0.75rem; color: var(--color-ink-muted); }
+  .cd-key { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin: 1rem 0 0; font-size: 0.8rem; color: var(--color-ink-muted); }
+  .cd-key i { display: inline-block; width: 0.75rem; height: 0.75rem; border-radius: 3px; margin-right: 0.4rem; vertical-align: -1px; }
+</style>

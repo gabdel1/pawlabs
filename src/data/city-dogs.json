@@ -1,0 +1,525 @@
+{
+ "zurich": {
+  "total": [
+   6978,
+   6928,
+   7154,
+   7399,
+   7647,
+   7841,
+   8574,
+   9173,
+   9512,
+   9837,
+   9974,
+   10091
+  ],
+  "secondBreed": [
+   614,
+   601,
+   667,
+   734,
+   826,
+   925,
+   1146,
+   1416,
+   1683,
+   1943,
+   2273,
+   2423
+  ],
+  "poodleCrosses": [
+   79,
+   78,
+   81,
+   92,
+   113,
+   128,
+   186,
+   266,
+   346,
+   408,
+   500,
+   577
+  ]
+ },
+ "newYork": {
+  "year": 2026,
+  "total": 89041,
+  "poodleCrosses": 7256,
+  "pitBullTypes": 4280,
+  "unknown": 7602
+ },
+ "years": [
+  2014,
+  2015,
+  2016,
+  2017,
+  2018,
+  2019,
+  2020,
+  2021,
+  2022,
+  2023,
+  2024,
+  2025
+ ],
+ "breeds": [
+  {
+   "name": "Poodle (all sizes)",
+   "slug": "poodle",
+   "zurich": [
+    243,
+    239,
+    240,
+    233,
+    229,
+    231,
+    257,
+    299,
+    321,
+    362,
+    413,
+    445
+   ],
+   "newYork": 4055
+  },
+  {
+   "name": "Dachshund (all types)",
+   "slug": "dachshund",
+   "zurich": [
+    193,
+    185,
+    189,
+    198,
+    220,
+    197,
+    231,
+    255,
+    279,
+    308,
+    310,
+    340
+   ],
+   "newYork": 1995
+  },
+  {
+   "name": "Pomeranian and small spitz",
+   "slug": "pomeranian",
+   "zurich": [
+    81,
+    80,
+    125,
+    145,
+    165,
+    199,
+    231,
+    268,
+    295,
+    331,
+    340,
+    340
+   ],
+   "newYork": 1497
+  },
+  {
+   "name": "Lagotto Romagnolo",
+   "slug": "lagotto-romagnolo",
+   "zurich": [
+    48,
+    50,
+    54,
+    60,
+    67,
+    87,
+    103,
+    119,
+    128,
+    138,
+    139,
+    144
+   ],
+   "newYork": 83
+  },
+  {
+   "name": "Labrador Retriever",
+   "slug": "labrador-retriever",
+   "zurich": [
+    389,
+    383,
+    381,
+    380,
+    383,
+    386,
+    415,
+    415,
+    434,
+    433,
+    413,
+    389
+   ],
+   "newYork": 2490
+  },
+  {
+   "name": "Golden Retriever",
+   "slug": "golden-retriever",
+   "zurich": [
+    151,
+    141,
+    128,
+    136,
+    130,
+    127,
+    142,
+    153,
+    157,
+    182,
+    185,
+    191
+   ],
+   "newYork": 1476
+  },
+  {
+   "name": "French Bulldog",
+   "slug": "french-bulldog",
+   "zurich": [
+    169,
+    179,
+    212,
+    243,
+    278,
+    303,
+    338,
+    347,
+    354,
+    364,
+    338,
+    317
+   ],
+   "newYork": 1680
+  },
+  {
+   "name": "Chihuahua",
+   "slug": "chihuahua",
+   "zurich": [
+    471,
+    463,
+    488,
+    530,
+    536,
+    538,
+    527,
+    505,
+    492,
+    471,
+    440,
+    437
+   ],
+   "newYork": 3024
+  },
+  {
+   "name": "Maltese",
+   "slug": "maltese",
+   "zurich": [
+    168,
+    170,
+    181,
+    189,
+    189,
+    187,
+    200,
+    222,
+    222,
+    214,
+    213,
+    217
+   ],
+   "newYork": 1887
+  },
+  {
+   "name": "Yorkshire Terrier",
+   "slug": "yorkshire-terrier",
+   "zurich": [
+    269,
+    283,
+    286,
+    296,
+    292,
+    283,
+    292,
+    289,
+    299,
+    303,
+    290,
+    270
+   ],
+   "newYork": 3635
+  },
+  {
+   "name": "Shih Tzu",
+   "slug": "shih-tzu",
+   "zurich": [
+    64,
+    68,
+    72,
+    76,
+    68,
+    72,
+    77,
+    75,
+    82,
+    94,
+    93,
+    93
+   ],
+   "newYork": 3640
+  },
+  {
+   "name": "Havanese",
+   "slug": "havanese",
+   "zurich": [
+    49,
+    51,
+    63,
+    71,
+    77,
+    68,
+    74,
+    79,
+    84,
+    85,
+    90,
+    95
+   ],
+   "newYork": 1249
+  },
+  {
+   "name": "Jack Russell Terrier",
+   "slug": "jack-russell-terrier",
+   "zurich": [
+    280,
+    278,
+    266,
+    260,
+    257,
+    246,
+    244,
+    233,
+    224,
+    235,
+    222,
+    225
+   ],
+   "newYork": 686
+  },
+  {
+   "name": "Pug",
+   "slug": "pug",
+   "zurich": [
+    165,
+    167,
+    161,
+    167,
+    165,
+    170,
+    173,
+    174,
+    161,
+    154,
+    145,
+    134
+   ],
+   "newYork": 586
+  },
+  {
+   "name": "Border Collie",
+   "slug": "border-collie",
+   "zurich": [
+    74,
+    74,
+    68,
+    73,
+    77,
+    87,
+    91,
+    111,
+    107,
+    97,
+    90,
+    92
+   ],
+   "newYork": 377
+  },
+  {
+   "name": "Beagle",
+   "slug": "beagle",
+   "zurich": [
+    77,
+    80,
+    90,
+    103,
+    104,
+    95,
+    98,
+    113,
+    104,
+    110,
+    102,
+    102
+   ],
+   "newYork": 957
+  },
+  {
+   "name": "Shiba Inu",
+   "slug": "shiba-inu",
+   "zurich": [
+    18,
+    19,
+    19,
+    25,
+    30,
+    38,
+    46,
+    59,
+    67,
+    77,
+    79,
+    84
+   ],
+   "newYork": 901
+  },
+  {
+   "name": "Cavalier King Charles Spaniel",
+   "slug": "cavalier-king-charles-spaniel",
+   "zurich": [
+    30,
+    26,
+    28,
+    26,
+    29,
+    36,
+    42,
+    47,
+    56,
+    60,
+    61,
+    62
+   ],
+   "newYork": 920
+  },
+  {
+   "name": "Husky",
+   "slug": "siberian-husky",
+   "zurich": [
+    29,
+    31,
+    36,
+    34,
+    30,
+    36,
+    43,
+    49,
+    49,
+    52,
+    46,
+    42
+   ],
+   "newYork": 922
+  },
+  {
+   "name": "Vizsla",
+   "slug": "vizsla",
+   "zurich": [
+    22,
+    24,
+    25,
+    25,
+    30,
+    31,
+    42,
+    48,
+    51,
+    54,
+    52,
+    57
+   ],
+   "newYork": 145
+  },
+  {
+   "name": "Whippet",
+   "slug": "whippet",
+   "zurich": [
+    25,
+    24,
+    26,
+    25,
+    19,
+    21,
+    27,
+    29,
+    30,
+    38,
+    43,
+    43
+   ],
+   "newYork": 106
+  },
+  {
+   "name": "West Highland White Terrier",
+   "slug": "west-highland-white-terrier",
+   "zurich": [
+    100,
+    95,
+    89,
+    80,
+    75,
+    69,
+    67,
+    65,
+    61,
+    56,
+    54,
+    52
+   ],
+   "newYork": 281
+  },
+  {
+   "name": "Cairn Terrier",
+   "slug": "cairn-terrier",
+   "zurich": [
+    52,
+    52,
+    47,
+    42,
+    35,
+    30,
+    30,
+    27,
+    27,
+    23,
+    19,
+    17
+   ],
+   "newYork": 208
+  },
+  {
+   "name": "Pekingese",
+   "slug": "pekingese",
+   "zurich": [
+    81,
+    79,
+    75,
+    71,
+    68,
+    69,
+    67,
+    64,
+    52,
+    45,
+    34,
+    28
+   ],
+   "newYork": 187
+  }
+ ]
+}
