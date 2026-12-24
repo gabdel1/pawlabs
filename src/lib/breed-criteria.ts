@@ -16,7 +16,8 @@ export interface Criterion {
   most: string;
   /** "The Beagle ___" when it scores lowest of three or four. */
   least: string;
-  value: (t: Traits) => number | null;
+  /** `size` is the breed's size, as the CMS value or its label. Only some scores need it. */
+  value: (t: Traits, size?: string | null) => number | null;
 }
 
 const score = (key: string) => (t: Traits) => (typeof t?.[key] === 'number' ? (t[key] as number) : null);
@@ -25,18 +26,33 @@ const flipped = (key: string) => (t: Traits) => {
   return v == null ? null : 11 - v;
 };
 
+/**
+ * What a dog's size does to its apartment score: how well that size fits, and the
+ * most it can reach. However quiet it is, a big dog is never better than workable.
+ * Checked against what the breed profiles say about apartments.
+ */
+const ROOM: Record<string, { fits: number; most: number }> = {
+  small: { fits: 10, most: 10 },
+  medium: { fits: 7, most: 10 },
+  large: { fits: 4, most: 5 },
+  giant: { fits: 1, most: 4 },
+};
+
 export const CRITERIA: Record<string, Criterion> = {
   lowShedding: { label: 'Low Shedding', hint: 'Higher means less loose hair', more: 'sheds less', most: 'sheds least', least: 'sheds most', value: flipped('sheddingLevel') },
   easyGrooming: { label: 'Easy Grooming', hint: 'Higher means less coat care', more: 'needs less grooming', most: 'needs the least grooming', least: 'needs the most grooming', value: flipped('groomingNeeds') },
   apartmentFriendly: {
     label: 'Apartment Friendly',
-    hint: 'Adaptable, quieter dogs score higher',
+    hint: 'Smaller, calmer, quieter dogs score higher',
     more: 'suits an apartment better',
     most: 'suits an apartment best',
     least: 'suits an apartment least',
-    value: (t) => {
-      const parts = [score('adaptability')(t), flipped('barkingLevel')(t)].filter((v): v is number => v != null);
-      return parts.length ? Math.round(parts.reduce((a, b) => a + b, 0) / parts.length) : null;
+    value: (t, size) => {
+      const parts = [score('adaptability')(t), flipped('barkingLevel')(t), flipped('energyLevel')(t)];
+      const room = ROOM[(size ?? '').toLowerCase()];
+      if (!room || parts.some((v) => v == null)) return null;
+      const mean = (parts as number[]).reduce((a, b) => a + b, room.fits) / 4;
+      return Math.min(Math.round(mean), room.most);
     },
   },
   childFriendly: { label: 'Child Friendly', hint: 'Patient and comfortable with children', more: 'scores higher with children', most: 'scores highest with children', least: 'scores lowest with children', value: score('childFriendly') },

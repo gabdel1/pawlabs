@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-24 — Apartment score takes size and energy into account
+
+- The "Apartment Friendly" score on `/compare` and in comparison articles used only adaptability and barking, so quiet big dogs scored high: 8 for the Scottish Deerhound, whose profile calls it a poor apartment dog. It now also counts energy and size, and tops out at 5 for large breeds and 4 for giant ones.
+- Seven breeds labelled Large were called "giant" in their profile questions. They now say "very large".
+
 ## 2026-12-24 — Comparison results redesigned
 
 - `/compare` shows the chosen breeds as photo cards, then the biggest differences in words, then a named bar per breed for eight scores. The old table's styles never reached it, so it showed as bare text and ran off the side on phones.

@@ -31,7 +31,7 @@ function differences(breeds: FaceoffBreed[], keys: string[]): string {
     .flatMap((key) => {
       const c = CRITERIA[key];
       const ranked = breeds
-        .map((b, i) => ({ i, name: b.name, v: c.value(b.traits) }))
+        .map((b, i) => ({ i, name: b.name, v: c.value(b.traits, b.size) }))
         .filter((e): e is { i: number; name: string; v: number } => e.v != null)
         .sort((a, b) => b.v - a.v);
       if (ranked.length < breeds.length) return [];
@@ -77,7 +77,7 @@ export function renderFaceoff(breeds: FaceoffBreed[], criteria: string[] = DEFAU
       const c = CRITERIA[key];
       const rows = breeds
         .map((b, i) => {
-          const v = c.value(b.traits);
+          const v = c.value(b.traits, b.size);
           return `<li class="fo-c${i}"><span class="fo-who">${esc(b.name)}</span><span class="fo-score">${v ?? 'No score'}</span>
           <span class="fo-bar" aria-hidden="true"><span style="width:${(v ?? 0) * 10}%"></span></span></li>`;
         })

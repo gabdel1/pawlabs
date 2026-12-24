@@ -67,7 +67,7 @@ const rows = breeds.map((breed) => ({ ...faceoffBreed(breed), thumb: breedPhoto(
                 </div>
               </th>
               {criteria.map((key) => {
-                const value = CRITERIA[key].value(breed.traits);
+                const value = CRITERIA[key].value(breed.traits, breed.size);
                 return (
                   <td data-cell={key} data-value={value ?? ''}>
                     <span class="bct-label" aria-hidden="true">{CRITERIA[key].label}</span>
