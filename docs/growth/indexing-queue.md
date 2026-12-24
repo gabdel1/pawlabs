@@ -22,6 +22,7 @@ changed since. The list is a snapshot and does not update itself.
 ## Before New Year's Eve (do this first)
 
 https://pawlabs.org/guides/dogs-scared-of-fireworks-by-breed
+https://pawlabs.org/guides/dogs-scared-of-thunder-by-breed
 
 ## Day 1
 

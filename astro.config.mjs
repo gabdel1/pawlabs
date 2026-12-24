@@ -102,6 +102,8 @@ export default defineConfig({
         // Quiz result pages carry noindex — a sitemap must never advertise a
         // URL we are asking search engines to drop.
         !page.includes('/quiz/result/') &&
+        // Same for the per-breed noise cards: made to be shared, not searched for.
+        !page.includes('/noise-fear/') &&
         (donateEnabled || !/\/donate\/?$/.test(page)) &&
         // Low-demand comparisons carry noindex; keep them out of the sitemap too.
         ![...noindexedComparisons].some((slug) => page.includes(`/compare/${slug}`)) &&

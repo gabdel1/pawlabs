@@ -61,6 +61,12 @@ Every published breed has a photo and a pin since 2026-11-30. A breed added
 later gets its pin in the next build once it has a photo in the CMS; rerun
 `npm run pins:csv` afterwards for an upload file that includes it.
 
+## Uploading the fireworks and thunder pins
+
+`pinterest/noise-pins.csv` has 65 pins, one per breed, ten a day from 25 to 31
+December 2026, on the same **Dog Breeds** board. Upload it the same way. If the
+start date has passed: `npx tsx scripts/generate-noise-cards.ts --csv --start=YYYY-MM-DD`.
+
 ## What to measure
 
 Give it thirty days, then look at:

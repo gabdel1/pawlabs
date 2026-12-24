@@ -1,8 +1,8 @@
 ---
 /**
- * Share row for a quiz match.
+ * Share row for a quiz match or a breed's noise card.
  *
- * All five targets point at the same canonical /quiz/result/<slug> URL so a
+ * All five targets point at the one URL passed in, so a
  * share from any network lands on the same real page. Copy-link falls back to a
  * hidden input + execCommand where the async clipboard API is unavailable
  * (older Safari, and any non-secure context).
@@ -15,12 +15,14 @@ interface Props {
   breedName: string;
   /** Absolute URL of the share card — Pinterest requires an image. */
   imageUrl?: string;
+  /** Message sent with the link. Defaults to the quiz match. */
+  text?: string;
   class?: string;
 }
 
-const { url, breedName, imageUrl, class: className = '' } = Astro.props;
+const { url, breedName, imageUrl, text: customText, class: className = '' } = Astro.props;
 
-const text = `My perfect dog breed is the ${breedName}! 🐾 Find yours with the PawLabs breed quiz:`;
+const text = customText ?? `My perfect dog breed is the ${breedName}! 🐾 Find yours with the PawLabs breed quiz:`;
 
 const enc = encodeURIComponent;
 

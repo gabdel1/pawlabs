@@ -1,0 +1,797 @@
+{
+ "allDogs": {
+  "dogs": 13715,
+  "often": 2285,
+  "pct": 16.7,
+  "ungraded": 1001
+ },
+ "mixed": {
+  "dogs": 418,
+  "often": 124,
+  "pct": 29.7
+ },
+ "ages": [
+  {
+   "label": "Under 1 year",
+   "dogs": 1150,
+   "often": 38,
+   "pct": 3.3
+  },
+  {
+   "label": "1 year",
+   "dogs": 1982,
+   "often": 143,
+   "pct": 7.2
+  },
+  {
+   "label": "2 to 3 years",
+   "dogs": 3413,
+   "often": 351,
+   "pct": 10.3
+  },
+  {
+   "label": "4 to 7 years",
+   "dogs": 4551,
+   "often": 955,
+   "pct": 21.0
+  },
+  {
+   "label": "8 years and over",
+   "dogs": 2619,
+   "often": 798,
+   "pct": 30.5
+  }
+ ],
+ "breeds": [
+  {
+   "name": "Bearded Collie",
+   "slug": "bearded-collie",
+   "dogs": 52,
+   "often": 22,
+   "pct": 42.3,
+   "low": 30,
+   "high": 56,
+   "mark": "above"
+  },
+  {
+   "name": "Lagotto Romagnolo",
+   "slug": "lagotto-romagnolo",
+   "dogs": 248,
+   "often": 83,
+   "pct": 33.5,
+   "low": 28,
+   "high": 40,
+   "mark": "above"
+  },
+  {
+   "name": "Cairn Terrier",
+   "slug": "cairn-terrier",
+   "dogs": 105,
+   "often": 34,
+   "pct": 32.4,
+   "low": 24,
+   "high": 42,
+   "mark": "above"
+  },
+  {
+   "name": "Jack Russell Terrier",
+   "slug": "jack-russell-terrier",
+   "dogs": 177,
+   "often": 51,
+   "pct": 28.8,
+   "low": 23,
+   "high": 36,
+   "mark": "above"
+  },
+  {
+   "name": "Soft Coated Wheaten Terrier",
+   "slug": "soft-coated-wheaten-terrier",
+   "dogs": 351,
+   "often": 100,
+   "pct": 28.5,
+   "low": 24,
+   "high": 33,
+   "mark": "above"
+  },
+  {
+   "name": "Samoyed",
+   "slug": "samoyed",
+   "dogs": 109,
+   "often": 30,
+   "pct": 27.5,
+   "low": 20,
+   "high": 37,
+   "mark": "above"
+  },
+  {
+   "name": "Parson Russell Terrier",
+   "slug": "parson-russell-terrier",
+   "dogs": 111,
+   "often": 29,
+   "pct": 26.1,
+   "low": 19,
+   "high": 35,
+   "mark": "above"
+  },
+  {
+   "name": "Swedish Vallhund",
+   "slug": "swedish-vallhund",
+   "dogs": 77,
+   "often": 20,
+   "pct": 26.0,
+   "low": 17,
+   "high": 37,
+   "mark": "above"
+  },
+  {
+   "name": "Pembroke Welsh Corgi",
+   "slug": "pembroke-welsh-corgi",
+   "dogs": 112,
+   "often": 29,
+   "pct": 25.9,
+   "low": 19,
+   "high": 35,
+   "mark": "above"
+  },
+  {
+   "name": "Belgian Tervuren",
+   "slug": "belgian-tervuren",
+   "dogs": 96,
+   "often": 24,
+   "pct": 25.0,
+   "low": 17,
+   "high": 35,
+   "mark": "above"
+  },
+  {
+   "name": "Nederlandse Kooikerhondje",
+   "slug": "nederlandse-kooikerhondje",
+   "dogs": 57,
+   "often": 14,
+   "pct": 24.6,
+   "low": 15,
+   "high": 37,
+   "mark": "near"
+  },
+  {
+   "name": "German Spitz, small (Kleinspitz)",
+   "slug": null,
+   "dogs": 71,
+   "often": 17,
+   "pct": 23.9,
+   "low": 16,
+   "high": 35,
+   "mark": "near"
+  },
+  {
+   "name": "Rough Collie",
+   "slug": "collie",
+   "dogs": 249,
+   "often": 58,
+   "pct": 23.3,
+   "low": 18,
+   "high": 29,
+   "mark": "above"
+  },
+  {
+   "name": "Havanese",
+   "slug": "havanese",
+   "dogs": 87,
+   "often": 20,
+   "pct": 23.0,
+   "low": 15,
+   "high": 33,
+   "mark": "near"
+  },
+  {
+   "name": "Finnish Lapphund",
+   "slug": "finnish-lapphund",
+   "dogs": 538,
+   "often": 121,
+   "pct": 22.5,
+   "low": 19,
+   "high": 26,
+   "mark": "above"
+  },
+  {
+   "name": "Coton de Tulear",
+   "slug": "coton-de-tulear",
+   "dogs": 129,
+   "often": 28,
+   "pct": 21.7,
+   "low": 15,
+   "high": 30,
+   "mark": "near"
+  },
+  {
+   "name": "Tibetan Spaniel",
+   "slug": "tibetan-spaniel",
+   "dogs": 75,
+   "often": 16,
+   "pct": 21.3,
+   "low": 14,
+   "high": 32,
+   "mark": "near"
+  },
+  {
+   "name": "Golden Retriever",
+   "slug": "golden-retriever",
+   "dogs": 176,
+   "often": 37,
+   "pct": 21.0,
+   "low": 16,
+   "high": 28,
+   "mark": "near"
+  },
+  {
+   "name": "Belgian Sheepdog (Groenendael)",
+   "slug": "belgian-sheepdog",
+   "dogs": 59,
+   "often": 12,
+   "pct": 20.3,
+   "low": 12,
+   "high": 32,
+   "mark": "near"
+  },
+  {
+   "name": "Nova Scotia Duck Tolling Retriever",
+   "slug": "nova-scotia-duck-tolling-retriever",
+   "dogs": 149,
+   "often": 30,
+   "pct": 20.1,
+   "low": 14,
+   "high": 27,
+   "mark": "near"
+  },
+  {
+   "name": "Welsh Springer Spaniel",
+   "slug": "welsh-springer-spaniel",
+   "dogs": 66,
+   "often": 13,
+   "pct": 19.7,
+   "low": 12,
+   "high": 31,
+   "mark": "near"
+  },
+  {
+   "name": "Schipperke",
+   "slug": "schipperke",
+   "dogs": 74,
+   "often": 14,
+   "pct": 18.9,
+   "low": 12,
+   "high": 29,
+   "mark": "near"
+  },
+  {
+   "name": "White Swiss Shepherd",
+   "slug": null,
+   "dogs": 148,
+   "often": 28,
+   "pct": 18.9,
+   "low": 13,
+   "high": 26,
+   "mark": "near"
+  },
+  {
+   "name": "Cardigan Welsh Corgi",
+   "slug": "cardigan-welsh-corgi",
+   "dogs": 85,
+   "often": 16,
+   "pct": 18.8,
+   "low": 12,
+   "high": 28,
+   "mark": "near"
+  },
+  {
+   "name": "German Spitz, medium (Mittelspitz)",
+   "slug": null,
+   "dogs": 139,
+   "often": 26,
+   "pct": 18.7,
+   "low": 13,
+   "high": 26,
+   "mark": "near"
+  },
+  {
+   "name": "Staffordshire Bull Terrier",
+   "slug": "staffordshire-bull-terrier",
+   "dogs": 200,
+   "often": 37,
+   "pct": 18.5,
+   "low": 14,
+   "high": 24,
+   "mark": "near"
+  },
+  {
+   "name": "Beagle",
+   "slug": "beagle",
+   "dogs": 60,
+   "often": 11,
+   "pct": 18.3,
+   "low": 11,
+   "high": 30,
+   "mark": "near"
+  },
+  {
+   "name": "Tibetan Terrier",
+   "slug": "tibetan-terrier",
+   "dogs": 104,
+   "often": 19,
+   "pct": 18.3,
+   "low": 12,
+   "high": 27,
+   "mark": "near"
+  },
+  {
+   "name": "Dachshund, smooth",
+   "slug": "dachshund",
+   "dogs": 55,
+   "often": 10,
+   "pct": 18.2,
+   "low": 10,
+   "high": 30,
+   "mark": "near"
+  },
+  {
+   "name": "Border Collie",
+   "slug": "border-collie",
+   "dogs": 268,
+   "often": 48,
+   "pct": 17.9,
+   "low": 14,
+   "high": 23,
+   "mark": "near"
+  },
+  {
+   "name": "Cavalier King Charles Spaniel",
+   "slug": "cavalier-king-charles-spaniel",
+   "dogs": 101,
+   "often": 18,
+   "pct": 17.8,
+   "low": 12,
+   "high": 26,
+   "mark": "near"
+  },
+  {
+   "name": "American Akita",
+   "slug": "akita",
+   "dogs": 63,
+   "often": 11,
+   "pct": 17.5,
+   "low": 10,
+   "high": 29,
+   "mark": "near"
+  },
+  {
+   "name": "Doberman Pinscher",
+   "slug": "doberman-pinscher",
+   "dogs": 69,
+   "often": 12,
+   "pct": 17.4,
+   "low": 10,
+   "high": 28,
+   "mark": "near"
+  },
+  {
+   "name": "Irish Wolfhound",
+   "slug": "irish-wolfhound",
+   "dogs": 53,
+   "often": 9,
+   "pct": 17.0,
+   "low": 9,
+   "high": 29,
+   "mark": "near"
+  },
+  {
+   "name": "Miniature Schnauzer",
+   "slug": "miniature-schnauzer",
+   "dogs": 255,
+   "often": 43,
+   "pct": 16.9,
+   "low": 13,
+   "high": 22,
+   "mark": "near"
+  },
+  {
+   "name": "Australian Terrier",
+   "slug": "australian-terrier",
+   "dogs": 72,
+   "often": 12,
+   "pct": 16.7,
+   "low": 10,
+   "high": 27,
+   "mark": "near"
+  },
+  {
+   "name": "Dachshund, wirehaired",
+   "slug": "dachshund",
+   "dogs": 104,
+   "often": 17,
+   "pct": 16.3,
+   "low": 10,
+   "high": 25,
+   "mark": "near"
+  },
+  {
+   "name": "Smooth Collie",
+   "slug": "collie",
+   "dogs": 203,
+   "often": 33,
+   "pct": 16.3,
+   "low": 12,
+   "high": 22,
+   "mark": "near"
+  },
+  {
+   "name": "Australian Kelpie",
+   "slug": null,
+   "dogs": 69,
+   "often": 11,
+   "pct": 15.9,
+   "low": 9,
+   "high": 26,
+   "mark": "near"
+  },
+  {
+   "name": "Newfoundland",
+   "slug": "newfoundland",
+   "dogs": 57,
+   "often": 9,
+   "pct": 15.8,
+   "low": 9,
+   "high": 27,
+   "mark": "near"
+  },
+  {
+   "name": "Shetland Sheepdog",
+   "slug": "shetland-sheepdog",
+   "dogs": 411,
+   "often": 64,
+   "pct": 15.6,
+   "low": 12,
+   "high": 19,
+   "mark": "near"
+  },
+  {
+   "name": "Whippet",
+   "slug": "whippet",
+   "dogs": 169,
+   "often": 26,
+   "pct": 15.4,
+   "low": 11,
+   "high": 22,
+   "mark": "near"
+  },
+  {
+   "name": "Australian Shepherd",
+   "slug": "australian-shepherd",
+   "dogs": 176,
+   "often": 27,
+   "pct": 15.3,
+   "low": 11,
+   "high": 21,
+   "mark": "near"
+  },
+  {
+   "name": "Brittany",
+   "slug": "brittany-spaniel",
+   "dogs": 60,
+   "often": 9,
+   "pct": 15.0,
+   "low": 8,
+   "high": 26,
+   "mark": "near"
+  },
+  {
+   "name": "Boston Terrier",
+   "slug": "boston-terrier",
+   "dogs": 77,
+   "often": 11,
+   "pct": 14.3,
+   "low": 8,
+   "high": 24,
+   "mark": "near"
+  },
+  {
+   "name": "Giant Schnauzer",
+   "slug": "giant-schnauzer",
+   "dogs": 81,
+   "often": 11,
+   "pct": 13.6,
+   "low": 8,
+   "high": 23,
+   "mark": "near"
+  },
+  {
+   "name": "Spanish Water Dog",
+   "slug": "spanish-water-dog",
+   "dogs": 251,
+   "often": 33,
+   "pct": 13.1,
+   "low": 10,
+   "high": 18,
+   "mark": "near"
+  },
+  {
+   "name": "Miniature Pinscher",
+   "slug": "miniature-pinscher",
+   "dogs": 158,
+   "often": 20,
+   "pct": 12.7,
+   "low": 8,
+   "high": 19,
+   "mark": "near"
+  },
+  {
+   "name": "Lapponian Herder",
+   "slug": null,
+   "dogs": 294,
+   "often": 37,
+   "pct": 12.6,
+   "low": 9,
+   "high": 17,
+   "mark": "near"
+  },
+  {
+   "name": "English Springer Spaniel",
+   "slug": "english-springer-spaniel",
+   "dogs": 75,
+   "often": 9,
+   "pct": 12.0,
+   "low": 6,
+   "high": 21,
+   "mark": "near"
+  },
+  {
+   "name": "West Highland White Terrier",
+   "slug": "west-highland-white-terrier",
+   "dogs": 95,
+   "often": 11,
+   "pct": 11.6,
+   "low": 7,
+   "high": 20,
+   "mark": "near"
+  },
+  {
+   "name": "Chihuahua",
+   "slug": "chihuahua",
+   "dogs": 131,
+   "often": 15,
+   "pct": 11.5,
+   "low": 7,
+   "high": 18,
+   "mark": "near"
+  },
+  {
+   "name": "Dalmatian",
+   "slug": "dalmatian",
+   "dogs": 123,
+   "often": 14,
+   "pct": 11.4,
+   "low": 7,
+   "high": 18,
+   "mark": "near"
+  },
+  {
+   "name": "Portuguese Water Dog",
+   "slug": "portuguese-water-dog",
+   "dogs": 63,
+   "often": 7,
+   "pct": 11.1,
+   "low": 5,
+   "high": 21,
+   "mark": "near"
+  },
+  {
+   "name": "German Shepherd",
+   "slug": "german-shepherd-dog",
+   "dogs": 461,
+   "often": 51,
+   "pct": 11.1,
+   "low": 9,
+   "high": 14,
+   "mark": "below"
+  },
+  {
+   "name": "Bernese Mountain Dog",
+   "slug": "bernese-mountain-dog",
+   "dogs": 209,
+   "often": 22,
+   "pct": 10.5,
+   "low": 7,
+   "high": 15,
+   "mark": "below"
+  },
+  {
+   "name": "Chinese Crested",
+   "slug": "chinese-crested",
+   "dogs": 152,
+   "often": 16,
+   "pct": 10.5,
+   "low": 7,
+   "high": 16,
+   "mark": "below"
+  },
+  {
+   "name": "Poodle, standard",
+   "slug": "poodle",
+   "dogs": 97,
+   "often": 9,
+   "pct": 9.3,
+   "low": 5,
+   "high": 17,
+   "mark": "near"
+  },
+  {
+   "name": "Great Dane",
+   "slug": "great-dane",
+   "dogs": 130,
+   "often": 12,
+   "pct": 9.2,
+   "low": 5,
+   "high": 15,
+   "mark": "below"
+  },
+  {
+   "name": "Siberian Husky",
+   "slug": "siberian-husky",
+   "dogs": 111,
+   "often": 10,
+   "pct": 9.0,
+   "low": 5,
+   "high": 16,
+   "mark": "below"
+  },
+  {
+   "name": "Standard Schnauzer",
+   "slug": "standard-schnauzer",
+   "dogs": 72,
+   "often": 6,
+   "pct": 8.3,
+   "low": 4,
+   "high": 17,
+   "mark": "near"
+  },
+  {
+   "name": "Bullmastiff",
+   "slug": "bullmastiff",
+   "dogs": 51,
+   "often": 4,
+   "pct": 7.8,
+   "low": 3,
+   "high": 19,
+   "mark": "near"
+  },
+  {
+   "name": "Border Terrier",
+   "slug": "border-terrier",
+   "dogs": 123,
+   "often": 9,
+   "pct": 7.3,
+   "low": 4,
+   "high": 13,
+   "mark": "below"
+  },
+  {
+   "name": "Labrador Retriever",
+   "slug": "labrador-retriever",
+   "dogs": 465,
+   "often": 34,
+   "pct": 7.3,
+   "low": 5,
+   "high": 10,
+   "mark": "below"
+  },
+  {
+   "name": "Boxer",
+   "slug": "boxer",
+   "dogs": 151,
+   "often": 11,
+   "pct": 7.3,
+   "low": 4,
+   "high": 13,
+   "mark": "below"
+  },
+  {
+   "name": "Belgian Malinois",
+   "slug": "belgian-malinois",
+   "dogs": 69,
+   "often": 5,
+   "pct": 7.2,
+   "low": 3,
+   "high": 16,
+   "mark": "below"
+  },
+  {
+   "name": "Poodle, medium",
+   "slug": "poodle",
+   "dogs": 167,
+   "often": 12,
+   "pct": 7.2,
+   "low": 4,
+   "high": 12,
+   "mark": "below"
+  },
+  {
+   "name": "Flat Coated Retriever",
+   "slug": "flat-coated-retriever",
+   "dogs": 71,
+   "often": 5,
+   "pct": 7.0,
+   "low": 3,
+   "high": 15,
+   "mark": "below"
+  },
+  {
+   "name": "Papillon",
+   "slug": "papillon",
+   "dogs": 57,
+   "often": 4,
+   "pct": 7.0,
+   "low": 3,
+   "high": 17,
+   "mark": "near"
+  },
+  {
+   "name": "Cocker Spaniel",
+   "slug": null,
+   "dogs": 177,
+   "often": 12,
+   "pct": 6.8,
+   "low": 4,
+   "high": 11,
+   "mark": "below"
+  },
+  {
+   "name": "American Staffordshire Terrier",
+   "slug": "american-staffordshire-terrier",
+   "dogs": 141,
+   "often": 9,
+   "pct": 6.4,
+   "low": 3,
+   "high": 12,
+   "mark": "below"
+  },
+  {
+   "name": "Poodle, miniature",
+   "slug": "poodle",
+   "dogs": 119,
+   "often": 7,
+   "pct": 5.9,
+   "low": 3,
+   "high": 12,
+   "mark": "below"
+  },
+  {
+   "name": "Rottweiler",
+   "slug": "rottweiler",
+   "dogs": 103,
+   "often": 6,
+   "pct": 5.8,
+   "low": 3,
+   "high": 12,
+   "mark": "below"
+  },
+  {
+   "name": "Hovawart",
+   "slug": null,
+   "dogs": 117,
+   "often": 5,
+   "pct": 4.3,
+   "low": 2,
+   "high": 10,
+   "mark": "below"
+  },
+  {
+   "name": "French Bulldog",
+   "slug": "french-bulldog",
+   "dogs": 100,
+   "often": 1,
+   "pct": 1.0,
+   "low": 0,
+   "high": 5,
+   "mark": "below"
+  }
+ ]
+}

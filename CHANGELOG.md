@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-24 — Thunder guide and shareable breed cards
+
+- `/guides/dogs-scared-of-thunder-by-breed` ranks the same 75 breeds and varieties by fear of thunder, compares it with fireworks, and sums up what storm phobia studies found about medicines, recordings and pressure wraps. CSV at `/data/thunder-fear-by-breed.csv`.
+- `/noise-fear/<breed>` gives 65 breeds a picture of their fireworks and thunder figures, with share buttons and a link preview of its own. Both noise guides have a breed picker for it. The pages are noindex and stay out of the sitemap, like quiz results.
+- `scripts/generate-noise-cards.ts` draws the pictures in prebuild (wide for link previews, tall for Pinterest). `docs/growth/pinterest/noise-pins.csv` is the bulk upload file.
+
 ## 2026-12-24 — New guide: firework fear by breed
 
 - `/guides/dogs-scared-of-fireworks-by-breed` ranks 75 breeds and varieties by how many dogs were often afraid of fireworks, counted from the Finnish survey's open data (at least 50 dogs each), with sample sizes, 95% ranges and figures by age.

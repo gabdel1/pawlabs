@@ -1,0 +1,83 @@
+---
+/**
+ * A breed's noise card: /noise-fear/<id>.
+ *
+ * Exists so that a link pasted into a group shows that breed's figures. Like
+ * the quiz results, these are short and near-identical, so they are noindex and
+ * stay out of the sitemap; the two guides are the pages for search.
+ */
+import Layout from '../../layouts/Layout.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import ShareButtons from '../../components/ShareButtons.astro';
+import NoiseCardPicker from '../../components/NoiseCardPicker.astro';
+import { NOISE_AVERAGE, NOISE_CARDS, wholePct, type NoiseCard } from '../../lib/noise-cards';
+import { SITE_URL } from '../../lib/site';
+
+export function getStaticPaths() {
+  return NOISE_CARDS.map((card) => ({ params: { breed: card.id }, props: { card } }));
+}
+
+const { card } = Astro.props as { card: NoiseCard };
+const path = `/noise-fear/${card.id}`;
+const image = `/share/noise/${card.id}.jpg`;
+const pin = `/pins/noise/${card.id}.jpg`;
+const r = Math.round;
+const title = `${card.name}: how many are scared of fireworks and thunder?`;
+const description = `In a survey of 13,715 dogs, ${card.fireworks.often} of ${card.dogs} dogs of this breed were often afraid of fireworks and ${card.thunder.often} of ${card.dogs} of thunder. See how the ${card.name} compares with all dogs.`;
+const shareText = `${card.name}: ${wholePct(card.fireworks)}% are often afraid of fireworks, against ${r(NOISE_AVERAGE.fireworks)}% of all dogs. How does your breed compare?`;
+const alt = `${card.name}: ${wholePct(card.fireworks)}% often afraid of fireworks (all dogs ${r(NOISE_AVERAGE.fireworks)}%), ${wholePct(card.thunder)}% often afraid of thunder (all dogs ${r(NOISE_AVERAGE.thunder)}%).`;
+---
+
+<Layout title={`${title} | PawLabs`} ogTitle={title} description={description} canonicalUrl={path} robots="noindex, follow" ogType="website" ogImage={image}>
+  <Nav />
+
+  <div class="pt-32 sm:pt-36">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6">
+      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Guides', href: '/guides' }, { label: card.name }]} />
+    </div>
+  </div>
+
+  <main id="content" class="min-h-screen bg-surface noise">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+      <h1 class="display-heading text-3xl sm:text-4xl text-ink mb-5 text-balance">{card.name}: scared of fireworks and thunder?</h1>
+      <img src={image} width="1200" height="630" alt={alt} class="w-full h-auto rounded-2xl mb-6" fetchpriority="high" />
+
+      <section class="glass-card rounded-2xl p-6 sm:p-8 mb-8 breed-prose breed-prose-top">
+        <p>
+          In a Finnish survey, {card.fireworks.often} of {card.dogs} dogs of this breed were often afraid of
+          fireworks ({wholePct(card.fireworks)}%, against {r(NOISE_AVERAGE.fireworks)}% of all dogs). For thunder it was {card.thunder.often} of {card.dogs}
+          ({wholePct(card.thunder)}%, against {r(NOISE_AVERAGE.thunder)}%).
+        </p>
+        <p>
+          {card.dogs < 100 && `That is a small group, so the true share could be anywhere from about ${card.fireworks.low} to ${card.fireworks.high}% for fireworks. `}The figures describe a group of dogs, not yours. If yours is
+          frightened, read <a href="/guides/dogs-and-fireworks">what actually helps</a>.
+        </p>
+
+        <div class="not-prose">
+          <p class="font-bold text-ink mb-3">Share it</p>
+          <ShareButtons url={`${SITE_URL}${path}`} breedName={card.name} imageUrl={`${SITE_URL}${pin}`} text={shareText} />
+          <p class="mt-4 text-sm text-ink-light">
+            Save the picture:
+            <a class="underline underline-offset-2 text-brand-700 font-semibold" href={image} download={`${card.id}-noise-fear.jpg`}>wide</a> or
+            <a class="underline underline-offset-2 text-brand-700 font-semibold" href={pin} download={`${card.id}-noise-fear-tall.jpg`}>tall, for Pinterest</a>
+          </p>
+        </div>
+      </section>
+
+      <NoiseCardPicker />
+
+      <ul class="space-y-2 text-ink-light">
+        <li><a class="underline underline-offset-2 text-brand-700 font-semibold" href="/guides/dogs-scared-of-fireworks-by-breed">Fireworks: all 75 breeds and varieties ranked</a></li>
+        <li><a class="underline underline-offset-2 text-brand-700 font-semibold" href="/guides/dogs-scared-of-thunder-by-breed">Thunder: all 75 breeds and varieties ranked</a></li>
+        <li><a class="underline underline-offset-2 text-brand-700 font-semibold" href={`/breeds/${card.slug}`}>The full breed profile</a></li>
+      </ul>
+      <p class="text-sm text-ink-muted mt-6">
+        Counted from the open data of <a class="underline" href="https://doi.org/10.1038/s41598-020-59837-z" rel="noopener">Salonen et al. (2020)</a>, Scientific Reports.
+      </p>
+    </div>
+  </main>
+
+  <Footer />
+</Layout>

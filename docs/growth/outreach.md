@@ -155,6 +155,11 @@ rules mention links.
 >
 > The other breeds are here: https://pawlabs.org/guides/dogs-scared-of-fireworks-by-breed?from=facebook
 
+Better still, link to the breed's own page, which shows its picture in the
+preview: `https://pawlabs.org/noise-fear/cairn-terrier?from=facebook`. Change
+the last part to the breed's name in lower case with hyphens. Or save the
+picture from that page and post it with the link underneath.
+
 ### Data and dog communities on Reddit
 
 > **Share of dogs often afraid of fireworks, by breed (75 breeds, 13,715 dogs)**

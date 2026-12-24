@@ -13,6 +13,8 @@ import Layout from '../../layouts/Layout.astro';
 import Nav from '../../components/Nav.astro';
 import Footer from '../../components/Footer.astro';
 import PageStage from '../../components/PageStage.astro';
+import FearTable from '../../components/FearTable.astro';
+import NoiseCardPicker from '../../components/NoiseCardPicker.astro';
 import { SITE_URL } from '../../lib/seo';
 import data from '../../data/firework-fear.json';
 
@@ -23,10 +25,8 @@ const description =
   'Firework fear in 75 dog breeds and varieties, counted from a survey of 13,715 dogs: from 56% of Bearded Collies to 5% of French Bulldogs, with sample sizes and a free download.';
 
 const avg = data.allDogs.pct;
-/** Bars run from 0 to 60%, just past the highest breed. */
-const SCALE = 60;
 const above = data.breeds.filter((b) => b.mark === 'above');
-const below = data.breeds.filter((b) => b.mark === 'below').reverse();
+const below = data.breeds.filter((b) => b.mark === 'below');
 
 const faqs = [
   {
@@ -118,44 +118,15 @@ const jsonLd = JSON.stringify({
           first.
         </p>
 
+        <NoiseCardPicker />
+
         <h2 id="table">All 75, ranked</h2>
         <p>
           The bar is the share of dogs whose owners said they were often afraid of fireworks. The thin
           line marks the average for all dogs, {avg}%. {above.length} breeds are clearly above it and {below.length} clearly
           below. For the rest, the sample is too small or the gap too narrow to say.
         </p>
-        <div class="ff-scroll not-prose">
-          <table class="ff-table">
-            <caption class="sr-only">Share of dogs often afraid of fireworks, by breed</caption>
-            <thead>
-              <tr>
-                <th scope="col">Breed</th>
-                <th scope="col">Often afraid</th>
-                <th scope="col" class="ff-num">Dogs</th>
-                <th scope="col" class="ff-num ff-wide">Likely range</th>
-              </tr>
-            </thead>
-            <tbody>
-              {data.breeds.map((b) => (
-                <tr title={`${b.name}: ${b.often} of ${b.dogs} dogs, likely range ${b.low} to ${b.high}%`}>
-                  <th scope="row">
-                    {b.slug ? <a href={`/breeds/${b.slug}`}>{b.name}</a> : b.name}
-                    {b.mark !== 'near' && <span class="ff-mark">{b.mark === 'above' ? 'Above average' : 'Below average'}</span>}
-                  </th>
-                  <td>
-                    <span class="ff-pct">{b.pct.toFixed(1)}%</span>
-                    <span class="ff-track" aria-hidden="true">
-                      <span class="ff-bar" style={`width:${((b.pct / SCALE) * 100).toFixed(1)}%`} />
-                      <span class="ff-avg" style={`left:${((avg / SCALE) * 100).toFixed(1)}%`} />
-                    </span>
-                  </td>
-                  <td class="ff-num">{b.often} of {b.dogs}</td>
-                  <td class="ff-num ff-wide">{b.low}–{b.high}%</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <FearTable rows={data.breeds} average={avg} scale={60} caption="Share of dogs often afraid of fireworks, by breed" />
         <p>
           The likely range shows how far chance alone could move the figure (a 95% interval). Where
           two breeds' ranges overlap a lot, do not read much into which one is higher.
@@ -189,6 +160,12 @@ const jsonLd = JSON.stringify({
         <p>
           A young dog that ignores fireworks is not guaranteed to go on ignoring them. The time to
           <a href="/guides/dogs-and-fireworks#next-time">train for the noise</a> is before a fear starts.
+        </p>
+
+        <h2 id="thunder">And thunder?</h2>
+        <p>
+          Most dogs that fear thunder fear fireworks too, but some breeds differ a lot between the two.
+          The <a href="/guides/dogs-scared-of-thunder-by-breed">thunder table</a> has the same breeds.
         </p>
 
         <h2 id="method">How the counting was done</h2>
@@ -249,23 +226,3 @@ const jsonLd = JSON.stringify({
 
   <Footer />
 </Layout>
-
-<style>
-  .ff-scroll { margin: 1rem 0 1.25rem; }
-  .ff-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
-  .ff-table th, .ff-table td { text-align: left; padding: 0.5rem 0.75rem 0.5rem 0; vertical-align: top; }
-  .ff-table thead th { color: var(--color-ink-muted); font-weight: 600; border-bottom: 1px solid color-mix(in srgb, var(--color-ink) 12%, transparent); }
-  .ff-table tbody tr { border-bottom: 1px solid color-mix(in srgb, var(--color-ink) 6%, transparent); }
-  .ff-table tbody tr:hover { background: color-mix(in srgb, var(--color-brand-100) 45%, transparent); }
-  .ff-table tbody th { font-weight: 600; color: var(--color-ink); width: 38%; }
-  .ff-table tbody th a { text-decoration: underline; text-decoration-color: var(--color-brand-300); text-underline-offset: 3px; }
-  .ff-mark { display: block; font-size: 0.72rem; font-weight: 500; color: var(--color-ink-muted); }
-  .ff-pct { display: block; font-weight: 700; color: var(--color-ink); font-variant-numeric: tabular-nums; }
-  .ff-track { position: relative; display: block; height: 8px; margin-top: 4px; min-width: 5rem; }
-  .ff-bar { position: absolute; inset: 0 auto 0 0; background: var(--color-brand-600); border-radius: 0 4px 4px 0; }
-  .ff-avg { position: absolute; top: -3px; bottom: -3px; width: 1px; background: var(--color-ink-muted); }
-  .ff-table .ff-num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--color-ink-light); }
-  .ff-table .ff-num:last-child { padding-right: 0; }
-  .ff-wide { display: none; }
-  @media (min-width: 640px) { .ff-table .ff-wide { display: table-cell; } }
-</style>

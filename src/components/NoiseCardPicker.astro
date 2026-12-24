@@ -1,0 +1,35 @@
+---
+/** "Find your breed" box on the noise guides: opens that breed's shareable card. */
+import { NOISE_CARDS } from '../lib/noise-cards';
+const cards = [...NOISE_CARDS].sort((a, b) => a.name.localeCompare(b.name));
+---
+
+<form class="noise-picker not-prose" data-noise-picker>
+  <label for="noise-breed">Get a picture of your breed's result to share</label>
+  <div>
+    <select id="noise-breed" name="breed" required>
+      <option value="">Choose a breed</option>
+      {cards.map((c) => <option value={c.id}>{c.name}</option>)}
+    </select>
+    <button type="submit">Show it</button>
+  </div>
+</form>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('[data-noise-picker]').forEach((form) => {
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const id = form.querySelector('select')?.value;
+      if (id) window.location.href = `/noise-fear/${id}`;
+    });
+  });
+</script>
+
+<style>
+  .noise-picker { margin: 1.5rem 0; padding: 1.1rem 1.25rem; border-radius: 1rem; background: var(--color-brand-100); }
+  .noise-picker label { display: block; font-weight: 700; color: var(--color-brand-900); margin-bottom: 0.6rem; }
+  .noise-picker div { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .noise-picker select { flex: 1 1 12rem; min-width: 0; padding: 0.7rem 0.9rem; border-radius: 0.75rem; border: 1px solid var(--color-brand-300); background: #fff; color: var(--color-ink); font-size: 1rem; }
+  .noise-picker button { padding: 0.7rem 1.3rem; border-radius: 999px; background: var(--color-brand-800); color: #fff; font-weight: 700; cursor: pointer; }
+  .noise-picker button:hover { background: var(--color-brand-900); }
+</style>

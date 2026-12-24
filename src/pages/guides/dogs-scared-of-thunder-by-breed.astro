@@ -1,0 +1,275 @@
+---
+/**
+ * Fear of thunder by breed, counted from the open data of Salonen et al.
+ * (2020), with what studies of storm phobia found about treating it.
+ *
+ * Counted the same way as the fireworks page: see the note at the top of
+ * dogs-scared-of-fireworks-by-breed.astro. Treatment findings are from the
+ * papers' abstracts. No drug doses.
+ */
+import Layout from '../../layouts/Layout.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import PageStage from '../../components/PageStage.astro';
+import FearTable from '../../components/FearTable.astro';
+import NoiseCardPicker from '../../components/NoiseCardPicker.astro';
+import { SITE_URL } from '../../lib/seo';
+import data from '../../data/thunder-fear.json';
+
+const PATH = '/guides/dogs-scared-of-thunder-by-breed';
+const CSV = '/data/thunder-fear-by-breed.csv';
+const title = 'Which Dog Breeds Are Most Afraid of Thunder?';
+const description =
+  'Fear of thunder in 75 dog breeds and varieties, counted from a survey of 13,715 dogs: from 42% of Bearded Collies to 1% of French Bulldogs. Plus what storm phobia studies found.';
+
+const avg = data.allDogs.pct;
+const above = data.breeds.filter((b) => b.mark === 'above');
+const below = data.breeds.filter((b) => b.mark === 'below');
+
+const faqs = [
+  {
+    question: 'Which dog breed is most scared of thunder?',
+    answer:
+      'In this survey, the Bearded Collie: 22 of 52 were often afraid of thunder, or 42%. The group is small and included many older dogs. The Lagotto Romagnolo, at 33% of 248 dogs, rests on a much larger sample.',
+  },
+  {
+    question: 'Can a dog be scared of thunder but not fireworks?',
+    answer:
+      'Yes, though it is less common: 356 of the 2,285 dogs often afraid of thunder were not marked as often afraid of fireworks. A storm is more than noise. It also brings lightning, rain and wind, and dogs may react to any of them.',
+  },
+  {
+    question: 'Do thunder jackets work for dogs?',
+    answer:
+      'The evidence is weak. A 2024 review found only four studies of pressure wraps good enough to include, and most reported little benefit, without side effects. One may be worth trying alongside other help, not instead of it.',
+  },
+  {
+    question: 'Will playing thunder recordings cure a storm phobia?',
+    answer:
+      'Probably not on their own. The Merck Veterinary Manual says exposure to the sound alone seldom fully resolves a storm phobia, because a storm also involves other things a dog can sense.',
+  },
+];
+
+const jsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      '@id': `${SITE_URL}${PATH}#article`,
+      headline: title,
+      description,
+      url: `${SITE_URL}${PATH}`,
+      datePublished: '2026-12-24',
+      publisher: { '@type': 'Organization', name: 'PawLabs', url: SITE_URL },
+      citation: [
+        'https://doi.org/10.1038/s41598-020-59837-z',
+        'https://doi.org/10.1002/vetr.453',
+        'https://doi.org/10.2460/javma.2003.222.744',
+        'https://doi.org/10.3390/ani14233445',
+        'https://doi.org/10.2460/javma.2001.219.467',
+        'https://doi.org/10.5326/15473317-37-4-319',
+      ],
+    },
+    {
+      '@type': 'Dataset',
+      '@id': `${SITE_URL}${PATH}#dataset`,
+      name: 'Fear of thunder by dog breed',
+      description:
+        'Number and share of dogs often afraid of thunder in 75 breeds and varieties with at least 50 dogs each, with 95% intervals. Counted from the open data of Salonen et al. (2020).',
+      url: `${SITE_URL}${PATH}`,
+      creator: { '@type': 'Organization', name: 'PawLabs', url: SITE_URL },
+      isBasedOn: 'https://doi.org/10.1038/s41598-020-59837-z',
+      license: 'https://creativecommons.org/licenses/by/4.0/',
+      distribution: { '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: `${SITE_URL}${CSV}` },
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${SITE_URL}${PATH}#faq`,
+      mainEntity: faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.question,
+        acceptedAnswer: { '@type': 'Answer', text: f.answer },
+      })),
+    },
+  ],
+});
+---
+
+<Layout
+  title={`${title} | PawLabs`}
+  description={description}
+  ogTitle="Which dog breeds are most afraid of thunder?"
+  canonicalUrl={PATH}
+  ogImage="/og/dogs-scared-of-thunder-by-breed.png"
+  ogType="article"
+  jsonLd={[jsonLd]}
+>
+  <Nav />
+
+  <main id="content" class="min-h-screen bg-surface">
+    <PageStage flush width="60rem" art="group-working" tint="#d9d6ea" title="Which dog breeds are most afraid of thunder?" items={[{ label: 'Home', href: '/' }, { label: 'Guides', href: '/guides' }, { label: 'Thunder fear by breed' }]}>
+      <p>
+        One dog in six is often afraid of thunder. Among Bearded Collies it is four in ten, and among
+        French Bulldogs one in a hundred. Here are 75 breeds and varieties, and what studies of storm
+        phobia say about helping.
+      </p>
+    </PageStage>
+
+    <article class="max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+      <div class="glass-card rounded-2xl p-6 sm:p-8 breed-prose breed-prose-top">
+        <h2 id="short-answer">The short answer</h2>
+        <ul>
+          <li><strong>Most often afraid:</strong> Bearded Collie (42%), Lagotto Romagnolo (33%), Cairn Terrier (32%), Jack Russell Terrier (29%) and Soft Coated Wheaten Terrier (28%).</li>
+          <li><strong>Least often afraid:</strong> French Bulldog (1%), Hovawart (4%), Rottweiler (6%), miniature Poodle (6%) and American Staffordshire Terrier (6%).</li>
+          <li><strong>All dogs:</strong> {avg}%, and {data.mixed.pct}% of {data.mixed.dogs} mixed breeds.</li>
+          <li><strong>If your dog panics in storms,</strong> see a vet before storm season. There are medicines with evidence behind them, and recordings of thunder are rarely enough.</li>
+        </ul>
+
+        <NoiseCardPicker />
+
+        <h2 id="table">All 75, ranked</h2>
+        <p>
+          The bar is the share of dogs whose owners said they were often afraid of thunder. The thin
+          line is the average for all dogs, {avg}%. {above.length} breeds are clearly above it and {below.length} clearly below. For
+          the others, the survey cannot say.
+        </p>
+        <FearTable rows={data.breeds} average={avg} scale={45} caption="Share of dogs often afraid of thunder, by breed" />
+        <p>
+          The likely range (a 95% interval) shows how far chance alone could move each figure. Breeds
+          whose ranges overlap a lot should be read as level.
+        </p>
+
+        <h2 id="fireworks">Thunder and fireworks</h2>
+        <p>
+          The two fears usually come together. Of the 2,285 dogs often afraid of thunder, 1,929 (84%)
+          were often afraid of fireworks as well. It does not work as well the other way: only 54% of the
+          dogs afraid of fireworks were also afraid of thunder.
+        </p>
+        <p>
+          Breeds differ here too. Twice as many
+          <a href="/breeds/welsh-springer-spaniel">Welsh Springer Spaniels</a> were afraid of fireworks (26 of
+          66) as of thunder (13). For the <a href="/breeds/belgian-tervuren">Belgian Tervuren</a> the two were
+          almost level, at 26 and 24 of 96. The
+          <a href="/guides/dogs-scared-of-fireworks-by-breed">fireworks table</a> has the rest.
+        </p>
+
+        <h2 id="age">It is more common in older dogs</h2>
+        <table class="w-full text-sm text-left not-prose my-4">
+          <thead>
+            <tr class="text-ink-muted border-b border-ink/10">
+              <th scope="col" class="py-2 pr-4 font-semibold">Age</th>
+              <th scope="col" class="py-2 pr-4 font-semibold">Often afraid</th>
+              <th scope="col" class="py-2 font-semibold">Dogs</th>
+            </tr>
+          </thead>
+          <tbody>
+            {data.ages.map((a) => (
+              <tr class="border-b border-ink/5 text-ink-light">
+                <th scope="row" class="py-2 pr-4 font-semibold text-ink">{a.label}</th>
+                <td class="py-2 pr-4">{a.pct.toFixed(1)}%</td>
+                <td class="py-2">{a.dogs.toLocaleString('en-GB')}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p>
+          Age explains part of the Bearded Collie's figure. Allowing for it brings the breed down to about
+          34%, level with the Lagotto. The rest of the picture holds: the Cairn, Samoyed and Swedish
+          Vallhund stay near the top, and the French Bulldog and Hovawart at the bottom.
+        </p>
+        <p>
+          It can still start young. In a US survey of dogs with a storm phobia, 17 of the 41 whose
+          starting age was known began before their first birthday.
+        </p>
+
+        <h2 id="during">During a storm</h2>
+        <ul>
+          <li><strong>Let your dog go where it feels safe,</strong> such as a crate, a cupboard or a room without windows. The Merck Veterinary Manual says a safe place works only if your dog already likes it, so set it up well before you need it.</li>
+          <li><strong>Go there before the thunder starts</strong> if you know a storm is coming.</li>
+          <li><strong>Cover the noise and the flashes</strong> with music or white noise and closed curtains.</li>
+          <li><strong>Comfort your dog if it wants comfort.</strong> A trainer quoted by the American Kennel Club suggests a soothing voice and long, calm strokes.</li>
+          <li><strong>Never punish</strong> whining, chewing or other damage done in fear.</li>
+        </ul>
+
+        <h2 id="treatment">What the studies found</h2>
+        <h3>Medicine on the day</h3>
+        <p>
+          In a 2021 trial, 18 dogs with a storm phobia had gabapentin before one storm and a placebo before
+          another. Their owners did not know which was which, and rated the fear lower with the drug. The
+          most common side effect was unsteadiness. Merck also lists dexmedetomidine gel, which works
+          quickly, as useful in storms.
+        </p>
+        <h3>Daily medicine plus training</h3>
+        <p>
+          In a 2003 trial, 40 dogs started a daily medicine (clomipramine), a second one before storms
+          (alprazolam) and training with storm recordings. Of the 32 that finished, 30 improved, and the
+          gains were still there four months later. There was no placebo group, so some of that may not be
+          down to the treatment.
+        </p>
+        <h3>Recordings</h3>
+        <p>
+          The same trial found something odd: dogs that coped better with real storms reacted to the
+          recording just as before. Merck gives a likely reason. A storm is more than sound, so practising with
+          the sound alone seldom ends the fear. Recordings may still help as part of a plan.
+        </p>
+        <h3>Pressure wraps</h3>
+        <p>
+          A 2024 review looked for good studies of snug vests and wraps and found four. Most reported
+          little benefit, without side effects. The authors call the evidence weak and limited.
+        </p>
+        <p>
+          All of these medicines need a prescription, and your vet has to choose one that suits your dog.
+          Mention it if your dog also struggles when left alone. In a study of 141 dogs with these
+          problems, 86% of those with a storm phobia had separation anxiety too.
+        </p>
+
+        <h2 id="method">How the counting was done</h2>
+        <p>
+          The numbers come from the University of Helsinki survey behind the fireworks table, and they
+          were counted in the same way. "Often afraid" means the owner said the dog showed fear at
+          least 40 to 60% of the time. A breed needed at least 50 dogs to be listed. It is marked above or below
+          average only if its range clears the average both among all its dogs and among those with a
+          clear answer. {data.allDogs.ungraded.toLocaleString('en-GB')} dogs had no clear grade, and the table counts them as not often afraid.
+        </p>
+        <p>
+          The owners volunteered, and the dogs all lived in Finland, so dogs elsewhere may differ. With 75
+          comparisons, a few could look high or low by luck. And no figure here tells you
+          how one particular dog will react.
+        </p>
+
+        <h2 id="use">Use the figures</h2>
+        <p>
+          <a href={CSV} download="thunder-fear-by-breed.csv">Download the table (CSV)</a>. It is free to reuse under the
+          <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">Creative Commons Attribution 4.0</a>
+          licence. Please credit Salonen et al. (2020) for the data and link here for the breed counts.
+        </p>
+
+        <h2 id="sources">Sources</h2>
+        <ul>
+          <li>Salonen M et al. <a href="https://doi.org/10.1038/s41598-020-59837-z" rel="noopener">Prevalence, comorbidity, and breed differences in canine anxiety in 13,700 Finnish pet dogs</a>. Scientific Reports, 2020, including its supplementary dataset. A free copy is on <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7058607/" rel="noopener">PubMed Central</a></li>
+          <li>Bleuer-Elsner S et al. <a href="https://pubmed.ncbi.nlm.nih.gov/33993491/" rel="noopener">Effects of a single oral dose of gabapentin on storm phobia in dogs</a>. Veterinary Record, 2021 (abstract)</li>
+          <li>Crowell-Davis SL et al. <a href="https://pubmed.ncbi.nlm.nih.gov/12675296/" rel="noopener">Use of clomipramine, alprazolam, and behavior modification for treatment of storm phobia in dogs</a>. JAVMA, 2003 (abstract)</li>
+          <li>Mathis S et al. <a href="https://pubmed.ncbi.nlm.nih.gov/39682410/" rel="noopener">A systematic review of the efficacy of compression wraps as an anxiolytic in domesticated dogs</a>. Animals, 2024 (abstract)</li>
+          <li>Overall KL et al. <a href="https://pubmed.ncbi.nlm.nih.gov/11518172/" rel="noopener">Frequency of nonspecific clinical signs in dogs with separation anxiety, thunderstorm phobia, and noise phobia</a>. JAVMA, 2001 (abstract)</li>
+          <li>McCobb EC et al. <a href="https://pubmed.ncbi.nlm.nih.gov/11450831/" rel="noopener">Thunderstorm phobia in dogs: an Internet survey of 69 cases</a>. JAAHA, 2001 (abstract)</li>
+          <li>Merck Veterinary Manual: <a href="https://www.merckvetmanual.com/behavior/behavior-of-dogs/behavior-problems-of-dogs" rel="noopener">Behavior problems of dogs</a></li>
+          <li>American Kennel Club: <a href="https://www.akc.org/expert-advice/training/dog-scared-of-thunder/" rel="noopener">Understanding thunderstorm anxiety in dogs</a></li>
+        </ul>
+
+        <h2 id="faq">Questions</h2>
+        {faqs.map((f) => (
+          <div class="mb-4">
+            <h3>{f.question}</h3>
+            <p>{f.answer}</p>
+          </div>
+        ))}
+      </div>
+
+      <p class="text-sm text-ink-muted mt-6">
+        This page is general information, not veterinary advice. Your vet knows your dog and should have
+        the final say on treatment.
+      </p>
+    </article>
+  </main>
+
+  <Footer />
+</Layout>

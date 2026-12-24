@@ -162,6 +162,14 @@ const CARDS: CardSpec[] = [
     textWidth: 560,
   },
   {
+    name: 'dogs-scared-of-thunder-by-breed',
+    title: 'Which dog breeds are most afraid of thunder?',
+    subtitle: '75 breeds and varieties ranked, from 13,715 dogs.',
+    art: 'group-working',
+    ground: '#D9D6EA',
+    textWidth: 560,
+  },
+  {
     name: 'guides',
     title: 'Dog guides, written from the research',
     subtitle: 'Fireworks, foods, anxiety and allergies.',

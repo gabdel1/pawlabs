@@ -40,6 +40,15 @@ export const GUIDES: Guide[] = [
     accent: 'var(--color-brand-800)',
   },
   {
+    slug: 'dogs-scared-of-thunder-by-breed',
+    title: 'Which dog breeds are most afraid of thunder?',
+    shortName: 'Thunder Fear by Breed',
+    cardBlurb: '75 breeds and varieties ranked, and what the storm studies found.',
+    art: 'group-working',
+    tint: '#d9d6ea',
+    accent: 'var(--color-brand-800)',
+  },
+  {
     slug: 'christmas-foods-for-dogs',
     title: 'What can dogs eat at Christmas?',
     shortName: 'Christmas Foods for Dogs',
