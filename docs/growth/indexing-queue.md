@@ -256,3 +256,9 @@ https://pawlabs.org/compare/quietest-dog-breeds-thin-walls-night-shifts
 https://pawlabs.org/compare/best-dogs-for-home-security
 https://pawlabs.org/compare/best-dogs-for-rural-properties
 https://pawlabs.org/compare/best-dogs-for-agility-obedience-scent-work
+
+## Day 19
+
+https://pawlabs.org/compare/best-dogs-for-first-time-owners
+https://pawlabs.org/compare/toy-breeds-ranked-family-life
+https://pawlabs.org/compare/best-non-sporting-breeds-family-life

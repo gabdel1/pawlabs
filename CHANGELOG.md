@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-24 — Family rankings use the Finnish survey's open data
+
+- Nine rankings said no survey figures existed for breeds that the open data does cover. They now give the counts, the sample sizes and the average for all dogs: hounds, toy, sporting, working, non-sporting, terrier, herding, first-time owners and teenagers.
+- The Papillon drops to last of the toy breeds and to seventh for first-time owners (10 of 57 aggressive toward family; a small sample). The Tibetan Spaniel drops to last of the non-sporting breeds (11 of 75).
+
 ## 2026-12-24 — Twelve ranking pages rebuilt on better sources
 
 - Rebuilt with kennel club lists, studies and UK charity advice: cold climates, easy-to-train small dogs, low grooming, low shedding, health, nervous owners, small houses, flats, quiet breeds, home security, rural homes and dog sports. Every page now says where no study covers a breed.

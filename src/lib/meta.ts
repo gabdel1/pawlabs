@@ -484,7 +484,7 @@ const COMPARISON_SEO_OVERRIDES: Record<string, { title?: string; description?: s
   'best-dogs-for-first-time-owners': {
     title: "Best Dogs for First-Time Owners: 8 Breeds | PawLabs",
     description:
-      "The Golden Retriever, Poodle and Papillon lead eight breeds the AKC recommends for a first dog. See the daily work, the cautions and which breeds to avoid.",
+      "The Golden Retriever, Poodle and Labrador lead eight breeds the AKC recommends for a first dog. See the daily work, the cautions and which breeds to avoid.",
   },
   'best-dogs-for-full-time-workers': {
     title: 'Best Dogs for Full-Time Workers: 6 Breeds | PawLabs',
