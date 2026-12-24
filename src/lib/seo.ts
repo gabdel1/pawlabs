@@ -253,8 +253,7 @@ export function breedsListJsonLd(breeds: Breed[]): string {
 }
 
 /** Generate JSON-LD for a breed comparison article */
-export function comparisonJsonLd(comparison: Comparison, breeds: Breed[]): string {
-  const imageUrl = getMediaUrl(comparison.featuredImage as Media);
+export function comparisonJsonLd(comparison: Comparison, breeds: Breed[], imageUrl: string | null): string {
   const schema: Record<string, any> = {
     '@context': 'https://schema.org',
     '@type': 'Article',

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-24 — Comparison articles get their own picture
+
+- Microsoft's news feed (MSN and the Edge new tab page) loaded the site's logo for about 132,000 different addresses between 10 and 24 December, soon after its robot read two comparison articles. All but two articles offered it only the generic site picture. Each now has one showing its first two breeds, in link previews and structured data (`scripts/generate-compare-cards.ts`, run in prebuild).
+- `favicon.ico` went from 82 KB to 8 KB. The feed's requests for it came to about 17 GB in two weeks.
+
 ## 2026-12-24 — Weight and life span join the biggest differences
 
 - Side-by-side comparisons now say when one breed is clearly heavier or usually lives longer, ahead of the scores. The two ranges must barely overlap, so a breed with several sizes, such as the Poodle, is not called heavier than a Beagle.

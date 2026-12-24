@@ -1,4 +1,5 @@
 ---
+import fs from 'node:fs';
 import Layout from '../../layouts/Layout.astro';
 import Nav from '../../components/Nav.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
@@ -66,6 +67,11 @@ const isRanked = linkedBreeds.length > 2
     return rankedHeadings[i].includes(name) || name.includes(rankedHeadings[i]);
   });
 const imageUrl = getMediaUrl(comparison.featuredImage as Media);
+// The picture for link previews and news feeds: the article's own, or the one
+// drawn from its first two breeds (scripts/generate-compare-cards.ts).
+const card = `/share/compare/${comparison.slug}.jpg`;
+const shareImage = imageUrl ?? (fs.existsSync(`public${card}`) ? card : null);
+const shareImageAlt = !imageUrl && shareImage ? linkedBreeds.slice(0, 2).map((b) => b.name).join(' and ') : undefined;
 
 // Documents default to "PawLabs Team" — show the editorial team name the byline
 // links through to, so the attribution and the bio match.
@@ -116,10 +122,11 @@ const breadcrumbs = [
   canonicalUrl={`/compare/${comparison.slug}`}
   noindex={noindex}
   ogType="article"
-  ogImage={imageUrl}
+  ogImage={shareImage}
+  ogImageAlt={shareImageAlt}
   jsonLd={faqJsonLd
-    ? [comparisonJsonLd(comparison, linkedBreeds), faqJsonLd]
-    : [comparisonJsonLd(comparison, linkedBreeds)]}
+    ? [comparisonJsonLd(comparison, linkedBreeds, shareImage), faqJsonLd]
+    : [comparisonJsonLd(comparison, linkedBreeds, shareImage)]}
   publishedTime={publishedDate}
   modifiedTime={comparison.updatedAt}
   alternates={alternates}
