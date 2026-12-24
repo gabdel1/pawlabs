@@ -15,13 +15,13 @@ import NewsletterSignup from '../../components/NewsletterSignup.astro';
 import QuizPromo from '../../components/QuizPromo.astro';
 import ComparisonCover from '../../components/ComparisonCover.astro';
 import Footer from '../../components/Footer.astro';
-import { getBreeds, getComparisons, getMediaUrl, BREED_GROUP_LABELS, SIZE_LABELS, CRITERION_LABELS } from '../../lib/payload';
-import { responsiveImg } from '../../lib/responsive-image';
-import type { Breed, Media } from '../../lib/payload';
+import { getBreeds, getComparisons, BREED_GROUP_LABELS } from '../../lib/payload';
+import { faceoffBreed } from '../../lib/faceoff-breed';
+import '../../styles/faceoff.css';
+import type { Breed } from '../../lib/payload';
 import { comparisonsListJsonLd } from '../../lib/seo';
 import { isNoindexed } from '../../lib/noindex';
 import { withoutRetired } from '../../lib/retired';
-import { formatRange } from '../../lib/range';
 import { ArrowUpRight, Search } from 'lucide-astro';
 
 const breeds = await getBreeds();
@@ -34,52 +34,26 @@ const breadcrumbs = [
   { label: 'Compare' },
 ];
 
-/** Derived criteria — mirrors BreedComparisonTable so the client table matches. */
-const CRITERIA = [
-  'lowShedding',
-  'apartmentFriendly',
-  'watchdogAbility',
-  'trainability',
-  'childFriendly',
-  'energyLevel',
-  'easyGrooming',
-];
+const breedData = breeds.map((b) => ({ ...faceoffBreed(b), group: b.breedGroup ? BREED_GROUP_LABELS[b.breedGroup] ?? b.breedGroup : '' }));
 
-function derive(breed: Breed) {
-  const t = breed.traits || {};
-  const score = (key: keyof NonNullable<Breed['traits']>) => {
-    const v = t[key];
-    return typeof v === 'number' ? v : null;
-  };
-  const invert = (v: number | null) => (v == null ? null : 11 - v);
+/** Articles about exactly the breeds picked, offered under the result. */
+const articles = Object.fromEntries(
+  withoutRetired(await getComparisons())
+    .map((c) => ({ c, slugs: (c.breeds || []).filter((b) => typeof b !== 'string').map((b) => (b as Breed).slug) }))
+    .filter(({ slugs }) => slugs.length >= 2 && slugs.length <= 4)
+    .map(({ c, slugs }) => [slugs.sort().join(','), { slug: c.slug, title: c.title }]),
+);
 
-  const adapt = score('adaptability');
-  const bark = score('barkingLevel');
-  const parts: number[] = [];
-  if (adapt != null) parts.push(adapt);
-  if (bark != null) parts.push(11 - bark);
+/** Pairs people often weigh up, for an empty picker. */
+const nameOf = new Map(breeds.map((b) => [b.slug, b.name]));
+const starters = [
+  ['labrador-retriever', 'golden-retriever'],
+  ['beagle', 'dachshund'],
+  ['siberian-husky', 'alaskan-malamute'],
+  ['french-bulldog', 'boston-terrier'],
+].filter((pair) => pair.every((slug) => nameOf.has(slug)));
 
-  return {
-    lowShedding: invert(score('sheddingLevel')),
-    apartmentFriendly: parts.length ? Math.round(parts.reduce((a, b) => a + b, 0) / parts.length) : null,
-    watchdogAbility: score('watchdogAbility'),
-    trainability: score('trainability'),
-    childFriendly: score('childFriendly'),
-    energyLevel: score('energyLevel'),
-    easyGrooming: invert(score('groomingNeeds')),
-  };
-}
-
-const breedData = breeds.map(b => ({
-  name: b.name,
-  slug: b.slug,
-  group: b.breedGroup ? BREED_GROUP_LABELS[b.breedGroup] ?? b.breedGroup : '',
-  size: b.size ? SIZE_LABELS[b.size] ?? b.size : '—',
-  weight: formatRange(b.weightMin, b.weightMax, ' lb') ?? '—',
-  lifespan: formatRange(b.lifeExpectancyMin, b.lifeExpectancyMax, ' yrs') ?? '—',
-  image: getMediaUrl(b.image as Media),
-  criteria: derive(b),
-}));
+const pickerData = JSON.stringify({ breeds: breedData, articles }).replace(/</g, '\\u003c');
 ---
 
 <Layout
@@ -94,7 +68,7 @@ const breedData = breeds.map(b => ({
   <main id="content" class="min-h-screen bg-surface">
     <PageStage art="compare" tint="#cbe6ee" items={breadcrumbs} title="Compare Dog Breeds." artSizes="(min-width: 800px) 520px, 80vw" wide>
       <p>
-        Pick any two or more breeds and see how they actually differ — shedding, energy, trainability,
+        Pick two, three or four breeds and see how they actually differ — shedding, energy, trainability,
         and whether they'll tolerate apartment life. Every score is out of 10.
       </p>
       <p>
@@ -120,12 +94,31 @@ const breedData = breeds.map(b => ({
         </div>
 
         <div id="selected-breeds" class="flex flex-wrap gap-2 min-h-[2.5rem]">
-          <p id="empty-hint" class="text-sm text-ink-muted">No breeds selected yet — search above to begin.</p>
+          <div id="empty-hint" class="flex flex-wrap items-center gap-2">
+            <span class="text-sm text-ink-muted mr-1">Or start with</span>
+            {starters.map((pair) => (
+              <button type="button" data-start={pair.join(',')} class="rounded-full border border-ink/12 px-3.5 py-1.5 text-sm font-semibold text-ink hover:border-brand-500 hover:text-brand-700 transition-colors">
+                {pair.map((slug) => nameOf.get(slug)).join(' vs ')}
+              </button>
+            ))}
+          </div>
         </div>
+        <p id="picker-note" class="text-sm text-ink-muted mt-3" role="status" hidden></p>
       </section>
 
       <!-- Comparison result -->
-      <section id="comparison-output" class="hidden mb-16 reveal"></section>
+      <section id="comparison-output" class="mb-16 bg-white rounded-3xl shadow-xl shadow-ink/5 p-4 sm:p-8" aria-label="Your comparison" hidden>
+        <h2 id="comparison-title" class="display-heading text-2xl sm:text-3xl text-ink mb-5 text-balance"></h2>
+        <div id="comparison-result"></div>
+        <div class="mt-8 pt-6 border-t border-ink/8 flex flex-wrap items-center gap-3">
+          <button type="button" id="comparison-share" class="rounded-full bg-ink text-white font-display font-bold px-6 py-3 text-sm">Copy link to this comparison</button>
+          <a id="comparison-article" class="font-semibold text-brand-700 underline underline-offset-4" hidden></a>
+        </div>
+        <p class="text-sm text-ink-muted leading-relaxed mt-5">
+          Scores are PawLabs breed ratings, and single dogs vary. Sizes and life spans come from the American Kennel Club, the
+          Kennel Club in the UK or the breed's own club.
+        </p>
+      </section>
 
       <!-- Published comparisons -->
       {comparisons.length > 0 && (
@@ -183,213 +176,159 @@ const breedData = breeds.map(b => ({
 
   <Footer />
 
-  <script is:inline define:vars={{ breedData, CRITERIA, CRITERION_LABELS }}>
-    const searchInput = document.getElementById('breed-search');
-    const suggestions = document.getElementById('breed-suggestions');
-    const selectedWrap = document.getElementById('selected-breeds');
-    const emptyHint = document.getElementById('empty-hint');
-    const output = document.getElementById('comparison-output');
+  <script type="application/json" id="picker-data" set:html={pickerData} />
 
-    const bySlug = new Map(breedData.map(b => [b.slug, b]));
-    let selected = [];
+  <script>
+    import { renderFaceoff, faceoffTitle, FACEOFF_MAX, type FaceoffBreed } from '../../lib/faceoff';
+
+    type PickerBreed = FaceoffBreed & { group: string };
+    const DATA = JSON.parse(document.getElementById('picker-data')!.textContent || '{}') as {
+      breeds: PickerBreed[];
+      articles: Record<string, { slug: string; title: string }>;
+    };
+    const byId = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+    const searchInput = byId<HTMLInputElement>('breed-search');
+    const suggestions = byId('breed-suggestions');
+    const selectedWrap = byId('selected-breeds');
+    const emptyHint = byId('empty-hint');
+    const note = byId('picker-note');
+    const output = byId('comparison-output');
+    const title = byId('comparison-title');
+    const result = byId('comparison-result');
+    const shareButton = byId<HTMLButtonElement>('comparison-share');
+    const articleLink = byId<HTMLAnchorElement>('comparison-article');
+
+    const bySlug = new Map(DATA.breeds.map((b) => [b.slug, b]));
+    let selected: string[] = [];
 
     function syncUrl() {
       const url = new URL(window.location.href);
-      if (selected.length) {
-        url.searchParams.set('breeds', selected.join(','));
-      } else {
-        url.searchParams.delete('breeds');
-      }
-      window.history.replaceState({}, '', url);
-    }
-
-    function scoreClass(v) {
-      if (typeof v !== 'number') return 'score score-low';
-      if (v >= 8) return 'score score-top';
-      if (v >= 6) return 'score score-good';
-      if (v >= 4) return 'score score-mid';
-      return 'score score-low';
+      if (selected.length) url.searchParams.set('breeds', selected.join(','));
+      else url.searchParams.delete('breeds');
+      // Commas are legal in a query, and a link with them is easier to read.
+      window.history.replaceState({}, '', url.href.replace(/%2C/gi, ','));
     }
 
     function renderChips() {
-      selectedWrap.querySelectorAll('[data-chip]').forEach(el => el.remove());
+      selectedWrap.querySelectorAll('[data-chip]').forEach((chip) => chip.remove());
       emptyHint.style.display = selected.length ? 'none' : '';
-
-      selected.forEach(slug => {
-        const breed = bySlug.get(slug);
-        if (!breed) return;
+      selected.forEach((slug) => {
+        const name = bySlug.get(slug)!.name;
         const chip = document.createElement('span');
-        chip.setAttribute('data-chip', slug);
-        chip.className = 'inline-flex items-center gap-2 rounded-full bg-ink text-white pl-3 pr-1.5 py-1.5 text-sm font-bold';
-        chip.innerHTML = `<span></span><button type="button" aria-label="Remove" class="w-5 h-5 rounded-full bg-white/20 hover:bg-white/40 leading-none">&times;</button>`;
-        chip.querySelector('span').textContent = breed.name;
-        chip.querySelector('button').addEventListener('click', () => {
-          selected = selected.filter(s => s !== slug);
-          renderChips();
-          renderTable();
-          syncUrl();
+        chip.dataset.chip = slug;
+        chip.className = 'inline-flex items-center gap-2 rounded-full bg-ink text-white pl-4 pr-1.5 py-1.5 text-sm font-bold';
+        const remove = document.createElement('button');
+        remove.type = 'button';
+        remove.textContent = '×';
+        remove.setAttribute('aria-label', `Remove ${name}`);
+        remove.className = 'w-6 h-6 rounded-full bg-white/20 hover:bg-white/40 leading-none';
+        remove.addEventListener('click', () => {
+          selected = selected.filter((s) => s !== slug);
+          update();
         });
-        selectedWrap.appendChild(chip);
+        chip.append(name, remove);
+        selectedWrap.append(chip);
       });
+      const text =
+        selected.length === 1 ? 'Add one more breed to see them side by side.'
+        : selected.length === FACEOFF_MAX ? 'Four is the most at once. Remove one to add another.'
+        : '';
+      note.textContent = text;
+      note.hidden = !text;
+      searchInput.disabled = selected.length === FACEOFF_MAX;
     }
 
-    function renderTable() {
-      if (selected.length < 2) {
-        output.className = 'hidden mb-16 reveal';
-        output.innerHTML = '';
+    function renderResult() {
+      output.hidden = selected.length < 2;
+      if (output.hidden) {
+        result.replaceChildren();
         return;
       }
-      output.className = 'mb-16 reveal';
-
-      const rows = selected.map(s => bySlug.get(s)).filter(Boolean);
-      const head = ['Breed', 'Size', 'Weight', 'Life Span', ...CRITERIA.map(c => CRITERION_LABELS[c] || c)];
-
-      const table = document.createElement('div');
-      table.className = 'glass-card rounded-3xl p-4 sm:p-6';
-      table.innerHTML = `
-        <h2 class="display-heading text-xl sm:text-2xl text-ink mb-4">Breed Comparison Table</h2>
-        <div class="table-wrap"><table class="breed-table"><thead><tr>${head.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody></tbody></table></div>
-      `;
-
-      const tbody = table.querySelector('tbody');
-      rows.forEach(breed => {
-        const tr = document.createElement('tr');
-        const cells = [
-          `<th scope="row"><a class="breed-link"></a></th>`,
-          `<td>${breed.size}</td>`,
-          `<td>${breed.weight}</td>`,
-          `<td>${breed.lifespan}</td>`,
-          ...CRITERIA.map(c => {
-            const v = breed.criteria[c];
-            return `<td><span class="${scoreClass(v)}">${typeof v === 'number' ? v + '/10' : '—'}</span></td>`;
-          }),
-        ];
-        tr.innerHTML = cells.join('');
-        // Set here, not in the template above: crawlers read that as a real link.
-        const link = tr.querySelector('.breed-link');
-        link.href = '/breeds/' + breed.slug;
-        link.textContent = breed.name;
-        tbody.appendChild(tr);
-      });
-
-      output.innerHTML = '';
-      output.appendChild(table);
+      const breeds = selected.map((s) => bySlug.get(s)!);
+      title.textContent = faceoffTitle(breeds.map((b) => b.name));
+      result.innerHTML = renderFaceoff(breeds);
+      const article = DATA.articles[[...selected].sort().join(',')];
+      articleLink.hidden = !article;
+      if (article) {
+        articleLink.href = `/compare/${article.slug}`;
+        articleLink.textContent = `Read more: ${article.title}`;
+      }
     }
 
-    function addBreed(slug) {
-      if (selected.includes(slug)) return;
-      selected.push(slug);
+    function update() {
       renderChips();
-      renderTable();
+      renderResult();
       syncUrl();
     }
 
-    function renderSuggestions(query) {
-      const q = query.trim().toLowerCase();
-      if (!q) {
-        suggestions.classList.add('hidden');
-        return;
+    function add(slugs: string[]) {
+      for (const slug of slugs) {
+        if (bySlug.has(slug) && !selected.includes(slug) && selected.length < FACEOFF_MAX) selected.push(slug);
       }
-      const matches = breedData
-        .filter(b => !selected.includes(b.slug) && b.name.toLowerCase().includes(q))
-        .slice(0, 8);
-
-      if (!matches.length) {
-        suggestions.classList.add('hidden');
-        return;
-      }
-
-      suggestions.innerHTML = '';
-      matches.forEach(b => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'flex w-full items-center gap-3 px-4 py-2.5 text-left hover:bg-brand-50 transition-colors';
-        btn.innerHTML = `<span class="font-bold text-ink text-sm"></span><span class="text-xs text-ink-muted ml-auto"></span>`;
-        btn.querySelector('span').textContent = b.name;
-        btn.querySelectorAll('span')[1].textContent = [b.group, b.size].filter(Boolean).join(' · ');
-        btn.addEventListener('click', () => {
-          addBreed(b.slug);
-          searchInput.value = '';
-          suggestions.classList.add('hidden');
-        });
-        suggestions.appendChild(btn);
-      });
-      suggestions.classList.remove('hidden');
     }
 
-    searchInput.addEventListener('input', e => renderSuggestions(e.target.value));
-    searchInput.addEventListener('focus', e => renderSuggestions(e.target.value));
-    document.addEventListener('click', e => {
-      if (!suggestions.contains(e.target) && e.target !== searchInput) {
-        suggestions.classList.add('hidden');
+    function renderSuggestions(query: string) {
+      const q = query.trim().toLowerCase();
+      const matches = q ? DATA.breeds.filter((b) => !selected.includes(b.slug) && b.name.toLowerCase().includes(q)).slice(0, 8) : [];
+      suggestions.classList.toggle('hidden', !matches.length);
+      suggestions.replaceChildren(
+        ...matches.map((b) => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'flex w-full items-center gap-3 px-4 py-2.5 text-left hover:bg-brand-50 transition-colors';
+          const name = document.createElement('span');
+          name.className = 'font-bold text-ink text-sm';
+          name.textContent = b.name;
+          const about = document.createElement('span');
+          about.className = 'text-xs text-ink-muted ml-auto';
+          about.textContent = [b.group, b.size].filter(Boolean).join(' · ');
+          button.append(name, about);
+          button.addEventListener('click', () => {
+            add([b.slug]);
+            searchInput.value = '';
+            suggestions.classList.add('hidden');
+            update();
+            if (!searchInput.disabled) searchInput.focus();
+          });
+          return button;
+        }),
+      );
+    }
+
+    searchInput.addEventListener('input', () => renderSuggestions(searchInput.value));
+    searchInput.addEventListener('focus', () => renderSuggestions(searchInput.value));
+    searchInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') suggestions.querySelector('button')?.click();
+      if (e.key === 'Escape') suggestions.classList.add('hidden');
+    });
+    document.addEventListener('click', (e) => {
+      if (!suggestions.contains(e.target as Node) && e.target !== searchInput) suggestions.classList.add('hidden');
+    });
+    emptyHint.querySelectorAll<HTMLButtonElement>('[data-start]').forEach((button) =>
+      button.addEventListener('click', () => {
+        add(button.dataset.start!.split(','));
+        update();
+      }),
+    );
+
+    shareButton.addEventListener('click', async () => {
+      const label = 'Copy link to this comparison';
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        shareButton.textContent = 'Copied';
+        (window as any).gtag?.('event', 'share', { method: 'copy_link', content_type: 'comparison', item_id: selected.join(',') });
+        window.setTimeout(() => (shareButton.textContent = label), 2200);
+      } catch {
+        window.prompt('Copy this link:', window.location.href);
       }
     });
 
-    // Hydrate from ?breeds=
+    // Open on ?breeds=a,b when the link names some.
     const initial = new URLSearchParams(window.location.search).get('breeds');
     if (initial) {
-      initial.split(',').map(s => s.trim()).filter(s => bySlug.has(s)).forEach(s => {
-        if (!selected.includes(s)) selected.push(s);
-      });
+      add(initial.split(',').map((s) => s.trim()));
       renderChips();
-      renderTable();
+      renderResult();
     }
   </script>
-
-  <style>
-    .table-wrap { overflow-x: auto; }
-    .breed-table {
-      width: 100%;
-      min-width: 720px;
-      border-collapse: separate;
-      border-spacing: 0;
-    }
-    .breed-table thead th {
-      background: #eef6f4;
-      color: #415861;
-      font-size: 0.74rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      font-weight: 800;
-      padding: 0.8rem 0.7rem;
-      border-bottom: 1px solid #d9e4e4;
-      white-space: nowrap;
-    }
-    .breed-table tbody th,
-    .breed-table tbody td {
-      border-bottom: 1px solid #eef2f2;
-      padding: 0.75rem 0.7rem;
-      text-align: center;
-      font-size: 0.88rem;
-      color: #31434a;
-    }
-    .breed-table tbody th {
-      text-align: left;
-      font-weight: 700;
-      position: sticky;
-      left: 0;
-      background: #fff;
-      z-index: 1;
-    }
-    .breed-link {
-      color: #132a31;
-      text-decoration: none;
-      border-bottom: 1px dashed #8fb3ab;
-    }
-    .breed-link:hover { color: #0c4d5f; border-bottom-style: solid; }
-    .score {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 3rem;
-      border-radius: 999px;
-      padding: 0.2rem 0.5rem;
-      font-weight: 800;
-      font-size: 0.78rem;
-    }
-    .score-top { background: #e6fff1; color: #0f7a48; }
-    .score-good { background: #f0fbff; color: #1a758d; }
-    .score-mid { background: #fff7e9; color: #9c6611; }
-    .score-low { background: #fff0f0; color: #a23b3b; }
-  </style>
 </Layout>

@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-24 — Comparison results redesigned
+
+- `/compare` shows the chosen breeds as photo cards, then the biggest differences in words, then a named bar per breed for eight scores. The old table's styles never reached it, so it showed as bare text and ran off the side on phones.
+- Up to four breeds at a time, with starter pairs, a copy-link button and a link to the full article when there is one.
+- Articles comparing two to four breeds use the same panel. Rankings keep a sortable table, now with photos and bars, which becomes one card per breed on phones.
+- The scores are worked out in one place, `src/lib/breed-criteria.ts`; the panel is `src/lib/faceoff.ts`.
+
 ## 2026-12-24 — Photo identifier results are easier to share
 
 - The result shows the picture people will share, with buttons to share, copy or save it and links for Facebook, WhatsApp and X. On a computer, sharing used to copy only a line of text.

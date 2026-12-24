@@ -204,22 +204,6 @@ export const SIZE_LABELS: Record<string, string> = {
 /** Trait labels for breed ratings — defined in traits.ts so client code can import them too */
 export { TRAIT_LABELS } from './traits';
 
-/** Labels for the derived comparison criteria used by the comparison table */
-export const CRITERION_LABELS: Record<string, string> = {
-  'lowShedding': 'Low Shedding',
-  'apartmentFriendly': 'Apartment Friendly',
-  'watchdogAbility': 'Watchdog Ability',
-  'energyLevel': 'Energy Level',
-  'trainability': 'Trainability',
-  'childFriendly': 'Child Friendly',
-  'petFriendly': 'Pet Friendly',
-  'easyGrooming': 'Easy Grooming',
-  'barkingControl': 'Barking Control',
-  'adaptability': 'Adaptability',
-  'intelligence': 'Intelligence',
-  'healthRobustness': 'Health Robustness',
-};
-
 /**
  * Every document in a collection, following pagination to the end.
  *

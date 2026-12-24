@@ -1,0 +1,59 @@
+/* Side-by-side breeds: markup from src/lib/faceoff.ts. The four colours pass
+   the colour-blindness and contrast checks as a set; every bar is also named. */
+.fo-c0 { --c: #0B8F62; --tint: #EAF8F1; }
+.fo-c1 { --c: #C46A00; --tint: #FDF3E6; }
+.fo-c2 { --c: #2F66D6; --tint: #EDF2FD; }
+.fo-c3 { --c: #B53D93; --tint: #FBEEF7; }
+
+.fo-breeds { position: relative; display: grid; gap: 0.75rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.fo-breed { display: flex; flex-direction: column; background: var(--tint); border-radius: 1.5rem; overflow: hidden; }
+.fo-photo { display: block; aspect-ratio: 1; background: #fff; overflow: hidden; }
+.fo-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+.fo-breed:hover .fo-photo img { transform: scale(1.03); }
+.fo-about { padding: 1rem; border-top: 4px solid var(--c); flex: 1; }
+.fo-name { font-family: var(--font-display); font-weight: 800; font-size: 1.1rem; line-height: 1.2; letter-spacing: -0.01em; color: var(--color-ink); text-wrap: balance; }
+.fo-name a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.fo-facts { display: grid; gap: 0.5rem; margin-top: 0.75rem; }
+.fo-facts dt { font-size: 0.75rem; color: var(--color-ink-muted); }
+.fo-facts dd { font-weight: 700; font-size: 0.92rem; color: var(--color-ink); }
+.fo-vs {
+  position: absolute; left: 50%; top: 22vw; transform: translate(-50%, -50%); display: grid; place-items: center;
+  width: 2.75rem; height: 2.75rem; border-radius: 999px; background: var(--color-accent-300); color: var(--color-ink);
+  font-family: var(--font-display); font-weight: 800; box-shadow: 0 0 0 4px #fff;
+}
+
+.fo-h { font-family: var(--font-display); font-weight: 800; font-size: 1.2rem; letter-spacing: -0.01em; color: var(--color-ink); margin: 2rem 0 0.9rem; }
+.fo-close { margin-top: 1.5rem; padding: 1rem 1.25rem; border-radius: 1rem; background: var(--color-brand-50); font-weight: 600; color: var(--color-ink-light); }
+.fo-diffs { display: grid; gap: 0.75rem; }
+.fo-diffs li { padding: 0.9rem 1.1rem; border-radius: 1rem; background: var(--tint); }
+.fo-diffs strong { display: block; font-family: var(--font-display); font-weight: 700; line-height: 1.3; color: var(--color-ink); }
+.fo-diffs span { display: block; margin-top: 0.2rem; font-size: 0.88rem; color: var(--color-ink-light); }
+
+.fo-traits { display: grid; gap: 1.75rem 3rem; }
+.fo-trait h4 { font-family: var(--font-display); font-weight: 700; color: var(--color-ink); line-height: 1.3; }
+.fo-trait p { font-size: 0.85rem; color: var(--color-ink-muted); margin-bottom: 0.6rem; }
+.fo-trait ul { display: grid; gap: 0.6rem; }
+.fo-trait li { display: grid; grid-template-columns: 1fr auto; column-gap: 0.75rem; align-items: baseline; }
+.fo-who { font-size: 0.88rem; font-weight: 600; color: var(--color-ink-light); }
+.fo-score { font-family: var(--font-display); font-weight: 800; color: var(--color-ink); font-variant-numeric: tabular-nums; }
+.fo-bar { grid-column: 1 / -1; height: 0.6rem; margin-top: 0.2rem; border-radius: 999px; background: rgba(10, 15, 26, 0.07); overflow: hidden; }
+.fo-bar span { display: block; height: 100%; border-radius: inherit; background: var(--c); transform-origin: left; animation: fo-grow 0.7s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes fo-grow { from { transform: scaleX(0); } }
+
+@media (min-width: 720px) {
+  .fo-diffs { grid-template-columns: 1fr 1fr; }
+  .fo-traits { grid-template-columns: 1fr 1fr; }
+  .fo-n3 .fo-breeds { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .fo-n4 .fo-breeds { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  /* Two breeds have the room for the photo beside its facts. */
+  .fo-n2 .fo-breeds { gap: 1rem; }
+  .fo-n2 .fo-breed { flex-direction: row; }
+  .fo-n2 .fo-photo { flex: 0 0 52%; }
+  .fo-n2 .fo-about { border-top: 0; border-left: 4px solid var(--c); padding: 1.25rem; display: flex; flex-direction: column; justify-content: center; }
+  .fo-n2 .fo-name { font-size: 1.4rem; }
+  .fo-vs { top: 50%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fo-bar span { animation: none; }
+  .fo-photo img { transition: none; }
+}
