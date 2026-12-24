@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-24 — Behaviour research added to 20 breed profiles
+
+- 20 profiles now say what large owner surveys found about fear, noise, aggression, restlessness and being left alone in that breed: Bernese, Border Collie, Cairn, Chihuahua, Chinese Crested, Collie, Coton, Finnish Lapphund, German Shepherd, Golden, Jack Russell, Labrador, Lagotto, Miniature Schnauzer, Pembroke Corgi, Poodle, Shetland Sheepdog, Spanish Water Dog, Staffordshire and Wheaten.
+- Answers on children, first-time owners, other pets and training were corrected where the research made them too rosy or too harsh. Scores, sizes and lifespans are unchanged.
+- Counts for breeds the main paper does not report separately were tallied from its open dataset, and checked by three separate counts.
+- Working dogs ranking: corrected the line saying the survey had no figure for the Standard Schnauzer; the open data has 72.
+
 ## 2026-12-23 — Five more breed group rankings checked against AKC lists and research
 
 - Working, Non-Sporting, Sporting, Toy and Hound rankings now say which breeds are on the AKC's family and kids lists, and what the two Finnish behaviour studies found. Each page says plainly which ranked breeds the studies did not cover.

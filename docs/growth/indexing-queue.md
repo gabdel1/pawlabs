@@ -215,3 +215,29 @@ https://pawlabs.org/compare/best-non-sporting-breeds-family-life
 https://pawlabs.org/compare/sporting-breeds-ranked-family-life
 https://pawlabs.org/compare/toy-breeds-ranked-family-life
 https://pawlabs.org/compare/best-hound-breeds-for-family-life
+
+## Day 16
+
+https://pawlabs.org/breeds/labrador-retriever
+https://pawlabs.org/breeds/golden-retriever
+https://pawlabs.org/breeds/german-shepherd-dog
+https://pawlabs.org/breeds/miniature-schnauzer
+https://pawlabs.org/breeds/poodle
+https://pawlabs.org/breeds/chihuahua
+https://pawlabs.org/breeds/border-collie
+https://pawlabs.org/breeds/pembroke-welsh-corgi
+https://pawlabs.org/breeds/collie
+https://pawlabs.org/breeds/jack-russell-terrier
+
+## Day 17
+
+https://pawlabs.org/breeds/bernese-mountain-dog
+https://pawlabs.org/breeds/cairn-terrier
+https://pawlabs.org/breeds/chinese-crested
+https://pawlabs.org/breeds/coton-de-tulear
+https://pawlabs.org/breeds/finnish-lapphund
+https://pawlabs.org/breeds/lagotto-romagnolo
+https://pawlabs.org/breeds/shetland-sheepdog
+https://pawlabs.org/breeds/soft-coated-wheaten-terrier
+https://pawlabs.org/breeds/spanish-water-dog
+https://pawlabs.org/breeds/staffordshire-bull-terrier
