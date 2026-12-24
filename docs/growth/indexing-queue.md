@@ -262,3 +262,33 @@ https://pawlabs.org/compare/best-dogs-for-agility-obedience-scent-work
 https://pawlabs.org/compare/best-dogs-for-first-time-owners
 https://pawlabs.org/compare/toy-breeds-ranked-family-life
 https://pawlabs.org/compare/best-non-sporting-breeds-family-life
+https://pawlabs.org/breeds/whippet
+https://pawlabs.org/breeds/boxer
+https://pawlabs.org/breeds/rottweiler
+https://pawlabs.org/breeds/great-dane
+https://pawlabs.org/breeds/dalmatian
+https://pawlabs.org/breeds/doberman-pinscher
+https://pawlabs.org/breeds/australian-shepherd
+
+## Day 20
+
+https://pawlabs.org/breeds/siberian-husky
+https://pawlabs.org/breeds/samoyed
+https://pawlabs.org/breeds/cardigan-welsh-corgi
+https://pawlabs.org/breeds/swedish-vallhund
+https://pawlabs.org/breeds/nova-scotia-duck-tolling-retriever
+https://pawlabs.org/breeds/cavalier-king-charles-spaniel
+https://pawlabs.org/breeds/havanese
+https://pawlabs.org/breeds/french-bulldog
+https://pawlabs.org/breeds/papillon
+https://pawlabs.org/breeds/tibetan-spaniel
+
+## Day 21
+
+https://pawlabs.org/breeds/boston-terrier
+https://pawlabs.org/breeds/american-staffordshire-terrier
+https://pawlabs.org/breeds/border-terrier
+https://pawlabs.org/breeds/parson-russell-terrier
+https://pawlabs.org/breeds/west-highland-white-terrier
+https://pawlabs.org/breeds/miniature-pinscher
+https://pawlabs.org/breeds/standard-schnauzer

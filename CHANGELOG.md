@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-24 — Behaviour research added to 24 more breed profiles
+
+- 24 profiles now say what owner surveys and vet records found about fear, noise, aggression, tail chasing and being left alone in that breed: American Staffordshire, Australian Shepherd, Border Terrier, Boston, Boxer, Cardigan Corgi, Cavalier, Dalmatian, Doberman, French Bulldog, Great Dane, Havanese, Miniature Pinscher, Papillon, Parson Russell, Rottweiler, Samoyed, Siberian Husky, Standard Schnauzer, Swedish Vallhund, Tibetan Spaniel, Toller, Westie and Whippet.
+- Answers and listed weaknesses changed where the research disagreed with them. The Toller's "prone to separation anxiety" is gone (3 of 149), and the Havanese is no longer "friendly with everyone" (40 of 87 often afraid of unfamiliar dogs).
+- Correction: five pages gave the survey's overall aggression measure as if it meant aggression toward family or strangers. That measure also counts dogs that are high on neither. Recounted as described, the average for all dogs is 11%, not 14%. Fixed on the home security, easy-to-train small dogs and nervous owners rankings and the Poodle and Chihuahua profiles. No ranking order changes.
+
 ## 2026-12-24 — Family rankings use the Finnish survey's open data
 
 - Nine rankings said no survey figures existed for breeds that the open data does cover. They now give the counts, the sample sizes and the average for all dogs: hounds, toy, sporting, working, non-sporting, terrier, herding, first-time owners and teenagers.
