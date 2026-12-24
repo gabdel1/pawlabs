@@ -1,0 +1,82 @@
+---
+/**
+ * A shared photo identifier result: /what-breed-is-my-dog/<breed-slug>.
+ *
+ * Exists so that a link pasted into a chat or a group previews as the breed
+ * that was found, and gives whoever taps it a way to try their own dog. It
+ * knows the breed only: the photo is never stored, so it is not here.
+ *
+ * Short and near-identical, so noindex and out of the sitemap, like the quiz
+ * results. /what-breed-is-my-dog is the page for search.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import Layout from '../../layouts/Layout.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import BreedIdQuick from '../../components/BreedIdQuick.astro';
+import { getBreeds, BREED_GROUP_LABELS, type Breed } from '../../lib/payload';
+import { formatRange } from '../../lib/range';
+import { withArticle } from '../../lib/article';
+import { ShieldCheck } from 'lucide-astro';
+
+export async function getStaticPaths() {
+  const breeds = (await getBreeds()).filter((b) => b.petType === 'dog');
+  return breeds.map((breed) => ({ params: { breed: breed.slug }, props: { breed } }));
+}
+
+const { breed } = Astro.props as { breed: Breed };
+const card = `/share/identify/${breed.slug}.jpg`;
+const image = fs.existsSync(path.join(process.cwd(), 'public', card)) ? card : null;
+const title = `This dog looks like ${withArticle(breed.name)}. What breed is yours?`;
+const description = `The closest match in a photo check was the ${breed.name}. Upload a photo of your own dog and see which breeds it looks like. Free, no sign-up, and photos are not stored.`;
+const facts = [
+  { label: 'Group', value: breed.breedGroup ? BREED_GROUP_LABELS[breed.breedGroup] ?? breed.breedGroup : null },
+  { label: 'Weight', value: formatRange(breed.weightMin, breed.weightMax, ' lb') },
+  { label: 'Lifespan', value: formatRange(breed.lifeExpectancyMin, breed.lifeExpectancyMax, ' years') },
+].filter((f) => f.value);
+---
+
+<Layout title={`${title} | PawLabs`} ogTitle={title} description={description} canonicalUrl={`/what-breed-is-my-dog/${breed.slug}`} robots="noindex, follow" ogType="website" ogImage={image}>
+  <Nav activePage="identify" />
+
+  <div class="pt-32 sm:pt-36">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6">
+      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'What breed is my dog?', href: '/what-breed-is-my-dog' }, { label: breed.name }]} />
+    </div>
+  </div>
+
+  <main id="content" class="min-h-screen bg-surface noise">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+      <h1 class="display-heading text-3xl sm:text-4xl text-ink mb-5 text-balance">This dog looks like {withArticle(breed.name)}. What breed is yours?</h1>
+      {image && <img src={image} width="1200" height="630" alt={`Closest match: ${breed.name}`} class="w-full h-auto rounded-2xl mb-6" fetchpriority="high" />}
+
+      <div class="flex flex-col sm:flex-row sm:items-center gap-4 mb-10">
+        <BreedIdQuick source="shared-result" label="Check a photo of your dog" />
+        <p class="text-sm font-semibold text-ink-muted inline-flex items-center gap-1.5">
+          <ShieldCheck class="w-4 h-4 text-brand-700 shrink-0" /> Free, a few seconds, and photos aren't stored
+        </p>
+      </div>
+
+      <section class="glass-card rounded-2xl p-6 sm:p-8">
+        <h2 class="font-display font-bold text-ink text-xl mb-3">About the {breed.name}</h2>
+        {breed.shortDescription && <p class="text-ink-light leading-relaxed">{breed.shortDescription}</p>}
+        <dl class="grid gap-3 sm:grid-cols-3 my-5">
+          {facts.map((f) => (
+            <div class="rounded-xl bg-brand-50 px-4 py-3">
+              <dt class="text-xs font-semibold text-ink-muted">{f.label}</dt>
+              <dd class="font-display font-bold text-ink">{f.value}</dd>
+            </div>
+          ))}
+        </dl>
+        <a class="underline underline-offset-2 text-brand-700 font-semibold" href={`/breeds/${breed.slug}`}>Read the full {breed.name} profile</a>
+        <p class="text-sm text-ink-muted mt-5">
+          The match is a guess from one photo, not a DNA result. The picture above is the breed's own photo, not the dog that was checked.
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <Footer />
+</Layout>

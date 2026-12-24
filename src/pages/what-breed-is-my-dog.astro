@@ -123,6 +123,9 @@ const pageData = {
   groupLabels: BREED_GROUP_LABELS,
   sizeLabels: SIZE_LABELS,
   shareUrl: 'https://pawlabs.org/what-breed-is-my-dog',
+  // Breeds with a page of their own to share. One added to the CMS since the
+  // last build has none yet, and falls back to shareUrl.
+  sharePages: breeds.map((b) => b.slug),
   donate: DONATE_ENABLED,
 };
 const pageDataJson = JSON.stringify(pageData).replace(/</g, '\\u003c');
@@ -305,6 +308,7 @@ const pageDataJson = JSON.stringify(pageData).replace(/</g, '\\u003c');
   <script>
     import { preparePhoto, takePendingPhoto } from '../lib/photo';
     import { formatRange } from '../lib/range';
+    import { withArticle } from '../lib/article';
 
     type Card = {
       slug: string;
@@ -334,6 +338,7 @@ const pageDataJson = JSON.stringify(pageData).replace(/</g, '\\u003c');
       groupLabels: Record<string, string>;
       sizeLabels: Record<string, string>;
       shareUrl: string;
+      sharePages: string[];
       donate: boolean;
     };
 
@@ -451,8 +456,8 @@ const pageDataJson = JSON.stringify(pageData).replace(/</g, '\\u003c');
 
     function headline(r: Result): string {
       const [a, b] = r.matches;
-      if (r.likelyMixed && a && b) return `Looks like a ${a.name} × ${b.name} mix`;
-      if (a && a.percent >= 70) return `Most likely a ${a.name}`;
+      if (r.likelyMixed && a && b) return `Looks like ${withArticle(a.name)} × ${b.name} mix`;
+      if (a && a.percent >= 70) return `Most likely ${withArticle(a.name)}`;
       return `Closest match: ${a.name}`;
     }
 
@@ -570,19 +575,8 @@ const pageDataJson = JSON.stringify(pageData).replace(/</g, '\\u003c');
       );
       resultEl.append(matchesWrap);
 
-      // Actions
-      const actions = el('div', 'bid-actions');
-      const share = el('button', 'bid-cta', 'Share result');
-      share.type = 'button';
-      share.addEventListener('click', () => shareResult(r, share));
-      const save = el('button', 'bid-btn-ghost', 'Save image');
-      save.type = 'button';
-      save.addEventListener('click', () => saveImage(r));
-      const again = el('button', 'bid-btn-ghost', 'Try another photo');
-      again.type = 'button';
-      again.dataset.bidReset = '';
-      actions.append(share, save, again);
-      resultEl.append(actions);
+      // Share: the picture itself, drawn here so people see what they are sending.
+      resultEl.append(sharePanel(r));
 
       // Photo guess vs DNA test: the comparison people post about. The DNA
       // result is whatever the owner types; it is drawn onto their card in
@@ -593,13 +587,13 @@ const pageDataJson = JSON.stringify(pageData).replace(/</g, '\\u003c');
       dnaInput.maxLength = 70;
       dnaInput.placeholder = 'e.g. 50% Labrador, 25% Boxer, 25% Poodle';
       dnaInput.setAttribute('aria-label', 'What your dog’s DNA test said');
-      const dnaButton = el('button', 'bid-btn-ghost', 'Make the comparison card');
+      const dnaButton = el('button', 'bid-btn-ghost', 'Add it to the picture');
       dnaButton.type = 'submit';
       const dnaRow = el('div', 'bid-dna-row');
       dnaRow.append(dnaInput, dnaButton);
       dna.append(
         el('h3', 'bid-res-h3', 'Had a DNA test done?'),
-        el('p', 'bid-dna-sub', 'Type what it said and get a card with the photo guess and the DNA result side by side.'),
+        el('p', 'bid-dna-sub', 'Type what it said and the picture above will show the photo guess and the DNA result together.'),
         dnaRow,
       );
       dna.addEventListener('submit', (e) => {
@@ -607,9 +601,16 @@ const pageDataJson = JSON.stringify(pageData).replace(/</g, '\\u003c');
         const text = dnaInput.value.trim();
         if (!text) { dnaInput.focus(); return; }
         track('breed_id_dna_card');
-        shareResult(r, dnaButton, text);
+        dnaInput.blur();
+        showCard(r, text);
+        document.getElementById('bid-share')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       });
       resultEl.append(dna);
+
+      const again = el('button', 'bid-btn-ghost bid-again', 'Try another photo');
+      again.type = 'button';
+      again.dataset.bidReset = '';
+      resultEl.append(again);
 
       // Each result costs an AI call. One line, after everything else, for
       // anyone who wants to help pay for it.
@@ -622,15 +623,40 @@ const pageDataJson = JSON.stringify(pageData).replace(/</g, '\\u003c');
       }
 
       setState('result');
+      showCard(r);
       tool.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     /* ── Share card, drawn locally ─────────────────────────── */
 
-    function coverDraw(ctx: CanvasRenderingContext2D, img: HTMLImageElement, x: number, y: number, w: number, h: number) {
-      const s = Math.max(w / img.naturalWidth, h / img.naturalHeight);
-      const sw = w / s, sh = h / s;
-      ctx.drawImage(img, (img.naturalWidth - sw) / 2, (img.naturalHeight - sh) / 2, sw, sh, x, y, w, h);
+    /**
+     * Fill a box with the photo without cutting the dog up. Phone photos are
+     * tall and the box is wide, so a plain fill can lose a head or the feet.
+     * Zoom in at most a little past the whole photo, take most of the crop off
+     * the bottom, and fill any space at the sides with a blurred copy.
+     */
+    function drawPhoto(ctx: CanvasRenderingContext2D, img: HTMLImageElement, w: number, h: number) {
+      const iw = img.naturalWidth, ih = img.naturalHeight;
+      const cover = Math.max(w / iw, h / ih);
+      const s = Math.min(cover, Math.min(w / iw, h / ih) * 1.15);
+      if (s < cover) {
+        // Shrinking to a few pixels and back is a blur every browser can do.
+        const tiny = document.createElement('canvas');
+        tiny.width = 24;
+        tiny.height = Math.max(1, Math.round((24 * h) / w));
+        const c = Math.max(tiny.width / iw, tiny.height / ih);
+        tiny.getContext('2d')!.drawImage(img, (tiny.width - iw * c) / 2, (tiny.height - ih * c) / 2, iw * c, ih * c);
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(tiny, 0, 0, w, h);
+        ctx.fillStyle = 'rgba(10,15,26,0.35)';
+        ctx.fillRect(0, 0, w, h);
+      }
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(0, 0, w, h);
+      ctx.clip();
+      ctx.drawImage(img, (w - iw * s) / 2, (h - ih * s) * (ih * s > h ? 0.25 : 0.5), iw * s, ih * s);
+      ctx.restore();
     }
 
     function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
@@ -678,7 +704,7 @@ const pageDataJson = JSON.stringify(pageData).replace(/</g, '\\u003c');
 
       ctx.fillStyle = '#0A0F1A';
       ctx.fillRect(0, 0, W, H);
-      coverDraw(ctx, img, 0, 0, W, PHOTO_H);
+      drawPhoto(ctx, img, W, PHOTO_H);
 
       const fade = ctx.createLinearGradient(0, PHOTO_H - 220, 0, PHOTO_H);
       fade.addColorStop(0, 'rgba(10,15,26,0)');
@@ -735,46 +761,158 @@ const pageDataJson = JSON.stringify(pageData).replace(/</g, '\\u003c');
       const top = r.matches[0];
       if (dna) return `A photo guess said ${top.name}. The DNA test said: ${dna}. How close is yours?`;
       return r.likelyMixed && r.matches[1]
-        ? `My dog looks like a ${top.name} × ${r.matches[1].name} mix. What breed is yours?`
-        : `My dog looks like a ${top.name} (${top.percent}%). What breed is yours?`;
+        ? `My dog looks like ${withArticle(top.name)} × ${r.matches[1].name} mix. What breed is yours?`
+        : `My dog looks like ${withArticle(top.name)} (${top.percent}%). What breed is yours?`;
     }
 
-    async function shareResult(r: Result, button: HTMLButtonElement, dna = '') {
-      const original = button.textContent;
+    function shareLink(r: Result): string {
+      const { slug } = r.matches[0];
+      return DATA.sharePages.includes(slug) ? `${DATA.shareUrl}/${slug}` : DATA.shareUrl;
+    }
+
+    /** The picture on show. Drawn before anyone taps Share: phones only open the share sheet straight after a tap. */
+    let card: { blob: Blob; url: string; dna: string } | null = null;
+    let cardRun = 0;
+
+    function clearCard() {
+      cardRun += 1;
+      if (card) URL.revokeObjectURL(card.url);
+      card = null;
+    }
+
+    async function showCard(r: Result, dna = '') {
+      clearCard();
+      const run = cardRun;
+      const panel = document.getElementById('bid-share');
+      const img = panel?.querySelector<HTMLImageElement>('.bid-share-card');
+      const buttons = panel?.querySelectorAll<HTMLButtonElement>('[data-needs-card]') ?? [];
+      buttons.forEach((b) => (b.disabled = true));
       try {
         const blob = await buildCard(r, dna);
-        const file = new File([blob], dna ? 'photo-guess-vs-dna.jpg' : 'my-dog-breed.jpg', { type: 'image/jpeg' });
-        const payload = { files: [file], title: 'What breed is my dog?', text: shareText(r, dna), url: DATA.shareUrl };
+        if (run !== cardRun || !img) return;
+        card = { blob, url: URL.createObjectURL(blob), dna };
+        img.src = card.url;
+        img.alt = `Your picture to share: ${shareText(r, dna)}`;
+        buttons.forEach((b) => (b.disabled = false));
+      } catch {
+        // No picture, but the links below it still work.
+        if (run === cardRun) panel?.classList.add('no-card');
+      }
+    }
 
-        if (navigator.canShare?.({ files: [file] })) {
-          await navigator.share(payload);
-          track('breed_id_share', { method: 'native_image' });
-          return;
-        }
-        if (dna) {
-          // The comparison is the picture; without a share sheet that takes
-          // files, hand over the picture rather than a line of text.
-          downloadBlob(blob, 'photo-guess-vs-dna.jpg');
-          button.textContent = 'Saved to your downloads';
-          track('breed_id_share', { method: 'download_dna' });
-          window.setTimeout(() => (button.textContent = original), 2600);
-          return;
-        }
-        if (navigator.share) {
-          await navigator.share({ title: payload.title, text: payload.text, url: payload.url });
-          track('breed_id_share', { method: 'native_link' });
-          return;
-        }
-        await navigator.clipboard.writeText(`${shareText(r)} ${DATA.shareUrl}`);
-        button.textContent = 'Copied to clipboard';
-        track('breed_id_share', { method: 'clipboard' });
-        window.setTimeout(() => (button.textContent = original), 2200);
+    const cardName = (r: Result) => (card?.dna ? 'photo-guess-vs-dna.jpg' : `my-dog-looks-like-${r.matches[0].slug}.jpg`);
+
+    /** Say what happened on the button itself, then put its label back. */
+    function flash(button: HTMLButtonElement, text: string) {
+      const original = (button.dataset.label ??= button.textContent ?? '');
+      button.textContent = text;
+      window.setTimeout(() => (button.textContent = original), 2400);
+    }
+
+    function sharePanel(r: Result): HTMLElement {
+      const link = shareLink(r);
+      const text = shareText(r);
+      const panel = el('section', 'bid-share');
+      panel.id = 'bid-share';
+
+      const img = el('img', 'bid-share-card');
+      img.alt = '';
+      img.width = 1080;
+      img.height = 1350;
+
+      const body = el('div', 'bid-share-body');
+      body.append(
+        el('h3', 'bid-res-h3', 'Share your dog’s result'),
+        el('p', 'bid-share-note', 'This picture was made on your device and goes only where you send it. The links below show the breed, not your photo.'),
+      );
+
+      const main = el('div', 'bid-share-main');
+      const button = (label: string, className: string, onClick: (b: HTMLButtonElement) => void) => {
+        const b = el('button', className, label);
+        b.type = 'button';
+        b.addEventListener('click', () => onClick(b));
+        return b;
+      };
+      const probe = new File([new Blob(['x'], { type: 'image/jpeg' })], 'x.jpg', { type: 'image/jpeg' });
+      const canSharePicture = !!navigator.canShare?.({ files: [probe] });
+      const canCopyPicture = !canSharePicture && typeof ClipboardItem !== 'undefined' && !!navigator.clipboard?.write;
+      if (canSharePicture) main.append(button('Share picture', 'bid-cta', (b) => sharePicture(r, b)));
+      if (canCopyPicture) main.append(button('Copy picture', 'bid-cta', copyPicture));
+      main.append(
+        button('Save picture', canSharePicture || canCopyPicture ? 'bid-btn-ghost' : 'bid-cta', (b) => {
+          if (!card) return;
+          downloadBlob(card.blob, cardName(r));
+          track('breed_id_share', { method: card.dna ? 'download_dna' : 'download' });
+          flash(b, 'Saved');
+        }),
+      );
+      main.querySelectorAll('button').forEach((b) => { b.dataset.needsCard = ''; b.disabled = true; });
+      body.append(main);
+      if (canCopyPicture) body.append(el('p', 'bid-share-tip', 'Copy it, then paste it into a post or a message.'));
+
+      const links = el('div', 'bid-share-links');
+      const enc = encodeURIComponent;
+      for (const [label, method, href] of [
+        ['Facebook', 'facebook', `https://www.facebook.com/sharer/sharer.php?u=${enc(link)}`],
+        ['WhatsApp', 'whatsapp', `https://api.whatsapp.com/send?text=${enc(`${text} ${link}`)}`],
+        ['X', 'x', `https://twitter.com/intent/tweet?text=${enc(text)}&url=${enc(link)}`],
+      ]) {
+        const a = el('a', 'bid-share-link', label);
+        a.href = href;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.addEventListener('click', () => track('breed_id_share', { method }));
+        links.append(a);
+      }
+      links.append(
+        button('Copy link', 'bid-share-link', async (b) => {
+          try {
+            await navigator.clipboard.writeText(link);
+            track('breed_id_share', { method: 'copy_link' });
+            flash(b, 'Copied');
+          } catch {
+            window.prompt('Copy this link:', link);
+          }
+        }),
+      );
+      body.append(links);
+
+      panel.append(img, body);
+      return panel;
+    }
+
+    async function sharePicture(r: Result, button: HTMLButtonElement) {
+      if (!card) return;
+      const { blob, dna } = card;
+      try {
+        await navigator.share({
+          files: [new File([blob], cardName(r), { type: 'image/jpeg' })],
+          title: 'What breed is my dog?',
+          text: shareText(r, dna),
+          url: shareLink(r),
+        });
+        track('breed_id_share', { method: dna ? 'native_dna' : 'native_image' });
       } catch (e) {
-        // A dismissed share sheet throws AbortError — that is not a failure.
-        if ((e as Error).name !== 'AbortError') {
-          button.textContent = "Couldn't share — try Save image";
-          window.setTimeout(() => (button.textContent = original), 2600);
-        }
+        // A dismissed share sheet throws AbortError, which is not a failure.
+        if ((e as Error).name !== 'AbortError') flash(button, 'Couldn’t share. Try Save picture');
+      }
+    }
+
+    async function copyPicture(button: HTMLButtonElement) {
+      if (!card) return;
+      try {
+        // Clipboards take PNG only.
+        const bitmap = await createImageBitmap(card.blob);
+        const canvas = document.createElement('canvas');
+        canvas.width = bitmap.width;
+        canvas.height = bitmap.height;
+        canvas.getContext('2d')!.drawImage(bitmap, 0, 0);
+        const png = new Promise<Blob>((resolve, reject) => canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('toBlob'))), 'image/png'));
+        await navigator.clipboard.write([new ClipboardItem({ 'image/png': png })]);
+        track('breed_id_share', { method: 'copy_image' });
+        flash(button, 'Copied');
+      } catch {
+        flash(button, 'Couldn’t copy. Try Save picture');
       }
     }
 
@@ -787,11 +925,6 @@ const pageDataJson = JSON.stringify(pageData).replace(/</g, '\\u003c');
       a.click();
       a.remove();
       window.setTimeout(() => URL.revokeObjectURL(url), 5000);
-    }
-
-    async function saveImage(r: Result) {
-      downloadBlob(await buildCard(r), `my-dog-looks-like-a-${r.matches[0].slug}.jpg`);
-      track('breed_id_share', { method: 'download' });
     }
 
     /* ── Wiring ────────────────────────────────────────────── */
@@ -829,6 +962,7 @@ const pageDataJson = JSON.stringify(pageData).replace(/</g, '\\u003c');
     tool.addEventListener('click', (e) => {
       if ((e.target as HTMLElement).closest('[data-bid-reset]')) {
         resultEl.replaceChildren();
+        clearCard();
         photoDataUrl = '';
         setState('idle');
         fileInput.click();
@@ -964,8 +1098,26 @@ const pageDataJson = JSON.stringify(pageData).replace(/</g, '\\u003c');
     .bid-match-more { display: inline-block; margin-top: 0.35rem; font-size: 0.82rem; font-weight: 700; color: var(--color-brand-700); }
     .bid-disclaimer { margin-top: 0.9rem; font-size: 0.8rem; color: var(--color-ink-muted); }
 
-    .bid-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.75rem; }
-    @media (max-width: 480px) { .bid-actions > * { flex: 1 1 100%; } }
+    .bid-share {
+      display: grid; gap: 1.5rem; align-items: center; margin-top: 2rem; padding: clamp(1.1rem, 3vw, 1.6rem);
+      border-radius: 1.5rem; background: var(--color-brand-50); border: 1px solid var(--color-brand-200); scroll-margin-top: 6rem;
+    }
+    .bid-share-card { width: 100%; max-width: 17rem; height: auto; aspect-ratio: 4 / 5; margin-inline: auto; border-radius: 1rem; background: var(--color-ink); box-shadow: 0 20px 40px -20px rgba(10, 15, 26, 0.5); }
+    .bid-share.no-card .bid-share-card, .bid-share.no-card .bid-share-main, .bid-share.no-card .bid-share-tip { display: none; }
+    @media (min-width: 640px) { .bid-share:not(.no-card) { grid-template-columns: 15rem 1fr; } }
+    .bid-share .bid-res-h3 { font-size: 1.35rem; margin-bottom: 0.4rem; }
+    .bid-share-note, .bid-share-tip { font-size: 0.9rem; line-height: 1.55; color: var(--color-ink-light); }
+    .bid-share-main { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.1rem; }
+    .bid-share-main button:disabled { opacity: 0.5; cursor: default; }
+    .bid-share-tip { margin-top: 0.6rem; font-size: 0.82rem; }
+    .bid-share-links { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.1rem; }
+    .bid-share-link {
+      padding: 0.6rem 1rem; border-radius: 999px; background: #fff; border: 1px solid rgba(10, 15, 26, 0.12); cursor: pointer;
+      font-weight: 700; font-size: 0.88rem; color: var(--color-ink); transition: border-color 0.2s, color 0.2s;
+    }
+    .bid-share-link:hover { border-color: var(--color-brand-500); color: var(--color-brand-700); }
+    .bid-again { display: block; margin: 1.75rem auto 0; }
+    @media (max-width: 480px) { .bid-share-main > *, .bid-again { width: 100%; } }
 
     .bid-support { margin-top: 1.5rem; text-align: center; font-size: 0.88rem; color: var(--color-ink-muted); }
     .bid-support a { color: var(--color-brand-700); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }

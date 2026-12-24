@@ -13,9 +13,9 @@
  * format. Upload it only after the pictures are live.
  */
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
 import { NOISE_AVERAGE, NOISE_CARDS, wholePct, type NoiseCard } from '../src/lib/noise-cards';
+import { fitName, nameText, sharp, svg } from './lib/card';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const API = process.env.PAYLOAD_API_URL || 'http://127.0.0.1:3000/api';
@@ -31,31 +31,6 @@ const SCALE = 60;
 
 const args = process.argv.slice(2);
 const arg = (name: string) => args.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3);
-
-// librsvg finds fonts through fontconfig: point it at the vendored Outfit
-// before sharp loads, as generate-share-cards.ts does.
-const confDir = fs.mkdtempSync(path.join(os.tmpdir(), 'pawlabs-fonts-'));
-fs.writeFileSync(
-  path.join(confDir, 'fonts.conf'),
-  `<?xml version="1.0"?><!DOCTYPE fontconfig SYSTEM "fonts.dtd"><fontconfig><dir>${path.join(ROOT, 'scripts/assets')}</dir><dir>/usr/share/fonts</dir><cachedir>${confDir}/cache</cachedir></fontconfig>`,
-);
-process.env.FONTCONFIG_FILE = path.join(confDir, 'fonts.conf');
-const { default: sharp } = await import('sharp');
-
-const xml = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-
-/** Break a name into lines that fit, shrinking the type if two are not enough. */
-function fitName(name: string, size: number, maxWidth: number): { lines: string[]; size: number } {
-  for (let s = size; ; s -= 4) {
-    const lines: string[] = [];
-    for (const word of name.split(' ')) {
-      const last = lines.at(-1);
-      if (last !== undefined && (last.length + 1 + word.length) * s * 0.56 <= maxWidth) lines[lines.length - 1] = `${last} ${word}`;
-      else lines.push(word);
-    }
-    if ((lines.length <= 2 && lines.every((l) => l.length * s * 0.56 <= maxWidth)) || s <= 36) return { lines, size: s };
-  }
-}
 
 /** Two bars, each with the all-dog average marked. */
 function bars(card: NoiseCard, x: number, y: number, w: number, gap: number, k: number): string {
@@ -74,12 +49,6 @@ function bars(card: NoiseCard, x: number, y: number, w: number, gap: number, k: 
     })
     .join('');
 }
-
-const nameText = (n: { lines: string[]; size: number }, x: number, y: number) =>
-  n.lines.map((l, i) => `<text x="${x}" y="${y + i * n.size * 1.05}" font-size="${n.size}" font-weight="800" fill="#FFFFFF">${xml(l)}</text>`).join('');
-
-const svg = (w: number, h: number, body: string) =>
-  Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><rect width="${w}" height="${h}" fill="#18503E"/><g font-family="Outfit">${body}</g></svg>`);
 
 function wideSvg(card: NoiseCard): Buffer {
   const x = 48;
@@ -167,4 +136,3 @@ function writeCsv() {
 
 if (args.includes('--csv')) writeCsv();
 else await render();
-fs.rmSync(confDir, { recursive: true, force: true });

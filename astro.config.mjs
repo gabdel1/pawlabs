@@ -104,6 +104,7 @@ export default defineConfig({
         !page.includes('/quiz/result/') &&
         // Same for the per-breed noise cards: made to be shared, not searched for.
         !page.includes('/noise-fear/') &&
+        !/\/what-breed-is-my-dog\/[^/]+/.test(page) &&
         (donateEnabled || !/\/donate\/?$/.test(page)) &&
         // Low-demand comparisons carry noindex; keep them out of the sitemap too.
         ![...noindexedComparisons].some((slug) => page.includes(`/compare/${slug}`)) &&

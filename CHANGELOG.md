@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-24 — Photo identifier results are easier to share
+
+- The result shows the picture people will share, with buttons to share, copy or save it and links for Facebook, WhatsApp and X. On a computer, sharing used to copy only a line of text.
+- Shared links go to `/what-breed-is-my-dog/<breed>`, which previews as that breed and offers a photo check. The pages are noindex and stay out of the sitemap. They hold the breed only, never the visitor's photo.
+- Tall phone photos are no longer cropped hard in the picture, so heads and feet stay in.
+- `scripts/generate-identify-cards.ts` draws the previews in prebuild. It shares `scripts/lib/card.ts` with the noise cards.
+
 ## 2026-12-24 — Breed profiles show firework and thunder fear
 
 - 64 breed profiles have a box with the share of dogs often afraid of fireworks and thunder against the average for all dogs, and a button to the breed's shareable picture. Poodle, Dachshund and Collie list each variety surveyed. The Akita has figures but no picture.
