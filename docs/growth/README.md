@@ -63,6 +63,9 @@ later gets its pin in the next build once it has a photo in the CMS; rerun
 
 ## Uploading the fireworks and thunder pins
 
+**Not recommended since 2026-12-24:** pins have brought almost no visits. If they
+are not up yet, leave them. See [the growth plan](plan-2026-12-24.md).
+
 `pinterest/noise-pins.csv` has 65 pins, one per breed, ten a day from 25 to 31
 December 2026, on the same **Dog Breeds** board. Upload it the same way. If the
 start date has passed: `npx tsx scripts/generate-noise-cards.ts --csv --start=YYYY-MM-DD`.
