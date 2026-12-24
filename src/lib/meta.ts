@@ -467,16 +467,19 @@ const COMPARISON_SEO_OVERRIDES: Record<string, { title?: string; description?: s
       "The Vizsla, German Shorthaired Pointer and six more breeds for active families with older kids, checked against AKC lists, club advice and research on teens.",
   },
   'best-dogs-apartment-living-no-yard': {
+    title: "Best Dogs for Apartments With No Yard: 8 Ranked | PawLabs",
     description:
-      "Eight breeds that suit a flat, bark little and need only modest exercise, led by the Coton de Tulear, Lhasa Apso and Maltese, with the catch for each one.",
+      "Eight dog breeds that can live in a flat with no garden, led by the Coton de Tulear and Lhasa Apso, with research on barking, stairs and time spent alone.",
   },
   'best-dogs-for-agility-obedience-scent-work': {
+    title: "Best Dogs for Agility, Obedience & Scent Work | PawLabs",
     description:
-      "The Border Collie, Sheltie and Poodle lead eight breeds that excel at agility, obedience, rally, tracking or scent work, with what each asks of its owner.",
+      "The Border Collie, Golden Retriever and Sheltie lead on 2025 AKC titles. See eight breeds ranked for dog sports, with injury research and starting ages.",
   },
   'best-dogs-for-cold-climates': {
+    title: "Best Dogs for Cold Climates: 8 Ranked | PawLabs",
     description:
-      "The Bernese Mountain Dog and Norwegian Buhund lead eight breeds that thrive in cold or were bred for snow and icy water. Includes a small pick for a flat.",
+      "The Siberian Husky leads eight breeds ranked for cold winters. See what research says about coat and size, which breeds overheat, and how long is safe outside.",
   },
   'best-dogs-for-first-time-owners': {
     title: "Best Dogs for First-Time Owners: 8 Breeds | PawLabs",
@@ -489,8 +492,9 @@ const COMPARISON_SEO_OVERRIDES: Record<string, { title?: string; description?: s
       "No dog should be left all day, but some cope better than others. Six breeds for full-time workers, led by the Lhasa Apso, and the breeds that need company.",
   },
   'best-dogs-for-home-security': {
+    title: "Best Dogs for Home Security: 7 Ranked | PawLabs",
     description:
-      "Seven watchdogs and guard dogs, from the Doberman and Rottweiler to the friendly Keeshond, with the training and socialising each breed club says it needs.",
+      "The Doberman and Standard Schnauzer lead seven watchdogs ranked on breed sources and research. See what burglars say about dogs, and the legal limits.",
   },
   'best-dogs-for-households-with-teenagers': {
     title: "Best Dogs for Teenagers: 7 Breeds Ranked | PawLabs",
@@ -498,12 +502,14 @@ const COMPARISON_SEO_OVERRIDES: Record<string, { title?: string; description?: s
       "The Labrador, Golden Retriever and Keeshond lead seven breeds for teenagers. See how many teens really walk the dog, and the catch with each breed.",
   },
   'best-dogs-for-low-grooming': {
+    title: "Best Low-Grooming Dogs: 8 Breeds Ranked | PawLabs",
     description:
-      "Eight breeds that need only a weekly brush and an occasional bath, from the Cirneco dell’Etna to the Whippet, and which of these easy coats still shed.",
+      "Eight dog breeds that need about one brush a week, ranked on AKC and Kennel Club advice. See why short-coated dogs often need more nail and dental care.",
   },
   'best-dogs-for-nervous-anxious-owners': {
+    title: "Best Dogs for Nervous or Anxious Owners | PawLabs",
     description:
-      "Gentle, even-tempered dogs that are easy to live with: the Cavalier, Golden Retriever and Coton de Tulear lead seven breeds, with the drawbacks of each.",
+      "Six steady dog breeds for nervous owners, ranked on behaviour studies and expert lists, with honest cautions on health, exercise and time left alone.",
   },
   'best-dogs-for-older-owners-low-energy': {
     title: 'Best Dogs for Seniors: 6 Small Breeds Ranked | PawLabs',
@@ -515,8 +521,9 @@ const COMPARISON_SEO_OVERRIDES: Record<string, { title?: string; description?: s
       "Eight breeds whose kennel or breed clubs name running, hiking or endurance, from the Entlebucher to the Dalmatian, with cautions on young joints and recall.",
   },
   'best-dogs-for-rural-properties': {
+    title: "Best Dogs for Rural Properties: 8 Ranked | PawLabs",
     description:
-      "The Border Collie and Australian Cattle Dog lead seven herding breeds for farms and stock work, with what their clubs say about nipping, fencing and jobs.",
+      "The Border Collie and Australian Cattle Dog lead for stock work, and the Swedish Vallhund for smallholdings. See eight breeds, livestock law and tick risks.",
   },
   'best-dogs-for-therapy-assistance-work': {
     title: 'Best Therapy and Service Dogs: 8 Breeds | PawLabs',
@@ -524,9 +531,9 @@ const COMPARISON_SEO_OVERRIDES: Record<string, { title?: string; description?: s
       "Labradors, Golden Retrievers and Poodles lead eight breeds for therapy and service work, based on studies of working dogs. See which job each breed suits.",
   },
   'best-dogs-small-houses-terraces': {
-    title: 'Best Dogs for Small Houses and Gardens: 7 Ranked | PawLabs',
+    title: "Best Dogs for Small Houses and Gardens: 8 Ranked | PawLabs",
     description:
-      "Drawn from Kennel Club listings for 181 breeds: seven that suit a small house, a small garden and close neighbours, led by the quiet, calm Whippet.",
+      "Which dogs suit a terrace with a small garden? Eight breeds from Kennel Club listings for 181 breeds, led by the Whippet, and what research says on gardens.",
   },
   'best-hound-breeds-for-family-life': {
     title: "Best Hounds for Families: 8 Breeds Ranked | PawLabs",
@@ -549,12 +556,14 @@ const COMPARISON_SEO_OVERRIDES: Record<string, { title?: string; description?: s
       "Which toy dogs cope with a cold winter? Five ranked, led by the Coton de Tulear and Papillon, the breeds that feel the cold most, and how cold is too cold.",
   },
   'dogs-lowest-chronic-health-risks': {
+    title: "Healthiest Dog Breeds: 8 Ranked on Data | PawLabs",
     description:
-      "The Lakeland Terrier, Lancashire Heeler and Jack Russell lead eight breeds with long lifespans in UK studies and few known problems. What to test for in each.",
+      "The Lancashire Heeler and Jack Russell lead eight breeds ranked on lifespan, vet care and owner reports. See the known health risks of each before you buy.",
   },
   'easiest-small-dogs-to-train-for-beginners': {
+    title: "Easiest Small Dogs to Train: 8 Breeds | PawLabs",
     description:
-      "The Papillon, Toy Fox Terrier and Miniature Schnauzer lead eight small breeds that learn quickly, with the barking, grooming and health catches to know.",
+      "The Cavalier leads eight small breeds that beginners can train. See what research says about housetraining, and which clever breeds to choose with care.",
   },
   'herding-breeds-ranked-for-family-life': {
     title: "Best Herding Dogs for Families: 8 Ranked | PawLabs",
@@ -562,12 +571,14 @@ const COMPARISON_SEO_OVERRIDES: Record<string, { title?: string; description?: s
       "The Icelandic Sheepdog leads eight herding breeds for families. See why research moved the Collie down, and which breeds nip, bark or need experienced owners.",
   },
   'lowest-shedding-dogs-for-allergy-sufferers': {
+    title: "Low-Shedding Dogs for Allergies: 8 Ranked | PawLabs",
     description:
-      "The hairless Xolo, American Hairless Terrier and Poodle lead eight dogs that shed little or not at all. The grooming each needs, and why none is allergy-proof.",
+      "Xolo, Poodle and Bichon lead eight low-shedding breeds. See why no dog breed is proven to be allergy-safe, and what to check before you bring one home.",
   },
   'quietest-dog-breeds-thin-walls-night-shifts': {
+    title: "Quietest Dogs for Thin Walls and Night Shifts | PawLabs",
     description:
-      "The Whippet leads seven breeds that rarely bark, with the yodels, grunts and alert barks that can still come through a shared wall. Good for night workers.",
+      "The Whippet leads eight breeds that seldom bark. See what surveys say about night barking, why the Basenji is not silent, and how to manage night shifts.",
   },
   'sporting-breeds-ranked-family-life': {
     title: "Best Sporting Dogs for Families: 8 Ranked | PawLabs",

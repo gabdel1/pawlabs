@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-24 — Twelve ranking pages rebuilt on better sources
+
+- Rebuilt with kennel club lists, studies and UK charity advice: cold climates, easy-to-train small dogs, low grooming, low shedding, health, nervous owners, small houses, flats, quiet breeds, home security, rural homes and dog sports. Every page now says where no study covers a breed.
+- New leaders: Siberian Husky (cold), Cavalier (easy-to-train small dogs), Lancashire Heeler (health), Golden Retriever (nervous owners). Dog sports are now ranked on 2025 AKC title counts.
+- Counts from the Finnish survey's open data changed three orders: the Papillon drops to fourth for beginners, the Rottweiler to fifth for home security, and the Tibetan Spaniel leaves the nervous owners page.
+- Breed profiles: the two links above the FAQs no longer run together.
+
 ## 2026-12-24 — Behaviour research added to 20 breed profiles
 
 - 20 profiles now say what large owner surveys found about fear, noise, aggression, restlessness and being left alone in that breed: Bernese, Border Collie, Cairn, Chihuahua, Chinese Crested, Collie, Coton, Finnish Lapphund, German Shepherd, Golden, Jack Russell, Labrador, Lagotto, Miniature Schnauzer, Pembroke Corgi, Poodle, Shetland Sheepdog, Spanish Water Dog, Staffordshire and Wheaten.

@@ -241,3 +241,18 @@ https://pawlabs.org/breeds/shetland-sheepdog
 https://pawlabs.org/breeds/soft-coated-wheaten-terrier
 https://pawlabs.org/breeds/spanish-water-dog
 https://pawlabs.org/breeds/staffordshire-bull-terrier
+
+## Day 18
+
+https://pawlabs.org/compare/best-dogs-for-cold-climates
+https://pawlabs.org/compare/easiest-small-dogs-to-train-for-beginners
+https://pawlabs.org/compare/best-dogs-for-low-grooming
+https://pawlabs.org/compare/lowest-shedding-dogs-for-allergy-sufferers
+https://pawlabs.org/compare/dogs-lowest-chronic-health-risks
+https://pawlabs.org/compare/best-dogs-for-nervous-anxious-owners
+https://pawlabs.org/compare/best-dogs-small-houses-terraces
+https://pawlabs.org/compare/best-dogs-apartment-living-no-yard
+https://pawlabs.org/compare/quietest-dog-breeds-thin-walls-night-shifts
+https://pawlabs.org/compare/best-dogs-for-home-security
+https://pawlabs.org/compare/best-dogs-for-rural-properties
+https://pawlabs.org/compare/best-dogs-for-agility-obedience-scent-work

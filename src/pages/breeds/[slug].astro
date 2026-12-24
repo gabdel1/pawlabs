@@ -471,10 +471,10 @@ const ANXIETY_STUDY_BREEDS = new Set([
                 {/* Deliberately not a sentence: a full sentence here would be
                     identical on every page, which is the thing being fixed. */}
                 {faqs.some((f) => f.id === 'faq-hypoallergenic') && (
-                  <> <a href="/guides/hypoallergenic-dogs" class="underline underline-offset-2 text-brand-700">Hypoallergenic dogs, explained</a></>
+                  <>{' '}<a href="/guides/hypoallergenic-dogs" class="mr-3 inline-block underline underline-offset-2 text-brand-700">Hypoallergenic dogs, explained</a></>
                 )}
                 {ANXIETY_STUDY_BREEDS.has(breed.slug) && (
-                  <> <a href="/guides/anxious-dog-breeds#breeds" class="underline underline-offset-2 text-brand-700">How anxious the {breed.name} was in a study of 13,700 dogs</a></>
+                  <>{' '}<a href="/guides/anxious-dog-breeds#breeds" class="mr-3 inline-block underline underline-offset-2 text-brand-700">How anxious the {breed.name} was in a study of 13,700 dogs</a></>
                 )}
               </p>
               <div class="divide-y divide-ink/5">
