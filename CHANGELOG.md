@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-24 — New guide: firework fear by breed
+
+- `/guides/dogs-scared-of-fireworks-by-breed` ranks 75 breeds and varieties by how many dogs were often afraid of fireworks, counted from the Finnish survey's open data (at least 50 dogs each), with sample sizes, 95% ranges and figures by age.
+- The table is free to reuse as a CSV at `/data/firework-fear-by-breed.csv`. Linked from the fireworks and anxious breeds guides, the homepage, the footer and llms.txt.
+- Outreach drafts for it are in `docs/growth/outreach.md`.
+
 ## 2026-12-24 — Behaviour research added to another 24 breed profiles
 
 - 24 more profiles say what owner surveys, behaviour tests and vet records found about the breed: Akita, Australian Terrier, Beagle, Bearded Collie, Belgian Malinois, Belgian Sheepdog, Belgian Tervuren, Brittany, Bullmastiff, Dachshund, English Springer, Flat-Coated Retriever, German Wirehaired Pointer, Giant Schnauzer, Golden Retriever, Irish Wolfhound, Keeshond, Kooikerhondje, Leonberger, Newfoundland, Portuguese Water Dog, Schipperke, Tibetan Terrier and Welsh Springer. That makes 67 profiles.

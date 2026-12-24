@@ -134,3 +134,53 @@ and about 15 mg/kg for a 40 kg dog (under the 20 mg/kg band).
 > Code and preview: https://pawlabs.org/embed
 >
 > [name]
+
+## 3. Firework fear by breed (use between now and New Year's Eve)
+
+Page: https://pawlabs.org/guides/dogs-scared-of-fireworks-by-breed
+
+The figures are counts from a University of Helsinki survey of 13,715 dogs, so
+credit the study first and PawLabs for the breed count. Small groups are the
+weak point: the Bearded Collie figure rests on 52 dogs. Say so if asked.
+
+### Breed groups on Facebook
+
+Pick the line for that group's breed from the table. Ask an admin first if the
+rules mention links.
+
+> I run a small dog breed site. I went through the open data from a Finnish
+> survey of 13,715 dogs and counted how many of each breed were often afraid
+> of fireworks. For Cairn Terriers it was 54 of 105, about twice the average
+> for all dogs. Does that match yours?
+>
+> The other breeds are here: https://pawlabs.org/guides/dogs-scared-of-fireworks-by-breed?from=facebook
+
+### Data and dog communities on Reddit
+
+> **Share of dogs often afraid of fireworks, by breed (75 breeds, 13,715 dogs)**
+>
+> Source: open data from Salonen et al. 2020, Scientific Reports. I counted
+> every breed with at least 50 dogs. Bearded Collies are highest (29 of 52),
+> French Bulldogs lowest (5 of 100). Owners reported it themselves and the
+> dogs all live in Finland, so treat it as a survey, not a law of nature.
+> Table and CSV: https://pawlabs.org/guides/dogs-scared-of-fireworks-by-breed?from=reddit
+
+### Local news and lifestyle writers
+
+Subject: Which dog breeds are most afraid of fireworks, for your New Year piece
+
+> Hello,
+>
+> If you're writing about pets and fireworks for New Year's Eve, here are some
+> figures you can use. In a University of Helsinki survey of 13,715 dogs, one
+> in four was often afraid of fireworks. We counted the study's open data by
+> breed: 54 of 105 Cairn Terriers were, against 5 of 100 French Bulldogs. Age
+> matters too: 8% of dogs under a year old, 38% of dogs aged eight or over.
+>
+> The full table, sample sizes and a download are free to use with credit:
+> https://pawlabs.org/guides/dogs-scared-of-fireworks-by-breed
+>
+> We're a small independent site, not vets, and the page says what the survey
+> can't show.
+>
+> [name]

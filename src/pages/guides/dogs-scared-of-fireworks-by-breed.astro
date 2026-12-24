@@ -1,0 +1,271 @@
+---
+/**
+ * Firework fear by breed, counted from the open data of Salonen et al. (2020).
+ *
+ * The paper compares only the 14 breeds with 200+ dogs. Its data file, shared
+ * under CC BY 4.0, holds every dog, so this page counts each breed or variety
+ * with at least 50. src/data/firework-fear.json holds the counts: `often` is
+ * dogs in the study's "high" group for fireworks, low/high is the 95% Wilson
+ * interval, and `mark` is above/below only when the interval clears the
+ * average both among all dogs and among dogs with a graded answer.
+ */
+import Layout from '../../layouts/Layout.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import PageStage from '../../components/PageStage.astro';
+import { SITE_URL } from '../../lib/seo';
+import data from '../../data/firework-fear.json';
+
+const PATH = '/guides/dogs-scared-of-fireworks-by-breed';
+const CSV = '/data/firework-fear-by-breed.csv';
+const title = 'Which Dog Breeds Are Most Afraid of Fireworks?';
+const description =
+  'Firework fear in 75 dog breeds and varieties, counted from a survey of 13,715 dogs: from 56% of Bearded Collies to 5% of French Bulldogs, with sample sizes and a free download.';
+
+const avg = data.allDogs.pct;
+/** Bars run from 0 to 60%, just past the highest breed. */
+const SCALE = 60;
+const above = data.breeds.filter((b) => b.mark === 'above');
+const below = data.breeds.filter((b) => b.mark === 'below').reverse();
+
+const faqs = [
+  {
+    question: 'Which dog breed is most scared of fireworks?',
+    answer:
+      'In this survey, the Bearded Collie: 29 of 52 were often afraid of fireworks, or 56%. That is a small group, and the Cairn Terrier, with 54 of 105 (51%), is too close to separate from it.',
+  },
+  {
+    question: 'Which dog breed is least scared of fireworks?',
+    answer:
+      'The French Bulldog, with 5 of 100 often afraid. The Hovawart (10 of 117), Labrador Retriever (51 of 465) and Flat Coated Retriever (8 of 71) were also well below the average of 26%.',
+  },
+  {
+    question: 'Are older dogs more scared of fireworks?',
+    answer:
+      'In this survey, yes. 8% of dogs under a year old were often afraid of fireworks, against 38% of dogs aged eight or over. The survey asked about each dog once, so it cannot show how any one dog changed.',
+  },
+];
+
+const jsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      '@id': `${SITE_URL}${PATH}#article`,
+      headline: title,
+      description,
+      url: `${SITE_URL}${PATH}`,
+      datePublished: '2026-12-24',
+      publisher: { '@type': 'Organization', name: 'PawLabs', url: SITE_URL },
+      citation: ['https://doi.org/10.1038/s41598-020-59837-z'],
+    },
+    {
+      '@type': 'Dataset',
+      '@id': `${SITE_URL}${PATH}#dataset`,
+      name: 'Fear of fireworks by dog breed',
+      description:
+        'Number and share of dogs often afraid of fireworks in 75 breeds and varieties with at least 50 dogs each, with 95% intervals. Counted from the open data of Salonen et al. (2020).',
+      url: `${SITE_URL}${PATH}`,
+      creator: { '@type': 'Organization', name: 'PawLabs', url: SITE_URL },
+      isBasedOn: 'https://doi.org/10.1038/s41598-020-59837-z',
+      license: 'https://creativecommons.org/licenses/by/4.0/',
+      distribution: { '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: `${SITE_URL}${CSV}` },
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${SITE_URL}${PATH}#faq`,
+      mainEntity: faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.question,
+        acceptedAnswer: { '@type': 'Answer', text: f.answer },
+      })),
+    },
+  ],
+});
+---
+
+<Layout
+  title={`${title} | PawLabs`}
+  description={description}
+  ogTitle="Which dog breeds are most afraid of fireworks?"
+  canonicalUrl={PATH}
+  ogImage="/og/dogs-scared-of-fireworks-by-breed.png"
+  ogType="article"
+  jsonLd={[jsonLd]}
+>
+  <Nav />
+
+  <main id="content" class="min-h-screen bg-surface">
+    <PageStage flush width="60rem" art="group-terrier" tint="#dde3ec" title="Which dog breeds are most afraid of fireworks?" items={[{ label: 'Home', href: '/' }, { label: 'Guides', href: '/guides' }, { label: 'Firework fear by breed' }]}>
+      <p>
+        One dog in four is often afraid of fireworks. In some breeds it is half, and in others one
+        in twenty. These are the counts for 75 breeds and varieties, from a Finnish survey of 13,715
+        dogs.
+      </p>
+    </PageStage>
+
+    <article class="max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+      <div class="glass-card rounded-2xl p-6 sm:p-8 breed-prose breed-prose-top">
+        <h2 id="short-answer">The short answer</h2>
+        <ul>
+          <li><strong>Most often afraid:</strong> Bearded Collie (56%), Cairn Terrier (51%), Samoyed (46%), Pembroke Welsh Corgi (41%) and Jack Russell Terrier (41%).</li>
+          <li><strong>Least often afraid:</strong> French Bulldog (5%), Hovawart (9%), Labrador Retriever (11%), Flat Coated Retriever (11%) and American Staffordshire Terrier (13%).</li>
+          <li><strong>All dogs:</strong> {avg}%. Mixed breeds were well above that, at {data.mixed.pct}% of {data.mixed.dogs} dogs.</li>
+        </ul>
+        <p>
+          If your dog is one of the frightened ones, the guide to
+          <a href="/guides/dogs-and-fireworks">what actually helps on the night</a> is the page to read
+          first.
+        </p>
+
+        <h2 id="table">All 75, ranked</h2>
+        <p>
+          The bar is the share of dogs whose owners said they were often afraid of fireworks. The thin
+          line marks the average for all dogs, {avg}%. {above.length} breeds are clearly above it and {below.length} clearly
+          below. For the rest, the sample is too small or the gap too narrow to say.
+        </p>
+        <div class="ff-scroll not-prose">
+          <table class="ff-table">
+            <caption class="sr-only">Share of dogs often afraid of fireworks, by breed</caption>
+            <thead>
+              <tr>
+                <th scope="col">Breed</th>
+                <th scope="col">Often afraid</th>
+                <th scope="col" class="ff-num">Dogs</th>
+                <th scope="col" class="ff-num ff-wide">Likely range</th>
+              </tr>
+            </thead>
+            <tbody>
+              {data.breeds.map((b) => (
+                <tr title={`${b.name}: ${b.often} of ${b.dogs} dogs, likely range ${b.low} to ${b.high}%`}>
+                  <th scope="row">
+                    {b.slug ? <a href={`/breeds/${b.slug}`}>{b.name}</a> : b.name}
+                    {b.mark !== 'near' && <span class="ff-mark">{b.mark === 'above' ? 'Above average' : 'Below average'}</span>}
+                  </th>
+                  <td>
+                    <span class="ff-pct">{b.pct.toFixed(1)}%</span>
+                    <span class="ff-track" aria-hidden="true">
+                      <span class="ff-bar" style={`width:${((b.pct / SCALE) * 100).toFixed(1)}%`} />
+                      <span class="ff-avg" style={`left:${((avg / SCALE) * 100).toFixed(1)}%`} />
+                    </span>
+                  </td>
+                  <td class="ff-num">{b.often} of {b.dogs}</td>
+                  <td class="ff-num ff-wide">{b.low}–{b.high}%</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p>
+          The likely range shows how far chance alone could move the figure (a 95% interval). Where
+          two breeds' ranges overlap a lot, do not read much into which one is higher.
+        </p>
+
+        <h2 id="age">Age matters as much as breed</h2>
+        <p>Older dogs were far more often afraid:</p>
+        <table class="w-full text-sm text-left not-prose my-4">
+          <thead>
+            <tr class="text-ink-muted border-b border-ink/10">
+              <th scope="col" class="py-2 pr-4 font-semibold">Age</th>
+              <th scope="col" class="py-2 pr-4 font-semibold">Often afraid</th>
+              <th scope="col" class="py-2 font-semibold">Dogs</th>
+            </tr>
+          </thead>
+          <tbody>
+            {data.ages.map((a) => (
+              <tr class="border-b border-ink/5 text-ink-light">
+                <th scope="row" class="py-2 pr-4 font-semibold text-ink">{a.label}</th>
+                <td class="py-2 pr-4">{a.pct.toFixed(1)}%</td>
+                <td class="py-2">{a.dogs.toLocaleString('en-GB')}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p>
+          Some breeds in the survey were older on average than others, which could tilt the ranking.
+          Allowing for age changes little at either end: the Bearded Collie and the Cairn Terrier stay
+          at the top, and the French Bulldog at the bottom.
+        </p>
+        <p>
+          A young dog that ignores fireworks is not guaranteed to go on ignoring them. The time to
+          <a href="/guides/dogs-and-fireworks#next-time">train for the noise</a> is before a fear starts.
+        </p>
+
+        <h2 id="method">How the counting was done</h2>
+        <p>
+          Researchers at the University of Helsinki asked owners whether their dog showed fear of
+          fireworks, and how often. Dogs that did so at least "often", which the form gave as 40 to 60%
+          of the time, went into the study's high group. That is what "often afraid" means here.
+        </p>
+        <p>
+          The published paper compares only the breeds with more than 200 dogs. The researchers also
+          shared their anonymised data, and this page counts every breed or variety in it with at least
+          50 dogs. Poodles, Dachshunds and Collies are split by variety, as in the data.
+        </p>
+        <p>
+          A breed is marked above or below average only if its likely range clears the average, both
+          among all its dogs and among those whose answers could be graded. {data.allDogs.ungraded.toLocaleString('en-GB')} dogs had no clear
+          grade, and the table counts them as not often afraid.
+        </p>
+
+        <h2 id="limits">What this cannot tell you</h2>
+        <ul>
+          <li>The owners volunteered, and all the dogs lived in Finland. Dogs elsewhere may differ.</li>
+          <li>These are owners' reports of how often a dog is afraid, not how badly.</li>
+          <li>With 75 comparisons, a few could look above or below average by luck.</li>
+          <li>A breed that is not listed had fewer than 50 dogs in the survey. That says nothing about how it copes.</li>
+          <li>The figure describes a group. Plenty of Bearded Collies are calm on New Year's Eve, and a French Bulldog can still panic.</li>
+        </ul>
+
+        <h2 id="use">Use the figures</h2>
+        <p>
+          <a href={CSV} download="firework-fear-by-breed.csv">Download the table (CSV)</a>. It is free to
+          reuse, including commercially, under the
+          <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">Creative Commons Attribution 4.0</a>
+          licence. Please credit the study, Salonen et al. (2020), for the data and link to this page for
+          the breed counts.
+        </p>
+
+        <h2 id="sources">Sources</h2>
+        <ul>
+          <li>Salonen M et al. <a href="https://doi.org/10.1038/s41598-020-59837-z" rel="noopener">Prevalence, comorbidity, and breed differences in canine anxiety in 13,700 Finnish pet dogs</a>. Scientific Reports, 2020, including its supplementary dataset. A free copy is on <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7058607/" rel="noopener">PubMed Central</a></li>
+        </ul>
+
+        <h2 id="faq">Questions</h2>
+        {faqs.map((f) => (
+          <div class="mb-4">
+            <h3>{f.question}</h3>
+            <p>{f.answer}</p>
+          </div>
+        ))}
+      </div>
+
+      <p class="text-sm text-ink-muted mt-6">
+        This page is general information, not veterinary advice. If fireworks frighten your dog, talk to
+        your vet before the next ones.
+      </p>
+    </article>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  .ff-scroll { margin: 1rem 0 1.25rem; }
+  .ff-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+  .ff-table th, .ff-table td { text-align: left; padding: 0.5rem 0.75rem 0.5rem 0; vertical-align: top; }
+  .ff-table thead th { color: var(--color-ink-muted); font-weight: 600; border-bottom: 1px solid color-mix(in srgb, var(--color-ink) 12%, transparent); }
+  .ff-table tbody tr { border-bottom: 1px solid color-mix(in srgb, var(--color-ink) 6%, transparent); }
+  .ff-table tbody tr:hover { background: color-mix(in srgb, var(--color-brand-100) 45%, transparent); }
+  .ff-table tbody th { font-weight: 600; color: var(--color-ink); width: 38%; }
+  .ff-table tbody th a { text-decoration: underline; text-decoration-color: var(--color-brand-300); text-underline-offset: 3px; }
+  .ff-mark { display: block; font-size: 0.72rem; font-weight: 500; color: var(--color-ink-muted); }
+  .ff-pct { display: block; font-weight: 700; color: var(--color-ink); font-variant-numeric: tabular-nums; }
+  .ff-track { position: relative; display: block; height: 8px; margin-top: 4px; min-width: 5rem; }
+  .ff-bar { position: absolute; inset: 0 auto 0 0; background: var(--color-brand-600); border-radius: 0 4px 4px 0; }
+  .ff-avg { position: absolute; top: -3px; bottom: -3px; width: 1px; background: var(--color-ink-muted); }
+  .ff-table .ff-num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--color-ink-light); }
+  .ff-table .ff-num:last-child { padding-right: 0; }
+  .ff-wide { display: none; }
+  @media (min-width: 640px) { .ff-table .ff-wide { display: table-cell; } }
+</style>

@@ -31,6 +31,15 @@ export const GUIDES: Guide[] = [
     accent: 'var(--color-brand-800)',
   },
   {
+    slug: 'dogs-scared-of-fireworks-by-breed',
+    title: 'Which dog breeds are most afraid of fireworks?',
+    shortName: 'Firework Fear by Breed',
+    cardBlurb: '75 breeds and varieties ranked, from a survey of 13,715 dogs.',
+    art: 'group-terrier',
+    tint: '#dde3ec',
+    accent: 'var(--color-brand-800)',
+  },
+  {
     slug: 'christmas-foods-for-dogs',
     title: 'What can dogs eat at Christmas?',
     shortName: 'Christmas Foods for Dogs',

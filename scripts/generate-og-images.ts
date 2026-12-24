@@ -154,6 +154,14 @@ const CARDS: CardSpec[] = [
     textWidth: 560,
   },
   {
+    name: 'dogs-scared-of-fireworks-by-breed',
+    title: 'Which dog breeds are most afraid of fireworks?',
+    subtitle: '75 breeds and varieties ranked, from 13,715 dogs.',
+    art: 'group-terrier',
+    ground: '#DDE3EC',
+    textWidth: 560,
+  },
+  {
     name: 'guides',
     title: 'Dog guides, written from the research',
     subtitle: 'Fireworks, foods, anxiety and allergies.',

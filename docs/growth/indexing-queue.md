@@ -19,6 +19,10 @@ The days start again from 1 here and replace the 2026-12-07 list. A profile
 requested before 17 December is worth requesting again, because its text has
 changed since. The list is a snapshot and does not update itself.
 
+## Before New Year's Eve (do this first)
+
+https://pawlabs.org/guides/dogs-scared-of-fireworks-by-breed
+
 ## Day 1
 
 https://pawlabs.org/guides/dogs-and-fireworks
