@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-24 — Breed profiles show firework and thunder fear
+
+- 64 breed profiles have a box with the share of dogs often afraid of fireworks and thunder against the average for all dogs, and a button to the breed's shareable picture. Poodle, Dachshund and Collie list each variety surveyed. The Akita has figures but no picture.
+- Labrador, Lagotto, Staffordshire Bull Terrier and Spanish Water Dog profiles and the nervous-owners ranking now say "of the 14 breeds" where they said "of any breed". The published study compared 14; the open data covers more, and some of those score higher or lower.
+
 ## 2026-12-24 — Thunder guide and shareable breed cards
 
 - `/guides/dogs-scared-of-thunder-by-breed` ranks the same 75 breeds and varieties by fear of thunder, compares it with fireworks, and sums up what storm phobia studies found about medicines, recordings and pressure wraps. CSV at `/data/thunder-fear-by-breed.csv`.

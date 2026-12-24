@@ -7,6 +7,7 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import NewsletterSignup from '../../components/NewsletterSignup.astro';
 import QuizPromo from '../../components/QuizPromo.astro';
 import BreedIdQuick from '../../components/BreedIdQuick.astro';
+import NoiseFearBox from '../../components/NoiseFearBox.astro';
 import AuthorByline from '../../components/AuthorByline.astro';
 import Footer from '../../components/Footer.astro';
 import { getBreeds, getBreedBySlug, getComparisons, getMediaUrl, comparisonBreedIds, comparisonDate, BREED_GROUP_LABELS, SIZE_LABELS, PET_TYPE_LABELS, TRAIT_LABELS } from '../../lib/payload';
@@ -387,6 +388,9 @@ const ANXIETY_STUDY_BREEDS = new Set([
               <div class="breed-prose" set:html={breed.article} />
             </div>
           )}
+
+          <!-- Fear of fireworks and thunder, for breeds in the Finnish survey, with its shareable picture -->
+          <NoiseFearBox slug={breed.slug} name={breed.name} />
 
           <!-- Puppy weights — the adult range above run through the puppy calculator's curves -->
           {growth && (

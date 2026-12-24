@@ -48,6 +48,24 @@ export const NOISE_AVERAGE = { fireworks: fireworks.allDogs.pct, thunder: thunde
 /** Whole percent from the counts: rounding the stored one-decimal figure again can be a point out. */
 export const wholePct = (row: { often: number; dogs: number }) => Math.round((100 * row.often) / row.dogs);
 
+export interface NoiseResult {
+  name: string;
+  fireworks: FearRow;
+  thunder: FearRow;
+  /** Set when the breed or variety has a shareable picture. */
+  cardId?: string;
+}
+
+const cardByName = new Map(NOISE_CARDS.map((c) => [c.name, c.id]));
+
+/** Survey results for one breed profile: one entry, or one per variety. */
+export function noiseResultsFor(slug: string): NoiseResult[] {
+  return (fireworks.breeds as FearRow[]).flatMap((f) => {
+    const t = thunderByName.get(f.name);
+    return f.slug === slug && t ? [{ name: f.name, fireworks: f, thunder: t, cardId: cardByName.get(f.name) }] : [];
+  });
+}
+
 const cell = (v: string | number) => (/[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v));
 
 /** One of the two tables as a CSV file. */

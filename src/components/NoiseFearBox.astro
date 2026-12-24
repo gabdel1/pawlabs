@@ -1,0 +1,61 @@
+---
+/**
+ * A breed's fear of fireworks and thunder on its profile, linking to the
+ * picture people can share. Renders nothing for breeds the survey had too few
+ * dogs of.
+ */
+import { NOISE_AVERAGE, noiseResultsFor, wholePct } from '../lib/noise-cards';
+import { ArrowUpRight } from 'lucide-astro';
+
+interface Props {
+  slug: string;
+  name: string;
+}
+const { slug, name } = Astro.props;
+const results = noiseResultsFor(slug);
+const several = results.length > 1;
+const SCALE = 60;
+const NOISES = [
+  { key: 'fireworks', label: 'Fireworks', href: '/guides/dogs-scared-of-fireworks-by-breed' },
+  { key: 'thunder', label: 'Thunder', href: '/guides/dogs-scared-of-thunder-by-breed' },
+] as const;
+---
+
+{results.length > 0 && (
+  <section id="noise" class="glass-card rounded-2xl p-6 sm:p-8 reveal reveal-delay-3">
+    <h2 class="font-display font-bold text-ink text-xl mb-1.5 flex items-center gap-2">
+      <span class="text-lg">🎆</span> {name}: fireworks and thunder
+    </h2>
+    <p class="text-sm text-ink-muted font-medium mb-5">Share of dogs often afraid in a Finnish survey. The line marks all dogs.</p>
+    <div class="space-y-7">
+      {results.map((r) => (
+        <div>
+          {several && <h3 class="font-display font-bold text-ink text-sm mb-2">{r.name}</h3>}
+          <div class="grid gap-x-8 gap-y-4 sm:grid-cols-2">
+            {NOISES.map((n) => (
+              <div>
+                <div class="flex items-baseline justify-between text-sm">
+                  <a href={n.href} class="font-semibold text-ink underline underline-offset-2 decoration-brand-300">{n.label}</a>
+                  <span class="font-bold text-ink">{wholePct(r[n.key])}%</span>
+                </div>
+                <div class="relative h-2.5 my-1.5 rounded-full bg-ink/5" aria-hidden="true">
+                  <div class="absolute inset-y-0 left-0 rounded-full bg-brand-600" style={`width:${((r[n.key].pct / SCALE) * 100).toFixed(1)}%`} />
+                  <div class="absolute -inset-y-1 w-px bg-ink-muted" style={`left:${((NOISE_AVERAGE[n.key] / SCALE) * 100).toFixed(1)}%`} />
+                </div>
+                <p class="text-xs text-ink-muted">{r[n.key].often} of {r[n.key].dogs} dogs. All dogs: {Math.round(NOISE_AVERAGE[n.key])}%</p>
+              </div>
+            ))}
+          </div>
+          {r.cardId && (
+            <a href={`/noise-fear/${r.cardId}`} aria-label={`Get the ${r.name} result as a picture to share`} class="mt-4 inline-flex items-center gap-1.5 rounded-full bg-brand-100 px-4 py-2 text-sm font-bold text-brand-800 transition-colors hover:bg-brand-200">
+              Get this as a picture to share <ArrowUpRight class="w-4 h-4" />
+            </a>
+          )}
+        </div>
+      ))}
+    </div>
+    <p class="text-sm text-ink-light mt-5">
+      <a href="/guides/dogs-and-fireworks" class="underline underline-offset-2 text-brand-700">What helps a dog scared of fireworks</a>
+    </p>
+  </section>
+)}
