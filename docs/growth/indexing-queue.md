@@ -292,3 +292,36 @@ https://pawlabs.org/breeds/parson-russell-terrier
 https://pawlabs.org/breeds/west-highland-white-terrier
 https://pawlabs.org/breeds/miniature-pinscher
 https://pawlabs.org/breeds/standard-schnauzer
+https://pawlabs.org/breeds/dachshund
+https://pawlabs.org/breeds/belgian-tervuren
+https://pawlabs.org/breeds/belgian-malinois
+
+## Day 22
+
+https://pawlabs.org/breeds/belgian-sheepdog
+https://pawlabs.org/breeds/giant-schnauzer
+https://pawlabs.org/breeds/flat-coated-retriever
+https://pawlabs.org/breeds/portuguese-water-dog
+https://pawlabs.org/breeds/brittany-spaniel
+https://pawlabs.org/breeds/irish-wolfhound
+https://pawlabs.org/breeds/bearded-collie
+https://pawlabs.org/breeds/golden-retriever
+https://pawlabs.org/breeds/tibetan-terrier
+https://pawlabs.org/breeds/english-springer-spaniel
+
+## Day 23
+
+https://pawlabs.org/breeds/welsh-springer-spaniel
+https://pawlabs.org/breeds/schipperke
+https://pawlabs.org/breeds/australian-terrier
+https://pawlabs.org/breeds/akita
+https://pawlabs.org/breeds/beagle
+https://pawlabs.org/breeds/nederlandse-kooikerhondje
+https://pawlabs.org/breeds/newfoundland
+https://pawlabs.org/breeds/bullmastiff
+https://pawlabs.org/breeds/german-wirehaired-pointer
+https://pawlabs.org/breeds/leonberger
+
+## Day 24
+
+https://pawlabs.org/breeds/keeshond

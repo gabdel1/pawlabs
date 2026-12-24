@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-24 — Behaviour research added to another 24 breed profiles
+
+- 24 more profiles say what owner surveys, behaviour tests and vet records found about the breed: Akita, Australian Terrier, Beagle, Bearded Collie, Belgian Malinois, Belgian Sheepdog, Belgian Tervuren, Brittany, Bullmastiff, Dachshund, English Springer, Flat-Coated Retriever, German Wirehaired Pointer, Giant Schnauzer, Golden Retriever, Irish Wolfhound, Keeshond, Kooikerhondje, Leonberger, Newfoundland, Portuguese Water Dog, Schipperke, Tibetan Terrier and Welsh Springer. That makes 67 profiles.
+- Listed strengths and weaknesses changed where the research did not support them. The Dachshund is no longer "fearless", and "prone to separation anxiety" is gone from the Keeshond and Brittany.
+- Stricter test: many owners' answers on gunshots and being left alone could not be graded, so a breed is called high or low only if the difference also holds without those dogs. Two published lines failed it and were corrected: gunshot fear in the Australian Shepherd, and trouble when left alone in the Lagotto Romagnolo.
+
 ## 2026-12-24 — Behaviour research added to 24 more breed profiles
 
 - 24 profiles now say what owner surveys and vet records found about fear, noise, aggression, tail chasing and being left alone in that breed: American Staffordshire, Australian Shepherd, Border Terrier, Boston, Boxer, Cardigan Corgi, Cavalier, Dalmatian, Doberman, French Bulldog, Great Dane, Havanese, Miniature Pinscher, Papillon, Parson Russell, Rottweiler, Samoyed, Siberian Husky, Standard Schnauzer, Swedish Vallhund, Tibetan Spaniel, Toller, Westie and Whippet.
