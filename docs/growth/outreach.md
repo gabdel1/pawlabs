@@ -144,20 +144,8 @@ weak point: the Bearded Collie figure rests on 52 dogs. Say so if asked.
 
 ### Breed groups on Facebook
 
-Pick the line for that group's breed from the table. Ask an admin first if the
-rules mention links.
-
-> I run a small dog breed site. I went through the open data from a Finnish
-> survey of 13,715 dogs and counted how many of each breed were often afraid
-> of fireworks. For Cairn Terriers it was 54 of 105, about twice the average
-> for all dogs. Does that match yours?
->
-> The other breeds are here: https://pawlabs.org/guides/dogs-scared-of-fireworks-by-breed?from=facebook
-
-Better still, link to the breed's own page, which shows its picture in the
-preview: `https://pawlabs.org/noise-fear/cairn-terrier?from=facebook`. Change
-the last part to the breed's name in lower case with hyphens. Or save the
-picture from that page and post it with the link underneath.
+Six ready posts, each with its own chart and link tag, are in
+[facebook-posts.md](facebook-posts.md).
 
 ### Data and dog communities on Reddit
 

@@ -7,6 +7,7 @@
 - Bars for fear of fireworks and thunder now run from 0 to 100%, on the guides, the breed pages and the pictures. They stopped at 60% or 45%, which made half the dogs look like nearly all of them.
 - Links copied or shared from the site carry `?from=share-<network>`, so the server log shows which shares bring visits. Canonical addresses are unchanged.
 - The outreach drafts no longer suggest the photo tool for rescue listings.
+- Six ready posts for breed groups on Facebook, with plain charts and a link tag each (`docs/growth/facebook-posts.md`, `scripts/generate-post-charts.ts`).
 
 ## 2026-12-24 — Comparison articles get their own picture
 
