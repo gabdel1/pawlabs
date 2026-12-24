@@ -42,6 +42,8 @@
 
 @media (min-width: 720px) {
   .fo-diffs { grid-template-columns: 1fr 1fr; }
+  /* An odd one out fills its row. */
+  .fo-diffs li:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .fo-traits { grid-template-columns: 1fr 1fr; }
   .fo-n3 .fo-breeds { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .fo-n4 .fo-breeds { grid-template-columns: repeat(4, minmax(0, 1fr)); }

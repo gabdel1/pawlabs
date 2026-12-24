@@ -10,6 +10,8 @@ import { CRITERIA, DEFAULT_CRITERIA } from './breed-criteria';
 
 export const FACEOFF_MAX = 4;
 
+type Range = [min: number | null, max: number | null];
+
 export interface FaceoffBreed {
   name: string;
   slug: string;
@@ -17,6 +19,11 @@ export interface FaceoffBreed {
   size: string | null;
   weight: string | null;
   lifespan: string | null;
+  /** The figures behind `weight` and `lifespan`. Either end may be missing: "up to 7 lb", "99 lb and up". */
+  weightRange: Range;
+  lifeRange: Range;
+  /** Median life span in the 2024 UK study, where the breed is in it. A check on `lifeRange`, never shown. */
+  studyLife: number | null;
   traits: Partial<Record<string, number | null>> | undefined;
 }
 
@@ -25,9 +32,106 @@ const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 /** Gaps of one point are within the give of a 1-10 rating, so they are not called differences. */
 const MIN_GAP = 2;
 
+/** The middle of a range, or its one figure. */
+const middle = ([min, max]: Range): number | null => (min && max ? (min + max) / 2 : min || max || null);
+
+/**
+ * Whether two ranges are apart enough to call one breed heavier or longer-lived.
+ * A little overlap is allowed, as a small male of one breed can match a large
+ * female of the other. It stops a breed with several sizes, such as the Poodle,
+ * being called heavier than a Beagle on the strength of its largest.
+ */
+function apart(a: Range, b: Range): boolean {
+  const [aLow, aHigh, bLow, bHigh] = [a[0] || 0, a[1] || Infinity, b[0] || 0, b[1] || Infinity];
+  const shared = Math.min(aHigh, bHigh) - Math.max(aLow, bLow);
+  return shared <= 0 || shared <= Math.min(aHigh - aLow, bHigh - bLow) / 4;
+}
+
+/**
+ * Kennel club life spans and measured ones disagree for about one pair in ten.
+ * So the claim must also hold, by half a year, with the UK study's median in
+ * place of the middle of the listed span for each breed the study covers.
+ */
+const studyAgrees = (longer: FaceoffBreed, shorter: FaceoffBreed): boolean =>
+  (longer.studyLife ?? middle(longer.lifeRange)!) - (shorter.studyLife ?? middle(shorter.lifeRange)!) >= 0.5;
+
+/**
+ * "Up to 7 lb" is a show limit that many pets go over (UK pet Yorkies: about
+ * 11 lb), so a breed listed that way has to be half the other's weight or less.
+ */
+const weightHolds = (heavier: FaceoffBreed, lighter: FaceoffBreed): boolean =>
+  lighter.weightRange[0] != null || middle(heavier.weightRange)! / middle(lighter.weightRange)! >= 2;
+
+/** A single figure ("16 years") is not a usual span, so it cannot be compared as one. */
+const isSpan = ([min, max]: Range): boolean => min !== max;
+
+interface Fact {
+  label: string;
+  shown: 'weight' | 'lifespan';
+  range: 'weightRange' | 'lifeRange';
+  /** Whether the figures can carry the claim that `a` is above `b`. */
+  backed: (a: FaceoffBreed, b: FaceoffBreed) => boolean;
+  /** Whether the higher middle figure is far enough above the lower one to mention. */
+  clear: (high: number, low: number) => boolean;
+  more: (high: number, low: number) => string;
+  most: string;
+  least: string;
+  nextUp: string;
+  nextDown: string;
+}
+
+const FACTS: Fact[] = [
+  {
+    label: 'Weight', shown: 'weight', range: 'weightRange',
+    backed: weightHolds,
+    clear: (high, low) => high / low >= 1.25,
+    more: (high, low) => (high / low >= 1.5 ? 'is much heavier' : 'is heavier'),
+    most: 'is the heaviest', least: 'is the lightest', nextUp: 'the next heaviest', nextDown: 'the next lightest',
+  },
+  {
+    label: 'Life span', shown: 'lifespan', range: 'lifeRange',
+    backed: (a, b) => isSpan(a.lifeRange) && isSpan(b.lifeRange) && studyAgrees(a, b),
+    clear: (high, low) => high - low >= 2,
+    more: () => 'usually lives longer',
+    most: 'usually lives longest', least: 'usually has the shortest life', nextUp: 'the next longest', nextDown: 'the next shortest',
+  },
+];
+
+interface Difference { who: number; says: string; detail: string }
+
+/** Weight and life span are measured, not scored, so they come before the scores. */
+function factDifferences(breeds: FaceoffBreed[]): Difference[] {
+  return FACTS.flatMap((f) => {
+    const ranked = breeds
+      .map((b, i) => ({ i, range: b[f.range], text: b[f.shown], mid: middle(b[f.range]) }))
+      .filter((e): e is typeof e & { mid: number } => e.mid != null)
+      .sort((a, b) => b.mid - a.mid);
+    if (ranked.length < breeds.length) return [];
+    const [first, second] = ranked;
+    const last = ranked[ranked.length - 1];
+    const beforeLast = ranked[ranked.length - 2];
+    const standsOut = (e: typeof first) =>
+      ranked.every((o) => {
+        if (o === e) return true;
+        const [high, low] = o.mid > e.mid ? [o, e] : [e, o];
+        return apart(e.range, o.range) && f.backed(breeds[high.i], breeds[low.i]);
+      });
+    const top = f.clear(first.mid, second.mid) && standsOut(first);
+    if (breeds.length === 2) {
+      return top ? [{ who: first.i, says: f.more(first.mid, second.mid), detail: `${f.label}: ${first.text} against ${second.text}` }] : [];
+    }
+    const bottom = f.clear(beforeLast.mid, last.mid) && standsOut(last);
+    // One line each, for whichever end is further from its neighbour.
+    if (bottom && (!top || beforeLast.mid / last.mid > first.mid / second.mid)) {
+      return [{ who: last.i, says: f.least, detail: `${f.label}: ${last.text} against ${beforeLast.text} for ${f.nextDown}` }];
+    }
+    return top ? [{ who: first.i, says: f.most, detail: `${f.label}: ${first.text} against ${second.text} for ${f.nextUp}` }] : [];
+  });
+}
+
 function differences(breeds: FaceoffBreed[], keys: string[]): string {
   const pair = breeds.length === 2;
-  const found = keys
+  const scores = keys
     .flatMap((key) => {
       const c = CRITERIA[key];
       const ranked = breeds
@@ -45,13 +149,15 @@ function differences(breeds: FaceoffBreed[], keys: string[]): string {
     })
     .filter((d) => d.gap >= MIN_GAP)
     .sort((a, b) => b.gap - a.gap)
-    .slice(0, 4);
+    .slice(0, 4)
+    .map((d): Difference => ({ who: d.who.i, says: d.says, detail: d.scores }));
+  const found = [...factDifferences(breeds), ...scores];
 
   if (!found.length) {
-    return `<p class="fo-close">${pair ? 'These two are close: no score here differs by more than a point.' : 'No breed stands clear of the others on any score here.'}</p>`;
+    return `<p class="fo-close">${pair ? 'These two are close: nothing here clearly separates them.' : 'No breed here stands clear of the others.'}</p>`;
   }
   return `<h3 class="fo-h">${pair ? 'The biggest differences' : 'Where one stands out'}</h3>
-  <ul class="fo-diffs">${found.map((d) => `<li class="fo-c${d.who.i}"><strong>The ${esc(d.who.name)} ${d.says}</strong><span>${d.scores}</span></li>`).join('')}</ul>`;
+  <ul class="fo-diffs">${found.map((d) => `<li class="fo-c${d.who}"><strong>The ${esc(breeds[d.who].name)} ${d.says}</strong><span>${esc(d.detail)}</span></li>`).join('')}</ul>`;
 }
 
 /** "Beagle vs Poodle", or "Beagle, Poodle and Pug" for more than two. */

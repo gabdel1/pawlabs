@@ -2,6 +2,7 @@
 import { getMediaUrl, SIZE_LABELS, type Breed, type Media } from './payload';
 import { responsiveImg, variantUrl } from './responsive-image';
 import { formatRange } from './range';
+import ukLifespans from '../data/uk-lifespans.json';
 import type { FaceoffBreed } from './faceoff';
 
 /** One smaller copy of a breed's photo where there is one, for places a srcset does not fit. */
@@ -18,5 +19,8 @@ export const faceoffBreed = (breed: Breed): FaceoffBreed => ({
   size: breed.size ? SIZE_LABELS[breed.size] ?? breed.size : null,
   weight: formatRange(breed.weightMin, breed.weightMax, ' lb'),
   lifespan: formatRange(breed.lifeExpectancyMin, breed.lifeExpectancyMax, ' years'),
+  weightRange: [breed.weightMin ?? null, breed.weightMax ?? null],
+  lifeRange: [breed.lifeExpectancyMin ?? null, breed.lifeExpectancyMax ?? null],
+  studyLife: (ukLifespans.medians as Record<string, number>)[breed.slug] ?? null,
   traits: breed.traits,
 });

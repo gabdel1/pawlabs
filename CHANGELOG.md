@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-24 — Weight and life span join the biggest differences
+
+- Side-by-side comparisons now say when one breed is clearly heavier or usually lives longer, ahead of the scores. The two ranges must barely overlap, so a breed with several sizes, such as the Poodle, is not called heavier than a Beagle.
+- "Usually lives longer" also has to agree with the medians in the 2024 UK study (`src/data/uk-lifespans.json`). Without that check, about one claim in ten contradicted it.
+
 ## 2026-12-24 — Apartment score takes size and energy into account
 
 - The "Apartment Friendly" score on `/compare` and in comparison articles used only adaptability and barking, so quiet big dogs scored high: 8 for the Scottish Deerhound, whose profile calls it a poor apartment dog. It now also counts energy and size, and tops out at 5 for large breeds and 4 for giant ones.
