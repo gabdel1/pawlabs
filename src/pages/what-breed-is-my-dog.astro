@@ -306,6 +306,7 @@ const pageDataJson = JSON.stringify(pageData).replace(/</g, '\\u003c');
   <script type="application/json" id="bid-data" set:html={pageDataJson} />
 
   <script>
+    import { LOCKUP, lockupSvg } from '../lib/brand-mark';
     import { preparePhoto, takePendingPhoto } from '../lib/photo';
     import { formatRange } from '../lib/range';
     import { withArticle } from '../lib/article';
@@ -751,6 +752,18 @@ const pageDataJson = JSON.stringify(pageData).replace(/</g, '\\u003c');
       ctx.fillStyle = 'rgba(255,255,255,0.55)';
       ctx.font = '600 28px "Plus Jakarta Sans", system-ui, sans-serif';
       ctx.fillText('What breed is your dog? pawlabs.org/what-breed-is-my-dog', PAD, H - 56);
+
+      const logo = new Image();
+      logo.src = `data:image/svg+xml,${encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="${LOCKUP.width}" height="${LOCKUP.height}">${lockupSvg('colour')}</svg>`,
+      )}`;
+      await logo.decode();
+      const logoW = 190;
+      const logoH = (logoW * LOCKUP.height) / LOCKUP.width;
+      ctx.fillStyle = 'rgba(255,255,255,0.92)';
+      roundRect(ctx, W - PAD - logoW - 40, 40, logoW + 40, logoH + 30, (logoH + 30) / 2);
+      ctx.fill();
+      ctx.drawImage(logo, W - PAD - logoW - 20, 55, logoW, logoH);
 
       return new Promise((resolve, reject) =>
         canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('toBlob'))), 'image/jpeg', 0.9),

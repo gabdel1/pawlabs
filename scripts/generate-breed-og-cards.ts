@@ -20,7 +20,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
-import sharp from 'sharp';
+import { sharp, watermark } from './lib/card';
 import { formatRange } from '../src/lib/range';
 
 const API = process.env.PAYLOAD_API_URL || 'http://127.0.0.1:3000/api';
@@ -115,18 +115,12 @@ function panelSvg(breed: Breed): string {
     .join('');
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
-  <rect width="${W}" height="${H}" fill="#1B525C"/>
-  <g fill="#276570">
-    <circle cx="452" cy="86" r="11"/><circle cx="471" cy="70" r="11"/><circle cx="493" cy="70" r="11"/><circle cx="512" cy="86" r="11"/>
-    <ellipse cx="482" cy="122" rx="27" ry="23"/>
-    <circle cx="86" cy="556" r="9"/><circle cx="102" cy="543" r="9"/><circle cx="120" cy="543" r="9"/><circle cx="136" cy="556" r="9"/>
-    <ellipse cx="111" cy="586" rx="22" ry="18"/>
-  </g>
-  <g font-family="DejaVu Sans">
-    <text x="${PAD}" y="86" font-size="21" font-weight="bold" fill="#4ECDC4" letter-spacing="2.2">BREED PROFILE</text>
-    <text x="${PAD}" y="${nameStart}" font-size="${nameSize}" font-weight="bold" fill="#FFF8F0">${nameTspans}</text>
-    <text x="${PAD}" y="${factsY}" font-size="26" fill="#BFE3DE">${factLines}</text>
-    <text x="${PAD}" y="${H - 40}" font-size="20" fill="#4ECDC4">pawlabs.org</text>
+  <rect width="${W}" height="${H}" fill="#18503E"/>
+  <g font-family="Outfit">
+    <text x="${PAD}" y="86" font-size="21" font-weight="bold" fill="#C2F030" letter-spacing="2.2">BREED PROFILE</text>
+    <text x="${PAD}" y="${nameStart}" font-size="${nameSize}" font-weight="bold" fill="#FFFFFF">${nameTspans}</text>
+    <text x="${PAD}" y="${factsY}" font-size="26" fill="#BFF3DE">${factLines}</text>
+    ${watermark(PAD, H - 40, 38, 'white', true)}
   </g>
 </svg>`;
 }

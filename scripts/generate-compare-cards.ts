@@ -14,7 +14,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { sharp } from './lib/card';
+import { sharp, watermark } from './lib/card';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const API = process.env.PAYLOAD_API_URL || 'http://127.0.0.1:3000/api';
@@ -30,6 +30,9 @@ const comparisons = (await res.json()).docs as { slug: string; featuredImage?: u
 
 const overlay = (vs: boolean): Buffer =>
   Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><rect x="597" width="6" height="630" fill="#FFFFFF"/>${
+    // The logo, on a green plate over the join.
+    `<rect x="478" y="556" width="244" height="58" rx="29" fill="#18503E"/>${watermark(688, 601, 34, 'white')}`
+  }${
     vs ? '<g font-family="Outfit"><circle cx="600" cy="315" r="52" fill="#C2F030" stroke="#FFFFFF" stroke-width="6"/><text x="600" y="331" font-size="46" font-weight="800" text-anchor="middle" fill="#0A0F1A">vs</text></g>' : ''
   }</svg>`);
 

@@ -12,7 +12,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { fitName, nameText, sharp, svg } from './lib/card';
+import { fitName, nameText, sharp, svg, watermark } from './lib/card';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const API = process.env.PAYLOAD_API_URL || 'http://127.0.0.1:3000/api';
@@ -28,7 +28,7 @@ const cardSvg = (breed: string): Buffer => {
     ${nameText(name, x, name.lines.length > 1 ? 172 : 196)}
     <text x="${x}" y="392" font-size="46" font-weight="800" fill="#C2F030">What breed is yours?</text>
     <text x="${x}" y="442" font-size="27" font-weight="600" fill="#BFF3DE">Upload a photo and find out. Free.</text>
-    <text x="${x}" y="580" font-size="24" font-weight="800" fill="#FFFFFF">pawlabs.org</text>`);
+    ${watermark(x, 590, 38, 'white', true)}`);
 };
 
 const res = await fetch(`${API}/breeds?where[status][equals]=published&where[petType][equals]=dog&limit=500&depth=1&sort=name`, { signal: AbortSignal.timeout(20000) });

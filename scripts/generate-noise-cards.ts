@@ -15,7 +15,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { NOISE_AVERAGE, NOISE_CARDS, wholePct, type NoiseCard } from '../src/lib/noise-cards';
-import { fitName, nameText, sharp, svg } from './lib/card';
+import { fitName, nameText, sharp, svg, watermark } from './lib/card';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const API = process.env.PAYLOAD_API_URL || 'http://127.0.0.1:3000/api';
@@ -60,7 +60,7 @@ function wideSvg(card: NoiseCard): Buffer {
     ${nameText(name, x, nameY)}
     ${bars(card, x, 308, w, 128, 1)}
     <text x="${x}" y="580" font-size="20" font-weight="600" fill="#BFF3DE">Survey of ${card.dogs} dogs of this breed</text>
-    <text x="${x + w}" y="580" font-size="24" font-weight="800" fill="#FFFFFF" text-anchor="end">pawlabs.org</text>`);
+    ${watermark(x + w, 590, 32, 'white')}`);
 }
 
 function tallSvg(card: NoiseCard): Buffer {
@@ -74,7 +74,7 @@ function tallSvg(card: NoiseCard): Buffer {
     ${nameText(name, x, nameY)}
     ${bars(card, x, 1196, w, 134, 1.15)}
     <text x="${x}" y="1462" font-size="26" font-weight="600" fill="#BFF3DE">Survey of ${card.dogs} dogs of this breed</text>
-    <text x="${x + w}" y="1462" font-size="33" font-weight="800" fill="#FFFFFF" text-anchor="end">pawlabs.org</text>`);
+    ${watermark(x + w, 1472, 46, 'white')}`);
 }
 
 const stale = (out: string, photo: string) =>

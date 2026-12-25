@@ -25,7 +25,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
-import sharp from 'sharp';
+import { sharp, watermark } from './lib/card';
 import { formatRange } from '../src/lib/range';
 
 const API = process.env.PAYLOAD_API_URL || 'http://127.0.0.1:3000/api';
@@ -122,10 +122,10 @@ function panelSvg(breed: Breed): string {
     .map((s, i) => {
       const y = barsTop + i * rowH;
       return `
-    <text x="${PAD}" y="${y + 22}" font-size="27" fill="#FFF8F0">${escapeXml(s.label)}</text>
-    <rect x="${BAR_X}" y="${y + 4}" width="${BAR_W}" height="20" rx="10" fill="#276570"/>
-    <rect x="${BAR_X}" y="${y + 4}" width="${Math.max(20, (BAR_W * s.score) / 10)}" height="20" rx="10" fill="#4ECDC4"/>
-    <text x="${W - PAD}" y="${y + 23}" font-size="27" font-weight="bold" fill="#FFF8F0" text-anchor="end">${s.score}/10</text>`;
+    <text x="${PAD}" y="${y + 22}" font-size="27" fill="#FFFFFF">${escapeXml(s.label)}</text>
+    <rect x="${BAR_X}" y="${y + 4}" width="${BAR_W}" height="20" rx="10" fill="#FFFFFF" fill-opacity="0.14"/>
+    <rect x="${BAR_X}" y="${y + 4}" width="${Math.max(20, (BAR_W * s.score) / 10)}" height="20" rx="10" fill="#C2F030"/>
+    <text x="${W - PAD}" y="${y + 23}" font-size="27" font-weight="bold" fill="#FFFFFF" text-anchor="end">${s.score}/10</text>`;
     })
     .join('');
 
@@ -137,13 +137,13 @@ function panelSvg(breed: Breed): string {
   if (life) facts.push(life);
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
-  <rect width="${W}" height="${H}" fill="#1B525C"/>
-  <g font-family="DejaVu Sans">
-    <text x="${PAD}" y="${top + 56}" font-size="22" font-weight="bold" fill="#4ECDC4" letter-spacing="2.4">DOG BREED PROFILE</text>
-    <text x="${PAD}" y="${nameY}" font-size="${nameSize}" font-weight="bold" fill="#FFF8F0">${nameTspans}</text>
+  <rect width="${W}" height="${H}" fill="#18503E"/>
+  <g font-family="Outfit">
+    <text x="${PAD}" y="${top + 56}" font-size="22" font-weight="bold" fill="#C2F030" letter-spacing="2.4">DOG BREED PROFILE</text>
+    <text x="${PAD}" y="${nameY}" font-size="${nameSize}" font-weight="bold" fill="#FFFFFF">${nameTspans}</text>
     ${bars}
-    <text x="${PAD}" y="${H - 38}" font-size="24" fill="#BFE3DE">${escapeXml(facts.join('  ·  '))}</text>
-    <text x="${W - PAD}" y="${H - 38}" font-size="24" font-weight="bold" fill="#4ECDC4" text-anchor="end">pawlabs.org</text>
+    <text x="${PAD}" y="${H - 38}" font-size="24" fill="#BFF3DE">${escapeXml(facts.join('  ·  '))}</text>
+    ${watermark(W - PAD, H - 30, 42, 'white')}
   </g>
 </svg>`;
 }

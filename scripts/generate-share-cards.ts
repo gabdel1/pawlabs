@@ -57,6 +57,7 @@ function configureFonts(): string {
 
 const FONT_FAMILY = configureFonts();
 const { default: sharp } = await import('sharp');
+const { watermark } = await import('./lib/card');
 
 interface Breed {
   id: string;
@@ -151,11 +152,10 @@ function buildSvg(breed: Breed, hasPhoto: boolean): Buffer {
       : ''
   }
 
-  <text x="80" y="${HEIGHT - 108}" font-family="${FONT_FAMILY}" font-size="30" font-weight="700"
+  <text x="80" y="${HEIGHT - 118}" font-family="${FONT_FAMILY}" font-size="30" font-weight="700"
         fill="#FFFFFF" opacity="0.72" textLength="${Math.min(textWidth, 520)}" lengthAdjust="spacingAndGlyphs">Take the 2-minute breed quiz</text>
 
-  <text x="80" y="${HEIGHT - 58}" font-family="${FONT_FAMILY}" font-size="34" font-weight="800"
-        fill="#FFFFFF">pawlabs.org</text>
+  ${watermark(80, HEIGHT - 46, 42, 'white', true)}
 </svg>`);
 }
 
