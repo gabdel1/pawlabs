@@ -91,7 +91,7 @@ export const CONTENT_DISCLAIMER =
  * Last substantive revision of the policy pages.
  * Update when the wording changes, not on every deploy.
  */
-export const POLICY_UPDATED = '2026-11-30';
+export const POLICY_UPDATED = '2026-12-25';
 
 /** The Affiliate Disclosure changes on its own schedule, so it keeps its own date. */
 export const DISCLOSURE_UPDATED = '2026-12-25';
@@ -124,12 +124,6 @@ export const DATA_PROCESSORS = [
     purpose: 'Sends the newsletter and quiz results. Only used if you give us an email address.',
     data: 'Email address, the source that captured it, and your top breed match if you took the quiz.',
     policy: 'https://www.brevo.com/legal/privacypolicy/',
-  },
-  {
-    name: 'Impact',
-    purpose: 'Affiliate link tracking, so partners can attribute a purchase to a referral from this site.',
-    data: 'Referral and click data when you follow an affiliate link off the site.',
-    policy: 'https://impact.com/privacy-policy/',
   },
   {
     name: 'Google AdSense',
