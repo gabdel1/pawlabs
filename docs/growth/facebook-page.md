@@ -1,6 +1,13 @@
 # The PawLabs Facebook page
 
-Everything needed to set up the page. Pictures are in `docs/growth/facebook/`.
+The page is live at https://www.facebook.com/pawlabs.org. It is an old, unused page
+that was renamed on 25 December 2026, so the name cannot change again for 60 days.
+`facebook.com/pawlabs` was already taken.
+
+Posted: the welcome post, 25 December. Scheduled for 6 PM Morocco time: Cairn on
+the 26th, Samoyed on the 27th, Corgi on the 28th.
+
+Pictures are in `docs/growth/facebook/`.
 Redraw them with `npx tsx scripts/generate-facebook-page-art.ts`.
 
 ## Setting it up
@@ -8,7 +15,7 @@ Redraw them with `npx tsx scripts/generate-facebook-page-art.ts`.
 | Field | What to put |
 |---|---|
 | Name | PawLabs |
-| Category | Pet (or "Education website" if Facebook offers no plain pet category) |
+| Category | Animals & Pets |
 | Bio | 201 dog breeds, each scored on the same 14 traits. Free profiles, comparisons and calculators. |
 | Website | https://pawlabs.org |
 | Profile picture | `page-profile.png` |
@@ -78,5 +85,21 @@ A new page has no followers, so its posts reach almost nobody until people share
 them. The breed groups are where the owners are. Some groups let pages join and
 post; many accept only people. Try the page first where the rules allow it, and
 never post from the page and a personal profile in the same group.
+
+## Group rules, read on 25 December 2026
+
+Facebook offers the page a Join button on all of these. Admins may still refuse it.
+
+| Group | Members | What the rules say |
+|---|---|---|
+| Cairn Terrier Lovers (`1112376836834979`) | 35K | No self-promotion or irrelevant links |
+| Samoyed Owners (`2016332468755135`) | 27K | None listed |
+| Samoyed Owners (`samoyedowners`) | 24K | None listed; quiet |
+| SAMOYED DOG (`314732908568758`) | 25K | None listed |
+| Corgi Owners (`corgiloverscommunity`) | 177K | None listed |
+| Corgiaholics (`corgiaholic`) | 258K | No promotion links or page shares; four days' wait; hashtag needed |
+| Corgi Club (`corgiclub0`) | 100K | No promotion links or page shares |
+
+Where links are barred, leave ours out. Do not share the page's own post there.
 
 Answers to likely questions, and when to stop, are in `facebook-posts.md`.
