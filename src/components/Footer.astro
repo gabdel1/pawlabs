@@ -9,10 +9,10 @@
  * needs it, and robots.txt already disallows the path.
  */
 import Logo from './Logo.astro';
-import { CONTACT_EMAIL } from '../lib/site';
+import { CONTACT_EMAIL, FACEBOOK_URL } from '../lib/site';
 import { TOOLS } from '../lib/tools/registry';
 import { GUIDES } from '../lib/guides';
-import { Heart, Mail } from 'lucide-astro';
+import { Facebook, Heart, Mail } from 'lucide-astro';
 import { DONATE_ENABLED } from '../lib/donate';
 
 interface Props {
@@ -96,6 +96,13 @@ const columns = [
         >
           <Mail class="w-4 h-4" />
           {CONTACT_EMAIL}
+        </a>
+        <a
+          href={FACEBOOK_URL}
+          class="mt-3 flex w-fit items-center gap-2 text-sm font-semibold text-white/70 hover:text-white transition-colors"
+        >
+          <Facebook class="w-4 h-4" />
+          Follow PawLabs on Facebook
         </a>
         {DONATE_ENABLED && (
           <div class="mt-6">

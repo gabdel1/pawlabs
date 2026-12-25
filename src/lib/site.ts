@@ -12,6 +12,9 @@ export const SITE_NAME = 'PawLabs';
 /** Monitored inbox. Affiliate networks and ad reviewers do send test mail here. */
 export const CONTACT_EMAIL = 'contact@pawlabs.org';
 
+/** The site's own Facebook page. Linked from the footer and named in the Organization data. */
+export const FACEBOOK_URL = 'https://www.facebook.com/pawlabs.org';
+
 /**
  * Google Search Console HTML-tag verification token — the value from the
  * `content="..."` attribute only, not the whole meta tag.

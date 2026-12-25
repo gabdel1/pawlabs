@@ -6,7 +6,7 @@
 
 import type { Breed, Comparison, Media } from './payload';
 import { getMediaUrl } from './payload';
-import { CONTACT_EMAIL, EDITORIAL_TEAM, breedModified } from './site';
+import { CONTACT_EMAIL, FACEBOOK_URL, EDITORIAL_TEAM, breedModified } from './site';
 
 const SITE_URL = 'https://pawlabs.org';
 const SITE_NAME = 'PawLabs';
@@ -53,7 +53,7 @@ export function organizationJsonLd(): string {
     ...organizationNode(),
     description: SITE_DESCRIPTION,
     foundingDate: '2026',
-    sameAs: [],
+    sameAs: [FACEBOOK_URL],
     contactPoint: [
       {
         '@type': 'ContactPoint',

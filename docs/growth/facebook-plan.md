@@ -1,0 +1,122 @@
+# Facebook page plan, 26 December 2026 to 11 January 2027
+
+For https://www.facebook.com/pawlabs.org. Times are Morocco time.
+
+**How it works.** Each post gives something useful in the picture itself and ends
+with one question owners can answer from experience. From 29 December the posts
+carry no link: the address is on the picture. Facebook has been holding some
+professional accounts to two link posts a month, and four have gone out or been
+scheduled already.
+
+**The aim is 25 followers by 11 January**, a guess for a page starting at one.
+Friends you invite come first, then people who answer in the breed groups. Posts
+alone reach almost nobody at this size.
+
+| Date | Post | Picture | Facts from |
+|---|---|---|---|
+| Sat 26 Dec, 6 PM | Cairn and fireworks | `cairn-terrier-fireworks.png` | scheduled |
+| Sun 27 Dec, 6 PM | Samoyed and fireworks | `samoyed-fireworks.png` | scheduled |
+| Mon 28 Dec, 6 PM | Corgi and fireworks | `pembroke-welsh-corgi-fireworks.png` | scheduled |
+| Tue 29 Dec, 6 PM | 1. What helped | `plan-1-what-helped.png` | /guides/dogs-and-fireworks |
+| Wed 30 Dec, 6 PM | 2. The quiet signs | `plan-2-quiet-signs.png` | /guides/dogs-and-fireworks |
+| Thu 31 Dec, 10 AM | 3. Tonight's list | `plan-3-tonight.png` | /guides/dogs-and-fireworks |
+| Fri 1 Jan, 12 noon | 4. The morning after | none | /guides/dogs-and-fireworks |
+| Sun 3 Jan, 6 PM | 5. Golden or Labrador | `public/share/compare/golden-retriever-vs-labrador-comparison.jpg` | /compare/golden-retriever-vs-labrador-comparison |
+| Tue 5 Jan, 6 PM | 6. Zurich's doodles | `plan-4-zurich-doodles.png` | /guides/zurich-and-new-york-dogs |
+| Thu 7 Jan, 6 PM | 7. Your dog is seven | `plan-5-dog-age.png` | /tools/dog-age-calculator |
+| Sat 9 Jan, 6 PM | 8. Show us your dog | none | |
+| Mon 11 Jan, 6 PM | 9. Hypoallergenic | `plan-6-hypoallergenic.png` | /guides/hypoallergenic-dogs |
+
+Redraw the `plan-` pictures with `npx tsx scripts/generate-facebook-post-cards.ts`.
+The Golden and Labrador picture shows AI-made dogs, so switch on Facebook's
+"AI label" for that post.
+
+## The posts
+
+### 1. What helped (Tue 29 Dec)
+
+> Which firework remedies do owners say actually helped?
+>
+> A researcher in Switzerland asked 1,225 of them. Over 70% said a treat or a game straight after each bang helped. For pheromones, herbal products and supplements it was between 27% and 35%.
+>
+> These are opinions, not a controlled trial. If your dog panics, ring your vet tomorrow, because the medicines that can help need a prescription.
+>
+> What has worked for yours?
+
+### 2. The quiet signs (Wed 30 Dec)
+
+> Your dog may be more frightened than it looks.
+>
+> Researchers compared videos of the same dogs on New Year's Eve and on a quiet evening. The clearest sign was ears pulled back, then moving around more and panting. Most of the dogs did not hide, bark or whine.
+>
+> How can you tell when yours is worried?
+
+### 3. Tonight's list (Thu 31 Dec)
+
+> Six things to do for your dog before the fireworks start.
+>
+> If your dog comes to you for comfort, give it. The PDSA, Dogs Trust and the American Kennel Club all say so.
+>
+> Know someone with a nervous dog? Please share this with them today.
+
+### 4. The morning after (Fri 1 Jan)
+
+> How did your dog get through last night?
+>
+> In a survey of owners, almost three-quarters of dogs that fear fireworks were back to normal by the next morning. About one in ten needed up to a day, and some took longer. If yours is still unsettled, keep things quiet and keep it on a lead for late walks, as there may be more bangs.
+>
+> Tell us how it went.
+
+### 5. Golden or Labrador (Sun 3 Jan)
+
+> Golden Retriever or Labrador: which would you pick?
+>
+> On our scores they tie for shedding, trainability and living with children. The big gap is energy: 10 out of 10 for the Labrador, 7 for the Golden.
+>
+> If you have lived with either, does that sound right?
+
+### 6. Zurich's doodles (Tue 5 Jan)
+
+> In 2014, Zurich had 79 registered poodle crosses. By the end of 2025 it had 577, about one dog in 17.
+>
+> Part of that may be better record keeping, but they grew faster than crosses as a whole.
+>
+> Which dog do you see everywhere where you live?
+
+### 7. Your dog is seven (Thu 7 Jan)
+
+> A seven-year-old dog is not simply 49.
+>
+> Size matters: a small dog is about 44 in human years, and a giant one about 59. It is a rule of thumb, and dogs vary.
+>
+> How old is yours, and does it act its age?
+
+### 8. Show us your dog (Sat 9 Jan)
+
+> Show us your dog doing the thing it knows it shouldn't.
+>
+> Tell us the breed too, or your best guess.
+
+### 9. Hypoallergenic (Mon 11 Jan)
+
+> No dog breed is hypoallergenic.
+>
+> Utrecht University compared 196 dogs of breeds sold that way, such as Labradoodles and Poodles, with 160 other dogs. They had more dog allergen in their coats, not less.
+>
+> Some people do cope better with certain dogs, but that seems to be about the individual dog. If you have allergies, how did you find the right one?
+
+## Getting followers
+
+1. **Invite friends** from the page (the "..." or "Invite friends" button). It is the quickest start.
+2. **Answer every comment** as PawLabs, the same day if possible.
+3. **Invite people who liked a post** when Facebook offers it.
+4. **The site footer** links to the page.
+5. **Breed groups:** one post per group, as in `facebook-posts.md`.
+
+No adverts, bought followers or giveaways.
+
+## When to change course
+
+On 11 January look at followers, comments per post and the best post. Do more of
+what drew comments. Under 10 followers: drop to one post a week, and put the time
+into breed groups instead.
