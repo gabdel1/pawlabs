@@ -139,6 +139,14 @@ const CARDS: CardSpec[] = [
     textWidth: 700,
   },
   {
+    name: 'puppy-first-year-plan',
+    title: "Your puppy's first year: a free plan to print",
+    subtitle: 'Meals, vaccines, training and a fridge chart.',
+    art: 'puppy',
+    ground: '#CBE6EE',
+    textWidth: 560,
+  },
+  {
     name: 'christmas-foods-for-dogs',
     title: 'What can dogs eat at Christmas?',
     subtitle: 'What to keep off the plate, and what is fine to share.',

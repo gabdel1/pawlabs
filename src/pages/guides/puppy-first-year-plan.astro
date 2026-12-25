@@ -1,0 +1,210 @@
+---
+/**
+ * A first-year puppy plan, with a free printable.
+ *
+ * The page and the PDF read the same lists in src/lib/puppy-plan.ts. The whole
+ * plan is here in text, so nobody has to download a file to use it. Downloads
+ * are counted from the server log, not with a script.
+ */
+import Layout from '../../layouts/Layout.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import PageStage from '../../components/PageStage.astro';
+import ShareButtons from '../../components/ShareButtons.astro';
+import { SITE_URL } from '../../lib/seo';
+import { EMERGENCY_CONTACTS } from '../../lib/tools/toxicity';
+import { DOWNLOADS, FIRST_WEEK, NEVER_FEED, NEW_THINGS, SOURCES, STAGES, TOILET_TIMES, VET_QUESTIONS } from '../../lib/puppy-plan';
+import { Download, Phone } from 'lucide-astro';
+
+const PATH = '/guides/puppy-first-year-plan';
+const title = "Puppy's First Year: A Free Printable Plan and Checklist";
+const description =
+  'A free six-page puppy planner to print: meals by age, vaccine timing, toilet training, a socialisation checklist, a health record and a weekly fridge chart. No sign-up.';
+
+const faqs = [
+  {
+    question: 'How many times a day should you feed a puppy?',
+    answer:
+      'Four meals a day from 6 to 12 weeks, three from 3 to 6 months, and two from 6 to 12 months, according to the Merck Veterinary Manual. After that, most dogs do well on one or two.',
+  },
+  {
+    question: 'When does a puppy have its last vaccine?',
+    answer:
+      'The World Small Animal Veterinary Association recommends core vaccines every 2 to 4 weeks, with the last puppy dose at 16 weeks of age or older, and another at 26 weeks or later. Your vet will set the exact dates and add any vaccines needed where you live.',
+  },
+  {
+    question: 'Can you socialise a puppy before it is fully vaccinated?',
+    answer:
+      'Yes, with care. The American Veterinary Society of Animal Behavior says puppies should start before they are fully vaccinated, because the first three months matter most. A class can start at 7 to 8 weeks, at least 7 days after the first vaccines and a first deworming. Avoid dog parks and dogs you do not know.',
+  },
+  {
+    question: 'How long can a puppy hold its bladder?',
+    answer:
+      'Roughly as many hours as its age in months, up to about 9 months to a year, according to the American Kennel Club. So a three-month-old may manage about three hours. Some puppies need to go more often.',
+  },
+  {
+    question: 'When should a puppy change to adult food?',
+    answer:
+      'Small breeds can change at about 7 to 9 months, and larger breeds at 12 to 14 months, according to the American Kennel Club. Changing a little late is better than changing too early. Ask your vet about your own dog.',
+  },
+];
+
+const jsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      '@id': `${SITE_URL}${PATH}#article`,
+      headline: title,
+      description,
+      url: `${SITE_URL}${PATH}`,
+      image: `${SITE_URL}/og/puppy-first-year-plan.png`,
+      datePublished: '2026-12-25',
+      isAccessibleForFree: true,
+      publisher: { '@type': 'Organization', name: 'PawLabs', url: SITE_URL },
+      citation: SOURCES.map((s) => s.href),
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${SITE_URL}${PATH}#faq`,
+      mainEntity: faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.question,
+        acceptedAnswer: { '@type': 'Answer', text: f.answer },
+      })),
+    },
+  ],
+});
+---
+
+<Layout
+  title={`${title} | PawLabs`}
+  description={description}
+  ogTitle="My puppy's first year: a free plan to print"
+  canonicalUrl={PATH}
+  ogImage="/og/puppy-first-year-plan.png"
+  ogType="article"
+  jsonLd={[jsonLd]}
+>
+  <Nav />
+
+  <main id="content" class="min-h-screen bg-surface">
+    <PageStage flush width="60rem" art="puppy" tint="#CBE6EE" title="Your puppy's first year: a free plan to print" items={[{ label: 'Home', href: '/' }, { label: 'Guides', href: '/guides' }, { label: 'Puppy first-year plan' }]}>
+      <p>
+        Six pages to fill in and keep on the fridge: what to feed, what to ask the vet, what to
+        practise and when. Free, with no sign-up.
+      </p>
+    </PageStage>
+
+    <article class="max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+      <section class="glass-card rounded-2xl p-6 sm:p-8 mb-8" id="download" aria-label="Download the plan">
+        <img src="/downloads/puppy-plan-preview.webp" width="1808" height="610" alt="Four pages of the puppy plan: the cover, the year at a glance, new things to meet, and the weekly fridge chart" class="w-full h-auto mb-5" />
+        <div class="flex flex-wrap gap-3">
+          {DOWNLOADS.map((d) => (
+            <a href={`/downloads/${d.file}`} class="btn-primary inline-flex items-center justify-center gap-2 bg-ink text-white font-bold py-3.5 px-6 rounded-full">
+              <Download class="w-4 h-4" aria-hidden="true" />
+              Download in {d.size}
+            </a>
+          ))}
+        </div>
+        <p class="text-sm text-ink-muted mt-4">
+          PDF, about 1 MB. US Letter is the paper size in the US and Canada. Pick A4 almost anywhere else.
+          You may print and share it freely.
+        </p>
+      </section>
+
+      <div class="glass-card rounded-2xl p-6 sm:p-8 breed-prose breed-prose-top">
+        <h2 id="stages">The year in four stages</h2>
+        <p>Every puppy is different, and your vet's plan comes first. This is the usual order of things.</p>
+        {STAGES.map((s) => (
+          <>
+            <h3>{s.age}: {s.title.toLowerCase()}</h3>
+            <p><strong>{s.meals}.</strong> {s.food}</p>
+            <ul>
+              <li><strong>With the vet:</strong> {s.vet.map((v, i) => (i ? v[0].toLowerCase() + v.slice(1) : v)).join('; ')}.</li>
+              <li><strong>At home:</strong> {s.learn.map((v, i) => (i ? v[0].toLowerCase() + v.slice(1) : v)).join('; ')}.</li>
+            </ul>
+          </>
+        ))}
+        <p>
+          Want to know how big your puppy will get? The
+          <a href="/tools/puppy-weight-calculator">puppy weight calculator</a> estimates its adult
+          weight from its age and weight today, and the <a href="/tools/dog-food-calculator">food
+          calculator</a> works out a daily amount.
+        </p>
+
+        <h2 id="first-week">The first week</h2>
+        <ul>{FIRST_WEEK.map((i) => <li>{i}.</li>)}</ul>
+
+        <h2 id="toilet">When to take a puppy outside</h2>
+        <ul>{TOILET_TIMES.map((t) => <li>{t}</li>)}</ul>
+        <p>
+          A puppy can wait for roughly as many hours as its age in months, so a three-month-old may
+          manage about three. Rewarding the right place works better than punishing accidents.
+        </p>
+
+        <h2 id="socialisation">New things to meet</h2>
+        <p>
+          The first three months are when puppies adapt most easily to new people, animals and
+          places. Keep each meeting calm and short. If your puppy freezes, hides or pulls away, move
+          further off and try another day. Until its vaccines are finished, avoid dog parks and dogs you do not know.
+        </p>
+        <ul>
+          {NEW_THINGS.map((g) => <li><strong>{g.group}:</strong> {g.items.map((i) => i[0].toLowerCase() + i.slice(1)).join('; ')}.</li>)}
+        </ul>
+        <p>
+          Quiet recordings of thunder and fireworks are on the list for a reason: a survey of 1,225
+          owners found that <a href="/guides/dogs-and-fireworks">training before a fear starts</a> had a
+          large protective effect.
+        </p>
+
+        <h2 id="vet">Questions for the first vet visit</h2>
+        <ul>{VET_QUESTIONS.map((q) => <li>{q}</li>)}</ul>
+
+        <h2 id="never-feed">Foods to keep away</h2>
+        <ul>{NEVER_FEED.map((f) => <li>{f}</li>)}</ul>
+        <p>
+          If your puppy eats any of these, call your vet straight away. For chocolate, the
+          <a href="/tools/dog-chocolate-toxicity-calculator">chocolate calculator</a> shows how serious the amount is.
+          These poison lines are open day and night:
+        </p>
+        <ul class="not-prose space-y-2 my-4">
+          {EMERGENCY_CONTACTS.map((c) => (
+            <li class="flex gap-2 items-start text-sm">
+              <Phone class="w-4 h-4 shrink-0 mt-0.5 text-brand-700" />
+              <span>
+                <strong>{c.name}</strong> ({c.region}): <a href={c.href} class="text-brand-700 font-semibold underline">{c.phone}</a>.
+                {' '}{c.note}
+              </span>
+            </li>
+          ))}
+        </ul>
+
+        <h2 id="share">Know someone with a new puppy?</h2>
+        <div class="not-prose my-4">
+          <ShareButtons url={`${SITE_URL}${PATH}`} breedName="puppy" imageUrl={`${SITE_URL}/og/puppy-first-year-plan.png`} text="A free plan to print for a puppy's first year: meals, vaccines, training and a fridge chart." />
+        </div>
+
+        <h2 id="sources">Sources</h2>
+        <ul>
+          {SOURCES.map((s) => <li>{s.name}: <a href={s.href} rel="noopener">{s.label}</a>, for {s.note}</li>)}
+        </ul>
+
+        <h2 id="faq">Questions</h2>
+        {faqs.map((f) => (
+          <div class="mb-4">
+            <h3>{f.question}</h3>
+            <p>{f.answer}</p>
+          </div>
+        ))}
+      </div>
+
+      <p class="text-sm text-ink-muted mt-6">
+        This plan is general guidance, not veterinary advice. Vaccines and parasite treatments vary by
+        country, so follow your own vet's dates.
+      </p>
+    </article>
+  </main>
+
+  <Footer />
+</Layout>

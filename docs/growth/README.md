@@ -90,3 +90,12 @@ Give it thirty days, then look at:
 - No new features beyond these, and no more roundups. Until the identifier has
   fifty uses a day there is nothing to measure a loop on.
 - No quiz work: seven completions in fifteen days is a traffic problem first.
+
+## Puppy plan printable (live 25 December 2026)
+
+Page: `/guides/puppy-first-year-plan`. Files: `/downloads/pawlabs-puppy-plan-a4.pdf` and `-letter.pdf`. Text lives in
+`src/lib/puppy-plan.ts`; after changing it, run `scripts/generate-puppy-plan.ts` and commit the PDFs.
+
+Test: 30 downloads by people. Count them from the server log, one per visitor, leaving out bots and our own checks:
+
+    zcat -f /var/log/nginx/access.log* | grep "GET /downloads/pawlabs-puppy-plan" | grep -viE "bot|crawl|spider|curl|headless" | awk '{print $1}' | sort -u | wc -l

@@ -22,6 +22,15 @@ export interface Guide {
 
 export const GUIDES: Guide[] = [
   {
+    slug: 'puppy-first-year-plan',
+    title: "Your puppy's first year: a free plan to print",
+    shortName: 'Puppy First-Year Plan',
+    cardBlurb: 'Meals, vaccines, training and a weekly fridge chart, on six printable pages.',
+    art: 'puppy',
+    tint: '#CBE6EE',
+    accent: 'var(--color-brand-800)',
+  },
+  {
     slug: 'dogs-and-fireworks',
     title: 'Dogs and fireworks: what actually helps',
     shortName: 'Dogs and Fireworks',
