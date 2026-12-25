@@ -27,7 +27,31 @@ York asks whether you interpreted or changed any AI output.
 > the figures against the registers and edited the text. The rules for renamed
 > breeds, crosses and repeat licences are written out on the page.
 
-Only send that once it is true: spot-check at least five figures yourself.
+Only send that once it is true: spot-check at least five figures yourself, and
+change something in the text if you say you edited it.
+
+### Spot-check, about ten minutes
+
+Each link asks the city's own service for one number. Zurich's answer is the
+number after `"total"`; New York's is the number after `"count"`.
+
+| What | Should say | Check |
+|---|---|---|
+| Dogs in Zurich, end of 2025 | 10,091 | [open](https://data.stadt-zuerich.ch/api/3/action/datastore_search?resource_id=c51195fd-e3a6-4673-b7d9-b8d22b5fe3bc&limit=0&filters=%7B%22StichtagDatJahr%22%3A%222025%22%7D) |
+| Cairn Terriers in Zurich, 2014 | 52 | [open](https://data.stadt-zuerich.ch/api/3/action/datastore_search?resource_id=c51195fd-e3a6-4673-b7d9-b8d22b5fe3bc&limit=0&filters=%7B%22StichtagDatJahr%22%3A%222014%22%2C%22Rasse1Text%22%3A%22Cairn+Terrier%22%2C%22Rassetyp2Cd%22%3A%22UN%22%7D) |
+| Cairn Terriers in Zurich, 2025 | 17 | [open](https://data.stadt-zuerich.ch/api/3/action/datastore_search?resource_id=c51195fd-e3a6-4673-b7d9-b8d22b5fe3bc&limit=0&filters=%7B%22StichtagDatJahr%22%3A%222025%22%2C%22Rasse1Text%22%3A%22Cairn+Terrier%22%2C%22Rassetyp2Cd%22%3A%22UN%22%7D) |
+| Westies in Zurich, 2025 | 52 | [open](https://data.stadt-zuerich.ch/api/3/action/datastore_search?resource_id=c51195fd-e3a6-4673-b7d9-b8d22b5fe3bc&limit=0&filters=%7B%22StichtagDatJahr%22%3A%222025%22%2C%22Rasse1Text%22%3A%22West+Highland+White+Terrier%22%2C%22Rassetyp2Cd%22%3A%22UN%22%7D) |
+| Lagotti in Zurich, 2025 (new name) | 144 | [open](https://data.stadt-zuerich.ch/api/3/action/datastore_search?resource_id=c51195fd-e3a6-4673-b7d9-b8d22b5fe3bc&limit=0&filters=%7B%22StichtagDatJahr%22%3A%222025%22%2C%22Rasse1Text%22%3A%22Wasserhund+der+Romagna%22%2C%22Rassetyp2Cd%22%3A%22UN%22%7D) |
+| Labradors in Zurich, 2025, by first breed | 641 | [open](https://data.stadt-zuerich.ch/api/3/action/datastore_search?resource_id=c51195fd-e3a6-4673-b7d9-b8d22b5fe3bc&limit=0&filters=%7B%22StichtagDatJahr%22%3A%222025%22%2C%22Rasse1Text%22%3A%22Labrador+Retriever%22%7D) |
+| Lagotto licence records in New York, 2026 | 90 | [open](https://data.cityofnewyork.us/resource/nu7n-tubp.json?$select=count%28*%29&$where=extract_year%3D%272026%27+AND+breedname%3D%27Lagotto+Romagnolo%27) |
+
+Then find the first six on the page: the table and the first list have them, and the 641 is
+under "How the counting was done". New York's 90 becomes 83 once repeat licences
+are removed, which is 0.09% of 89,041 dogs.
+
+Recounted on 25 December 2026: the published script gave the same file from fresh
+downloads, and a second count written separately agreed for the Zurich poodles,
+dachshunds, small spitz, Lagotto, Westie, Cairn, Labrador, poodle crosses and totals.
 
 ## Zurich: the data set's page, under showcases
 
