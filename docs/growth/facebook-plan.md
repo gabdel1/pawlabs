@@ -27,15 +27,17 @@ alone reach almost nobody at this size.
 | Sat 9 Jan, 6 PM | 8. Show us your dog | none | |
 | Mon 11 Jan, 6 PM | 9. Hypoallergenic | `plan-6-hypoallergenic.png` | /guides/hypoallergenic-dogs |
 
-**Also ready: the breed race video** (47 seconds, silent). America's ten most
-registered breeds each year from 1970 to 2005, then the 2025 top ten. Made by
-`scripts/video_breed_race.py`; the counts are the AKC's, published by researchers
-at doi.org/10.6084/m9.figshare.715895. No yearly counts were found after 2005, so
-the ending shows ranks only. Suggested text:
+**The breed race video** (62 seconds, silent). America's ten most registered
+breeds each year from 1970 to 2025. Bars show the AKC's counts up to 2006, the last
+year with full counts found; after that it is the AKC's ranking only. Made by
+`scripts/video_breed_race.py` from the two files in `docs/growth/video/`, which name
+every source. Text for the page (in groups, leave out the last line, the link):
 
-> Poodles, then Cocker Spaniels, then Labradors. Watch America's favourite dogs change, year by year from 1970.
+> Poodles, then Cocker Spaniels, then Labradors, then... watch to the end.
 >
-> These are pedigree dogs registered with the American Kennel Club, not all dogs. Which one did your family have?
+> America's favourite dog breeds, year by year, from 1970 to 2025. These are pedigree dogs registered with the American Kennel Club, not all dogs. Which one did your family have?
+>
+> https://pawlabs.org/breeds?from=fb-race
 
 Redraw the `plan-` pictures with `npx tsx scripts/generate-facebook-post-cards.ts`.
 The Golden and Labrador picture shows AI-made dogs, so switch on Facebook's

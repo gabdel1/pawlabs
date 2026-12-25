@@ -1,0 +1,353 @@
+{
+ "2007": {
+  "top": [
+   "Labrador Retriever",
+   "Yorkshire Terrier",
+   "German Shepherd",
+   "Golden Retriever",
+   "Beagle",
+   "Boxer",
+   "Dachshund",
+   "Poodle",
+   "Shih Tzu",
+   "Bulldog"
+  ],
+  "sources": [
+   "https://web.archive.org/web/20081218082930/http://www.akc.org/reg/dogreg_stats.cfm",
+   "https://web.archive.org/web/20090606233815/http://www.akc.org/reg/dogreg_stats.cfm",
+   "https://web.archive.org/web/20130524085616/http://www.akc.org/reg/dogreg_stats.cfm",
+   "https://www.newtownbee.com/01182008/january-is-my-favorite-time-of-year-because-its-when-the-american-kennel-c-2/",
+   "https://www.petrelocation.com/blog/post/top-10-dog-breeds-for-2007"
+  ]
+ },
+ "2008": {
+  "top": [
+   "Labrador Retriever",
+   "Yorkshire Terrier",
+   "German Shepherd",
+   "Golden Retriever",
+   "Beagle",
+   "Boxer",
+   "Dachshund",
+   "Bulldog",
+   "Poodle",
+   "Shih Tzu"
+  ],
+  "sources": [
+   "https://web.archive.org/web/20090606233815/http://www.akc.org/reg/dogreg_stats.cfm",
+   "https://web.archive.org/web/20100621225747/http://www.akc.org/reg/dogreg_stats.cfm",
+   "https://web.archive.org/web/20140530093404/http://www.akc.org/reg/dogreg_stats.cfm",
+   "https://www.dvm360.com/view/labrador-retriever-leads-akcs-top-10-2008"
+  ]
+ },
+ "2009": {
+  "top": [
+   "Labrador Retriever",
+   "German Shepherd",
+   "Yorkshire Terrier",
+   "Golden Retriever",
+   "Beagle",
+   "Boxer",
+   "Bulldog",
+   "Dachshund",
+   "Poodle",
+   "Shih Tzu"
+  ],
+  "sources": [
+   "https://web.archive.org/web/20100621225747/http://www.akc.org/reg/dogreg_stats.cfm",
+   "https://web.archive.org/web/20110609084950/http://www.akc.org/reg/dogreg_stats.cfm",
+   "https://www.prnewswire.com/news-releases/american-kennel-club-announces-most-popular-dogs-82793252.html"
+  ]
+ },
+ "2010": {
+  "top": [
+   "Labrador Retriever",
+   "German Shepherd",
+   "Yorkshire Terrier",
+   "Beagle",
+   "Golden Retriever",
+   "Bulldog",
+   "Boxer",
+   "Dachshund",
+   "Poodle",
+   "Shih Tzu"
+  ],
+  "sources": [
+   "https://web.archive.org/web/20110609084950/http://www.akc.org/reg/dogreg_stats.cfm",
+   "https://web.archive.org/web/20120603085344/http://www.akc.org/reg/dogreg_stats.cfm",
+   "https://www.prnewswire.com/news-releases/american-kennel-club-announces-most-popular-dogs-in-the-us-114614914.html"
+  ]
+ },
+ "2011": {
+  "top": [
+   "Labrador Retriever",
+   "German Shepherd",
+   "Beagle",
+   "Golden Retriever",
+   "Yorkshire Terrier",
+   "Bulldog",
+   "Boxer",
+   "Poodle",
+   "Dachshund",
+   "Rottweiler"
+  ],
+  "sources": [
+   "https://web.archive.org/web/20120603085344/http://www.akc.org/reg/dogreg_stats.cfm",
+   "https://web.archive.org/web/20130524085616/http://www.akc.org/reg/dogreg_stats.cfm",
+   "https://www.prnewswire.com/news-releases/beagles-have-their-year-curious-and-comedic-breed-overtakes-yorkies-to-place-third-on-most-popular-list-140593893.html"
+  ]
+ },
+ "2012": {
+  "top": [
+   "Labrador Retriever",
+   "German Shepherd",
+   "Golden Retriever",
+   "Beagle",
+   "Bulldog",
+   "Yorkshire Terrier",
+   "Boxer",
+   "Poodle",
+   "Rottweiler",
+   "Dachshund"
+  ],
+  "sources": [
+   "https://web.archive.org/web/20130524085616/http://www.akc.org/reg/dogreg_stats.cfm",
+   "https://web.archive.org/web/20140530093404/http://www.akc.org/reg/dogreg_stats.cfm"
+  ]
+ },
+ "2013": {
+  "top": [
+   "Labrador Retriever",
+   "German Shepherd",
+   "Golden Retriever",
+   "Beagle",
+   "Bulldog",
+   "Yorkshire Terrier",
+   "Boxer",
+   "Poodle",
+   "Rottweiler",
+   "Dachshund"
+  ],
+  "sources": [
+   "https://www.akc.org/most-popular-breeds/2013-full-list/",
+   "https://www.akc.org/most-popular-breeds/",
+   "https://web.archive.org/web/20140530093404/http://www.akc.org/reg/dogreg_stats.cfm"
+  ]
+ },
+ "2014": {
+  "top": [
+   "Labrador Retriever",
+   "German Shepherd",
+   "Golden Retriever",
+   "Bulldog",
+   "Beagle",
+   "Yorkshire Terrier",
+   "Poodle",
+   "Boxer",
+   "French Bulldog",
+   "Rottweiler"
+  ],
+  "sources": [
+   "https://www.akc.org/most-popular-breeds/2014-full-list/",
+   "https://www.akc.org/most-popular-breeds/"
+  ]
+ },
+ "2015": {
+  "top": [
+   "Labrador Retriever",
+   "German Shepherd",
+   "Golden Retriever",
+   "Bulldog",
+   "Beagle",
+   "French Bulldog",
+   "Yorkshire Terrier",
+   "Poodle",
+   "Rottweiler",
+   "Boxer"
+  ],
+  "sources": [
+   "https://www.akc.org/most-popular-breeds/2015-full-list/",
+   "https://www.akc.org/most-popular-breeds/"
+  ]
+ },
+ "2016": {
+  "top": [
+   "Labrador Retriever",
+   "German Shepherd",
+   "Golden Retriever",
+   "Bulldog",
+   "Beagle",
+   "French Bulldog",
+   "Poodle",
+   "Rottweiler",
+   "Yorkshire Terrier",
+   "Boxer"
+  ],
+  "sources": [
+   "https://www.akc.org/most-popular-breeds/2016-full-list/",
+   "https://www.akc.org/most-popular-breeds/"
+  ]
+ },
+ "2017": {
+  "top": [
+   "Labrador Retriever",
+   "German Shepherd",
+   "Golden Retriever",
+   "French Bulldog",
+   "Bulldog",
+   "Beagle",
+   "Poodle",
+   "Rottweiler",
+   "Yorkshire Terrier",
+   "German Shorthaired Pointer"
+  ],
+  "sources": [
+   "https://www.akc.org/most-popular-breeds/2017-full-list/",
+   "https://www.akc.org/most-popular-breeds/"
+  ]
+ },
+ "2018": {
+  "top": [
+   "Labrador Retriever",
+   "German Shepherd",
+   "Golden Retriever",
+   "French Bulldog",
+   "Bulldog",
+   "Beagle",
+   "Poodle",
+   "Rottweiler",
+   "German Shorthaired Pointer",
+   "Yorkshire Terrier"
+  ],
+  "sources": [
+   "https://www.akc.org/most-popular-breeds/2018-full-list/",
+   "https://www.akc.org/most-popular-breeds/"
+  ]
+ },
+ "2019": {
+  "top": [
+   "Labrador Retriever",
+   "German Shepherd",
+   "Golden Retriever",
+   "French Bulldog",
+   "Bulldog",
+   "Poodle",
+   "Beagle",
+   "Rottweiler",
+   "German Shorthaired Pointer",
+   "Pembroke Welsh Corgi"
+  ],
+  "sources": [
+   "https://www.akc.org/most-popular-breeds/2019-full-list/",
+   "https://www.akc.org/most-popular-breeds/"
+  ]
+ },
+ "2020": {
+  "top": [
+   "Labrador Retriever",
+   "French Bulldog",
+   "German Shepherd",
+   "Golden Retriever",
+   "Bulldog",
+   "Poodle",
+   "Beagle",
+   "Rottweiler",
+   "German Shorthaired Pointer",
+   "Dachshund"
+  ],
+  "sources": [
+   "https://www.akc.org/expert-advice/dog-breeds/the-most-popular-dog-breeds-of-2020/",
+   "https://www.akc.org/most-popular-breeds/"
+  ]
+ },
+ "2021": {
+  "top": [
+   "Labrador Retriever",
+   "French Bulldog",
+   "Golden Retriever",
+   "German Shepherd",
+   "Poodle",
+   "Bulldog",
+   "Beagle",
+   "Rottweiler",
+   "German Shorthaired Pointer",
+   "Dachshund"
+  ],
+  "sources": [
+   "https://www.akc.org/expert-advice/dog-breeds/most-popular-dog-breeds-of-2021/",
+   "https://www.akc.org/most-popular-breeds/"
+  ]
+ },
+ "2022": {
+  "top": [
+   "French Bulldog",
+   "Labrador Retriever",
+   "Golden Retriever",
+   "German Shepherd",
+   "Poodle",
+   "Bulldog",
+   "Rottweiler",
+   "Beagle",
+   "Dachshund",
+   "German Shorthaired Pointer"
+  ],
+  "sources": [
+   "https://www.akc.org/expert-advice/dog-breeds/most-popular-dog-breeds-2022/",
+   "https://www.akc.org/most-popular-breeds/"
+  ]
+ },
+ "2023": {
+  "top": [
+   "French Bulldog",
+   "Labrador Retriever",
+   "Golden Retriever",
+   "German Shepherd",
+   "Poodle",
+   "Dachshund",
+   "Bulldog",
+   "Beagle",
+   "Rottweiler",
+   "German Shorthaired Pointer"
+  ],
+  "sources": [
+   "https://www.akc.org/expert-advice/news/most-popular-dog-breeds-2023/",
+   "https://www.akc.org/most-popular-breeds/"
+  ]
+ },
+ "2024": {
+  "top": [
+   "French Bulldog",
+   "Labrador Retriever",
+   "Golden Retriever",
+   "German Shepherd",
+   "Poodle",
+   "Dachshund",
+   "Beagle",
+   "Rottweiler",
+   "Bulldog",
+   "German Shorthaired Pointer"
+  ],
+  "sources": [
+   "https://www.akc.org/expert-advice/news/most-popular-dog-breeds-2024/",
+   "https://www.akc.org/most-popular-breeds/"
+  ]
+ },
+ "2025": {
+  "top": [
+   "French Bulldog",
+   "Labrador Retriever",
+   "Golden Retriever",
+   "German Shepherd",
+   "Dachshund",
+   "Poodle",
+   "Beagle",
+   "Rottweiler",
+   "German Shorthaired Pointer",
+   "Bulldog"
+  ],
+  "sources": [
+   "https://www.akc.org/expert-advice/dog-breeds/most-popular-dog-breeds-2025/",
+   "https://www.akc.org/most-popular-breeds/"
+  ]
+ }
+}

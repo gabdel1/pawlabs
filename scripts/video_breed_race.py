@@ -1,30 +1,39 @@
-"""Animated bar chart: the AKC's ten most registered breeds, 1970 to 2005, then the 2025 top ten.
+"""Animated bar chart: the AKC's ten most registered breeds each year from 1970.
 
-    python3 scripts/video_breed_race.py docs/growth/video/breed-race-data.json logo.png Outfit.ttf out.mp4
+Bars show counts up to 2006, the last year for which full counts were found. After that only the
+AKC's rankings are known, so the bars become a ladder of equal rows.
+
+    cd docs/growth/video && python3 ../../../scripts/video_breed_race.py breed-race-data.json breed-race-ranks.json logo.png Outfit.ttf out.mp4
     ... out.png --at=12.5   one frame only
 
 Needs Pillow and ffmpeg, which the live server does not have: run it elsewhere.
 logo.png is lockupSvg('white') from src/lib/brand-mark.ts; Outfit.ttf is the variable font.
 
-data.json: {breed: [yearly counts from 1970]} from doi.org/10.6084/m9.figshare.715895
+Data: {breed: [yearly counts from 1970]} from doi.org/10.6084/m9.figshare.715895,
+and 2006 from the AKC's own page, archived at
+web.archive.org/web/20080101130116/http://www.akc.org/reg/dogreg_stats_2006.cfm
+Ranks: {year: {"top": [breeds in order], "sources": [...]}}
 """
 import json, subprocess, sys
 from functools import lru_cache
 from PIL import Image, ImageDraw, ImageFont
 
-DATA, LOGO, FONT, OUT = sys.argv[1:5]
-AT = next((float(a[5:]) for a in sys.argv[5:] if a.startswith('--at=')), None)
+DATA, RANKS, LOGO, FONT, OUT = sys.argv[1:6]
+AT = next((float(a[5:]) for a in sys.argv[6:] if a.startswith('--at=')), None)
 W, H, FPS, K = 1080, 1350, 30, 2
-START, HOLD, STEP, TAIL, CARD = 1970, 1.6, 1.05, 1.8, 6.5
+START, HOLD, STEP, TAIL = 1970, 1.6, 0.95, 1.2
+HOLD2, STEP2, TAIL2 = 2.6, 1.0, 4.5
 BG, INK, MUTED, TRACK = (15, 51, 39), (255, 255, 255), (178, 214, 200), (28, 74, 58)
 LEAD = {'Poodle': (209, 85, 154), 'Cocker Spaniel': (74, 144, 226), 'Labrador Retriever': (192, 138, 18)}
 OTHER = (86, 140, 119)
 SINCE = {'Poodle': 1960, 'Cocker Spaniel': 1983, 'Labrador Retriever': 1991}
-NOW = ['French Bulldog', 'Labrador Retriever', 'Golden Retriever', 'German Shepherd', 'Dachshund',
-       'Poodle', 'Beagle', 'Rottweiler', 'German Shorthaired Pointer', 'Bulldog']
 data = json.load(open(DATA))
 N = len(next(iter(data.values())))
 RACE = HOLD + STEP * (N - 1) + TAIL
+ladder = {int(y): v['top'][:10] for y, v in json.load(open(RANKS)).items() if int(y) >= START + N}
+YEARS = sorted(ladder)
+LADDER = HOLD2 + STEP2 * (len(YEARS) - 1) + TAIL2
+assert all(len(set(ladder[y])) == 10 for y in YEARS)
 ROWS, TOP, PITCH, BAR, X0, XMAX = 10, 292, 84, 58, 350, 890
 
 
@@ -110,36 +119,65 @@ def race_frame(p, v, order):
     if 1992 <= year <= 1993:
         text(d, 1020, 1168, '1992: the Shar-Pei’s first year', 26, 500, MUTED, 'rs')
     footer(im, d, ['Pedigree dogs registered with the AKC, not all dogs.',
-                   'Data: AKC via Ghirlanda et al., figshare 715895.', 'pawlabs.org'])
+                   'Data: AKC; to 2005 via Ghirlanda et al., figshare 715895.', 'pawlabs.org'])
     return im
 
 
-def card_frame(t):
+place = {}
+
+
+def ladder_step(t):
+    y = YEARS[min(max(int((t - HOLD2) / STEP2 + 1), 0), len(YEARS) - 1)]
+    now = {b: i for i, b in enumerate(ladder[y])}
+    for b in set(place) | set(now):
+        goal = now.get(b, 11.5)
+        # the first rows start where the bars stopped, a breed new to the ten climbs in from below
+        place[b] = place[b] + (goal - place[b]) * 0.2 if b in place else goal if t < 0.05 else 11.5
+    return y, t
+
+
+def ladder_frame(y, t):
     im, d = canvas()
-    text(d, 60, 112, 'And now?', 60, 800)
-    text(d, 60, 172, 'The AKC’s top ten for 2025', 40, 700)
-    text(d, 60, 218, 'Ranks only. We found no yearly counts after 2005.', 27, 500, MUTED)
-    for i, b in enumerate(NOW):
-        a = min(1, max(0, (t - 0.15 - (9 - i) * 0.17) / 0.3))
-        if a <= 0:
+    for b in sorted(place, key=lambda b: -place[b]):
+        r = place[b]
+        fade = min(1, max(0, (ROWS - 0.05 - r) / 0.8)) * min(1, t / 0.5)
+        if fade <= 0:
             continue
-        y = 262 + i * 90
-        new = i == 0
-        d.rounded_rectangle([60 * K, y * K, 1020 * K, (y + 76) * K], 10 * K, fill=mix(BG, (255, 255, 255) if new else TRACK, a))
-        ink = mix(BG, BG if new else INK, a) if not new else mix((255, 255, 255), BG, a)
-        text(d, 128, y + 39, str(i + 1), 40, 800, ink, 'rm')
-        text(d, 156, y + 39, b, 38, 700, ink, 'lm')
-    footer(im, d, ['Source: American Kennel Club, 2025 rankings.', 'Did yours make the list?', 'pawlabs.org'])
+        top_y = TOP + r * PITCH
+        bulldog = b == 'French Bulldog'
+        d.rectangle([0, (top_y - 7) * K, W * K, (top_y + BAR + 7) * K], fill=BG)
+        d.rounded_rectangle([130 * K, top_y * K, 1020 * K, (top_y + BAR) * K], 6 * K,
+                            fill=mix(BG, INK if bulldog else LEAD.get(b, OTHER), fade))
+        text(d, 158, top_y + BAR / 2, b, 34, 700, mix(INK if bulldog else BG, BG if bulldog else INK, fade), 'lm')
+    d.rectangle([0, 0, W * K, (TOP - 14) * K], fill=BG)
+    d.rectangle([0, (TOP + ROWS * PITCH - 6) * K, W * K, H * K], fill=BG)
+    for i in range(ROWS):
+        text(d, 104, TOP + i * PITCH + BAR / 2, str(i + 1), 40, 800, MUTED, 'rm')
+    text(d, 60, 112, 'America’s most', 60, 800)
+    text(d, 60, 178, 'popular dog breeds', 60, 800)
+    text(d, 60, 226, 'From here, AKC rankings only', 27, 500, MUTED)
+    text(d, 1020, 178, str(y), 132, 800, INK, 'rs')
+    first = ladder[y][0]
+    since = y
+    while since - 1 in ladder and ladder[since - 1][0] == first:
+        since -= 1
+    if since == YEARS[0]:
+        since = SINCE[first]
+    text(d, 60, 1168, f'No. 1 since {since}: {first}', 30, 700)
+    if t > LADDER - TAIL2 + 0.8:
+        text(d, 1020, 1168, 'Is yours on the list?', 30, 700, INK, 'rs')
+    footer(im, d, ['Pedigree dogs registered with the AKC, not all dogs.',
+                   'Rankings: AKC. We found no full counts after 2006.', 'pawlabs.org'])
     return im
 
 
 def frames():
-    for n in range(round((RACE + CARD) * FPS)):
+    for n in range(round((RACE + LADDER) * FPS)):
         t = n / FPS
         if t < RACE:
             yield t, race_frame, step(t)
         else:
-            yield t, card_frame, (t - RACE,)
+            yield t, ladder_frame, ladder_step(t - RACE)
 
 
 def shrink(im):
