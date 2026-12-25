@@ -26,10 +26,14 @@ const wallets = await Promise.all(
 
 <ContentPage
   title="Support PawLabs"
-  metaTitle="Support PawLabs: Donate with Bitcoin or Solana"
-  description="PawLabs is free to use, with no sign-up and no paywall. If it helped you choose or understand a dog, you can help keep it running with a donation in Bitcoin or Solana."
+  metaTitle={DONATE_ENABLED ? 'Support PawLabs: Donate with Bitcoin or Solana' : 'Support PawLabs'}
+  description={DONATE_ENABLED
+    ? 'PawLabs is free to use, with no sign-up and no paywall. If it helped you choose or understand a dog, you can help keep it running with a donation in Bitcoin or Solana.'
+    : 'PawLabs is free to use, with no sign-up and no paywall. Donations are switched off at the moment.'}
   canonicalUrl="/donate"
-  lede="PawLabs is free: no sign-up, no paywall, nothing held back. If it helped you, you can help keep it running."
+  lede={DONATE_ENABLED
+    ? 'PawLabs is free: no sign-up, no paywall, nothing held back. If it helped you, you can help keep it running.'
+    : 'PawLabs is free: no sign-up, no paywall, nothing held back.'}
   robots={DONATE_ENABLED ? undefined : 'noindex, follow'}
 >
   {DONATE_ENABLED ? (
@@ -73,7 +77,10 @@ const wallets = await Promise.all(
       <p>Thank you. It makes a real difference to a site this size.</p>
     </>
   ) : (
-    <p>Donations are not set up yet.</p>
+    <p>
+      Donations are switched off at the moment. If you would like to help, share a breed profile or
+      comparison you found useful, or <a href="/contact">tell us</a> about a mistake.
+    </p>
   )}
 </ContentPage>
 
