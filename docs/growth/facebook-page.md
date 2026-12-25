@@ -1,0 +1,82 @@
+# The PawLabs Facebook page
+
+Everything needed to set up the page. Pictures are in `docs/growth/facebook/`.
+Redraw them with `npx tsx scripts/generate-facebook-page-art.ts`.
+
+## Setting it up
+
+| Field | What to put |
+|---|---|
+| Name | PawLabs |
+| Category | Pet (or "Education website" if Facebook offers no plain pet category) |
+| Bio | 201 dog breeds, each scored on the same 14 traits. Free profiles, comparisons and calculators. |
+| Website | https://pawlabs.org |
+| Profile picture | `page-profile.png` |
+| Cover | `page-cover.png` |
+
+Leave phone, address and opening hours empty. Say no to adverts, boosts and
+WhatsApp if Facebook offers them.
+
+**Longer description, if there is a box for it:**
+
+> PawLabs is an independent dog breed encyclopedia. Every breed is scored on the
+> same 14 traits, so any two can be compared fairly, and every profile lists its
+> sources. No breeder, kennel club or pet food company pays for a place. AI helps
+> with the writing and some of the pictures. Not a vet: for anything medical, ask
+> yours.
+
+## First posts
+
+Post 1 goes up on the first day, so the page is not empty. Then one a day until
+New Year's Eve.
+
+### 1. Welcome (picture: none, let the link show its preview)
+
+> Which dog would actually suit you?
+>
+> PawLabs scores 201 breeds on the same 14 traits, from barking to shedding, so
+> you can put any two side by side. It says who should not get a breed, too.
+>
+> Which breed do you live with, and what did nobody warn you about?
+>
+> https://pawlabs.org/compare?from=fb-page
+
+### 2. Cairn Terrier (picture: `cairn-terrier-fireworks.png`)
+
+> Is your Cairn afraid of fireworks?
+>
+> In a Finnish survey, 54 of 105 Cairn Terriers were often afraid of them. For
+> all 13,715 dogs it was about one in four. 105 dogs is not many, so does it
+> sound right to you?
+>
+> We counted this from the study's open data. All 75 breeds:
+> https://pawlabs.org/guides/dogs-scared-of-fireworks-by-breed?from=fb-page-cairn
+
+### 3. Samoyed (picture: `samoyed-fireworks.png`)
+
+> Calm on New Year's Eve, or under the bed?
+>
+> In a Finnish survey, 50 of 109 Samoyeds were often afraid of fireworks, against
+> about one in four of all 13,715 dogs. If you have one, what does yours do?
+>
+> We counted this from the study's open data. All 75 breeds:
+> https://pawlabs.org/guides/dogs-scared-of-fireworks-by-breed?from=fb-page-samoyed
+
+### 4. Pembroke Welsh Corgi (picture: `pembroke-welsh-corgi-fireworks.png`)
+
+> Does your Corgi bark at the bangs, hide, or sleep through?
+>
+> In a Finnish survey, 46 of 112 Pembrokes were often afraid of fireworks. That is
+> about four in ten, against one in four of all 13,715 dogs.
+>
+> We counted this from the study's open data. All 75 breeds:
+> https://pawlabs.org/guides/dogs-scared-of-fireworks-by-breed?from=fb-page-corgi
+
+## What to expect
+
+A new page has no followers, so its posts reach almost nobody until people share
+them. The breed groups are where the owners are. Some groups let pages join and
+post; many accept only people. Try the page first where the rules allow it, and
+never post from the page and a personal profile in the same group.
+
+Answers to likely questions, and when to stop, are in `facebook-posts.md`.
