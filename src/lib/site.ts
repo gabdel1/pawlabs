@@ -93,6 +93,9 @@ export const CONTENT_DISCLAIMER =
  */
 export const POLICY_UPDATED = '2026-11-30';
 
+/** The Affiliate Disclosure changes on its own schedule, so it keeps its own date. */
+export const DISCLOSURE_UPDATED = '2026-12-25';
+
 export function formatPolicyDate(iso: string = POLICY_UPDATED): string {
   return new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-US', {
     year: 'numeric',

@@ -1,13 +1,12 @@
 ---
 import ContentPage from '../layouts/ContentPage.astro';
 import { policyPageJsonLd } from '../lib/seo';
-import { CONTACT_EMAIL, POLICY_UPDATED } from '../lib/site';
+import { CONTACT_EMAIL, DISCLOSURE_UPDATED } from '../lib/site';
 
 const toc = [
   { id: 'disclosure', label: 'The disclosure' },
-  { id: 'how-it-works', label: 'How affiliate links work' },
-  { id: 'what-it-doesnt-affect', label: 'What it does not affect' },
-  { id: 'labelling', label: 'How we label links' },
+  { id: 'how-it-works', label: 'If we add affiliate links' },
+  { id: 'what-it-doesnt-affect', label: 'What money does not affect' },
   { id: 'advertising', label: 'Advertising' },
   { id: 'why', label: 'Why we do it this way' },
 ];
@@ -16,47 +15,44 @@ const toc = [
 <ContentPage
   title="Affiliate Disclosure"
   metaTitle="Affiliate Disclosure | PawLabs"
-  description="PawLabs may earn a commission from qualifying purchases made through links on this site. Here is exactly how that works, and what it does and does not influence."
+  description="PawLabs has no affiliate links at the moment and earns no commission from what you buy. Here is what we would do before adding any, and what money never influences."
   canonicalUrl="/affiliate-disclosure"
-  lede="How PawLabs makes money, and the firewall between that and what we publish."
-  updated={POLICY_UPDATED}
-  jsonLd={policyPageJsonLd('Affiliate Disclosure', '/affiliate-disclosure', 'How PawLabs earns affiliate commission and what it does not influence.')}
+  lede="How PawLabs plans to pay its way, and the firewall between that and what we publish."
+  updated={DISCLOSURE_UPDATED}
+  jsonLd={policyPageJsonLd('Affiliate Disclosure', '/affiliate-disclosure', 'Whether PawLabs earns affiliate commission, and what money does not influence.')}
   toc={toc}
 >
   <h2 id="disclosure">The disclosure</h2>
   <div class="legal-callout">
     <p>
-      <strong>PawLabs is reader-supported. Some links on this site are affiliate links, which means we
-      may earn a commission when you buy something through one — at no additional cost to you.</strong>
-      You never pay more for using our link than you would going direct.
+      <strong>There are no affiliate links on PawLabs at the moment. We earn no commission when you
+      follow a link from this site or buy something afterwards.</strong>
     </p>
   </div>
   <p>
-    This statement is made in line with the US Federal Trade Commission's Guides Concerning the Use of
-    Endorsements and Testimonials in Advertising (16 CFR Part 255), and with the disclosure rules of
-    the affiliate programmes we take part in. Equivalent rules apply elsewhere — UK CAP Code guidance
-    on affiliate marketing, for instance — and this page is written to satisfy all of them.
+    Most of our outside links go to the sources behind a page: kennel clubs, breed clubs, veterinary
+    bodies and published studies. None of them pays us for the link.
   </p>
 
-  <h2 id="how-it-works">How affiliate links work</h2>
+  <h2 id="how-it-works">If we add affiliate links</h2>
   <p>
-    An affiliate link carries a tag identifying PawLabs as the referrer. When you follow one, the
-    retailer sets a cookie on their own site. If you then buy something, the retailer pays us a small
-    percentage of the sale.
+    An affiliate link carries a tag that names the site you came from. If you then buy something, the
+    shop pays that site a small share of the sale. We may use such links one day. If we do:
   </p>
   <ul>
-    <li><strong>You pay nothing extra.</strong> The commission comes out of the retailer's margin, not your price.</li>
-    <li><strong>We do not see your purchase.</strong> Networks report totals — how many referrals converted, and the commission owed. We are not told who you are or what you bought as an individual.</li>
-    <li><strong>You can opt out entirely</strong> by blocking third-party cookies, or by searching for the product yourself instead of using our link. Nothing on this site is gated behind an affiliate link.</li>
+    <li><strong>This page will change first.</strong> It will say that we earn commission, and from what kind of link.</li>
+    <li><strong>The page with the links will say so at the top,</strong> not only here.</li>
+    <li><strong>The links will be marked in the code</strong> with <code>rel="sponsored nofollow"</code>, which is what Google asks publishers to use.</li>
   </ul>
   <p>
-    What data those cookies involve is set out in the <a href="/privacy">Privacy Policy</a>.
+    The aim is that you are never surprised. If you think a link here is commercial and we have not
+    said so, tell us:
+    <a href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('[Disclosure] ')}`}>{CONTACT_EMAIL}</a>.
   </p>
 
-  <h2 id="what-it-doesnt-affect">What it does not affect</h2>
+  <h2 id="what-it-doesnt-affect">What money does not affect</h2>
   <p>
-    This is the part that matters, because an affiliate site that lets commissions steer its
-    recommendations is worthless to you. Ours cannot, structurally:
+    This is the part that matters. It holds now, and it would hold if we added affiliate links:
   </p>
   <ul>
     <li>
@@ -85,22 +81,10 @@ const toc = [
     this page changes first and the arrangement is labelled on the page it affects.
   </p>
 
-  <h2 id="labelling">How we label links</h2>
-  <p>
-    Where a page carries affiliate links, it says so at the top of that page — not only here. Outbound
-    commercial links carry <code>rel="sponsored nofollow"</code>, which is the machine-readable version
-    of the same disclosure and what Google asks publishers to use.
-  </p>
-  <p>
-    The intent is that you should never be surprised. If you clicked a link and did not realise it was
-    commercial, we have done this badly and we would like to know:
-    <a href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('[Disclosure] ')}`}>{CONTACT_EMAIL}</a>.
-  </p>
-
   <h2 id="advertising">Advertising</h2>
   <p>
-    We may also show display advertising. Ads are served by third-party ad networks, which may use
-    cookies to choose what to show you. Ad networks have no involvement in editorial decisions — no
+    We may show display advertising, which is how we plan to pay for the site. Ads are served by
+    third-party ad networks, which may use cookies to choose what to show you. Ad networks have no involvement in editorial decisions — no
     advertiser sees a page before it is published, and no advertiser can have one changed.
   </p>
   <p>
@@ -113,8 +97,8 @@ const toc = [
   <h2 id="why">Why we do it this way</h2>
   <p>
     Someone has to pay for 200-odd researched breed profiles, and the realistic options are a paywall,
-    advertising and affiliate commission, or selling reader data. We have picked the middle one and
-    ruled out the third — see the <a href="/privacy">Privacy Policy</a>, where we say plainly that we do
+    advertising and affiliate commission, or selling reader data. We have chosen advertising and ruled
+    out selling data. See the <a href="/privacy">Privacy Policy</a>, where we say plainly that we do
     not sell personal information.
   </p>
   <p>
