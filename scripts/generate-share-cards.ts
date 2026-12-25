@@ -29,8 +29,6 @@ const API = process.env.PAYLOAD_API_URL || 'http://127.0.0.1:3000/api';
 const WIDTH = 1200;
 const HEIGHT = 630;
 const PHOTO_W = 470;
-/** Long dogs whose nose the automatic crop cuts off. */
-const CENTRED = new Set(['cardigan-welsh-corgi']);
 
 /** Point fontconfig at the vendored font before sharp loads librsvg. */
 function configureFonts(): string {
@@ -77,25 +75,29 @@ function xmlEscape(value: string): string {
     .replace(/'/g, '&apos;');
 }
 
-/** Wrap a breed name to at most two lines, sizing down as it gets longer. */
-function layoutName(name: string): { lines: string[]; size: number } {
-  const words = name.split(/\s+/);
-  const size = name.length > 26 ? 58 : name.length > 18 ? 68 : 82;
-  if (name.length <= 16 || words.length === 1) return { lines: [name], size };
+/** Drawn width of a line of name text, measured rather than guessed from its length. */
+async function textWidthOf(text: string, size: number): Promise<number> {
+  const svg = `<svg width="1600" height="200" xmlns="http://www.w3.org/2000/svg"><rect width="1600" height="200" fill="#000"/><text x="20" y="130" font-family="${FONT_FAMILY}" font-size="${size}" font-weight="800" fill="#fff">${xmlEscape(text)}</text></svg>`;
+  const { info } = await sharp(Buffer.from(svg)).trim({ background: '#000' }).toBuffer({ resolveWithObject: true });
+  return info.width;
+}
 
-  // Split near the middle by character count, on a word boundary.
-  let best = 1;
-  let bestDelta = Infinity;
+/** One line at full size if it fits beside the photo, otherwise two lines, sized to fit. */
+async function layoutName(name: string, maxWidth: number): Promise<{ lines: string[]; size: number }> {
+  const words = name.split(/\s+/);
+  const full = await textWidthOf(name, 82);
+  if (full <= maxWidth) return { lines: [name], size: 82 };
+  if (words.length === 1) return { lines: [name], size: Math.floor((82 * maxWidth) / full) };
+
+  // Break where the longer of the two lines is shortest.
+  let best = { lines: [name], width: Infinity };
   for (let i = 1; i < words.length; i++) {
-    const a = words.slice(0, i).join(' ').length;
-    const b = words.slice(i).join(' ').length;
-    const delta = Math.abs(a - b);
-    if (delta < bestDelta) {
-      bestDelta = delta;
-      best = i;
-    }
+    const lines = [words.slice(0, i).join(' '), words.slice(i).join(' ')];
+    const width = Math.max(await textWidthOf(lines[0], 68), await textWidthOf(lines[1], 68));
+    if (width < best.width) best = { lines, width };
   }
-  return { lines: [words.slice(0, best).join(' '), words.slice(best).join(' ')], size };
+  // 68 is the largest size that leaves room for the size and group line below.
+  return { lines: best.lines, size: Math.min(68, Math.floor((68 * maxWidth) / best.width)) };
 }
 
 /**
@@ -122,10 +124,10 @@ function buildBackgroundSvg(): Buffer {
 </svg>`);
 }
 
-function buildSvg(breed: Breed, hasPhoto: boolean): Buffer {
-  const { lines, size } = layoutName(breed.name);
-  const textWidth = hasPhoto ? WIDTH - PHOTO_W - 130 : WIDTH - 160;
-  const nameY = lines.length === 2 ? 300 : 330;
+async function buildSvg(breed: Breed, hasPhoto: boolean): Promise<Buffer> {
+  const textWidth = hasPhoto ? WIDTH - PHOTO_W - 60 - 80 - 36 : WIDTH - 160;
+  const { lines, size } = await layoutName(breed.name, textWidth);
+  const nameY = lines.length === 2 ? 282 : 330;
 
   const meta = [breed.size, breed.breedGroup]
     .filter(Boolean)
@@ -202,14 +204,14 @@ async function renderCard(breed: Breed): Promise<'written' | 'skipped'> {
 
   if (photo) {
     const panel = await sharp(photo)
-      .resize(PHOTO_W, HEIGHT - 120, { fit: 'cover', position: CENTRED.has(breed.slug) ? 'centre' : 'attention' })
+      .resize(PHOTO_W, HEIGHT - 120, { fit: 'cover', position: 'centre' })
       .composite([{ input: roundedMask(PHOTO_W, HEIGHT - 120, 36), blend: 'dest-in' }])
       .png()
       .toBuffer();
     layers.push({ input: panel, top: 60, left: WIDTH - PHOTO_W - 60 });
   }
 
-  layers.push({ input: buildSvg(breed, Boolean(photo)), top: 0, left: 0 });
+  layers.push({ input: await buildSvg(breed, Boolean(photo)), top: 0, left: 0 });
 
   await sharp({
     create: { width: WIDTH, height: HEIGHT, channels: 4, background: '#0A0F1A' },
@@ -230,7 +232,7 @@ async function renderFallback(): Promise<void> {
     .composite([
       { input: buildBackgroundSvg(), top: 0, left: 0 },
       {
-        input: buildSvg(
+        input: await buildSvg(
           { id: '0', name: 'Find your breed', slug: 'default', breedGroup: '', size: '' },
           false,
         ),
