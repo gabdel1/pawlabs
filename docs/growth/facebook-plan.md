@@ -4,11 +4,11 @@ For https://www.facebook.com/pawlabs.org. Times are Morocco time.
 
 **How it works.** Each post gives something useful in the picture itself and ends
 with one question owners can answer from experience. From 29 December the posts
-carry no link: the address is on the picture. Facebook has been holding some
+carry no link, apart from the puppy plan on 2 January: the address is on the picture. Facebook has been holding some
 professional accounts to two link posts a month, and four have gone out or been
 scheduled already.
 
-**All nine posts below were scheduled on 25 December** and checked in the page's Planner.
+**All ten posts below were scheduled on 25 December** and checked in the page's Planner.
 When scheduling, answer Facebook's "Call Now" pop-up with "Not now": closing the page
 instead loses the post.
 
@@ -25,6 +25,7 @@ alone reach almost nobody at this size.
 | Wed 30 Dec, 6 PM | 2. The quiet signs | `plan-2-quiet-signs.png` | /guides/dogs-and-fireworks |
 | Thu 31 Dec, 10 AM | 3. Tonight's list | `plan-3-tonight.png` | /guides/dogs-and-fireworks |
 | Fri 1 Jan, 12 noon | 4. The morning after | none | /guides/dogs-and-fireworks |
+| Sat 2 Jan, 6 PM | 10. The puppy plan | `puppy-plan.png` | /guides/puppy-first-year-plan |
 | Sun 3 Jan, 6 PM | 5. Golden or Labrador | `public/share/compare/golden-retriever-vs-labrador-comparison.jpg` | /compare/golden-retriever-vs-labrador-comparison |
 | Tue 5 Jan, 6 PM | 6. Zurich's doodles | `plan-4-zurich-doodles.png` | /guides/zurich-and-new-york-dogs |
 | Thu 7 Jan, 6 PM | 7. Your dog is seven | `plan-5-dog-age.png` | /tools/dog-age-calculator |
@@ -120,6 +121,14 @@ The Golden and Labrador picture shows AI-made dogs, so switch on Facebook's
 > Utrecht University compared 196 dogs of breeds sold that way, such as Labradoodles and Poodles, with 160 other dogs. They had more dog allergen in their coats, not less.
 >
 > Some people do cope better with certain dogs, but that seems to be about the individual dog. If you have allergies, how did you find the right one?
+
+### 10. The puppy plan (Sat 2 Jan)
+
+> New puppy at home? We made a free plan for the first year: meals, vaccines, training and a chart for the fridge. Six pages to print, no sign-up. What do you wish you had known in your puppy's first week?
+>
+> https://pawlabs.org/guides/puppy-first-year-plan?from=fb-puppy
+
+The AI label is on, because the puppy on the cover is AI-made.
 
 ## Getting followers
 
