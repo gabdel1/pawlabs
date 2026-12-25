@@ -9,7 +9,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { sharp, xml } from './lib/card';
+import { sharp, watermark, xml } from './lib/card';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const OUT = path.join(ROOT, 'docs/growth/facebook');
@@ -48,6 +48,7 @@ for (const [noise, slug, plural] of CHARTS) {
     <text x="${X}" y="886" font-size="26" fill="${MUTED}">“Often” means at least 40 to 60% of the time. The likely range is a 95%</text>
     <text x="${X}" y="922" font-size="26" fill="${MUTED}">interval. Data: Salonen et al. 2020, Scientific Reports (CC BY 4.0).</text>
     <text x="${X}" y="958" font-size="26" fill="${MUTED}">Breed count: pawlabs.org</text>
+    ${watermark(X + W, 1040, 48)}
   </g></svg>`;
   await sharp(Buffer.from(body)).png({ palette: true }).toFile(path.join(OUT, `${slug}-${noise === 'firework' ? 'fireworks' : 'thunder'}.png`));
 }

@@ -6,6 +6,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { LOCKUP, lockupSvg, type LogoTone } from '../../src/lib/brand-mark';
 
 const ROOT = path.resolve(import.meta.dirname, '../..');
 
@@ -40,3 +41,9 @@ export const nameText = (n: { lines: string[]; size: number }, x: number, y: num
 
 export const svg = (w: number, h: number, body: string) =>
   Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><rect width="${w}" height="${h}" fill="#18503E"/><g font-family="Outfit">${body}</g></svg>`);
+
+/** The logo as a watermark, `height` pixels tall. (x, y) is its bottom right corner, or bottom left with `left`. */
+export function watermark(x: number, y: number, height: number, tone: LogoTone = 'colour', left = false): string {
+  const k = height / LOCKUP.height;
+  return `<g transform="translate(${left ? x : x - LOCKUP.width * k} ${y - height}) scale(${k})">${lockupSvg(tone)}</g>`;
+}

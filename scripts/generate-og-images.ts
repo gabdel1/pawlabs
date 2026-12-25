@@ -20,6 +20,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import sharp from 'sharp';
+import { LOCKUP, lockupSvg } from '../src/lib/brand-mark';
 
 const OUT_DIR = path.resolve(process.cwd(), 'public/og');
 const ART_DIR = path.resolve(process.cwd(), 'public/art');
@@ -231,9 +232,9 @@ function cardHtml(spec: CardSpec): string {
   div { position: absolute; left: ${PAD}px; top: 0; bottom: 70px; width: ${textWidth}px; display: flex; flex-direction: column; justify-content: center; }
   h1 { font-size: ${textWidth < 560 ? 80 : 88}px; line-height: 0.98; letter-spacing: -0.035em; font-weight: 800; text-wrap: balance; }
   p { margin-top: 22px; font-size: 31px; line-height: 1.3; font-weight: 400; text-wrap: pretty; color: ${spec.dark ? '#DEFAF0' : '#2A3649'}; }
-  b { position: absolute; left: ${PAD}px; bottom: 44px; font-size: 28px; font-weight: 700; }
+  svg { position: absolute; left: ${PAD}px; bottom: 40px; height: 44px; width: ${(44 * LOCKUP.width) / LOCKUP.height}px; }
   img { position: absolute; right: 40px; bottom: 0; max-width: ${W - PAD - textWidth - 50}px; max-height: ${H - 45}px; }
-  </style><img src="file://${path.join(ART_DIR, widest[0])}"><div><h1>${escapeXml(spec.title)}</h1><p>${escapeXml(spec.subtitle)}</p></div><b>pawlabs.org</b>`;
+  </style><img src="file://${path.join(ART_DIR, widest[0])}"><div><h1>${escapeXml(spec.title)}</h1><p>${escapeXml(spec.subtitle)}</p></div><svg viewBox="0 0 ${LOCKUP.width} ${LOCKUP.height}" xmlns="http://www.w3.org/2000/svg">${lockupSvg(spec.dark ? 'white' : 'colour')}</svg>`;
 }
 
 async function renderCard(spec: CardSpec, file: string) {
