@@ -1,7 +1,8 @@
 # Posts for breed groups on Facebook
 
 One post per breed, asking owners whether a survey figure matches their dogs.
-You post them yourself, from your own profile. Nothing here has been posted.
+They are posted as the PawLabs page, never from a personal profile. See
+`facebook-page.md` for what has gone out.
 
 The first three are for the days before New Year's Eve. They still work after
 it: change "Is yours?" to "Was yours this year?". The other three can follow
