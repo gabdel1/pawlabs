@@ -21,12 +21,19 @@ The breed race video, 25 December 2026 (also on the page as a reel):
 | All Breed Dog Lovers | 12,400 | Published |
 | French Bulldog Owners | 594,000 | Waiting for an admin |
 | Labrador Retriever Lovers | 78,800 | Waiting for an admin |
+| French Bulldog Lovers | 236,700 | Waiting for an admin |
+| I Love Dogs Forever | 70,900 | Waiting for an admin |
+| Dog Lovers In USA | 41,000 | Published |
 | Life with Labs | 76,100 | Joined, pages cannot post |
 | Dogs Lovers Group | 164,800 | Joined, pages cannot post |
 
-Next, all showing a post box: French Bulldog Lovers (236,700), Dog Cat Lovers Community
-(133,300), Types Of Dogs In The World (6,600), Dog Breeds (3,800). Read their rules first.
-Skip Labrador Lovers Group (298,000): its rules ban promotion and anything from outside pages.
+Next, all showing a post box and no rules: French bulldog lover (141,900,
+groups/335469679334075), Labrador Retriever (67,600, groups/771790738418162), Dog Lover
+2025 (43,800, groups/277368055049106), Dog Breeds (3,800, groups/1284597805508870).
+Skip Labrador Lovers Group (298,000), whose rules ban promotion and outside pages; Types
+Of Dogs In The World, which is puppy adverts; and Dog Cat Lovers Community, which is quiet.
+
+A new video takes a few minutes to show under "Your content", so do not post it twice.
 
 Pictures are in `docs/growth/facebook/`.
 Redraw them with `npx tsx scripts/generate-facebook-page-art.ts`.

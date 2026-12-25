@@ -8,6 +8,10 @@ carry no link: the address is on the picture. Facebook has been holding some
 professional accounts to two link posts a month, and four have gone out or been
 scheduled already.
 
+**All nine posts below were scheduled on 25 December** and checked in the page's Planner.
+When scheduling, answer Facebook's "Call Now" pop-up with "Not now": closing the page
+instead loses the post.
+
 **The aim is 25 followers by 11 January**, a guess for a page starting at one.
 Friends you invite come first, then people who answer in the breed groups. Posts
 alone reach almost nobody at this size.
