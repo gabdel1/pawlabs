@@ -7,6 +7,27 @@ that was renamed on 25 December 2026, so the name cannot change again for 60 day
 Posted: the welcome post, 25 December. Scheduled for 6 PM Morocco time: Cairn on
 the 26th, Samoyed on the 27th, Corgi on the 28th.
 
+## Groups
+
+Join and post only as the page. Read the rules first. Groups that accept pages show
+"Write something..." before you join; the others let a page in but give it no post box.
+A few posts a day at most, no link, and a different opening line each time.
+
+The breed race video, 25 December 2026 (also on the page as a reel):
+
+| Group | Members | Status that evening |
+|---|---|---|
+| Dog Lovers Association | 212,600 | Published |
+| All Breed Dog Lovers | 12,400 | Published |
+| French Bulldog Owners | 594,000 | Waiting for an admin |
+| Labrador Retriever Lovers | 78,800 | Waiting for an admin |
+| Life with Labs | 76,100 | Joined, pages cannot post |
+| Dogs Lovers Group | 164,800 | Joined, pages cannot post |
+
+Next, all showing a post box: French Bulldog Lovers (236,700), Dog Cat Lovers Community
+(133,300), Types Of Dogs In The World (6,600), Dog Breeds (3,800). Read their rules first.
+Skip Labrador Lovers Group (298,000): its rules ban promotion and anything from outside pages.
+
 Pictures are in `docs/growth/facebook/`.
 Redraw them with `npx tsx scripts/generate-facebook-page-art.ts`.
 
