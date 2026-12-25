@@ -620,6 +620,11 @@ const COMPARISON_SEO_OVERRIDES: Record<string, { title?: string; description?: s
     description:
       "Same German gundog roots, different coats and manners: the Shorthair sheds more and is friendlier, the Wirehair sheds lightly and can be aloof with strangers.",
   },
+  'irish-wolfhound-vs-scottish-deerhound-comparison': {
+    title: "Irish Wolfhound vs Scottish Deerhound | PawLabs",
+    description:
+      "The Wolfhound is much heavier and content with long walks; the Deerhound is lighter and needs to run freely every day. Size, health and lifespan compared.",
+  },
   'beagle-vs-dachshund-comparison': {
     title: "Beagle vs Dachshund: Size, Temperament & Care | PawLabs",
     description:
