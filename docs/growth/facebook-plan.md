@@ -4,7 +4,7 @@ For https://www.facebook.com/pawlabs.org. Times are Morocco time.
 
 **How it works.** Each post gives something useful in the picture itself and ends
 with one question owners can answer from experience. From 29 December the posts
-carry no link, apart from the puppy plan on 2 January: the address is on the picture. Facebook has been holding some
+carry no link, apart from tonight's list on 31 December and the puppy plan on 2 January: the address is on the picture. Facebook has been holding some
 professional accounts to two link posts a month, and four have gone out or been
 scheduled already.
 
@@ -76,6 +76,10 @@ The Golden and Labrador picture shows AI-made dogs, so switch on Facebook's
 > If your dog comes to you for comfort, give it. The PDSA, Dogs Trust and the American Kennel Club all say so.
 >
 > Know someone with a nervous dog? Please share this with them today.
+>
+> Free one-page plan to print: https://pawlabs.org/guides/dogs-and-fireworks?from=fb-tonight
+
+The link was added on 26 December, when the printable plan went live.
 
 ### 4. The morning after (Fri 1 Jan)
 
