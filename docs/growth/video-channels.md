@@ -4,7 +4,7 @@ Post only from a PawLabs account, never from a personal one. One video a day at 
 
 | Channel | Account | State on 26 December 2026 |
 |---|---|---|
-| TikTok | @pawlabsorg | Signed in. 593 followers. Picture and bio still the old ones |
+| TikTok | @pawlabsorg | Signed in. 593 followers. New logo and bio since 26 December |
 | YouTube | @pawlabsorg | Made on 26 December. Links in descriptions are not clickable until the channel is verified. No banner yet |
 | Instagram | none signed in | Needs a PawLabs account |
 
