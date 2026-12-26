@@ -1,0 +1,70 @@
+# The videos on TikTok, YouTube and Instagram
+
+Post only from a PawLabs account, never from a personal one. One video a day at most on each.
+
+| Channel | Account | State on 26 December 2026 |
+|---|---|---|
+| TikTok | @pawlabsorg | Signed in. 50 videos, the last on 9 October |
+| YouTube | none signed in | Needs a PawLabs channel |
+| Instagram | none signed in | Needs a PawLabs account |
+
+| Video | File | Length |
+|---|---|---|
+| V1. Most afraid of fireworks | `video/fireworks-most-afraid.mp4` | 17 s, 9:16 |
+| V2. Least afraid of fireworks | `video/fireworks-least-afraid.mp4` | 17 s, 9:16 |
+| V3. Top ten breeds since 1970 | `public/video/most-popular-dog-breeds-1970-2025.mp4` | 62 s, 4:5 |
+
+V1 and V2 belong before New Year's Eve. V3 can go out at any time.
+
+## TikTok and Instagram captions
+
+**V1**
+
+> Which dogs are most afraid of fireworks? 13,715 dogs, as told by their owners in Finland. Is yours in the ten? Tell us your breed and we'll reply with its number. #dogsoftiktok #fireworks #newyearseve #dogfacts #dogbreeds
+
+**V2**
+
+> And the calmest dogs on New Year's Eve? Number one may be snoring on your sofa. 13,715 dogs, as told by their owners in Finland. Does yours sleep through it? #dogsoftiktok #fireworks #newyearseve #dogfacts #dogbreeds
+
+**V3**
+
+> What was America's No. 1 dog the year you were born? Since 1970 there have only been four. Watch 56 years in a minute. #dogsoftiktok #dogbreeds #dogfacts #dogtok #datavisualization
+
+On Instagram, use `#dogsofinstagram` in place of `#dogsoftiktok`.
+
+## YouTube
+
+**V1: The 10 dog breeds most afraid of fireworks**
+
+> Counting down the ten breeds most often afraid of fireworks, from a survey of 13,715 dogs in Finland. Owners answered for their own dogs. Only breeds with 50 dogs or more are shown, and close places could be chance.
+>
+> All 75 breeds, and what helps: https://pawlabs.org/guides/dogs-scared-of-fireworks-by-breed?from=youtube
+>
+> Source: Salonen et al. 2020, Scientific Reports (CC BY 4.0). Breed counts by PawLabs.
+
+**V2: The 10 dog breeds least afraid of fireworks**
+
+> Counting down the ten breeds least often afraid of fireworks, from a survey of 13,715 dogs in Finland. Owners answered for their own dogs. Only breeds with 50 dogs or more are shown, and close places could be chance.
+>
+> All 75 breeds, and what helps: https://pawlabs.org/guides/dogs-scared-of-fireworks-by-breed?from=youtube
+>
+> Source: Salonen et al. 2020, Scientific Reports (CC BY 4.0). Breed counts by PawLabs.
+
+**V3: America's most popular dog breeds, 1970 to 2025**
+
+> The ten breeds most often registered with the American Kennel Club, year by year. Bars show the number of dogs up to 2006. After that only the AKC's ranking is public.
+>
+> The full table: https://pawlabs.org/guides/most-popular-dog-breeds-by-year?from=youtube
+>
+> Sources: Ghirlanda, Acerbi and Herzog (figshare, 2013) to 2005; American Kennel Club from 2006.
+
+Not made for children. No paid promotion.
+
+## Replies
+
+As on Facebook: answer people who name a breed with `scripts/breed-reply.py`, like the rest.
+
+## Log
+
+| Date | Channel | Video | Result |
+|---|---|---|---|
