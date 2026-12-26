@@ -174,7 +174,8 @@ this post gets 20 replies. Count them on 15 January.
 By the 26th the page had two posts and three picture updates, at 12 views or fewer each. The
 group posts had about 2,000 views and brought no followers. So: two reels, which
 Facebook shows to people who do not follow the page, and a short question at noon, so the
-page moves twice a day. No links. Questions have no picture. **Not scheduled yet.**
+page moves twice a day. No links. Questions have no picture. All seven were scheduled on
+26 December; the first reel goes out at 8 PM that evening and still has to be pinned by hand.
 
 | Date | Post | File |
 |---|---|---|
