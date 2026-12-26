@@ -42,7 +42,7 @@ every source. Text for the page (in groups, leave out the last line, the link):
 >
 > America's favourite dog breeds, year by year, from 1970 to 2025. These are pedigree dogs registered with the American Kennel Club, not all dogs. Which one did your family have?
 >
-> https://pawlabs.org/breeds?from=fb-race
+> https://pawlabs.org/guides/most-popular-dog-breeds-by-year?from=fb-race
 
 Redraw the `plan-` pictures with `npx tsx scripts/generate-facebook-post-cards.ts`.
 The Golden and Labrador picture shows AI-made dogs, so switch on Facebook's
