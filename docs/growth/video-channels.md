@@ -4,8 +4,8 @@ Post only from a PawLabs account, never from a personal one. One video a day at 
 
 | Channel | Account | State on 26 December 2026 |
 |---|---|---|
-| TikTok | @pawlabsorg | Signed in. 50 videos, the last on 9 October |
-| YouTube | none signed in | Needs a PawLabs channel |
+| TikTok | @pawlabsorg | Signed in. 593 followers. Picture and bio still the old ones |
+| YouTube | @pawlabsorg | Made on 26 December. Links in descriptions are not clickable until the channel is verified. No banner yet |
 | Instagram | none signed in | Needs a PawLabs account |
 
 | Video | File | Length |
@@ -77,3 +77,12 @@ As on Facebook: answer people who name a breed with `scripts/breed-reply.py`, li
 | Date | Channel | Video | Result |
 |---|---|---|---|
 | 26 Dec, 22:45 | TikTok | V1 | Public after a short review |
+| 26 Dec, 23:00 | YouTube | V1 | Public: https://youtube.com/shorts/GBCO-_b8JuI |
+| 28 Dec, 20:00 | TikTok | V2 | Scheduled |
+| 28 Dec, 20:00 | YouTube | V2 | Scheduled: https://youtube.com/shorts/DwUbzTQL9e8 |
+| 30 Dec, 20:00 | TikTok | V3 | Scheduled |
+| 30 Dec, 20:00 | YouTube | V3 | Scheduled: https://youtube.com/shorts/yE4eEVv46aU |
+
+YouTube Studio opens whichever channel is active. Switch to PawLabs before uploading, and
+back to the owner's channel afterwards. On TikTok, wait for "Content check lite" to finish
+before scheduling: before that, the only button offered is "Post now".
