@@ -14,6 +14,7 @@ import Nav from '../../components/Nav.astro';
 import Footer from '../../components/Footer.astro';
 import PageStage from '../../components/PageStage.astro';
 import FearTable from '../../components/FearTable.astro';
+import ShareButtons from '../../components/ShareButtons.astro';
 import NoiseCardPicker from '../../components/NoiseCardPicker.astro';
 import { SITE_URL } from '../../lib/seo';
 import data from '../../data/firework-fear.json';
@@ -115,7 +116,7 @@ const jsonLd = JSON.stringify({
         <p>
           If your dog is one of the frightened ones, the guide to
           <a href="/guides/dogs-and-fireworks">what actually helps on the night</a> is the page to read
-          first.
+          first. It has a free <a href="/guides/dogs-and-fireworks#print">one-page plan to print</a>.
         </p>
 
         <NoiseCardPicker />
@@ -131,6 +132,8 @@ const jsonLd = JSON.stringify({
           The likely range shows how far chance alone could move the figure (a 95% interval). Where
           two breeds' ranges overlap a lot, do not read much into which one is higher.
         </p>
+
+        <ShareButtons class="not-prose mb-6" url={`${SITE_URL}${PATH}`} breedName="" imageUrl={`${SITE_URL}/og/dogs-scared-of-fireworks-by-breed.png`} text="Which dog breeds are most afraid of fireworks? 75 breeds ranked, from 56% of Bearded Collies to 5% of French Bulldogs. Where is yours?" />
 
         <h2 id="age">Age matters as much as breed</h2>
         <p>Older dogs were far more often afraid:</p>

@@ -100,6 +100,13 @@ Test: 30 downloads by people. Count them from the server log, one per visitor, l
 
     zcat -f /var/log/nginx/access.log* | grep "GET /downloads/pawlabs-puppy-plan" | grep -viE "bot|crawl|spider|curl|headless" | awk '{print $1}' | sort -u | wc -l
 
+## Fireworks night sheet (26 December 2026)
+
+A one-page PDF on `/guides/dogs-and-fireworks#print`, in `public/downloads/pawlabs-fireworks-night-*.pdf`. Its text is in
+`scripts/generate-fireworks-sheet.ts` and repeats advice from that guide only. Count downloads as for the puppy plan, with
+`pawlabs-fireworks-night` in the pattern. The two fireworks guides lead the list in `src/lib/guides.ts` until early January;
+put the puppy plan back on top then.
+
 ## Most popular breeds by year (26 December 2026)
 
 `/guides/most-popular-dog-breeds-by-year` is the home of the breed race video, with the

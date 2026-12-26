@@ -22,6 +22,24 @@ export interface Guide {
 
 export const GUIDES: Guide[] = [
   {
+    slug: 'dogs-and-fireworks',
+    title: 'Dogs and fireworks: what actually helps',
+    shortName: 'Dogs and Fireworks',
+    cardBlurb: 'What worked for 1,225 owners, what did not, and a free one-page plan to print.',
+    art: 'group-hound',
+    tint: '#f6e3b8',
+    accent: 'var(--color-brand-800)',
+  },
+  {
+    slug: 'dogs-scared-of-fireworks-by-breed',
+    title: 'Which dog breeds are most afraid of fireworks?',
+    shortName: 'Firework Fear by Breed',
+    cardBlurb: '75 breeds and varieties ranked, from a survey of 13,715 dogs.',
+    art: 'group-terrier',
+    tint: '#dde3ec',
+    accent: 'var(--color-brand-800)',
+  },
+  {
     slug: 'puppy-first-year-plan',
     title: "Your puppy's first year: a free plan to print",
     shortName: 'Puppy First-Year Plan',
@@ -37,24 +55,6 @@ export const GUIDES: Guide[] = [
     cardBlurb: 'The top ten for all 56 years, a one-minute video, and the No. 1 dog the year you were born.',
     art: 'group-non-sporting',
     tint: '#cfe4da',
-    accent: 'var(--color-brand-800)',
-  },
-  {
-    slug: 'dogs-and-fireworks',
-    title: 'Dogs and fireworks: what actually helps',
-    shortName: 'Dogs and Fireworks',
-    cardBlurb: 'What worked for 1,225 owners, what did not, and what to do on the night.',
-    art: 'group-hound',
-    tint: '#f6e3b8',
-    accent: 'var(--color-brand-800)',
-  },
-  {
-    slug: 'dogs-scared-of-fireworks-by-breed',
-    title: 'Which dog breeds are most afraid of fireworks?',
-    shortName: 'Firework Fear by Breed',
-    cardBlurb: '75 breeds and varieties ranked, from a survey of 13,715 dogs.',
-    art: 'group-terrier',
-    tint: '#dde3ec',
     accent: 'var(--color-brand-800)',
   },
   {

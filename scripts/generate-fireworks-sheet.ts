@@ -1,0 +1,124 @@
+/**
+ * Draws the one-page fireworks night sheet as a PDF, in A4 and US Letter.
+ *
+ *   npx tsx scripts/generate-fireworks-sheet.ts
+ *
+ * Not part of prebuild: it needs headless Chromium (CHROME_BIN, and CHROME_LIBS where
+ * system libraries are missing). Every line is advice from /guides/dogs-and-fireworks,
+ * so change that page first, then this, and commit the files in public/downloads.
+ */
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { pathToFileURL } from 'node:url';
+import { lockupSvg, LOCKUP } from '../src/lib/brand-mark';
+
+const ROOT = path.resolve(import.meta.dirname, '..');
+const chrome = process.env.CHROME_BIN;
+if (!chrome) throw new Error('Set CHROME_BIN to a headless Chromium binary');
+const url = (p: string) => pathToFileURL(path.join(ROOT, p)).href;
+
+const logo = (tone: 'colour' | 'white', h: number, id: string) =>
+  `<svg class="logo" style="height:${h}mm" viewBox="0 0 ${LOCKUP.width} ${LOCKUP.height}">${lockupSvg(tone, id)}</svg>`;
+const list = (kind: string, items: string[]) => `<ul class="${kind}">${items.map((i) => `<li>${i}</li>`).join('')}</ul>`;
+const line = (label: string) => `<div class="line"><span>${label}</span></div>`;
+
+const body = `<section class="page">
+<header><div><h1>Fireworks night</h1><p>A plan for my dog, to print and stick on the fridge</p></div>${logo('white', 11, 'top')}</header>
+<div class="who">${['My dog', 'Vet and phone', 'Night vet and phone', 'Medicine and time'].map(line).join('')}</div>
+<main>
+<div>
+  <section class="b0"><h2>As soon as you can</h2>${list('ticks', [
+    'Phone the vet if your dog has panicked before. Medicine needs a prescription.',
+    'Check the collar tag and microchip details are up to date.',
+    'Check fences, gates, doors and windows for ways out.',
+    'Make a den where your dog already hides, with blankets and water. Never shut your dog in.',
+    'Play the music or TV you will use, so it is familiar.',
+  ])}</section>
+  <section class="b3"><h2>Please don’t</h2>${list('dots', [
+    'Take your dog to a display.',
+    'Tell it off for barking, chewing or an accident.',
+    'Give human medicine, or another pet’s.',
+  ])}</section>
+</div>
+<div>
+  <section class="b1"><h2>Before dark</h2>${list('ticks', [
+    'Take a longer walk in daylight.',
+    'Be home well before dark.',
+    'Close the curtains. Lights and music on.',
+    'Cut up small pieces of a favourite food.',
+    'Give any prescribed medicine when the label says.',
+    'Make sure your dog will not be alone.',
+  ])}</section>
+  <section class="b2"><h2>When it bangs</h2>${list('dots', [
+    '<b>Bang first, then a treat,</b> straight away. Do it for every bang you can. A game works too.',
+    'If your dog wants comfort, give it. If it wants to hide, let it.',
+    'Too scared to eat? Stop offering and stay close.',
+    'Toilet break: wait for a gap and go out together, on the lead.',
+  ])}</section>
+</div>
+</main>
+<section class="log"><h2>How did it go? <span>Fill this in and show your vet</span></h2>
+  <div class="signs">${['Ears back', 'Panting', 'Pacing', 'Shaking', 'Barking', 'Hiding', 'Trying to escape', 'Would not eat'].map((s) => `<span>${s}</span>`).join('')}</div>
+  <div class="lines">${line('What helped')}${line('Back to normal by')}</div></section>
+<footer><p>From advice by the PDSA, Dogs Trust and the American Kennel Club, and a survey of 1,225 owners (Riemer, 2020). Sources at <b>pawlabs.org/guides/dogs-and-fireworks</b>. General guidance, not veterinary advice. Free to print and share.</p></footer>
+</section>`;
+
+/** Letter is 18 mm shorter than A4, so its rows sit closer together. */
+const css = (w: number, h: number, tight = h < 290) => `
+@font-face{font-family:Outfit;src:url(${url('public/fonts/outfit-latin.woff2')});font-weight:300 900}
+@font-face{font-family:Jakarta;src:url(${url('public/fonts/plus-jakarta-sans-latin.woff2')});font-weight:200 800}
+@page{size:${w}mm ${h}mm;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font:400 ${tight ? 10.6 : 10.8}pt/1.38 Jakarta;color:#17211d}
+.page{width:${w}mm;height:${h}mm;display:flex;flex-direction:column;overflow:hidden}
+h1,h2{font-family:Outfit;font-weight:700}
+header{background:#18503E;color:#fff;padding:${tight ? 8 : 10}mm 15mm ${tight ? 7 : 9}mm;display:flex;justify-content:space-between;align-items:flex-start}
+h1{font-size:35pt;line-height:1}
+header p{font-size:12.5pt;margin-top:2.5mm;color:#dcebe4}
+.logo{display:block;flex:none}
+.who{padding:${tight ? 2 : 4}mm 15mm 0;display:grid;grid-template-columns:1fr 1fr;gap:0 9mm}
+.line{display:flex;align-items:flex-end;height:${tight ? 9.5 : 11}mm;border-bottom:.3mm solid #8fa39a;font-size:9.5pt;font-weight:600;color:#18503E;padding-bottom:1mm}
+main{flex:1;min-height:0;padding:${tight ? 5 : 7}mm 15mm 0;display:grid;grid-template-columns:1fr 1fr;gap:4.5mm}
+main>div{display:flex;flex-direction:column;gap:4mm}
+main section:last-child{flex:1}
+main section{border-radius:3.5mm;padding:${tight ? 4 : 5}mm 5.5mm}
+.b0{background:#e6f1ec}.b1{background:#e4eff5}.b2{background:#fbf0d8}.b3{background:#fae6e0}
+h2{font-size:15pt;color:#18503E;margin-bottom:${tight ? 2 : 3}mm}
+.b3 h2{color:#8a2b14}
+ul{list-style:none}
+li{position:relative;margin-bottom:${tight ? 2.1 : 2.2}mm}
+li:last-child{margin-bottom:0}
+.ticks li{padding-left:7.5mm}
+.ticks li:before{content:"";position:absolute;left:0;top:.45mm;width:4.2mm;height:4.2mm;border:.4mm solid #1F7A5A;border-radius:.9mm;background:#fff}
+.dots li{padding-left:5mm}
+.dots li:before{content:"";position:absolute;left:.4mm;top:2mm;width:1.8mm;height:1.8mm;border-radius:50%;background:#1F7A5A}
+.b3 .dots li:before{background:#b3401f}
+.log{margin:4.5mm 15mm 0;border:.4mm solid #b9d3c8;border-radius:3.5mm;padding:${tight ? 3.5 : 5}mm 5.5mm}
+.log h2 span{font:400 10pt Jakarta;color:#46544e;margin-left:2mm}
+.signs{display:grid;grid-template-columns:repeat(4,1fr);gap:${tight ? 1.5 : 2.5}mm 4mm}
+.signs span{position:relative;padding-left:7mm;font-size:10pt}
+.signs span:before{content:"";position:absolute;left:0;top:.2mm;width:4.2mm;height:4.2mm;border:.4mm solid #1F7A5A;border-radius:.9mm}
+.lines{display:grid;grid-template-columns:1.6fr 1fr;gap:9mm}
+footer{display:flex;align-items:center;gap:8mm;padding:4mm 15mm ${tight ? 7 : 9}mm;font-size:8pt;line-height:1.4;color:#46544e}
+footer b{color:#18503E}
+`;
+
+const out = path.join(ROOT, 'public/downloads');
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'fireworks-sheet-'));
+try {
+  for (const [size, w, h] of [['a4', 210, 297], ['letter', 215.9, 279.4]] as const) {
+    const file = path.join(out, `pawlabs-fireworks-night-${size}.pdf`);
+    const html = path.join(tmp, `${size}.html`);
+    fs.writeFileSync(html, `<!doctype html><html lang="en"><meta charset="utf-8"><title>Fireworks night: a one-page plan for your dog, from PawLabs</title><style>${css(w, h)}</style><body>${body}</body></html>`);
+    execFileSync(chrome, ['--no-sandbox', '--disable-gpu', '--allow-file-access-from-files', '--no-pdf-header-footer', '--virtual-time-budget=4000', `--print-to-pdf=${file}`, pathToFileURL(html).href], {
+      stdio: 'pipe',
+      env: { ...process.env, ...(process.env.CHROME_LIBS ? { LD_LIBRARY_PATH: process.env.CHROME_LIBS } : {}) },
+    });
+    console.log(`[fireworks-sheet] ${path.basename(file)}: ${Math.round(fs.statSync(file).size / 1024)} KB`);
+  }
+} finally {
+  fs.rmSync(tmp, { recursive: true, force: true });
+}

@@ -330,7 +330,8 @@ body {
 .breed-prose strong {
   @apply font-bold text-ink;
 }
-.breed-prose a {
+/* Pills and buttons keep their own colours. */
+.breed-prose a:where(:not(.rounded-full)) {
   @apply text-brand-700 underline decoration-brand-300 underline-offset-2 hover:decoration-brand-600 transition-colors;
 }
 .breed-prose ul { list-style: disc; }

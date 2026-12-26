@@ -14,7 +14,8 @@ import Nav from '../../components/Nav.astro';
 import Footer from '../../components/Footer.astro';
 import PageStage from '../../components/PageStage.astro';
 import { SITE_URL } from '../../lib/seo';
-import { Phone } from 'lucide-astro';
+import ShareButtons from '../../components/ShareButtons.astro';
+import { Download, Phone } from 'lucide-astro';
 
 const PATH = '/guides/dogs-and-fireworks';
 const title = 'Dogs and Fireworks: What Actually Helps a Scared Dog';
@@ -119,6 +120,30 @@ const jsonLd = JSON.stringify({
           <li><strong>If your dog wants comfort, give it.</strong> If it wants to hide, let it.</li>
           <li><strong>Outside:</strong> walk before dark and keep your dog on a lead, even in the garden. Frightened dogs bolt.</li>
         </ul>
+
+        <h2 id="print">A one-page plan to print</h2>
+        <p>
+          The steps on this page as a checklist, with room for your vet's number and a record of the
+          night to show them. It is free, with no sign-up.
+        </p>
+        <div class="not-prose my-4 flex flex-col sm:flex-row gap-5 sm:items-center">
+          <a href="/downloads/pawlabs-fireworks-night-a4.pdf" class="shrink-0 self-start" tabindex="-1" aria-hidden="true">
+            <img src="/downloads/fireworks-night-preview.webp" width="480" height="679" alt="" loading="lazy" class="w-36 h-auto rounded-lg border border-ink/10" />
+          </a>
+          <div>
+            <div class="flex flex-wrap gap-3">
+              {[['a4', 'A4'], ['letter', 'US Letter']].map(([file, size]) => (
+                <a href={`/downloads/pawlabs-fireworks-night-${file}.pdf`} class="btn-primary inline-flex items-center justify-center gap-2 bg-ink text-white font-bold py-3 px-5 rounded-full">
+                  <Download class="w-4 h-4" aria-hidden="true" />
+                  Download in {size}
+                </a>
+              ))}
+            </div>
+            <p class="text-sm text-ink-muted mt-3">One-page PDF. Print it and share it freely.</p>
+          </div>
+        </div>
+        <p class="font-bold">Know someone with a nervous dog?</p>
+        <ShareButtons class="not-prose mb-6" url={`${SITE_URL}${PATH}`} breedName="" imageUrl={`${SITE_URL}/og/dogs-and-fireworks.png`} text="Fireworks and a nervous dog? What helped for 1,225 owners, with a free one-page plan to print:" />
 
         <h2 id="what-works">What worked for 1,225 owners</h2>
         <p>
