@@ -63,6 +63,7 @@ Fireworks cards before New Year's Eve, one per breed, no link:
 | German Shepherd Lover Club (`284049824275540`) | 100,500 | Sent 26 December, waiting for an admin |
 | Labrador retriever family (`929571352210294`) | 73,900 | Sent 26 December, waiting for an admin |
 | French bulldog Lover Community (`641822890557551`) | 55,500 | Sent 26 December, waiting for an admin |
+| Life with Sheltie (`lifewithsheltie`) | 47,000 | Sent 26 December, waiting for an admin |
 
 Skip Golden Retriever Owners (`goldenretrieverowners`), which bans posts from other pages;
 German Shepherd Community, where only admins promote; and French Bulldog Lovers World,
