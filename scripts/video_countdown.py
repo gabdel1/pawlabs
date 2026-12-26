@@ -2,6 +2,7 @@
 
     python3 scripts/video_countdown.py src/data/firework-fear.json fireworks logo.png Outfit.ttf out.mp4
     ... out.png --at=9.5   one frame only
+    ... out.mp4 --calm     the ten least often afraid instead
 
 Needs Pillow and ffmpeg, which the live server does not have: run it elsewhere.
 logo.png is lockupSvg('white') from src/lib/brand-mark.ts; Outfit.ttf is the variable font.
@@ -13,6 +14,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 DATA, NOISE, LOGO, FONT, OUT = sys.argv[1:6]
 AT = next((float(a[5:]) for a in sys.argv[6:] if a.startswith('--at=')), None)
+CALM = '--calm' in sys.argv
 W, H, FPS, K = 1080, 1920, 30, 2
 BG, TRACK, BAR, TOPBAR, GREY = (15, 51, 39), (28, 74, 58), (38, 133, 101), (194, 240, 48), (110, 130, 121)
 INK, MUTED, DARK = (255, 255, 255), (178, 214, 200), (15, 51, 39)
@@ -20,8 +22,8 @@ X, FULL, TOP, PITCH, ROW = 60, 880, 478, 78, 64
 SHORT = {'German Spitz, small (Kleinspitz)': 'Small German Spitz', 'German Spitz, medium (Mittelspitz)': 'Medium German Spitz'}
 
 data = json.load(open(DATA))
-ten = data['breeds'][:10]
-assert [b['pct'] for b in ten] == sorted((b['pct'] for b in ten), reverse=True)
+ten = data['breeds'][:-11:-1] if CALM else data['breeds'][:10]
+assert [b['pct'] for b in ten] == sorted((b['pct'] for b in ten), reverse=not CALM)
 # When each place is shown: tenth first, with a longer wait before each of the last three.
 when, t = {}, 1.5
 for place in range(10, 0, -1):
@@ -56,7 +58,7 @@ def frame(t):
     def box(x0, y0, x1, y1, fill):
         d.rounded_rectangle([x0 * K, y0 * K, x1 * K, y1 * K], 8 * K, fill=fill)
 
-    text(X, 290, 'Which dogs are most', 74, 800)
+    text(X, 290, 'Which dogs are least' if CALM else 'Which dogs are most', 74, 800)
     text(X, 370, f'afraid of {NOISE}?', 74, 800, TOPBAR)
     text(X, 424, f'Share of dogs often afraid. Survey of {data["allDogs"]["dogs"]:,} dogs.', 32, 500, MUTED)
     for place, b in enumerate(ten, 1):
@@ -72,10 +74,12 @@ def frame(t):
         end = X + max(20, FULL * b['pct'] / 100 * grow)
         box(X, y, end, y + ROW, TOPBAR if place == 1 else BAR)
         name = SHORT.get(b['name'], b['name'])
-        ink = DARK if place == 1 else INK
+        # Dark words only where the finished bright bar is behind them.
+        width = FULL * b['pct'] / 100
+        ink = [DARK if place == 1 and width > at else INK for at in (40, 400)]
         show = min(since / 0.2, 1)
-        text(X + 24, mid, str(place), 34, 700, mix(TRACK, ink, show), 'lm')
-        text(X + 86, mid, name, 38, 700, mix(TRACK, ink, show), 'lm')
+        text(X + 24, mid, str(place), 34, 700, mix(TRACK, ink[0], show), 'lm')
+        text(X + 86, mid, name, 38, 700, mix(TRACK, ink[1], show), 'lm')
         text(X + FULL - 24, mid, f'{round(b["pct"] * grow)}%', 40, 800, INK, 'rm')
     y = TOP + 10 * PITCH + 14
     box(X, y, X + FULL, y + ROW, TRACK)
