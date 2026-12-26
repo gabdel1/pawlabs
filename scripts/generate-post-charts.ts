@@ -21,6 +21,10 @@ const CHARTS: [noise: 'firework' | 'thunder', slug: string, plural: string][] = 
   ['thunder', 'lagotto-romagnolo', 'Lagotto Romagnolos'],
   ['firework', 'jack-russell-terrier', 'Jack Russell Terriers'],
   ['thunder', 'soft-coated-wheaten-terrier', 'Soft Coated Wheaten Terriers'],
+  ['firework', 'french-bulldog', 'French Bulldogs'],
+  ['firework', 'golden-retriever', 'Golden Retrievers'],
+  ['firework', 'german-shepherd-dog', 'German Shepherds'],
+  ['firework', 'labrador-retriever', 'Labrador Retrievers'],
 ];
 
 const X = 80;

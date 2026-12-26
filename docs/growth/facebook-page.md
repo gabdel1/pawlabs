@@ -50,6 +50,12 @@ whose rules ban self-promotion; Cocker Spaniel Group and Cocker Spaniel
 Skip Labrador Lovers Group (298,000), whose rules ban promotion and outside pages; Types
 Of Dogs In The World, which is puppy adverts; and Dog Cat Lovers Community, which is quiet.
 
+**What the first day showed (25 December):** 627 views, all from people who do not follow
+the page, and no new followers. About 555 of the views were on pictures. The Corgi card got
+13 commenters in six hours; the video had no comments and was watched for about five
+seconds. Post breed cards with a question, not the video. French Bulldog Lovers approved
+the video overnight.
+
 A new video takes a few minutes to show under "Your content", so do not post it twice.
 
 Pictures are in `docs/growth/facebook/`.

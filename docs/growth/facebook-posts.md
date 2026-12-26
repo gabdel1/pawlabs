@@ -67,6 +67,47 @@ one every two weeks.
 > (I run a small dog breed site. We counted this from the study's open data.
 > The table: https://pawlabs.org/guides/dogs-scared-of-fireworks-by-breed?from=fb-corgi)
 
+## Big breed groups, 27 to 30 December
+
+On the page's first day, pictures drew about 555 of its 627 views, and the Corgi card
+was the only picture post live in a group. The breed race video drew about 55 across all
+its groups and was watched for about five seconds. So these groups get a card, not the
+video. No link in the post: give it in a reply when somebody asks where the figure is from.
+
+### French Bulldog (chart: `french-bulldog-fireworks.png`)
+
+> The calmest breed on New Year's Eve? It might be yours.
+>
+> In a Finnish survey of 13,715 dogs, only 5 of 100 French Bulldogs were often afraid of fireworks. That was the lowest of all 75 breeds and varieties. For all dogs it was about one in four.
+>
+> Does your Frenchie sleep through the bangs, or is yours one of the five?
+
+### Golden Retriever (chart: `golden-retriever-fireworks.png`)
+
+> How does your Golden cope with fireworks?
+>
+> In a Finnish survey, 58 of 176 Goldens were often afraid of them. That is one in three, against about one in four of all 13,715 dogs. The gap is small enough that it could be chance, so we'd like to hear from people who live with them.
+>
+> Is yours worried or relaxed? And what has helped?
+
+### German Shepherd (chart: `german-shepherd-dog-fireworks.png`)
+
+> Are German Shepherds braver than most dogs with fireworks?
+>
+> In a Finnish survey, 61 of 461 were often afraid of them. That is about one in eight, against one in four of all 13,715 dogs.
+>
+> Does that sound like yours, or do the bangs get to them?
+
+### Labrador Retriever (chart: `labrador-retriever-fireworks.png`)
+
+> Is your Lab bothered by fireworks?
+>
+> In a Finnish survey, 51 of 465 Labradors were often afraid of them. That is about one in nine, against one in four of all 13,715 dogs. Only two of the 75 breeds and varieties were calmer.
+>
+> Does yours notice the bangs at all? Or is it only the snacks that matter?
+
+The Jack Russell post below also fits these days. Use it without its last paragraph.
+
 ## Later, one every two weeks
 
 ### 4. Lagotto Romagnolo (chart: `lagotto-romagnolo-thunder.png`)
