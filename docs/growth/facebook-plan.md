@@ -27,6 +27,7 @@ alone reach almost nobody at this size.
 | Fri 1 Jan, 12 noon | 4. The morning after | none | /guides/dogs-and-fireworks |
 | Sat 2 Jan, 6 PM | 10. The puppy plan | `puppy-plan.png` | /guides/puppy-first-year-plan |
 | Sun 3 Jan, 6 PM | 5. Golden or Labrador | `public/share/compare/golden-retriever-vs-labrador-comparison.jpg` | /compare/golden-retriever-vs-labrador-comparison |
+| Mon 4 Jan, 6 PM | 11. The year you were born | `plan-7-born-year.png` | /guides/most-popular-dog-breeds-by-year |
 | Tue 5 Jan, 6 PM | 6. Zurich's doodles | `plan-4-zurich-doodles.png` | /guides/zurich-and-new-york-dogs |
 | Thu 7 Jan, 6 PM | 7. Your dog is seven | `plan-5-dog-age.png` | /tools/dog-age-calculator |
 | Sat 9 Jan, 6 PM | 8. Show us your dog | none | |
@@ -129,6 +130,14 @@ The Golden and Labrador picture shows AI-made dogs, so switch on Facebook's
 > https://pawlabs.org/guides/puppy-first-year-plan?from=fb-puppy
 
 The AI label is on, because the puppy on the cover is AI-made.
+
+### 11. The year you were born (Mon 4 Jan)
+
+> What was America's No. 1 dog the year you were born?
+>
+> Since 1970 there have only been four: the Poodle, the Cocker Spaniel, the Labrador and the French Bulldog. The Labrador stayed on top for 31 years.
+>
+> Which one is yours, and did your family ever have one?
 
 ## Getting followers
 

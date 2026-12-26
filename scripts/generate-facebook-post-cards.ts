@@ -107,4 +107,22 @@ await card('6-hypoallergenic',
     text(S / 2, 645, 'more, not less', { size: 72, weight: 800, fill: '#FFFFFF', anchor: 'middle' }) +
     lines(X, 780, 50, ['The air in their homes was no different.', 'Single dogs varied more than breeds did.'], { size: 38 }) +
     foot(['Labradoodles, Poodles, Spanish Water Dogs and Airedales.', '2012 study from Utrecht University.']));
-console.log('[facebook-post-cards] 6 written');
+
+// 4 Jan: the No. 1 breed the year you were born
+const popular = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/data/breed-popularity.json'), 'utf8'));
+const reigns: { breed: string; from: number; to: number }[] = [];
+for (const y of popular.years) {
+  const last = reigns[reigns.length - 1];
+  if (last?.breed === y.top[0].breed) last.to = y.year;
+  else reigns.push({ breed: y.top[0].breed, from: y.year, to: y.year });
+}
+if (reigns.length !== 4) throw new Error(`The card has room for 4 breeds, not ${reigns.length}`);
+await card('7-born-year',
+  title(['America’s No. 1 dog the', 'year you were born'], 'Most dogs registered with the American Kennel Club') +
+    reigns.map((r, i) => {
+      const y = 400 + i * 134;
+      return text(X, y + 10, r.breed, { size: 50, weight: 700 }) + text(X + W, y + 12, `${r.from}–${r.to}`, { size: 56, weight: 800, fill: GREEN, anchor: 'end' }) +
+        (i < 3 ? `<line x1="${X}" x2="${X + W}" y1="${y + 66}" y2="${y + 66}" stroke="${TRACK}" stroke-width="2"/>` : '');
+    }).join('') +
+    foot(['Pedigree dogs only. Every year’s top ten is in the guides on our site.', 'American Kennel Club; Ghirlanda et al. 2013 (figshare).']));
+console.log('[facebook-post-cards] 7 written');
