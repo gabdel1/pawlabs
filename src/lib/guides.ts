@@ -31,6 +31,15 @@ export const GUIDES: Guide[] = [
     accent: 'var(--color-brand-800)',
   },
   {
+    slug: 'most-popular-dog-breeds-by-year',
+    title: 'Most popular dog breeds in America, 1970 to 2025',
+    shortName: 'Popular Breeds by Year',
+    cardBlurb: 'The top ten for all 56 years, a one-minute video, and the No. 1 dog the year you were born.',
+    art: 'group-non-sporting',
+    tint: '#cfe4da',
+    accent: 'var(--color-brand-800)',
+  },
+  {
     slug: 'dogs-and-fireworks',
     title: 'Dogs and fireworks: what actually helps',
     shortName: 'Dogs and Fireworks',

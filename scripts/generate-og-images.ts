@@ -147,6 +147,14 @@ const CARDS: CardSpec[] = [
     textWidth: 560,
   },
   {
+    name: 'most-popular-dog-breeds-by-year',
+    title: 'The most popular dog the year you were born',
+    subtitle: "America's top ten breeds, 1970 to 2025.",
+    art: 'group-non-sporting',
+    ground: '#CFE4DA',
+    textWidth: 600,
+  },
+  {
     name: 'christmas-foods-for-dogs',
     title: 'What can dogs eat at Christmas?',
     subtitle: 'What to keep off the plate, and what is fine to share.',

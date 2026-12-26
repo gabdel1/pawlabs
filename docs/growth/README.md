@@ -99,3 +99,15 @@ Page: `/guides/puppy-first-year-plan`. Files: `/downloads/pawlabs-puppy-plan-a4.
 Test: 30 downloads by people. Count them from the server log, one per visitor, leaving out bots and our own checks:
 
     zcat -f /var/log/nginx/access.log* | grep "GET /downloads/pawlabs-puppy-plan" | grep -viE "bot|crawl|spider|curl|headless" | awk '{print $1}' | sort -u | wc -l
+
+## Most popular breeds by year (26 December 2026)
+
+`/guides/most-popular-dog-breeds-by-year` is the home of the breed race video, with the
+top ten for every year from 1970 and a "year you were born" picker. The data file is built
+by `scripts/build-breed-popularity.py`, which checks 1970 to 2005 against the source.
+When the AKC publishes a new ranking, add the year to
+`docs/growth/video/breed-race-ranks.json`, run the script and update the years in the text.
+
+Shared years carry `?from=share-year`. Count them with:
+
+    zcat -f /var/log/nginx/access.log* | grep "from=share-year" | grep -viE "bot|crawl|spider|facebookexternal|curl|headless" | awk '{print $1}' | sort -u | wc -l

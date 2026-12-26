@@ -1,0 +1,94 @@
+---
+/** "Which dog was No. 1 the year you were born?" Pick a year, see its top ten, share the link. */
+import data from '../data/breed-popularity.json';
+
+const PATH = '/guides/most-popular-dog-breeds-by-year';
+const START = 1990;
+const years = data.years.map((y) => ({ y: y.year, t: y.top.map((b) => [b.breed, b.slug, 'count' in b ? b.count : 0]) }));
+const shown = data.years.find((y) => y.year === START)!;
+---
+
+<section class="yp not-prose" data-year-picker data-path={PATH} aria-labelledby="yp-title">
+  <h2 id="yp-title" class="yp-title">Which dog was No. 1 the year you were born?</h2>
+  <div class="yp-row">
+    <label for="yp-year">Year</label>
+    <select id="yp-year">
+      {data.years.map((y) => <option value={y.year} selected={y.year === START}>{y.year}</option>)}
+    </select>
+    <button type="button" data-yp-share>Share this year</button>
+  </div>
+  <div aria-live="polite">
+    <p class="yp-answer" data-yp-answer>In {START}, America's favourite was the {shown.top[0].breed}.</p>
+    <ol class="yp-list" data-yp-list>
+      {shown.top.map((b) => <li><a href={`/breeds/${b.slug}`}>{b.breed}</a></li>)}
+    </ol>
+  </div>
+</section>
+<script type="application/json" id="yp-data" set:html={JSON.stringify(years)} />
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-year-picker]');
+  const raw = document.getElementById('yp-data')?.textContent;
+  if (root && raw) {
+    const years: { y: number; t: [string, string, number][] }[] = JSON.parse(raw);
+    const select = root.querySelector('select')!;
+    const answer = root.querySelector('[data-yp-answer]')!;
+    const list = root.querySelector('[data-yp-list]')!;
+    const share = root.querySelector<HTMLButtonElement>('[data-yp-share]')!;
+
+    const show = (year: number) => {
+      const found = years.find((e) => e.y === year);
+      if (!found) return;
+      const [name, , count] = found.t[0];
+      answer.textContent = `In ${year}, America's favourite was the ${name}${count ? `, with ${count.toLocaleString('en-GB')} registered` : ''}.`;
+      list.replaceChildren(
+        ...found.t.map(([breed, slug]) => {
+          const li = document.createElement('li');
+          const a = document.createElement('a');
+          a.href = `/breeds/${slug}`;
+          a.textContent = breed;
+          li.append(a);
+          return li;
+        }),
+      );
+    };
+
+    const asked = Number(new URLSearchParams(location.search).get('year'));
+    if (years.some((e) => e.y === asked)) select.value = String(asked);
+    show(Number(select.value));
+    select.addEventListener('change', () => show(Number(select.value)));
+
+    share.addEventListener('click', async () => {
+      const year = select.value;
+      const name = years.find((e) => e.y === Number(year))!.t[0][0];
+      const url = `${location.origin}${root.dataset.path}?year=${year}&from=share-year`;
+      const text = `The most popular dog in America in ${year} was the ${name}. What was it in your year?`;
+      try {
+        if (navigator.share) {
+          await navigator.share({ text, url });
+        } else {
+          await navigator.clipboard.writeText(`${text} ${url}`);
+          share.textContent = 'Copied!';
+          window.setTimeout(() => (share.textContent = 'Share this year'), 2000);
+        }
+      } catch (error) {
+        // Closing the share sheet is not a failure.
+        if ((error as Error).name !== 'AbortError') window.prompt('Copy this link:', url);
+      }
+    });
+  }
+</script>
+
+<style>
+  .yp { margin: 1.75rem 0; padding: 1.25rem 1.35rem 1.4rem; border-radius: 1rem; background: var(--color-brand-100); }
+  .yp-title { font-size: 1.3rem; line-height: 1.2; font-weight: 800; color: var(--color-brand-900); margin: 0 0 0.9rem; }
+  .yp-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+  .yp-row label { font-weight: 700; color: var(--color-brand-900); }
+  .yp select { padding: 0.65rem 0.9rem; border-radius: 0.75rem; border: 1px solid var(--color-brand-300); background: #fff; color: var(--color-ink); font-size: 1rem; }
+  .yp button { padding: 0.65rem 1.2rem; border-radius: 999px; background: var(--color-brand-800); color: #fff; font-weight: 700; cursor: pointer; }
+  .yp button:hover { background: var(--color-brand-900); }
+  .yp-answer { margin: 1rem 0 0.6rem; font-size: 1.1rem; font-weight: 700; color: var(--color-ink); }
+  .yp-list { list-style: decimal; padding-left: 1.6rem; columns: 2; column-gap: 1.5rem; }
+  .yp-list li { padding: 0.2rem 0; break-inside: avoid; color: var(--color-ink); }
+  .yp-list :global(a) { color: inherit; font-weight: 600; text-decoration: underline; text-decoration-color: var(--color-brand-300); text-underline-offset: 3px; }
+</style>

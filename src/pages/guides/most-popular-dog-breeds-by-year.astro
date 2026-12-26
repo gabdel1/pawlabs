@@ -1,0 +1,306 @@
+---
+/**
+ * America's ten most popular breeds for every year from 1970, with the breed
+ * race video.
+ *
+ * Every figure comes from src/data/breed-popularity.json, built and checked by
+ * scripts/build-breed-popularity.py. Counts stop at 2006, the last year for
+ * which full AKC counts were found; after that only the AKC's order is known.
+ */
+import Layout from '../../layouts/Layout.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import PageStage from '../../components/PageStage.astro';
+import ShareButtons from '../../components/ShareButtons.astro';
+import YearPicker from '../../components/YearPicker.astro';
+import BreedRiseFall from '../../components/BreedRiseFall.astro';
+import { SITE_URL } from '../../lib/seo';
+import data from '../../data/breed-popularity.json';
+
+const PATH = '/guides/most-popular-dog-breeds-by-year';
+const CSV = '/data/most-popular-dog-breeds-by-year.csv';
+const VIDEO = '/video/most-popular-dog-breeds-1970-2025.mp4';
+const POSTER = '/video/most-popular-dog-breeds-1970-2025.webp';
+const title = 'Most Popular Dog Breeds in America, Every Year From 1970 to 2025';
+const description =
+  "America's top ten dog breeds for every year since 1970, from American Kennel Club figures. Only four breeds have been No. 1: Poodle, Cocker Spaniel, Labrador and French Bulldog.";
+
+const newestFirst = [...data.years].reverse();
+
+const inTopTen = new Map<string, { slug: string; years: number[]; best: number }>();
+for (const y of data.years) {
+  y.top.forEach((b, i) => {
+    const e = inTopTen.get(b.breed) ?? { slug: b.slug, years: [], best: 11 };
+    e.years.push(y.year);
+    e.best = Math.min(e.best, i + 1);
+    inTopTen.set(b.breed, e);
+  });
+}
+const breeds = [...inTopTen].map(([breed, e]) => ({ breed, ...e })).sort((a, b) => b.years.length - a.years.length || a.breed.localeCompare(b.breed));
+
+const faqs = [
+  {
+    question: 'What is the most popular dog breed in America?',
+    answer:
+      'The French Bulldog, by American Kennel Club registrations. In 2025 it was first for the fourth year in a row, followed by the Labrador Retriever, Golden Retriever, German Shepherd and Dachshund.',
+  },
+  {
+    question: 'How long was the Labrador the most popular dog?',
+    answer:
+      'For 31 years in a row, from 1991 to 2021. Its highest count in these figures is 172,841 dogs, registered in 2000. The French Bulldog took over in 2022.',
+  },
+  {
+    question: 'What was the most popular dog in the 1980s?',
+    answer:
+      'The Poodle until 1982, then the Cocker Spaniel from 1983 to 1990. The Cocker peaked in 1989, when 111,636 were registered.',
+  },
+  {
+    question: 'Which breeds have always been in the top ten?',
+    answer:
+      'Four of them, in all 56 years from 1970 to 2025: the Beagle, German Shepherd, Labrador Retriever and Poodle.',
+  },
+];
+
+const jsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      '@id': `${SITE_URL}${PATH}#article`,
+      headline: 'Most popular dog breeds in America, 1970 to 2025',
+      description,
+      url: `${SITE_URL}${PATH}`,
+      datePublished: '2026-12-26',
+      publisher: { '@type': 'Organization', name: 'PawLabs', url: SITE_URL },
+      citation: [
+        'https://doi.org/10.6084/m9.figshare.715895',
+        'https://doi.org/10.1371/journal.pone.0074770',
+        'https://doi.org/10.1371/journal.pone.0106565',
+      ],
+    },
+    {
+      '@type': 'VideoObject',
+      '@id': `${SITE_URL}${PATH}#video`,
+      name: "America's most popular dog breeds, 1970 to 2025",
+      description: "An animated bar chart of the American Kennel Club's ten most registered dog breeds, one year at a time.",
+      thumbnailUrl: `${SITE_URL}${POSTER}`,
+      uploadDate: '2026-12-26T00:00:00Z',
+      duration: 'PT1M2S',
+      contentUrl: `${SITE_URL}${VIDEO}`,
+    },
+    {
+      '@type': 'Dataset',
+      '@id': `${SITE_URL}${PATH}#dataset`,
+      name: 'Ten most popular dog breeds in America by year, 1970 to 2025',
+      description:
+        'The ten breeds with the most American Kennel Club registrations in each year from 1970 to 2025, with the number registered up to 2006.',
+      url: `${SITE_URL}${PATH}`,
+      creator: { '@type': 'Organization', name: 'PawLabs', url: SITE_URL },
+      isBasedOn: 'https://doi.org/10.6084/m9.figshare.715895',
+      temporalCoverage: '1970/2025',
+      distribution: { '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: `${SITE_URL}${CSV}` },
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${SITE_URL}${PATH}#faq`,
+      mainEntity: faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.question,
+        acceptedAnswer: { '@type': 'Answer', text: f.answer },
+      })),
+    },
+  ],
+});
+---
+
+<Layout
+  title="Most Popular Dog Breeds by Year, 1970 to 2025 | PawLabs"
+  description={description}
+  ogTitle={title}
+  canonicalUrl={PATH}
+  ogImage="/og/most-popular-dog-breeds-by-year.png"
+  ogType="article"
+  jsonLd={[jsonLd]}
+>
+  <Nav />
+
+  <main id="content" class="min-h-screen bg-surface">
+    <PageStage flush width="60rem" art="group-non-sporting" tint="#cfe4da" title="America's most popular dog breeds, year by year" items={[{ label: 'Home', href: '/' }, { label: 'Guides', href: '/guides' }, { label: 'Popular breeds by year' }]}>
+      <p>
+        In 1970 the Poodle was far ahead of every other breed. Today it is the French Bulldog. Here is the
+        American Kennel Club's top ten for all 56 years, as a one-minute video, a table and a file to
+        download.
+      </p>
+    </PageStage>
+
+    <article class="max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+      <div class="glass-card rounded-2xl p-6 sm:p-8 breed-prose breed-prose-top">
+        <h2 id="short-answer">The short answer</h2>
+        <p>Only four breeds have been No. 1 since 1970:</p>
+        <ul>
+          <li><strong><a href="/breeds/poodle">Poodle</a>:</strong> every year from 1970 to 1982.</li>
+          <li><strong><a href="/breeds/cocker-spaniel">Cocker Spaniel</a>:</strong> 1983 to 1990.</li>
+          <li><strong><a href="/breeds/labrador-retriever">Labrador Retriever</a>:</strong> 1991 to 2021, 31 years in a row.</li>
+          <li><strong><a href="/breeds/french-bulldog">French Bulldog</a>:</strong> 2022 to 2025. It first reached the top ten in 2014.</li>
+        </ul>
+
+        <h2 id="video">Watch 56 years in one minute</h2>
+        <div class="race not-prose">
+          <video controls playsinline preload="none" poster={POSTER} width="1080" height="1350" aria-describedby="race-note">
+            <source src={VIDEO} type="video/mp4" />
+            <a href={VIDEO}>Download the video</a>
+          </video>
+          <p id="race-note">
+            The video has no sound. Bars show the number of dogs registered up to 2006. After that only the
+            order is known, so all the bars are the same length.
+          </p>
+        </div>
+
+        <YearPicker />
+
+        <h2 id="table">The top ten for every year</h2>
+        <p>Newest first. Slide the table sideways to see all ten places.</p>
+        <div class="py-scroll not-prose" tabindex="0" role="region" aria-label="Top ten breeds for every year">
+          <table class="py-table">
+            <caption class="sr-only">America's ten most registered dog breeds, 2025 back to 1970</caption>
+            <thead>
+              <tr>
+                <th scope="col">Year</th>
+                {Array.from({ length: 10 }, (_, i) => <th scope="col">{i + 1}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {newestFirst.map((y) => (
+                <tr>
+                  <th scope="row">{y.year}</th>
+                  {y.top.map((b) => <td title={'count' in b && b.count ? `${b.count.toLocaleString('en-GB')} registered` : undefined}>{b.breed}</td>)}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="staying-power">Which breeds last</h2>
+        <p>
+          In 56 years, just {breeds.length} breeds have made the top ten. Four have never left it: the Beagle, German
+          Shepherd, Labrador and Poodle. The Golden Retriever has been there every year since 1976. The
+          Dalmatian managed two years, and the Shar-Pei and Pembroke Welsh Corgi one each.
+        </p>
+        <table class="py-breeds not-prose">
+          <caption class="sr-only">Years each breed has spent in the top ten</caption>
+          <thead>
+            <tr>
+              <th scope="col">Breed</th>
+              <th scope="col" class="py-num">Years in the top ten</th>
+              <th scope="col" class="py-num">Best place</th>
+              <th scope="col" class="py-num">First and last</th>
+            </tr>
+          </thead>
+          <tbody>
+            {breeds.map((b) => (
+              <tr>
+                <th scope="row"><a href={`/breeds/${b.slug}`}>{b.breed}</a></th>
+                <td class="py-num">{b.years.length}</td>
+                <td class="py-num">{b.best}</td>
+                <td class="py-num">{b.years.length === 1 ? b.years[0] : `${b.years[0]}, ${b.years[b.years.length - 1]}`}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+
+        <h2 id="rise-and-fall">Six breeds that fell from fashion</h2>
+        <p>
+          Dogs registered each year from 1970 to 2006. Each chart is drawn to its own highest year, so
+          compare the shapes and not the heights.
+        </p>
+        <BreedRiseFall />
+        <p>
+          The Dalmatian and the Irish Setter fell furthest: by 2006 both were down 98% from their highest
+          year. AKC registrations as a whole also fell, from about 1.5 million dogs
+          in 1992 to 0.9 million in 2005, so part of the later drops is not about the breed.
+          The Rottweiler has since come back, and was eighth in 2025.
+        </p>
+
+        <h2 id="why">Why breeds come and go</h2>
+        <p>
+          Mostly fashion, according to two studies of these same records.
+        </p>
+        <ul>
+          <li>
+            <strong>Not health or temperament.</strong> A 2013 study compared popularity from 1926 to 2005 with
+            breed health, lifespan and behaviour, and typically found no link. The one exception went the
+            wrong way: more popular breeds tended to have more inherited disorders.
+          </li>
+          <li>
+            <strong>Sometimes films.</strong> A 2014 study found that a film with a dog in it was often followed
+            by a rise in that breed, for up to ten years. The effect was strongest in the early 20th century
+            and has weakened since.
+          </li>
+        </ul>
+        <p>
+          So a high place in the table says a breed is common, not that it will suit you. The
+          <a href="/quiz">breed quiz</a> and the <a href="/compare">comparisons</a> are better for that.
+        </p>
+
+        <h2 id="limits">What the figures leave out</h2>
+        <ul>
+          <li><strong>Most dogs.</strong> These are dogs newly registered with the American Kennel Club in each year. Mixed breeds, unregistered dogs and dogs in other registries are not counted.</li>
+          <li><strong>Counts after 2006.</strong> Full counts for later years could not be found, only the AKC's ranking.</li>
+          <li><strong>Sizes and varieties.</strong> All sizes of Poodle count as one breed, and so do all Dachshunds. "Cocker Spaniel" is the American one; the English Cocker is counted separately.</li>
+          <li><strong>One odd year.</strong> The Shar-Pei was fourth in 1992, its first year in the figures, with 90,081 dogs. The next year it had 19,465. That first count probably includes dogs born in earlier years.</li>
+          <li><strong>Rounding.</strong> Some of the older counts look rounded to the nearest 50 or 100.</li>
+        </ul>
+
+        <h2 id="use">Use the figures</h2>
+        <p>
+          <a href={CSV} download="most-popular-dog-breeds-by-year.csv">Download the table (CSV)</a>: year, place, breed
+          and, up to 2006, the number registered. You are welcome to use the table and the video. Please credit the American Kennel
+          Club and Ghirlanda et al. for the counts, and link to this page.
+        </p>
+        <ShareButtons class="not-prose" url={`${SITE_URL}${PATH}`} breedName="" imageUrl={`${SITE_URL}/og/most-popular-dog-breeds-by-year.png`} text="Only four dog breeds have been No. 1 in America since 1970. Can you name them?" />
+
+        <h2 id="faq">Questions</h2>
+        {faqs.map((f) => (
+          <div class="mb-4">
+            <h3>{f.question}</h3>
+            <p>{f.answer}</p>
+          </div>
+        ))}
+
+        <h2 id="sources">Sources</h2>
+        <ul>
+          <li>1970 to 2005: Ghirlanda S, Acerbi A, Herzog H. <a href="https://doi.org/10.6084/m9.figshare.715895" rel="noopener">American Kennel Club breed popularity statistics</a>. figshare, 2013</li>
+          <li>2006: American Kennel Club, <a href="https://web.archive.org/web/20080101130116/http://www.akc.org/reg/dogreg_stats_2006.cfm" rel="noopener">registration statistics</a> (archived copy)</li>
+          <li>2007 to 2012: American Kennel Club ranking pages, archived in <a href="https://web.archive.org/web/20090606233815/http://www.akc.org/reg/dogreg_stats.cfm" rel="noopener">2009</a>, <a href="https://web.archive.org/web/20120603085344/http://www.akc.org/reg/dogreg_stats.cfm" rel="noopener">2012</a> and <a href="https://web.archive.org/web/20140530093404/http://www.akc.org/reg/dogreg_stats.cfm" rel="noopener">2014</a></li>
+          <li>2013 to 2025: American Kennel Club, <a href="https://www.akc.org/most-popular-breeds/" rel="noopener">most popular dog breeds</a> and <a href="https://www.akc.org/expert-advice/dog-breeds/most-popular-dog-breeds-2025/" rel="noopener">the 2025 list</a></li>
+          <li>Ghirlanda S et al. <a href="https://doi.org/10.1371/journal.pone.0074770" rel="noopener">Fashion vs. function in cultural evolution: the case of dog breed popularity</a>. PLOS ONE, 2013</li>
+          <li>Ghirlanda S et al. <a href="https://doi.org/10.1371/journal.pone.0106565" rel="noopener">Dog movie stars and dog breed popularity</a>. PLOS ONE, 2014</li>
+        </ul>
+      </div>
+    </article>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  .race { max-width: 26rem; margin: 1rem auto 1.5rem; }
+  .race video { display: block; width: 100%; height: auto; border-radius: 1rem; background: #0F3327; }
+  .race p { margin-top: 0.6rem; font-size: 0.85rem; color: var(--color-ink-muted); }
+  .py-scroll { max-height: 32rem; overflow: auto; margin: 1rem 0 1.5rem; border: 1px solid color-mix(in srgb, var(--color-ink) 10%, transparent); border-radius: 0.75rem; }
+  .py-table { border-collapse: separate; border-spacing: 0; font-size: 0.82rem; }
+  .py-table th, .py-table td { text-align: left; padding: 0.5rem 0.75rem; white-space: nowrap; border-bottom: 1px solid color-mix(in srgb, var(--color-ink) 7%, transparent); }
+  .py-table td { color: var(--color-ink-light); }
+  .py-table td:nth-child(2) { font-weight: 700; color: var(--color-ink); }
+  .py-table thead th { position: sticky; top: 0; z-index: 1; background: #fff; color: var(--color-ink-muted); font-weight: 600; }
+  .py-table tbody th { position: sticky; left: 0; background: #fff; color: var(--color-ink); font-variant-numeric: tabular-nums; }
+  .py-table thead th:first-child { left: 0; z-index: 2; }
+  .py-breeds { width: 100%; border-collapse: collapse; font-size: 0.875rem; margin: 1rem 0 1.5rem; }
+  .py-breeds th, .py-breeds td { text-align: left; padding: 0.45rem 0.75rem 0.45rem 0; border-bottom: 1px solid color-mix(in srgb, var(--color-ink) 7%, transparent); }
+  .py-breeds thead th { color: var(--color-ink-muted); font-weight: 600; vertical-align: bottom; }
+  .py-breeds tbody th { font-weight: 600; color: var(--color-ink); }
+  .py-breeds tbody th a { text-decoration: underline; text-decoration-color: var(--color-brand-300); text-underline-offset: 3px; }
+  .py-breeds .py-num { text-align: right; font-variant-numeric: tabular-nums; }
+  .py-breeds td { white-space: nowrap; }
+  @media (max-width: 480px) { .py-breeds { font-size: 0.8rem; } .py-breeds th, .py-breeds td { padding-right: 0.5rem; } .py-breeds th:last-child, .py-breeds td:last-child { padding-right: 0; } }
+</style>

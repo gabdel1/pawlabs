@@ -1,0 +1,561 @@
+year,rank,breed,akc_registrations
+1970,1,Poodle,265879
+1970,2,German Shepherd,109198
+1970,3,Dachshund,61042
+1970,4,Beagle,61007
+1970,5,Miniature Schnauzer,41647
+1970,6,Chihuahua,28833
+1970,7,Saint Bernard,27297
+1970,8,Pekingese,27190
+1970,9,Collie,26979
+1970,10,Labrador Retriever,25667
+1971,1,Poodle,256491
+1971,2,German Shepherd,111355
+1971,3,Beagle,61247
+1971,4,Dachshund,60954
+1971,5,Miniature Schnauzer,45305
+1971,6,Saint Bernard,35320
+1971,7,Irish Setter,33516
+1971,8,Labrador Retriever,30170
+1971,9,Collie,28772
+1971,10,Pekingese,27717
+1972,1,Poodle,218899
+1972,2,German Shepherd,101399
+1972,3,Beagle,57050
+1972,4,Dachshund,55149
+1972,5,Irish Setter,43707
+1972,6,Miniature Schnauzer,43280
+1972,7,Saint Bernard,35559
+1972,8,Labrador Retriever,32251
+1972,9,Collie,28459
+1972,10,Doberman Pinscher,27767
+1973,1,Poodle,193400
+1973,2,German Shepherd,90907
+1973,3,Irish Setter,54211
+1973,4,Beagle,54125
+1973,5,Dachshund,51000
+1973,6,Miniature Schnauzer,41745
+1973,7,Saint Bernard,35397
+1973,8,Doberman Pinscher,34169
+1973,9,Labrador Retriever,33575
+1973,10,Cocker Spaniel,31158
+1974,1,Poodle,171550
+1974,2,German Shepherd,86014
+1974,3,Irish Setter,61549
+1974,4,Beagle,51777
+1974,5,Dachshund,47581
+1974,6,Doberman Pinscher,45110
+1974,7,Miniature Schnauzer,41392
+1974,8,Labrador Retriever,36689
+1974,9,Cocker Spaniel,35492
+1974,10,Saint Bernard,31361
+1975,1,Poodle,139750
+1975,2,German Shepherd,76235
+1975,3,Irish Setter,58622
+1975,4,Doberman Pinscher,57336
+1975,5,Beagle,45210
+1975,6,Dachshund,40617
+1975,7,Cocker Spaniel,39064
+1975,8,Miniature Schnauzer,37786
+1975,9,Labrador Retriever,36565
+1975,10,Collie,24464
+1976,1,Poodle,126799
+1976,2,German Shepherd,74723
+1976,3,Doberman Pinscher,73615
+1976,4,Irish Setter,54917
+1976,5,Cocker Spaniel,46862
+1976,6,Beagle,44156
+1976,7,Labrador Retriever,39929
+1976,8,Dachshund,38927
+1976,9,Miniature Schnauzer,36816
+1976,10,Golden Retriever,27612
+1977,1,Poodle,112300
+1977,2,Doberman Pinscher,79254
+1977,3,German Shepherd,67072
+1977,4,Cocker Spaniel,52955
+1977,5,Irish Setter,43367
+1977,6,Labrador Retriever,41275
+1977,7,Beagle,40850
+1977,8,Dachshund,35087
+1977,9,Miniature Schnauzer,35072
+1977,10,Golden Retriever,30263
+1978,1,Poodle,101100
+1978,2,Doberman Pinscher,81964
+1978,3,German Shepherd,61783
+1978,4,Cocker Spaniel,58719
+1978,5,Labrador Retriever,43500
+1978,6,Beagle,36920
+1978,7,Golden Retriever,34249
+1978,8,Dachshund,33660
+1978,9,Miniature Schnauzer,33534
+1978,10,Irish Setter,30839
+1979,1,Poodle,94950
+1979,2,Doberman Pinscher,80363
+1979,3,Cocker Spaniel,65685
+1979,4,German Shepherd,57683
+1979,5,Labrador Retriever,46077
+1979,6,Golden Retriever,38060
+1979,7,Beagle,35374
+1979,8,Dachshund,32777
+1979,9,Miniature Schnauzer,32666
+1979,10,Shetland Sheepdog,25943
+1980,1,Poodle,92250
+1980,2,Doberman Pinscher,79908
+1980,3,Cocker Spaniel,76113
+1980,4,German Shepherd,58865
+1980,5,Labrador Retriever,52398
+1980,6,Golden Retriever,44100
+1980,7,Beagle,35091
+1980,8,Miniature Schnauzer,34962
+1980,9,Dachshund,33881
+1980,10,Shetland Sheepdog,28325
+1981,1,Poodle,93050
+1981,2,Cocker Spaniel,83504
+1981,3,Doberman Pinscher,77387
+1981,4,German Shepherd,60976
+1981,5,Labrador Retriever,58569
+1981,6,Golden Retriever,48473
+1981,7,Miniature Schnauzer,35912
+1981,8,Beagle,35655
+1981,9,Dachshund,33560
+1981,10,Shetland Sheepdog,29481
+1982,1,Poodle,88650
+1982,2,Cocker Spaniel,87218
+1982,3,Doberman Pinscher,73180
+1982,4,Labrador Retriever,62465
+1982,5,German Shepherd,60445
+1982,6,Golden Retriever,51045
+1982,7,Miniature Schnauzer,36502
+1982,8,Beagle,35548
+1982,9,Dachshund,32835
+1982,10,Shetland Sheepdog,30512
+1983,1,Cocker Spaniel,92836
+1983,2,Poodle,90250
+1983,3,Labrador Retriever,67389
+1983,4,Doberman Pinscher,66184
+1983,5,German Shepherd,65073
+1983,6,Golden Retriever,52525
+1983,7,Beagle,39992
+1983,8,Miniature Schnauzer,37820
+1983,9,Dachshund,33514
+1983,10,Shetland Sheepdog,33375
+1984,1,Cocker Spaniel,94803
+1984,2,Poodle,87750
+1984,3,Labrador Retriever,71235
+1984,4,German Shepherd,59450
+1984,5,Golden Retriever,54490
+1984,6,Doberman Pinscher,51414
+1984,7,Beagle,40052
+1984,8,Miniature Schnauzer,37694
+1984,9,Shetland Sheepdog,33164
+1984,10,Dachshund,33068
+1985,1,Cocker Spaniel,96396
+1985,2,Poodle,87250
+1985,3,Labrador Retriever,74271
+1985,4,German Shepherd,57598
+1985,5,Golden Retriever,56131
+1985,6,Doberman Pinscher,41532
+1985,7,Beagle,40803
+1985,8,Chow Chow,39167
+1985,9,Miniature Schnauzer,38134
+1985,10,Shetland Sheepdog,34350
+1986,1,Cocker Spaniel,98330
+1986,2,Poodle,85500
+1986,3,Labrador Retriever,77371
+1986,4,Golden Retriever,59057
+1986,5,German Shepherd,55958
+1986,6,Chow Chow,43026
+1986,7,Beagle,39849
+1986,8,Miniature Schnauzer,38961
+1986,9,Dachshund,35537
+1986,10,Shetland Sheepdog,35064
+1987,1,Cocker Spaniel,105236
+1987,2,Poodle,85400
+1987,3,Labrador Retriever,81987
+1987,4,Golden Retriever,60936
+1987,5,German Shepherd,57612
+1987,6,Chow Chow,49096
+1987,7,Beagle,41972
+1987,8,Miniature Schnauzer,41462
+1987,9,Dachshund,40031
+1987,10,Shetland Sheepdog,37616
+1988,1,Cocker Spaniel,108720
+1988,2,Labrador Retriever,86446
+1988,3,Poodle,82600
+1988,4,Golden Retriever,62950
+1988,5,German Shepherd,57139
+1988,6,Chow Chow,50781
+1988,7,Rottweiler,42748
+1988,8,Beagle,41983
+1988,9,Dachshund,41921
+1988,10,Miniature Schnauzer,41558
+1989,1,Cocker Spaniel,111636
+1989,2,Labrador Retriever,91107
+1989,3,Poodle,78600
+1989,4,Golden Retriever,64269
+1989,5,German Shepherd,58422
+1989,6,Rottweiler,51291
+1989,7,Chow Chow,50150
+1989,8,Dachshund,44305
+1989,9,Beagle,43314
+1989,10,Miniature Schnauzer,42175
+1990,1,Cocker Spaniel,105642
+1990,2,Labrador Retriever,95768
+1990,3,Poodle,71757
+1990,4,Golden Retriever,64848
+1990,5,Rottweiler,60471
+1990,6,German Shepherd,59556
+1990,7,Chow Chow,45271
+1990,8,Dachshund,44470
+1990,9,Beagle,42499
+1990,10,Miniature Schnauzer,39910
+1991,1,Labrador Retriever,105876
+1991,2,Cocker Spaniel,98937
+1991,3,Poodle,77709
+1991,4,Rottweiler,76889
+1991,5,German Shepherd,68844
+1991,6,Golden Retriever,67284
+1991,7,Beagle,56956
+1991,8,Dachshund,48713
+1991,9,Chow Chow,45131
+1991,10,Shetland Sheepdog,44106
+1992,1,Labrador Retriever,120879
+1992,2,Rottweiler,95445
+1992,3,Cocker Spaniel,91925
+1992,4,Chinese Shar-Pei,90081
+1992,5,German Shepherd,76941
+1992,6,Poodle,73449
+1992,7,Golden Retriever,69850
+1992,8,Beagle,60661
+1992,9,Dachshund,50046
+1992,10,Shetland Sheepdog,43449
+1993,1,Labrador Retriever,124899
+1993,2,Rottweiler,104160
+1993,3,German Shepherd,79936
+1993,4,Cocker Spaniel,75882
+1993,5,Golden Retriever,68125
+1993,6,Poodle,67850
+1993,7,Beagle,61051
+1993,8,Dachshund,48573
+1993,9,Dalmatian,42816
+1993,10,Shetland Sheepdog,41113
+1994,1,Labrador Retriever,126393
+1994,2,Rottweiler,102596
+1994,3,German Shepherd,78999
+1994,4,Golden Retriever,64322
+1994,5,Poodle,61775
+1994,6,Cocker Spaniel,60888
+1994,7,Beagle,59215
+1994,8,Dachshund,46129
+1994,9,Dalmatian,42621
+1994,10,Pomeranian,39947
+1995,1,Labrador Retriever,132051
+1995,2,Rottweiler,93656
+1995,3,German Shepherd,78088
+1995,4,Golden Retriever,64107
+1995,5,Beagle,57063
+1995,6,Poodle,54784
+1995,7,Cocker Spaniel,48065
+1995,8,Dachshund,44680
+1995,9,Pomeranian,37894
+1995,10,Yorkshire Terrier,36881
+1996,1,Labrador Retriever,149505
+1996,2,Rottweiler,89867
+1996,3,German Shepherd,79076
+1996,4,Golden Retriever,68993
+1996,5,Beagle,56946
+1996,6,Poodle,56803
+1996,7,Dachshund,48426
+1996,8,Cocker Spaniel,45305
+1996,9,Yorkshire Terrier,40216
+1996,10,Pomeranian,39712
+1997,1,Labrador Retriever,158366
+1997,2,Rottweiler,75489
+1997,3,German Shepherd,75177
+1997,4,Golden Retriever,70158
+1997,5,Poodle,54773
+1997,6,Beagle,54470
+1997,7,Dachshund,51904
+1997,8,Cocker Spaniel,41439
+1997,9,Yorkshire Terrier,41283
+1997,10,Pomeranian,39357
+1998,1,Labrador Retriever,157936
+1998,2,Golden Retriever,65681
+1998,3,German Shepherd,65326
+1998,4,Rottweiler,55009
+1998,5,Dachshund,53896
+1998,6,Beagle,53322
+1998,7,Poodle,51935
+1998,8,Chihuahua,43468
+1998,9,Yorkshire Terrier,42900
+1998,10,Pomeranian,38540
+1999,1,Labrador Retriever,154987
+1999,2,Golden Retriever,62652
+1999,3,German Shepherd,57256
+1999,4,Dachshund,50772
+1999,5,Beagle,49080
+1999,6,Poodle,45852
+1999,7,Chihuahua,42013
+1999,8,Rottweiler,41776
+1999,9,Yorkshire Terrier,40684
+1999,10,Boxer,34998
+2000,1,Labrador Retriever,172841
+2000,2,Golden Retriever,66300
+2000,3,German Shepherd,57660
+2000,4,Dachshund,54773
+2000,5,Beagle,52026
+2000,6,Poodle,45868
+2000,7,Yorkshire Terrier,43574
+2000,8,Chihuahua,43096
+2000,9,Boxer,38803
+2000,10,Shih Tzu,37599
+2001,1,Labrador Retriever,165970
+2001,2,Golden Retriever,62497
+2001,3,German Shepherd,51625
+2001,4,Dachshund,50478
+2001,5,Beagle,50419
+2001,6,Yorkshire Terrier,42025
+2001,7,Poodle,40550
+2001,8,Boxer,37035
+2001,9,Chihuahua,36627
+2001,10,Shih Tzu,33240
+2002,1,Labrador Retriever,154616
+2002,2,Golden Retriever,56124
+2002,3,German Shepherd,46963
+2002,4,Beagle,44610
+2002,5,Dachshund,42571
+2002,6,Yorkshire Terrier,37277
+2002,7,Boxer,34340
+2002,8,Poodle,33917
+2002,9,Chihuahua,28466
+2002,10,Shih Tzu,28294
+2003,1,Labrador Retriever,144934
+2003,2,Golden Retriever,52530
+2003,3,German Shepherd,45033
+2003,4,Beagle,43950
+2003,5,Dachshund,39473
+2003,6,Yorkshire Terrier,38256
+2003,7,Boxer,34136
+2003,8,Poodle,32176
+2003,9,Shih Tzu,26935
+2003,10,Chihuahua,24930
+2004,1,Labrador Retriever,146714
+2004,2,Golden Retriever,52560
+2004,3,German Shepherd,46054
+2004,4,Beagle,44557
+2004,5,Yorkshire Terrier,43527
+2004,6,Dachshund,40774
+2004,7,Boxer,37744
+2004,8,Poodle,32673
+2004,9,Shih Tzu,28960
+2004,10,Chihuahua,24853
+2005,1,Labrador Retriever,137867
+2005,2,Golden Retriever,48509
+2005,3,Yorkshire Terrier,47238
+2005,4,German Shepherd,45014
+2005,5,Beagle,42592
+2005,6,Dachshund,38566
+2005,7,Boxer,37268
+2005,8,Poodle,31638
+2005,9,Shih Tzu,28087
+2005,10,Miniature Schnauzer,24144
+2006,1,Labrador Retriever,123760
+2006,2,Yorkshire Terrier,48346
+2006,3,German Shepherd,43575
+2006,4,Golden Retriever,42962
+2006,5,Beagle,39484
+2006,6,Dachshund,36033
+2006,7,Boxer,35388
+2006,8,Poodle,29939
+2006,9,Shih Tzu,27282
+2006,10,Miniature Schnauzer,22920
+2007,1,Labrador Retriever,
+2007,2,Yorkshire Terrier,
+2007,3,German Shepherd,
+2007,4,Golden Retriever,
+2007,5,Beagle,
+2007,6,Boxer,
+2007,7,Dachshund,
+2007,8,Poodle,
+2007,9,Shih Tzu,
+2007,10,Bulldog,
+2008,1,Labrador Retriever,
+2008,2,Yorkshire Terrier,
+2008,3,German Shepherd,
+2008,4,Golden Retriever,
+2008,5,Beagle,
+2008,6,Boxer,
+2008,7,Dachshund,
+2008,8,Bulldog,
+2008,9,Poodle,
+2008,10,Shih Tzu,
+2009,1,Labrador Retriever,
+2009,2,German Shepherd,
+2009,3,Yorkshire Terrier,
+2009,4,Golden Retriever,
+2009,5,Beagle,
+2009,6,Boxer,
+2009,7,Bulldog,
+2009,8,Dachshund,
+2009,9,Poodle,
+2009,10,Shih Tzu,
+2010,1,Labrador Retriever,
+2010,2,German Shepherd,
+2010,3,Yorkshire Terrier,
+2010,4,Beagle,
+2010,5,Golden Retriever,
+2010,6,Bulldog,
+2010,7,Boxer,
+2010,8,Dachshund,
+2010,9,Poodle,
+2010,10,Shih Tzu,
+2011,1,Labrador Retriever,
+2011,2,German Shepherd,
+2011,3,Beagle,
+2011,4,Golden Retriever,
+2011,5,Yorkshire Terrier,
+2011,6,Bulldog,
+2011,7,Boxer,
+2011,8,Poodle,
+2011,9,Dachshund,
+2011,10,Rottweiler,
+2012,1,Labrador Retriever,
+2012,2,German Shepherd,
+2012,3,Golden Retriever,
+2012,4,Beagle,
+2012,5,Bulldog,
+2012,6,Yorkshire Terrier,
+2012,7,Boxer,
+2012,8,Poodle,
+2012,9,Rottweiler,
+2012,10,Dachshund,
+2013,1,Labrador Retriever,
+2013,2,German Shepherd,
+2013,3,Golden Retriever,
+2013,4,Beagle,
+2013,5,Bulldog,
+2013,6,Yorkshire Terrier,
+2013,7,Boxer,
+2013,8,Poodle,
+2013,9,Rottweiler,
+2013,10,Dachshund,
+2014,1,Labrador Retriever,
+2014,2,German Shepherd,
+2014,3,Golden Retriever,
+2014,4,Bulldog,
+2014,5,Beagle,
+2014,6,Yorkshire Terrier,
+2014,7,Poodle,
+2014,8,Boxer,
+2014,9,French Bulldog,
+2014,10,Rottweiler,
+2015,1,Labrador Retriever,
+2015,2,German Shepherd,
+2015,3,Golden Retriever,
+2015,4,Bulldog,
+2015,5,Beagle,
+2015,6,French Bulldog,
+2015,7,Yorkshire Terrier,
+2015,8,Poodle,
+2015,9,Rottweiler,
+2015,10,Boxer,
+2016,1,Labrador Retriever,
+2016,2,German Shepherd,
+2016,3,Golden Retriever,
+2016,4,Bulldog,
+2016,5,Beagle,
+2016,6,French Bulldog,
+2016,7,Poodle,
+2016,8,Rottweiler,
+2016,9,Yorkshire Terrier,
+2016,10,Boxer,
+2017,1,Labrador Retriever,
+2017,2,German Shepherd,
+2017,3,Golden Retriever,
+2017,4,French Bulldog,
+2017,5,Bulldog,
+2017,6,Beagle,
+2017,7,Poodle,
+2017,8,Rottweiler,
+2017,9,Yorkshire Terrier,
+2017,10,German Shorthaired Pointer,
+2018,1,Labrador Retriever,
+2018,2,German Shepherd,
+2018,3,Golden Retriever,
+2018,4,French Bulldog,
+2018,5,Bulldog,
+2018,6,Beagle,
+2018,7,Poodle,
+2018,8,Rottweiler,
+2018,9,German Shorthaired Pointer,
+2018,10,Yorkshire Terrier,
+2019,1,Labrador Retriever,
+2019,2,German Shepherd,
+2019,3,Golden Retriever,
+2019,4,French Bulldog,
+2019,5,Bulldog,
+2019,6,Poodle,
+2019,7,Beagle,
+2019,8,Rottweiler,
+2019,9,German Shorthaired Pointer,
+2019,10,Pembroke Welsh Corgi,
+2020,1,Labrador Retriever,
+2020,2,French Bulldog,
+2020,3,German Shepherd,
+2020,4,Golden Retriever,
+2020,5,Bulldog,
+2020,6,Poodle,
+2020,7,Beagle,
+2020,8,Rottweiler,
+2020,9,German Shorthaired Pointer,
+2020,10,Dachshund,
+2021,1,Labrador Retriever,
+2021,2,French Bulldog,
+2021,3,Golden Retriever,
+2021,4,German Shepherd,
+2021,5,Poodle,
+2021,6,Bulldog,
+2021,7,Beagle,
+2021,8,Rottweiler,
+2021,9,German Shorthaired Pointer,
+2021,10,Dachshund,
+2022,1,French Bulldog,
+2022,2,Labrador Retriever,
+2022,3,Golden Retriever,
+2022,4,German Shepherd,
+2022,5,Poodle,
+2022,6,Bulldog,
+2022,7,Rottweiler,
+2022,8,Beagle,
+2022,9,Dachshund,
+2022,10,German Shorthaired Pointer,
+2023,1,French Bulldog,
+2023,2,Labrador Retriever,
+2023,3,Golden Retriever,
+2023,4,German Shepherd,
+2023,5,Poodle,
+2023,6,Dachshund,
+2023,7,Bulldog,
+2023,8,Beagle,
+2023,9,Rottweiler,
+2023,10,German Shorthaired Pointer,
+2024,1,French Bulldog,
+2024,2,Labrador Retriever,
+2024,3,Golden Retriever,
+2024,4,German Shepherd,
+2024,5,Poodle,
+2024,6,Dachshund,
+2024,7,Beagle,
+2024,8,Rottweiler,
+2024,9,Bulldog,
+2024,10,German Shorthaired Pointer,
+2025,1,French Bulldog,
+2025,2,Labrador Retriever,
+2025,3,Golden Retriever,
+2025,4,German Shepherd,
+2025,5,Dachshund,
+2025,6,Poodle,
+2025,7,Beagle,
+2025,8,Rottweiler,
+2025,9,German Shorthaired Pointer,
+2025,10,Bulldog,

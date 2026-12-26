@@ -1,0 +1,51 @@
+---
+/** Small charts of registrations a year, one breed each, every one drawn to its own peak. */
+import data from '../data/breed-popularity.json';
+
+const W = 260, H = 96, first = data.firstYear, last = data.lastCountYear;
+const fmt = (n: number) => n.toLocaleString('en-GB');
+const charts = data.series.map((s) => {
+  const max = Math.max(...s.counts);
+  const at = s.counts.indexOf(max);
+  const x = (i: number) => (i / (s.counts.length - 1)) * W;
+  const y = (v: number) => H - (v / max) * (H - 8);
+  const line = s.counts.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+  return { ...s, max, peak: first + at, end: s.counts[s.counts.length - 1], line, px: x(at), py: y(max), x };
+});
+const step = W / (last - first);
+---
+
+<div class="rf not-prose">
+  {charts.map((c) => (
+    <figure>
+      <figcaption><a href={`/breeds/${c.slug}`}>{c.breed}</a></figcaption>
+      <svg viewBox={`-6 -2 ${W + 12} ${H + 4}`} role="img" aria-label={`${c.breed}: ${fmt(c.max)} registered in ${c.peak}, the highest year, and ${fmt(c.end)} in ${last}.`}>
+        <polygon points={`0,${H} ${c.line} ${W},${H}`} class="rf-area" />
+        <polyline points={c.line} class="rf-line" />
+        <line x1="0" x2={W} y1={H} y2={H} class="rf-base" />
+        <circle cx={c.px} cy={c.py} r="4.5" class="rf-dot" />
+        {c.counts.map((v, i) => (
+          <rect x={c.x(i) - step / 2} y="0" width={step} height={H} fill="transparent"><title>{`${first + i}: ${fmt(v)}`}</title></rect>
+        ))}
+      </svg>
+      <p class="rf-years"><span>{first}</span><span>{last}</span></p>
+      <p class="rf-note"><strong>{fmt(c.max)}</strong> in {c.peak}, <strong>{fmt(c.end)}</strong> in {last}</p>
+    </figure>
+  ))}
+</div>
+
+<style>
+  .rf { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 1.5rem 1.75rem; margin: 1.25rem 0 1.5rem; }
+  .rf figure { margin: 0; }
+  .rf figcaption { font-weight: 700; color: var(--color-ink); margin-bottom: 0.35rem; }
+  .rf figcaption a { text-decoration: underline; text-decoration-color: var(--color-brand-300); text-underline-offset: 3px; }
+  .rf svg { display: block; width: 100%; height: auto; }
+  .rf-area { fill: var(--color-brand-100); }
+  .rf-line { fill: none; stroke: var(--color-brand-600); stroke-width: 2; stroke-linejoin: round; }
+  .rf-base { stroke: color-mix(in srgb, var(--color-ink) 20%, transparent); stroke-width: 1; }
+  .rf-dot { fill: var(--color-brand-600); stroke: #fff; stroke-width: 2; }
+  .rf rect:hover { fill: color-mix(in srgb, var(--color-ink) 8%, transparent); }
+  .rf p { margin: 0; }
+  .rf .rf-years { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--color-ink-muted); }
+  .rf .rf-note { font-size: 0.85rem; color: var(--color-ink-light); margin-top: 0.15rem; }
+</style>

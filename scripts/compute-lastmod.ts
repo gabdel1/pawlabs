@@ -60,6 +60,7 @@ const STATIC_ROUTES: Record<string, string> = {
   '/tools': 'src/pages/tools/index.astro',
   '/guides': 'src/pages/guides/index.astro',
   '/guides/puppy-first-year-plan': 'src/pages/guides/puppy-first-year-plan.astro',
+  '/guides/most-popular-dog-breeds-by-year': 'src/pages/guides/most-popular-dog-breeds-by-year.astro',
   '/guides/dogs-and-fireworks': 'src/pages/guides/dogs-and-fireworks.astro',
   '/guides/dogs-scared-of-fireworks-by-breed': 'src/pages/guides/dogs-scared-of-fireworks-by-breed.astro',
   '/guides/dogs-scared-of-thunder-by-breed': 'src/pages/guides/dogs-scared-of-thunder-by-breed.astro',
