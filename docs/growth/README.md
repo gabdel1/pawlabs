@@ -31,7 +31,7 @@ it is about their own dog. About four in ten people who open it use it.
    the analysis running. Results can make a "photo guess vs DNA test" card.
 2. **Chocolate checker widget** at `/embed/chocolate`, with copyable code on
    `/embed`. The puppy weight widget at `/embed/puppy-weight` followed on
-   27 December 2026.
+   26 December 2026.
 3. **Five calculators in five languages** under `/es/`, `/de/`, `/fr/`, `/pt/`,
    `/he/`.
 4. **For AI assistants:** `/llms.txt` and a full ranked page per trait under
