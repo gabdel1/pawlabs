@@ -16,6 +16,14 @@ Post only from a PawLabs account, never from a personal one. One video a day at 
 
 V1 and V2 belong before New Year's Eve. V3 can go out at any time.
 
+## What has worked on TikTok
+
+The account's best posts, seen on 26 December, are 10-second clips from March with one simple
+tip: 51K views (an empty KONG), 13K (a cat's nose), 6,279 (food next to litter), 5,425 and
+4,492. The stories of 40 to 50 seconds from October mostly had 0 to about 200 views. So keep new videos
+short, with one idea each. V3 is long for this account: watch how it does before making
+another like it.
+
 ## TikTok and Instagram captions
 
 **V1**
@@ -68,3 +76,4 @@ As on Facebook: answer people who name a breed with `scripts/breed-reply.py`, li
 
 | Date | Channel | Video | Result |
 |---|---|---|---|
+| 26 Dec, 22:45 | TikTok | V1 | Public after a short review |
