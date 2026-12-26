@@ -1,0 +1,326 @@
+city,year,breed,dogs,all_dogs_in_city,pct_of_city_dogs
+Zurich,2014,Poodle (all sizes),243,6978,3.482
+Zurich,2015,Poodle (all sizes),239,6928,3.45
+Zurich,2016,Poodle (all sizes),240,7154,3.355
+Zurich,2017,Poodle (all sizes),233,7399,3.149
+Zurich,2018,Poodle (all sizes),229,7647,2.995
+Zurich,2019,Poodle (all sizes),231,7841,2.946
+Zurich,2020,Poodle (all sizes),257,8574,2.997
+Zurich,2021,Poodle (all sizes),299,9173,3.26
+Zurich,2022,Poodle (all sizes),321,9512,3.375
+Zurich,2023,Poodle (all sizes),362,9837,3.68
+Zurich,2024,Poodle (all sizes),413,9974,4.141
+Zurich,2025,Poodle (all sizes),445,10091,4.41
+New York,2026,Poodle (all sizes),4055,89041,4.554
+Zurich,2014,Dachshund (all types),193,6978,2.766
+Zurich,2015,Dachshund (all types),185,6928,2.67
+Zurich,2016,Dachshund (all types),189,7154,2.642
+Zurich,2017,Dachshund (all types),198,7399,2.676
+Zurich,2018,Dachshund (all types),220,7647,2.877
+Zurich,2019,Dachshund (all types),197,7841,2.512
+Zurich,2020,Dachshund (all types),231,8574,2.694
+Zurich,2021,Dachshund (all types),255,9173,2.78
+Zurich,2022,Dachshund (all types),279,9512,2.933
+Zurich,2023,Dachshund (all types),308,9837,3.131
+Zurich,2024,Dachshund (all types),310,9974,3.108
+Zurich,2025,Dachshund (all types),340,10091,3.369
+New York,2026,Dachshund (all types),1995,89041,2.241
+Zurich,2014,Pomeranian and small spitz,81,6978,1.161
+Zurich,2015,Pomeranian and small spitz,80,6928,1.155
+Zurich,2016,Pomeranian and small spitz,125,7154,1.747
+Zurich,2017,Pomeranian and small spitz,145,7399,1.96
+Zurich,2018,Pomeranian and small spitz,165,7647,2.158
+Zurich,2019,Pomeranian and small spitz,199,7841,2.538
+Zurich,2020,Pomeranian and small spitz,231,8574,2.694
+Zurich,2021,Pomeranian and small spitz,268,9173,2.922
+Zurich,2022,Pomeranian and small spitz,295,9512,3.101
+Zurich,2023,Pomeranian and small spitz,331,9837,3.365
+Zurich,2024,Pomeranian and small spitz,340,9974,3.409
+Zurich,2025,Pomeranian and small spitz,340,10091,3.369
+New York,2026,Pomeranian and small spitz,1497,89041,1.681
+Zurich,2014,Lagotto Romagnolo,48,6978,0.688
+Zurich,2015,Lagotto Romagnolo,50,6928,0.722
+Zurich,2016,Lagotto Romagnolo,54,7154,0.755
+Zurich,2017,Lagotto Romagnolo,60,7399,0.811
+Zurich,2018,Lagotto Romagnolo,67,7647,0.876
+Zurich,2019,Lagotto Romagnolo,87,7841,1.11
+Zurich,2020,Lagotto Romagnolo,103,8574,1.201
+Zurich,2021,Lagotto Romagnolo,119,9173,1.297
+Zurich,2022,Lagotto Romagnolo,128,9512,1.346
+Zurich,2023,Lagotto Romagnolo,138,9837,1.403
+Zurich,2024,Lagotto Romagnolo,139,9974,1.394
+Zurich,2025,Lagotto Romagnolo,144,10091,1.427
+New York,2026,Lagotto Romagnolo,83,89041,0.093
+Zurich,2014,Labrador Retriever,389,6978,5.575
+Zurich,2015,Labrador Retriever,383,6928,5.528
+Zurich,2016,Labrador Retriever,381,7154,5.326
+Zurich,2017,Labrador Retriever,380,7399,5.136
+Zurich,2018,Labrador Retriever,383,7647,5.009
+Zurich,2019,Labrador Retriever,386,7841,4.923
+Zurich,2020,Labrador Retriever,415,8574,4.84
+Zurich,2021,Labrador Retriever,415,9173,4.524
+Zurich,2022,Labrador Retriever,434,9512,4.563
+Zurich,2023,Labrador Retriever,433,9837,4.402
+Zurich,2024,Labrador Retriever,413,9974,4.141
+Zurich,2025,Labrador Retriever,389,10091,3.855
+New York,2026,Labrador Retriever,2490,89041,2.796
+Zurich,2014,Golden Retriever,151,6978,2.164
+Zurich,2015,Golden Retriever,141,6928,2.035
+Zurich,2016,Golden Retriever,128,7154,1.789
+Zurich,2017,Golden Retriever,136,7399,1.838
+Zurich,2018,Golden Retriever,130,7647,1.7
+Zurich,2019,Golden Retriever,127,7841,1.62
+Zurich,2020,Golden Retriever,142,8574,1.656
+Zurich,2021,Golden Retriever,153,9173,1.668
+Zurich,2022,Golden Retriever,157,9512,1.651
+Zurich,2023,Golden Retriever,182,9837,1.85
+Zurich,2024,Golden Retriever,185,9974,1.855
+Zurich,2025,Golden Retriever,191,10091,1.893
+New York,2026,Golden Retriever,1476,89041,1.658
+Zurich,2014,French Bulldog,169,6978,2.422
+Zurich,2015,French Bulldog,179,6928,2.584
+Zurich,2016,French Bulldog,212,7154,2.963
+Zurich,2017,French Bulldog,243,7399,3.284
+Zurich,2018,French Bulldog,278,7647,3.635
+Zurich,2019,French Bulldog,303,7841,3.864
+Zurich,2020,French Bulldog,338,8574,3.942
+Zurich,2021,French Bulldog,347,9173,3.783
+Zurich,2022,French Bulldog,354,9512,3.722
+Zurich,2023,French Bulldog,364,9837,3.7
+Zurich,2024,French Bulldog,338,9974,3.389
+Zurich,2025,French Bulldog,317,10091,3.141
+New York,2026,French Bulldog,1680,89041,1.887
+Zurich,2014,Chihuahua,471,6978,6.75
+Zurich,2015,Chihuahua,463,6928,6.683
+Zurich,2016,Chihuahua,488,7154,6.821
+Zurich,2017,Chihuahua,530,7399,7.163
+Zurich,2018,Chihuahua,536,7647,7.009
+Zurich,2019,Chihuahua,538,7841,6.861
+Zurich,2020,Chihuahua,527,8574,6.146
+Zurich,2021,Chihuahua,505,9173,5.505
+Zurich,2022,Chihuahua,492,9512,5.172
+Zurich,2023,Chihuahua,471,9837,4.788
+Zurich,2024,Chihuahua,440,9974,4.411
+Zurich,2025,Chihuahua,437,10091,4.331
+New York,2026,Chihuahua,3024,89041,3.396
+Zurich,2014,Maltese,168,6978,2.408
+Zurich,2015,Maltese,170,6928,2.454
+Zurich,2016,Maltese,181,7154,2.53
+Zurich,2017,Maltese,189,7399,2.554
+Zurich,2018,Maltese,189,7647,2.472
+Zurich,2019,Maltese,187,7841,2.385
+Zurich,2020,Maltese,200,8574,2.333
+Zurich,2021,Maltese,222,9173,2.42
+Zurich,2022,Maltese,222,9512,2.334
+Zurich,2023,Maltese,214,9837,2.175
+Zurich,2024,Maltese,213,9974,2.136
+Zurich,2025,Maltese,217,10091,2.15
+New York,2026,Maltese,1887,89041,2.119
+Zurich,2014,Yorkshire Terrier,269,6978,3.855
+Zurich,2015,Yorkshire Terrier,283,6928,4.085
+Zurich,2016,Yorkshire Terrier,286,7154,3.998
+Zurich,2017,Yorkshire Terrier,296,7399,4.001
+Zurich,2018,Yorkshire Terrier,292,7647,3.818
+Zurich,2019,Yorkshire Terrier,283,7841,3.609
+Zurich,2020,Yorkshire Terrier,292,8574,3.406
+Zurich,2021,Yorkshire Terrier,289,9173,3.151
+Zurich,2022,Yorkshire Terrier,299,9512,3.143
+Zurich,2023,Yorkshire Terrier,303,9837,3.08
+Zurich,2024,Yorkshire Terrier,290,9974,2.908
+Zurich,2025,Yorkshire Terrier,270,10091,2.676
+New York,2026,Yorkshire Terrier,3635,89041,4.082
+Zurich,2014,Shih Tzu,64,6978,0.917
+Zurich,2015,Shih Tzu,68,6928,0.982
+Zurich,2016,Shih Tzu,72,7154,1.006
+Zurich,2017,Shih Tzu,76,7399,1.027
+Zurich,2018,Shih Tzu,68,7647,0.889
+Zurich,2019,Shih Tzu,72,7841,0.918
+Zurich,2020,Shih Tzu,77,8574,0.898
+Zurich,2021,Shih Tzu,75,9173,0.818
+Zurich,2022,Shih Tzu,82,9512,0.862
+Zurich,2023,Shih Tzu,94,9837,0.956
+Zurich,2024,Shih Tzu,93,9974,0.932
+Zurich,2025,Shih Tzu,93,10091,0.922
+New York,2026,Shih Tzu,3640,89041,4.088
+Zurich,2014,Havanese,49,6978,0.702
+Zurich,2015,Havanese,51,6928,0.736
+Zurich,2016,Havanese,63,7154,0.881
+Zurich,2017,Havanese,71,7399,0.96
+Zurich,2018,Havanese,77,7647,1.007
+Zurich,2019,Havanese,68,7841,0.867
+Zurich,2020,Havanese,74,8574,0.863
+Zurich,2021,Havanese,79,9173,0.861
+Zurich,2022,Havanese,84,9512,0.883
+Zurich,2023,Havanese,85,9837,0.864
+Zurich,2024,Havanese,90,9974,0.902
+Zurich,2025,Havanese,95,10091,0.941
+New York,2026,Havanese,1249,89041,1.403
+Zurich,2014,Jack Russell Terrier,280,6978,4.013
+Zurich,2015,Jack Russell Terrier,278,6928,4.013
+Zurich,2016,Jack Russell Terrier,266,7154,3.718
+Zurich,2017,Jack Russell Terrier,260,7399,3.514
+Zurich,2018,Jack Russell Terrier,257,7647,3.361
+Zurich,2019,Jack Russell Terrier,246,7841,3.137
+Zurich,2020,Jack Russell Terrier,244,8574,2.846
+Zurich,2021,Jack Russell Terrier,233,9173,2.54
+Zurich,2022,Jack Russell Terrier,224,9512,2.355
+Zurich,2023,Jack Russell Terrier,235,9837,2.389
+Zurich,2024,Jack Russell Terrier,222,9974,2.226
+Zurich,2025,Jack Russell Terrier,225,10091,2.23
+New York,2026,Jack Russell Terrier,686,89041,0.77
+Zurich,2014,Pug,165,6978,2.365
+Zurich,2015,Pug,167,6928,2.411
+Zurich,2016,Pug,161,7154,2.25
+Zurich,2017,Pug,167,7399,2.257
+Zurich,2018,Pug,165,7647,2.158
+Zurich,2019,Pug,170,7841,2.168
+Zurich,2020,Pug,173,8574,2.018
+Zurich,2021,Pug,174,9173,1.897
+Zurich,2022,Pug,161,9512,1.693
+Zurich,2023,Pug,154,9837,1.566
+Zurich,2024,Pug,145,9974,1.454
+Zurich,2025,Pug,134,10091,1.328
+New York,2026,Pug,586,89041,0.658
+Zurich,2014,Border Collie,74,6978,1.06
+Zurich,2015,Border Collie,74,6928,1.068
+Zurich,2016,Border Collie,68,7154,0.951
+Zurich,2017,Border Collie,73,7399,0.987
+Zurich,2018,Border Collie,77,7647,1.007
+Zurich,2019,Border Collie,87,7841,1.11
+Zurich,2020,Border Collie,91,8574,1.061
+Zurich,2021,Border Collie,111,9173,1.21
+Zurich,2022,Border Collie,107,9512,1.125
+Zurich,2023,Border Collie,97,9837,0.986
+Zurich,2024,Border Collie,90,9974,0.902
+Zurich,2025,Border Collie,92,10091,0.912
+New York,2026,Border Collie,377,89041,0.423
+Zurich,2014,Beagle,77,6978,1.103
+Zurich,2015,Beagle,80,6928,1.155
+Zurich,2016,Beagle,90,7154,1.258
+Zurich,2017,Beagle,103,7399,1.392
+Zurich,2018,Beagle,104,7647,1.36
+Zurich,2019,Beagle,95,7841,1.212
+Zurich,2020,Beagle,98,8574,1.143
+Zurich,2021,Beagle,113,9173,1.232
+Zurich,2022,Beagle,104,9512,1.093
+Zurich,2023,Beagle,110,9837,1.118
+Zurich,2024,Beagle,102,9974,1.023
+Zurich,2025,Beagle,102,10091,1.011
+New York,2026,Beagle,957,89041,1.075
+Zurich,2014,Shiba Inu,18,6978,0.258
+Zurich,2015,Shiba Inu,19,6928,0.274
+Zurich,2016,Shiba Inu,19,7154,0.266
+Zurich,2017,Shiba Inu,25,7399,0.338
+Zurich,2018,Shiba Inu,30,7647,0.392
+Zurich,2019,Shiba Inu,38,7841,0.485
+Zurich,2020,Shiba Inu,46,8574,0.537
+Zurich,2021,Shiba Inu,59,9173,0.643
+Zurich,2022,Shiba Inu,67,9512,0.704
+Zurich,2023,Shiba Inu,77,9837,0.783
+Zurich,2024,Shiba Inu,79,9974,0.792
+Zurich,2025,Shiba Inu,84,10091,0.832
+New York,2026,Shiba Inu,901,89041,1.012
+Zurich,2014,Cavalier King Charles Spaniel,30,6978,0.43
+Zurich,2015,Cavalier King Charles Spaniel,26,6928,0.375
+Zurich,2016,Cavalier King Charles Spaniel,28,7154,0.391
+Zurich,2017,Cavalier King Charles Spaniel,26,7399,0.351
+Zurich,2018,Cavalier King Charles Spaniel,29,7647,0.379
+Zurich,2019,Cavalier King Charles Spaniel,36,7841,0.459
+Zurich,2020,Cavalier King Charles Spaniel,42,8574,0.49
+Zurich,2021,Cavalier King Charles Spaniel,47,9173,0.512
+Zurich,2022,Cavalier King Charles Spaniel,56,9512,0.589
+Zurich,2023,Cavalier King Charles Spaniel,60,9837,0.61
+Zurich,2024,Cavalier King Charles Spaniel,61,9974,0.612
+Zurich,2025,Cavalier King Charles Spaniel,62,10091,0.614
+New York,2026,Cavalier King Charles Spaniel,920,89041,1.033
+Zurich,2014,Husky,29,6978,0.416
+Zurich,2015,Husky,31,6928,0.447
+Zurich,2016,Husky,36,7154,0.503
+Zurich,2017,Husky,34,7399,0.46
+Zurich,2018,Husky,30,7647,0.392
+Zurich,2019,Husky,36,7841,0.459
+Zurich,2020,Husky,43,8574,0.502
+Zurich,2021,Husky,49,9173,0.534
+Zurich,2022,Husky,49,9512,0.515
+Zurich,2023,Husky,52,9837,0.529
+Zurich,2024,Husky,46,9974,0.461
+Zurich,2025,Husky,42,10091,0.416
+New York,2026,Husky,922,89041,1.035
+Zurich,2014,Vizsla,22,6978,0.315
+Zurich,2015,Vizsla,24,6928,0.346
+Zurich,2016,Vizsla,25,7154,0.349
+Zurich,2017,Vizsla,25,7399,0.338
+Zurich,2018,Vizsla,30,7647,0.392
+Zurich,2019,Vizsla,31,7841,0.395
+Zurich,2020,Vizsla,42,8574,0.49
+Zurich,2021,Vizsla,48,9173,0.523
+Zurich,2022,Vizsla,51,9512,0.536
+Zurich,2023,Vizsla,54,9837,0.549
+Zurich,2024,Vizsla,52,9974,0.521
+Zurich,2025,Vizsla,57,10091,0.565
+New York,2026,Vizsla,145,89041,0.163
+Zurich,2014,Whippet,25,6978,0.358
+Zurich,2015,Whippet,24,6928,0.346
+Zurich,2016,Whippet,26,7154,0.363
+Zurich,2017,Whippet,25,7399,0.338
+Zurich,2018,Whippet,19,7647,0.248
+Zurich,2019,Whippet,21,7841,0.268
+Zurich,2020,Whippet,27,8574,0.315
+Zurich,2021,Whippet,29,9173,0.316
+Zurich,2022,Whippet,30,9512,0.315
+Zurich,2023,Whippet,38,9837,0.386
+Zurich,2024,Whippet,43,9974,0.431
+Zurich,2025,Whippet,43,10091,0.426
+New York,2026,Whippet,106,89041,0.119
+Zurich,2014,West Highland White Terrier,100,6978,1.433
+Zurich,2015,West Highland White Terrier,95,6928,1.371
+Zurich,2016,West Highland White Terrier,89,7154,1.244
+Zurich,2017,West Highland White Terrier,80,7399,1.081
+Zurich,2018,West Highland White Terrier,75,7647,0.981
+Zurich,2019,West Highland White Terrier,69,7841,0.88
+Zurich,2020,West Highland White Terrier,67,8574,0.781
+Zurich,2021,West Highland White Terrier,65,9173,0.709
+Zurich,2022,West Highland White Terrier,61,9512,0.641
+Zurich,2023,West Highland White Terrier,56,9837,0.569
+Zurich,2024,West Highland White Terrier,54,9974,0.541
+Zurich,2025,West Highland White Terrier,52,10091,0.515
+New York,2026,West Highland White Terrier,281,89041,0.316
+Zurich,2014,Cairn Terrier,52,6978,0.745
+Zurich,2015,Cairn Terrier,52,6928,0.751
+Zurich,2016,Cairn Terrier,47,7154,0.657
+Zurich,2017,Cairn Terrier,42,7399,0.568
+Zurich,2018,Cairn Terrier,35,7647,0.458
+Zurich,2019,Cairn Terrier,30,7841,0.383
+Zurich,2020,Cairn Terrier,30,8574,0.35
+Zurich,2021,Cairn Terrier,27,9173,0.294
+Zurich,2022,Cairn Terrier,27,9512,0.284
+Zurich,2023,Cairn Terrier,23,9837,0.234
+Zurich,2024,Cairn Terrier,19,9974,0.19
+Zurich,2025,Cairn Terrier,17,10091,0.168
+New York,2026,Cairn Terrier,208,89041,0.234
+Zurich,2014,Pekingese,81,6978,1.161
+Zurich,2015,Pekingese,79,6928,1.14
+Zurich,2016,Pekingese,75,7154,1.048
+Zurich,2017,Pekingese,71,7399,0.96
+Zurich,2018,Pekingese,68,7647,0.889
+Zurich,2019,Pekingese,69,7841,0.88
+Zurich,2020,Pekingese,67,8574,0.781
+Zurich,2021,Pekingese,64,9173,0.698
+Zurich,2022,Pekingese,52,9512,0.547
+Zurich,2023,Pekingese,45,9837,0.457
+Zurich,2024,Pekingese,34,9974,0.341
+Zurich,2025,Pekingese,28,10091,0.277
+New York,2026,Pekingese,187,89041,0.21
+Zurich,2014,Poodle crosses,79,6978,1.132
+Zurich,2015,Poodle crosses,78,6928,1.126
+Zurich,2016,Poodle crosses,81,7154,1.132
+Zurich,2017,Poodle crosses,92,7399,1.243
+Zurich,2018,Poodle crosses,113,7647,1.478
+Zurich,2019,Poodle crosses,128,7841,1.632
+Zurich,2020,Poodle crosses,186,8574,2.169
+Zurich,2021,Poodle crosses,266,9173,2.9
+Zurich,2022,Poodle crosses,346,9512,3.638
+Zurich,2023,Poodle crosses,408,9837,4.148
+Zurich,2024,Poodle crosses,500,9974,5.013
+Zurich,2025,Poodle crosses,577,10091,5.718
+New York,2026,Poodle crosses,7256,89041,8.149

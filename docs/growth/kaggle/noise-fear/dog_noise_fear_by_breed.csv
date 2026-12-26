@@ -1,0 +1,76 @@
+breed,dogs_surveyed,fireworks_often_afraid,fireworks_pct,fireworks_pct_low,fireworks_pct_high,thunder_often_afraid,thunder_pct,thunder_pct_low,thunder_pct_high
+Bearded Collie,52,29,55.8,42,68,22,42.3,30,56
+Cairn Terrier,105,54,51.4,42,61,34,32.4,24,42
+Samoyed,109,50,45.9,37,55,30,27.5,20,37
+Pembroke Welsh Corgi,112,46,41.1,32,50,29,25.9,19,35
+Jack Russell Terrier,177,72,40.7,34,48,51,28.8,23,36
+"German Spitz, small (Kleinspitz)",71,28,39.4,29,51,17,23.9,16,35
+Welsh Springer Spaniel,66,26,39.4,29,51,13,19.7,12,31
+Parson Russell Terrier,111,42,37.8,29,47,29,26.1,19,35
+Finnish Lapphund,538,203,37.7,34,42,121,22.5,19,26
+Lagotto Romagnolo,248,89,35.9,30,42,83,33.5,28,40
+Nederlandse Kooikerhondje,57,20,35.1,24,48,14,24.6,15,37
+"German Spitz, medium (Mittelspitz)",139,48,34.5,27,43,26,18.7,13,26
+Soft Coated Wheaten Terrier,351,120,34.2,29,39,100,28.5,24,33
+Golden Retriever,176,58,33.0,26,40,37,21.0,16,28
+Swedish Vallhund,77,25,32.5,23,44,20,26.0,17,37
+Rough Collie,249,79,31.7,26,38,58,23.3,18,29
+Nova Scotia Duck Tolling Retriever,149,47,31.5,25,39,30,20.1,14,27
+Shetland Sheepdog,411,119,29.0,25,34,64,15.6,12,19
+Belgian Sheepdog (Groenendael),59,17,28.8,19,41,12,20.3,12,32
+Havanese,87,25,28.7,20,39,20,23.0,15,33
+Cardigan Welsh Corgi,85,24,28.2,20,39,16,18.8,12,28
+Coton de Tulear,129,36,27.9,21,36,28,21.7,15,30
+"Dachshund, wirehaired",104,29,27.9,20,37,17,16.3,10,25
+Australian Terrier,72,20,27.8,19,39,12,16.7,10,27
+Smooth Collie,203,56,27.6,22,34,33,16.3,12,22
+Belgian Tervuren,96,26,27.1,19,37,24,25.0,17,35
+Schipperke,74,20,27.0,18,38,14,18.9,12,29
+Brittany,60,16,26.7,17,39,9,15.0,8,26
+Newfoundland,57,15,26.3,17,39,9,15.8,9,27
+Border Collie,268,70,26.1,21,32,48,17.9,14,23
+Spanish Water Dog,251,65,25.9,21,32,33,13.1,10,18
+Miniature Schnauzer,255,66,25.9,21,32,43,16.9,13,22
+Staffordshire Bull Terrier,200,51,25.5,20,32,37,18.5,14,24
+American Akita,63,16,25.4,16,37,11,17.5,10,29
+Irish Wolfhound,53,13,24.5,15,38,9,17.0,9,29
+Australian Shepherd,176,43,24.4,19,31,27,15.3,11,21
+Tibetan Terrier,104,25,24.0,17,33,19,18.3,12,27
+Beagle,60,14,23.3,14,35,11,18.3,11,30
+Doberman Pinscher,69,16,23.2,15,34,12,17.4,10,28
+White Swiss Shepherd,148,34,23.0,17,30,28,18.9,13,26
+Papillon,57,13,22.8,14,35,4,7.0,3,17
+Miniature Pinscher,158,35,22.2,16,29,20,12.7,8,19
+"Dachshund, smooth",55,12,21.8,13,34,10,18.2,10,30
+Cavalier King Charles Spaniel,101,22,21.8,15,31,18,17.8,12,26
+Lapponian Herder,294,64,21.8,17,27,37,12.6,9,17
+Australian Kelpie,69,15,21.7,14,33,11,15.9,9,26
+Belgian Malinois,69,15,21.7,14,33,5,7.2,3,16
+Bullmastiff,51,11,21.6,12,35,4,7.8,3,19
+Whippet,169,36,21.3,16,28,26,15.4,11,22
+Chinese Crested,152,32,21.1,15,28,16,10.5,7,16
+West Highland White Terrier,95,20,21.1,14,30,11,11.6,7,20
+"Poodle, miniature",119,25,21.0,15,29,7,5.9,3,12
+Great Dane,130,27,20.8,15,29,12,9.2,5,15
+Portuguese Water Dog,63,13,20.6,12,32,7,11.1,5,21
+Tibetan Spaniel,75,15,20.0,13,30,16,21.3,14,32
+Dalmatian,123,24,19.5,13,27,14,11.4,7,18
+"Poodle, medium",167,31,18.6,13,25,12,7.2,4,12
+Giant Schnauzer,81,15,18.5,12,28,11,13.6,8,23
+Standard Schnauzer,72,13,18.1,11,28,6,8.3,4,17
+Boxer,151,27,17.9,13,25,11,7.3,4,13
+Bernese Mountain Dog,209,36,17.2,13,23,22,10.5,7,15
+Boston Terrier,77,13,16.9,10,27,11,14.3,8,24
+Rottweiler,103,17,16.5,11,25,6,5.8,3,12
+English Springer Spaniel,75,12,16.0,9,26,9,12.0,6,21
+"Poodle, standard",97,15,15.5,10,24,9,9.3,5,17
+Chihuahua,131,20,15.3,10,22,15,11.5,7,18
+Cocker Spaniel,177,27,15.3,11,21,12,6.8,4,11
+Border Terrier,123,18,14.6,9,22,9,7.3,4,13
+Siberian Husky,111,15,13.5,8,21,10,9.0,5,16
+German Shepherd,461,61,13.2,10,17,51,11.1,9,14
+American Staffordshire Terrier,141,18,12.8,8,19,9,6.4,3,12
+Flat Coated Retriever,71,8,11.3,6,21,5,7.0,3,15
+Labrador Retriever,465,51,11.0,8,14,34,7.3,5,10
+Hovawart,117,10,8.5,5,15,5,4.3,2,10
+French Bulldog,100,5,5.0,2,11,1,1.0,0,5

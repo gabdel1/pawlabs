@@ -71,7 +71,7 @@ later gets its pin in the next build once it has a photo in the CMS; rerun
 
 ## Uploading the fireworks and thunder pins
 
-**Not recommended since 2026-12-24:** pins have brought almost no visits. If they
+**Not recommended since 2026-12-24:** pins bring almost no visits (about eight people in 15 days, against 10,100 monthly views, checked 26 December). If they
 are not up yet, leave them. See [the growth plan](plan-2026-12-24.md).
 
 `pinterest/noise-pins.csv` has 65 pins, one per breed, ten a day from 25 to 31
@@ -117,7 +117,7 @@ put the puppy plan back on top then.
 
 Its Pinterest pin is `public/pins/fireworks-night.jpg`, drawn by the same script with `--pin`. Upload
 `pinterest/printable-pins.csv` for both printables: the fireworks pin has no date, so it goes out at once, and the puppy
-plan follows on 2 January.
+plan follows on 2 January. Uploaded on 26 December 2026.
 
 ## Most popular breeds by year (26 December 2026)
 
