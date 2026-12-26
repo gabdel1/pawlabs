@@ -1,0 +1,201 @@
+---
+/**
+ * Embeddable puppy weight calculator — /embed/puppy-weight
+ *
+ * For breeders, breed clubs, puppy classes and vet practices to put on their own
+ * pages. Like the other embeds it does not use the site Layout: no analytics, no
+ * cookies, no third-party resources, system fonts.
+ *
+ * The estimate is the same module the full calculator uses
+ * (src/lib/tools/puppy-weight.ts), imported so the two cannot disagree.
+ *
+ *   ?units=metric   start in kilograms (default: pounds)
+ *   ?size=small     start on a size class: toy, small, medium, large or giant
+ */
+import { GROWTH_CLASSES } from '../../lib/tools/puppy-weight';
+
+const ORIGIN = 'https://pawlabs.org';
+const FULL = `${ORIGIN}/tools/puppy-weight-calculator?utm_source=embed&utm_medium=widget&utm_campaign=puppy-weight`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Puppy weight calculator — PawLabs</title>
+    <!-- The widget must not compete with the real page in search. -->
+    <meta name="robots" content="noindex, follow" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <link rel="canonical" href={`${ORIGIN}/tools/puppy-weight-calculator`} />
+
+    <style is:inline>
+      *, *::before, *::after { box-sizing: border-box; }
+      :root {
+        --brand: #207A5B;
+        --ink: #0A0F1A;
+        --muted: #5A6982;
+        --line: rgba(10, 15, 26, 0.1);
+        --panel: #F8F9FA;
+      }
+      html, body {
+        margin: 0; padding: 0; background: #fff; color: var(--ink);
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        font-size: 15px; line-height: 1.45; -webkit-font-smoothing: antialiased;
+      }
+      .w { padding: 14px 14px 10px; max-width: 720px; margin: 0 auto; }
+      h1 { font-size: 18px; margin: 0 0 12px; letter-spacing: -0.01em; }
+      .fields { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+      @media (max-width: 520px) { .fields { grid-template-columns: 1fr; } }
+      label.f { display: block; font-size: 12px; font-weight: 700; color: var(--muted); }
+      .row { display: flex; margin-top: 4px; }
+      input[type="number"], select {
+        width: 100%; min-width: 0; font: inherit; color: var(--ink); background: var(--panel);
+        border: 1px solid var(--line); border-radius: 9px; padding: 9px 10px;
+      }
+      .row input { border-radius: 9px 0 0 9px; border-right: 0; }
+      .row.alone input { border-radius: 9px; border-right: 1px solid var(--line); }
+      .unit {
+        border: 1px solid var(--line); border-radius: 0 9px 9px 0; background: #fff; color: var(--ink);
+        font: inherit; font-weight: 700; padding: 0 12px; cursor: pointer; min-width: 46px;
+      }
+      .unit:hover { border-color: var(--brand); }
+      input:focus, select:focus, .unit:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
+      .result { margin-top: 12px; border-radius: 11px; padding: 12px 14px; border: 1px solid var(--line); background: var(--panel); }
+      .label { margin: 0; font-size: 12px; font-weight: 700; color: var(--muted); }
+      .adult { margin: 0; font-size: 30px; line-height: 1.2; font-weight: 800; letter-spacing: -0.02em; color: var(--brand); }
+      .range { margin: 0 0 6px; font-weight: 700; }
+      .note { margin: 0; font-size: 13px; color: var(--muted); }
+      .bar { height: 8px; border-radius: 4px; background: rgba(32, 122, 91, 0.15); margin: 10px 0 4px; overflow: hidden; }
+      .bar span { display: block; height: 100%; border-radius: 4px; background: var(--brand); }
+      .small { margin: 8px 0 0; font-size: 11.5px; color: var(--muted); }
+      .credit {
+        margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line);
+        display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px;
+        font-size: 12px; color: var(--muted);
+      }
+      .credit a { color: var(--brand); font-weight: 700; text-decoration: none; }
+      .credit a:hover { text-decoration: underline; }
+    </style>
+  </head>
+
+  <body>
+    <div class="w">
+      <h1>How big will my puppy get?</h1>
+
+      <div class="fields">
+        <label class="f">Weight now
+          <span class="row">
+            <input type="number" id="p-weight" min="0.5" max="200" step="0.1" value="34" inputmode="decimal" autocomplete="off" />
+            <button type="button" class="unit" id="p-unit" aria-label="Switch between pounds and kilograms">lb</button>
+          </span>
+        </label>
+        <label class="f">Age in weeks
+          <span class="row alone">
+            <input type="number" id="p-age" min="4" max="96" step="1" value="16" inputmode="numeric" autocomplete="off" />
+          </span>
+        </label>
+        <label class="f">Expected adult size
+          <span class="row">
+            <select id="p-size" autocomplete="off">
+              {GROWTH_CLASSES.map((c) => <option value={c.key} selected={c.key === 'large'}>{c.label} ({c.adultRange[0]}–{c.adultRange[1]} lb)</option>)}
+            </select>
+          </span>
+        </label>
+      </div>
+
+      <div class="result" aria-live="polite">
+        <p class="label">Estimated adult weight</p>
+        <p class="adult" id="p-adult">–</p>
+        <p class="range" id="p-range">Enter your puppy's weight and age.</p>
+        <p class="note" id="p-note"></p>
+        <div class="bar" aria-hidden="true"><span id="p-bar" style="width:0"></span></div>
+        <p class="note" id="p-grown"></p>
+      </div>
+      <p class="small">
+        From the growth curves of about 50,000 healthy dogs (Salt et al., 2017). An estimate, not
+        veterinary advice: puppies of the same breed vary.
+      </p>
+
+      <!-- Rendered server-side so the attribution exists even if JS never runs. -->
+      <div class="credit">
+        <span>Powered by <a href="https://pawlabs.org/" target="_blank" rel="noopener">PawLabs</a></span>
+        <a href={FULL} target="_blank" rel="noopener">See the growth chart →</a>
+      </div>
+    </div>
+
+    <script>
+      import { fractionAt, growthClass, predictAdultWeight, GROWTH_CLASSES, type GrowthClass } from '../../lib/tools/puppy-weight';
+      import { KG_PER_LB } from '../../lib/tools/units';
+
+      const $ = (id: string) => document.getElementById(id)!;
+      const weight = $('p-weight') as HTMLInputElement;
+      const age = $('p-age') as HTMLInputElement;
+      const size = $('p-size') as HTMLSelectElement;
+      const unit = $('p-unit');
+
+      const metric = () => unit.textContent === 'kg';
+      const show = (lb: number) => (metric() ? lb * KG_PER_LB : lb);
+      const tenth = (n: number) => Math.round(n * 10) / 10;
+
+      function blank() {
+        $('p-adult').textContent = '–';
+        $('p-range').textContent = "Enter your puppy's weight and an age from 4 weeks.";
+        $('p-note').textContent = $('p-grown').textContent = '';
+        $('p-bar').style.width = '0';
+      }
+
+      function update() {
+        const u = unit.textContent;
+        for (const option of size.options) {
+          const def = growthClass(option.value as GrowthClass);
+          option.textContent = `${def.label} (${def.adultRange.map((lb) => Math.round(show(lb))).join('–')} ${u})`;
+        }
+        const typed = Number(weight.value);
+        const weeks = Number(age.value);
+        // An old answer beside new inputs would be a wrong answer.
+        if (!Number.isFinite(typed) || !Number.isFinite(weeks) || typed <= 0 || weeks < 4) return blank();
+
+        const cls = size.value as GrowthClass;
+        const r = predictAdultWeight(metric() ? typed / KG_PER_LB : typed, weeks, cls);
+        const [from, to] = growthClass(cls).adultRange;
+        const misfit = r.adultLb > to * 1.2 ? ['above', 'up'] : r.adultLb < from * 0.8 ? ['below', 'down'] : null;
+        $('p-adult').textContent = `${tenth(show(r.adultLb))} ${u}`;
+        $('p-range').textContent = `Likely between ${Math.round(show(r.rangeLb[0]))} and ${Math.round(show(r.rangeLb[1]))} ${u}`;
+        const last = misfit && cls === (misfit[1] === 'up' ? 'giant' : 'toy');
+        $('p-note').textContent = !misfit
+          ? r.confidenceNote
+          : last
+            ? 'That is outside the usual range for any dog. Check the weight and age.'
+            : `That is well ${misfit[0]} the size you picked. Try the next size ${misfit[1]}.`;
+        $('p-bar').style.width = `${r.percentGrown}%`;
+        $('p-grown').textContent = r.weeksRemaining > 0
+          ? `${r.percentGrown}% grown, with about ${Math.round(r.weeksRemaining)} weeks to go.`
+          : 'Fully grown, or very nearly.';
+      }
+
+      const params = new URLSearchParams(location.search);
+      if (params.get('units') === 'metric') unit.textContent = 'kg';
+      const start = GROWTH_CLASSES.find((c) => c.key === params.get('size'));
+      if (start) size.value = start.key;
+      if (start || metric()) {
+        const def = growthClass(size.value as GrowthClass);
+        // A typical puppy of that size, so the first answer shown makes sense.
+        const middle = (def.adultRange[0] + def.adultRange[1]) / 2;
+        weight.value = String(tenth(show(middle * fractionAt(def, Number(age.value)))));
+      }
+
+      // Convert what is typed when the unit changes, so 34 lb is never read as 34 kg.
+      unit.addEventListener('click', () => {
+        const v = Number(weight.value);
+        const toKg = !metric();
+        if (Number.isFinite(v) && v > 0) weight.value = String(tenth(toKg ? v * KG_PER_LB : v / KG_PER_LB));
+        unit.textContent = toKg ? 'kg' : 'lb';
+        update();
+      });
+      [weight, age].forEach((i) => i.addEventListener('input', update));
+      size.addEventListener('change', update);
+      update();
+    </script>
+  </body>
+</html>

@@ -16,7 +16,8 @@ import Nav from '../../components/Nav.astro';
 import Footer from '../../components/Footer.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { getBreeds } from '../../lib/payload';
-import { Code2, Check, Info, PenLine, HeartHandshake, Award, Siren } from 'lucide-astro';
+import { GROWTH_CLASSES } from '../../lib/tools/puppy-weight';
+import { Code2, Check, Info, PenLine, HeartHandshake, Award, Siren, Scale } from 'lucide-astro';
 
 const breeds = await getBreeds();
 
@@ -31,8 +32,8 @@ const optionsJson = JSON.stringify(options).replace(/</g, '\\u003c');
 ---
 
 <Layout
-  title="Free dog widgets for your site: breed comparison and chocolate checker"
-  description="Two free widgets for vet practices, rescues, breed clubs and pet blogs: a side-by-side dog breed comparison and a chocolate toxicity checker. Copy one line of HTML."
+  title="Free dog widgets: breed comparison, chocolate checker, puppy weight"
+  description="Three free widgets for vets, breeders, rescues and pet blogs: a dog breed comparison, a chocolate toxicity checker and a puppy weight calculator. Copy one line of HTML."
   canonicalUrl="/embed"
   ogType="website"
 >
@@ -55,10 +56,12 @@ const optionsJson = JSON.stringify(options).replace(/</g, '\\u003c');
           Free dog widgets for your site
         </h1>
         <p class="text-ink-muted text-base sm:text-lg font-medium leading-relaxed text-pretty max-w-2xl">
-          Two tools you can drop into any page with one line of HTML: a side-by-side comparison of
-          all {breeds.length} breeds we've profiled, and a
+          Three tools you can drop into any page with one line of HTML: a side-by-side comparison of
+          all {breeds.length} breeds we've profiled, a
           <a href="#chocolate" class="text-brand-700 font-semibold hover:text-brand-900">chocolate toxicity checker</a>
-          for Christmas, Easter and any other day a dog finds the chocolate. Free, no signup, no tracking scripts.
+          for Christmas, Easter and any other day a dog finds the chocolate, and a
+          <a href="#puppy-weight" class="text-brand-700 font-semibold hover:text-brand-900">puppy weight calculator</a>
+          that estimates adult size. Free, no signup, no tracking scripts.
         </p>
       </header>
 
@@ -226,6 +229,61 @@ const optionsJson = JSON.stringify(options).replace(/</g, '\\u003c');
         </p>
       </section>
 
+      <!-- Puppy weight -->
+      <section id="puppy-weight" class="glass-card rounded-2xl p-6 sm:p-8 mb-6 reveal scroll-mt-32">
+        <div class="inline-flex items-center gap-2 badge bg-brand-100 text-brand-800 mb-3">
+          <Scale class="w-3.5 h-3.5" /> For breeders, clubs and puppy classes
+        </div>
+        <h2 class="font-display font-bold text-ink text-xl mb-1.5">The puppy weight calculator</h2>
+        <p class="text-sm text-ink-muted font-medium mb-5 max-w-2xl">
+          "How big will it get?" is the question every puppy buyer asks. Owners enter the puppy's
+          weight, age and expected size, and get a likely adult weight with a realistic range. It uses
+          growth curves from about 50,000 healthy dogs, and says when a puppy is too young for a good
+          estimate.
+        </p>
+
+        <div class="grid sm:grid-cols-2 gap-4 mb-4 max-w-xl">
+          <label class="block">
+            <span class="block text-xs font-bold uppercase tracking-widest text-ink-muted mb-2">Starts on</span>
+            <select id="embed-pup-size" class="w-full rounded-xl border border-ink/10 bg-white px-4 py-3 text-sm font-semibold text-ink outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-200">
+              {GROWTH_CLASSES.map((c) => <option value={c.key === 'large' ? '' : c.key} selected={c.key === 'large'}>{c.label} breeds</option>)}
+            </select>
+          </label>
+          <label class="block">
+            <span class="block text-xs font-bold uppercase tracking-widest text-ink-muted mb-2">Starts in</span>
+            <select id="embed-pup-units" class="w-full rounded-xl border border-ink/10 bg-white px-4 py-3 text-sm font-semibold text-ink outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-200">
+              <option value="">Pounds</option>
+              <option value="metric">Kilograms</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="rounded-xl overflow-hidden border border-ink/10 bg-white mb-5">
+          <iframe
+            id="embed-pup-preview"
+            src="/embed/puppy-weight"
+            width="100%"
+            height="400"
+            style="border:0;display:block"
+            title="Puppy weight calculator — PawLabs"
+            loading="lazy"
+          ></iframe>
+        </div>
+
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-bold uppercase tracking-widest text-ink-muted">The widget and credit line</span>
+          <button type="button" data-copy="embed-pup-iframe embed-pup-credit" class="copy-btn inline-flex items-center gap-1.5 rounded-full bg-brand-600 px-4 py-2 text-xs font-bold text-white transition-all hover:bg-brand-700">
+            <Check class="w-3.5 h-3.5 copy-done hidden" />
+            <span class="copy-label">Copy both</span>
+          </button>
+        </div>
+        <pre class="embed-code mb-3" id="embed-pup-iframe"></pre>
+        <pre class="embed-code" id="embed-pup-credit">&lt;p&gt;Puppy weight calculator by &lt;a href="https://pawlabs.org/tools/puppy-weight-calculator"&gt;PawLabs&lt;/a&gt;&lt;/p&gt;</pre>
+        <p class="text-xs text-ink-muted mt-3">
+          Works from 300px wide. On a narrow column the fields stack, so raise the height to about 640.
+        </p>
+      </section>
+
       <!-- Notes -->
       <section class="glass-card rounded-2xl p-6 sm:p-8 reveal reveal-delay-3">
         <h2 class="font-display font-bold text-ink text-lg mb-4">Good to know</h2>
@@ -301,6 +359,26 @@ const optionsJson = JSON.stringify(options).replace(/</g, '\\u003c');
     }
     chocUnits.addEventListener('change', updateChoc);
     updateChoc();
+
+    // Puppy weight: the starting size and units.
+    var pupSize = document.getElementById('embed-pup-size');
+    var pupUnits = document.getElementById('embed-pup-units');
+    var pupFrame = document.getElementById('embed-pup-preview');
+    var pupCode = document.getElementById('embed-pup-iframe');
+    function updatePup() {
+      var parts = [];
+      if (pupSize.value) parts.push('size=' + pupSize.value);
+      if (pupUnits.value) parts.push('units=' + pupUnits.value);
+      var src = '/embed/puppy-weight' + (parts.length ? '?' + parts.join('&') : '');
+      pupCode.textContent =
+        '<iframe src="https://pawlabs.org' + src + '" ' +
+        'width="100%" height="400" style="border:0;border-radius:12px" ' +
+        'title="Puppy weight calculator — PawLabs" loading="lazy"></iframe>';
+      if (pupFrame.getAttribute('src') !== src) pupFrame.src = src;
+    }
+    pupSize.addEventListener('change', updatePup);
+    pupUnits.addEventListener('change', updatePup);
+    updatePup();
 
     document.querySelectorAll('.copy-btn').forEach(function (btn) {
       var initial = btn.querySelector('.copy-label');
