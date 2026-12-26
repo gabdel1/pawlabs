@@ -19,9 +19,9 @@ The breed race video, 25 December 2026 (also on the page as a reel):
 |---|---|---|
 | Dog Lovers Association | 212,600 | Published |
 | All Breed Dog Lovers | 12,400 | Published |
-| French Bulldog Owners | 594,000 | Waiting for an admin |
+| French Bulldog Owners (`1142672186291542`) | 594,000 | Declined by 26 December, no reason given |
 | Labrador Retriever Lovers | 78,800 | Waiting for an admin |
-| French Bulldog Lovers | 236,700 | Waiting for an admin |
+| French Bulldog Lovers (`788993589877959`) | 236,700 | Published overnight, 0 views by 26 December |
 | I Love Dogs Forever | 70,900 | Waiting for an admin |
 | Dog Lovers In USA | 41,000 | Published |
 | Life with Labs | 76,100 | Joined, pages cannot post |
@@ -32,12 +32,16 @@ Second round, just after midnight on 26 December:
 | Group | Members | Status an hour later or less |
 |---|---|---|
 | French bulldog lover (`335469679334075`) | 141,900 | Published |
-| Labrador Retriever (`771790738418162`) | 67,700 | Published |
+| Labrador Retriever (`771790738418162`) | 67,700 | Published, 797 views and 3 comments by 26 December |
 | Dog Lover 2025 (`277368055049106`) | 43,800 | Waiting for an admin |
-| Poodle Owners (`193201317163099`) | 135,500 | Waiting for an admin |
-| Cocker Spaniel Family (`cockerspanielfamily`) | 32,200 | Waiting for an admin |
+| Poodle Owners (`193201317163099`) | 135,500 | Declined by 26 December, no reason given |
+| Cocker Spaniel Family (`cockerspanielfamily`) | 32,200 | Declined by 26 December, no reason given |
 
-The four waiting from the 25th, and Samoyed Owners, were still waiting then.
+Checked at 16:40 on 26 December: Labrador Retriever Lovers, I Love Dogs Forever, Dog Lover
+2025 and Samoyed Owners were still waiting. Three breed groups declined the video. Do not
+send it to those again, or to more breed groups. The Labrador group is the exception: the
+video was watched for 20 seconds on average there, against 3 to 8 seconds elsewhere. A
+declined post drops off the content list; look under the group's `/my_declined_content`.
 
 Each breed group got an opening line about its own breed, worked out from
 `docs/growth/video/`. Breeds left to try: German Shepherd, Golden Retriever, Rottweiler,
