@@ -24,6 +24,8 @@ SHORT = {'German Spitz, small (Kleinspitz)': 'Small German Spitz', 'German Spitz
 data = json.load(open(DATA))
 ten = data['breeds'][:-11:-1] if CALM else data['breeds'][:10]
 assert [b['pct'] for b in ten] == sorted((b['pct'] for b in ten), reverse=not CALM)
+for b in [*ten, data['allDogs']]:
+    b['pct'] = 100 * b['often'] / b['dogs']  # the file's figure is already rounded once
 # When each place is shown: tenth first, with a longer wait before each of the last three.
 when, t = {}, 1.5
 for place in range(10, 0, -1):
