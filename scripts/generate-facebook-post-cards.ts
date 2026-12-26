@@ -126,3 +126,16 @@ await card('7-born-year',
     }).join('') +
     foot(['Pedigree dogs only. Every year’s top ten is in the guides on our site.', 'American Kennel Club; Ghirlanda et al. 2013 (figshare).']));
 console.log('[facebook-post-cards] 7 written');
+
+// 8 and 10 Jan: guess the breed, then the answer. A real dog: "Hunden Texas.jpg" by
+// Uncle trush, 2010, released to the public domain on Wikimedia Commons.
+const photo = await sharp(path.join(OUT, 'guess-toller-photo.jpg')).extract({ left: 0, top: 470, width: 1536, height: 1422 }).resize(S, 1000).toBuffer();
+const guess = (name: string, big: string, small: string) =>
+  sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${S}" height="${H}"><rect width="${S}" height="${H}" fill="#FFFFFF"/><g font-family="Outfit">${
+    text(60, 1090, big, { size: 58, weight: 800 }) + text(60, 1144, small, { size: 30, fill: MUTED }) + watermark(S - 60, 1146, 58)
+  }</g></svg>`))
+    .composite([{ input: photo, left: 0, top: 0 }])
+    .jpeg({ quality: 88 })
+    .toFile(path.join(OUT, `plan-${name}.jpg`));
+await guess('8-guess-breed', 'Which breed is this?', 'Not a Golden Retriever. Answer on Sunday.');
+await guess('9-guess-answer', 'It’s a Toller', 'Nova Scotia Duck Tolling Retriever');

@@ -30,7 +30,9 @@ alone reach almost nobody at this size.
 | Mon 4 Jan, 6 PM | 11. The year you were born | `plan-7-born-year.png` | /guides/most-popular-dog-breeds-by-year |
 | Tue 5 Jan, 6 PM | 6. Zurich's doodles | `plan-4-zurich-doodles.png` | /guides/zurich-and-new-york-dogs |
 | Thu 7 Jan, 6 PM | 7. Your dog is seven | `plan-5-dog-age.png` | /tools/dog-age-calculator |
+| Fri 8 Jan, 6 PM | 12. Guess the breed (not scheduled yet) | `plan-8-guess-breed.jpg` | /breeds/nova-scotia-duck-tolling-retriever |
 | Sat 9 Jan, 6 PM | 8. Show us your dog | none | |
+| Sun 10 Jan, 6 PM | 13. The answer (not scheduled yet) | `plan-9-guess-answer.jpg` | /compare/golden-retriever-vs-nova-scotia-duck-tolling-retriever |
 | Mon 11 Jan, 6 PM | 9. Hypoallergenic | `plan-6-hypoallergenic.png` | /guides/hypoallergenic-dogs |
 
 **The breed race video** (62 seconds, silent). America's ten most registered
@@ -142,6 +144,29 @@ The AI label is on, because the puppy on the cover is AI-made.
 > Since 1970 there have only been four: the Poodle, the Cocker Spaniel, the Labrador and the French Bulldog. The Labrador stayed on top for 31 years.
 >
 > Which one is yours, and did your family ever have one?
+
+### 12. Guess the breed (Fri 8 Jan)
+
+> Which breed is this?
+>
+> A clue: it is not a Golden Retriever, and it was bred to play on the shore while ducks watched.
+>
+> Leave your guess below. We'll post the answer on Sunday.
+
+A real dog, so no AI label. The photo is "Hunden Texas.jpg" by Uncle trush (2010),
+released to the public domain on Wikimedia Commons:
+https://commons.wikimedia.org/wiki/File:Hunden_Texas.jpg
+
+**What it tests:** the growth plan says to build a one-minute look-alike test only if
+this post gets 20 replies. Count them on 15 January.
+
+### 13. The answer (Sun 10 Jan)
+
+> It's a Nova Scotia Duck Tolling Retriever, or Toller for short.
+>
+> Tollers were bred to play along the shore. Curious ducks swim closer to look, and the dog later fetches the ones that are shot. It is the smallest of the American Kennel Club's retrievers: 35 to 50 pounds, against 55 to 75 for a Golden.
+>
+> Did you get it right? And has anyone ever guessed your dog's breed wrong?
 
 ## Getting followers
 
