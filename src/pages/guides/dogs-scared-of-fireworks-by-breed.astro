@@ -25,6 +25,20 @@ const title = 'Which Dog Breeds Are Most Afraid of Fireworks?';
 const description =
   'Firework fear in 75 dog breeds and varieties, counted from a survey of 13,715 dogs: from 56% of Bearded Collies to 5% of French Bulldogs, with sample sizes and a free download.';
 
+// Both made by scripts/video_countdown.py from the same counts as the table.
+const reels = [
+  {
+    file: 'dogs-most-afraid-of-fireworks',
+    name: 'The 10 dog breeds most afraid of fireworks',
+    description: 'A countdown of the ten breeds most often afraid of fireworks in a survey of 13,715 dogs, ending with the Bearded Collie at 56%.',
+  },
+  {
+    file: 'dogs-least-afraid-of-fireworks',
+    name: 'The 10 dog breeds least afraid of fireworks',
+    description: 'A countdown of the ten breeds least often afraid of fireworks in a survey of 13,715 dogs, ending with the French Bulldog at 5%.',
+  },
+];
+
 const avg = data.allDogs.pct;
 const above = data.breeds.filter((b) => b.mark === 'above');
 const below = data.breeds.filter((b) => b.mark === 'below');
@@ -60,6 +74,16 @@ const jsonLd = JSON.stringify({
       publisher: { '@type': 'Organization', name: 'PawLabs', url: SITE_URL },
       citation: ['https://doi.org/10.1038/s41598-020-59837-z'],
     },
+    ...reels.map((v) => ({
+      '@type': 'VideoObject',
+      '@id': `${SITE_URL}${PATH}#${v.file}`,
+      name: v.name,
+      description: v.description,
+      thumbnailUrl: `${SITE_URL}/video/${v.file}.webp`,
+      uploadDate: '2026-12-26T00:00:00Z',
+      duration: 'PT17S',
+      contentUrl: `${SITE_URL}/video/${v.file}.mp4`,
+    })),
     {
       '@type': 'Dataset',
       '@id': `${SITE_URL}${PATH}#dataset`,
@@ -120,6 +144,21 @@ const jsonLd = JSON.stringify({
         </p>
 
         <NoiseCardPicker />
+
+        <h2 id="video">Watch the countdown</h2>
+        <p>The ten most afraid and the ten calmest, 17 seconds each. You do not need the sound.</p>
+        <div class="reels not-prose">
+          {reels.map((v) => (
+            <figure>
+              <video controls playsinline preload="none" poster={`/video/${v.file}.webp`} width="1080" height="1920" aria-label={v.name}>
+                <source src={`/video/${v.file}.mp4`} type="video/mp4" />
+                <a href={`/video/${v.file}.mp4`}>Download the video</a>
+              </video>
+              <figcaption>{v.name}</figcaption>
+            </figure>
+          ))}
+        </div>
+        <p>Every figure in them is in the table below.</p>
 
         <h2 id="table">All 75, ranked</h2>
         <p>
@@ -229,3 +268,13 @@ const jsonLd = JSON.stringify({
 
   <Footer />
 </Layout>
+
+<style>
+  .reels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; max-width: 34rem; margin: 1rem auto 1.25rem; }
+  .reels figure { margin: 0; }
+  .reels video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 1rem; background: #0F3327; }
+  .reels figcaption { margin-top: 0.5rem; font-size: 0.85rem; color: var(--color-ink-muted); }
+  @media (max-width: 26rem) {
+    .reels { grid-template-columns: minmax(0, 1fr); max-width: 17rem; }
+  }
+</style>

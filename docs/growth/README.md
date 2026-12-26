@@ -8,6 +8,7 @@ links, printable downloads and breed page visitors who opened a head-to-head, ea
 its target. It also saves the daily totals on the server, because the logs go back only two
 weeks: run it at least every ten days. Visits by the owner are counted too, so the first
 Facebook numbers include our own checks.
+
 ## Where things stood
 
 | | |
