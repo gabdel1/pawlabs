@@ -114,6 +114,10 @@ A one-page PDF on `/guides/dogs-and-fireworks#print`, in `public/downloads/pawla
 `pawlabs-fireworks-night` in the pattern. The two fireworks guides lead the list in `src/lib/guides.ts` until early January;
 put the puppy plan back on top then.
 
+Its Pinterest pin is `public/pins/fireworks-night.jpg`, drawn by the same script with `--pin`. Upload
+`pinterest/printable-pins.csv` for both printables: the fireworks pin has no date, so it goes out at once, and the puppy
+plan follows on 2 January.
+
 ## Most popular breeds by year (26 December 2026)
 
 `/guides/most-popular-dog-breeds-by-year` is the home of the breed race video, with the

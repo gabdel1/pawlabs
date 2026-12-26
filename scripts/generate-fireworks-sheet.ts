@@ -1,7 +1,10 @@
 /**
  * Draws the one-page fireworks night sheet as a PDF, in A4 and US Letter.
  *
- *   npx tsx scripts/generate-fireworks-sheet.ts
+ *   npx tsx scripts/generate-fireworks-sheet.ts [--pin]
+ *
+ * --pin draws only public/pins/fireworks-night.jpg (1000x1500, for Pinterest), from the
+ * same page, so the two cannot differ.
  *
  * Not part of prebuild: it needs headless Chromium (CHROME_BIN, and CHROME_LIBS where
  * system libraries are missing). Every line is advice from /guides/dogs-and-fireworks,
@@ -12,6 +15,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
+import sharp from 'sharp';
 import { lockupSvg, LOCKUP } from '../src/lib/brand-mark';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
@@ -106,18 +110,44 @@ footer{display:flex;align-items:center;gap:8mm;padding:4mm 15mm ${tight ? 7 : 9}
 footer b{color:#18503E}
 `;
 
+/** The top of the A4 page at a readable size, running under the footer band. */
+const pinCss = `${css(210, 297)}
+@page{size:auto}
+body{width:1000px;height:1500px;overflow:hidden}
+.pin{position:relative;width:1000px;height:1500px;background:#0f3529;overflow:hidden;font-family:Outfit}
+.pin>h3{position:absolute;left:64px;top:56px;font-size:86px;line-height:1;font-weight:700;color:#fff}
+.pin>p{position:absolute;left:64px;top:250px;font-size:40px;color:#C2F030;font-weight:600}
+.sheet{position:absolute;left:70px;top:340px;transform-origin:0 0;transform:scale(${860 / ((210 / 25.4) * 96)});box-shadow:0 6px 40px rgba(0,0,0,.45);background:#fff}
+.band{position:absolute;left:0;right:0;bottom:0;height:118px;background:#18503E;display:flex;align-items:center;justify-content:space-between;padding:0 64px;color:#fff;font-size:36px;font-weight:600}
+`;
+const pin = `<div class="pin"><h3>Fireworks night:<br>a plan for your dog</h3><p>Free one-page sheet to print. No sign-up.</p>
+<div class="sheet">${body}</div><div class="band">${logo('white', 15, 'band')}<span>pawlabs.org</span></div></div>`;
+
 const out = path.join(ROOT, 'public/downloads');
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'fireworks-sheet-'));
+
+function print(name: string, style: string, content: string, flags: string[]) {
+  const html = path.join(tmp, `${name}.html`);
+  fs.writeFileSync(html, `<!doctype html><html lang="en"><meta charset="utf-8"><title>Fireworks night: a one-page plan for your dog, from PawLabs</title><style>${style}</style><body>${content}</body></html>`);
+  execFileSync(chrome!, ['--no-sandbox', '--disable-gpu', '--allow-file-access-from-files', '--virtual-time-budget=4000', ...flags, pathToFileURL(html).href], {
+    stdio: 'pipe',
+    env: { ...process.env, ...(process.env.CHROME_LIBS ? { LD_LIBRARY_PATH: process.env.CHROME_LIBS } : {}) },
+  });
+}
+
 try {
-  for (const [size, w, h] of [['a4', 210, 297], ['letter', 215.9, 279.4]] as const) {
-    const file = path.join(out, `pawlabs-fireworks-night-${size}.pdf`);
-    const html = path.join(tmp, `${size}.html`);
-    fs.writeFileSync(html, `<!doctype html><html lang="en"><meta charset="utf-8"><title>Fireworks night: a one-page plan for your dog, from PawLabs</title><style>${css(w, h)}</style><body>${body}</body></html>`);
-    execFileSync(chrome, ['--no-sandbox', '--disable-gpu', '--allow-file-access-from-files', '--no-pdf-header-footer', '--virtual-time-budget=4000', `--print-to-pdf=${file}`, pathToFileURL(html).href], {
-      stdio: 'pipe',
-      env: { ...process.env, ...(process.env.CHROME_LIBS ? { LD_LIBRARY_PATH: process.env.CHROME_LIBS } : {}) },
-    });
+  if (process.argv.includes('--pin')) {
+    const png = path.join(tmp, 'pin.png');
+    print('pin', pinCss, pin, ['--window-size=1000,1500', '--hide-scrollbars', `--screenshot=${png}`]);
+    const file = path.join(ROOT, 'public/pins/fireworks-night.jpg');
+    await sharp(png).jpeg({ quality: 86, mozjpeg: true, chromaSubsampling: '4:4:4' }).toFile(file);
     console.log(`[fireworks-sheet] ${path.basename(file)}: ${Math.round(fs.statSync(file).size / 1024)} KB`);
+  } else {
+    for (const [size, w, h] of [['a4', 210, 297], ['letter', 215.9, 279.4]] as const) {
+      const file = path.join(out, `pawlabs-fireworks-night-${size}.pdf`);
+      print(size, css(w, h), body, ['--no-pdf-header-footer', `--print-to-pdf=${file}`]);
+      console.log(`[fireworks-sheet] ${path.basename(file)}: ${Math.round(fs.statSync(file).size / 1024)} KB`);
+    }
   }
 } finally {
   fs.rmSync(tmp, { recursive: true, force: true });
