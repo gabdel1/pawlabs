@@ -3,32 +3,76 @@
 The page is https://pawlabs.org/guides/zurich-and-new-york-dogs. Offer it once
 to each city's project gallery, by 31 January 2027: New York aims to review
 projects in February, May, August and November. You submit both yourself, and
-nothing has been sent. Read the page and check a few numbers first, because New
-York asks whether you interpreted or changed any AI output.
+nothing has been sent. Read the page and check a few numbers first.
 
 ## New York: https://www.nyc.gov/opendata/get-started/gallery/submit-a-project
 
-**Title:** Which Dogs Live in Zurich and New York?
+The page leads to an Airtable form, read on 26 December 2026. These are its fields in order.
 
-**Dataset:** NYC Dog Licensing Dataset (nu7n-tubp)
+**Name, email, over 18:** yours. They are for contact and are not the published name.
 
-**Description:**
+**Project name:** Which Dogs Live in Zurich and New York?
 
-> New York and Zurich both publish their dog registers. This page puts them side
-> by side: 24 breeds, their share of each city's dogs, and how they changed in
-> Zurich between 2014 and 2025. Poodles lead in both cities once their sizes are
-> added together. The Lagotto Romagnolo is 1.4% of Zurich's dogs and 0.09% of
-> New York's. Repeat licence records are removed before counting. The counts and
-> the Python script that makes them can be downloaded and reused.
+**Project link:** https://pawlabs.org/guides/zurich-and-new-york-dogs
 
-**If asked about AI:**
+**Project summary** (20 to 30 words, no links)
 
-> The counting script and the text were drafted with an AI assistant. I checked
-> the figures against the registers and edited the text. The rules for renamed
-> breeds, crosses and repeat licences are written out on the page.
+> Which dogs live in New York, and how do they compare with Zurich's? This page counts 24 breeds from both cities' open dog registers, with numbers and code to download.
 
-Only send that once it is true: spot-check at least five figures yourself, and
-change something in the text if you say you edited it.
+**Introduction** (100 to 150 words)
+
+> New York and Zurich both publish their dog registers, so we put them side by side. The page compares 24 breeds and poodle crosses by their share of each city's dogs, and shows how they changed in Zurich between 2014 and 2025.
+>
+> Some breeds are equally at home in both. Poodles lead the breeds we compared in each city once their sizes are added together, at about 4.5% of dogs. Others are not: the Shih Tzu is 4.1% of New York's dogs and 0.9% of Zurich's, while the Lagotto Romagnolo, a curly Italian truffle dog, is 1.4% in Zurich and 0.09% in New York.
+>
+> The goal is to let anyone see which dogs a city really has, and to be open about how the counting was done and what the registers cannot tell you.
+
+**How I built this** (200 to 250 words)
+
+> A Python script downloads both datasets and counts the breeds. It uses only the standard library, so anyone can run it: https://pawlabs.org/data/count-city-dogs.py
+>
+> Most of the work was making the two registers comparable. The NYC Dog Licensing Dataset lists licences, not dogs, so a renewal appears twice. We counted records with the same name, birth year, breed and ZIP code once, which took the 2026 records from 96,459 to 89,041.
+>
+> Zurich had a different problem. It changed systems in 2025 and renamed many breeds, so some seemed to vanish. We added the old and new names together. Its 2014 file also lists 88 Pudelpointers, a large gun dog, but marks 87 of them as small. We counted those as poodles or poodle crosses.
+>
+> A dog counts for a breed only if no second breed is recorded. The breed is whatever the register says, not a DNA result, and unlicensed dogs are missing. The page lists these limits.
+>
+> We used an AI assistant, Claude, to write the script and draft the text. As a check, a second count was written separately for a sample of Zurich breeds and matched.
+>
+> The charts are plain HTML and SVG, so they load quickly and work on a phone. Next, we plan to rerun the count when either city updates its register.
+
+**Datasets used**
+
+> NYC Dog Licensing Dataset: https://data.cityofnewyork.us/d/nu7n-tubp
+> Hundebestände der Stadt Zürich, seit 2014: https://data.stadt-zuerich.ch/dataset/sid_stapo_hundebestand_od1001
+
+**Tools used:** Python (standard library), Claude (AI assistant), Astro, HTML and SVG
+
+**Shared at Open Data Week before:** leave empty
+
+**Did you use AI:** Yes
+
+**Tags, method:** Python, Visualization, AI. **Tags, topic:** Health, the city's own category for the
+data set. **Other tags:** Dogs, Pets
+
+**Author or organization:** PawLabs. **Website:** https://pawlabs.org
+
+**Short bio:** PawLabs is an independent website about dog breeds, with free guides, comparisons and calculators.
+
+**Featured image:** `city-dogs-chart.png` in this folder, drawn by `scripts/generate-city-dogs-chart.ts`
+
+**Alt text**
+
+> Bar chart comparing ten dog breeds as a share of registered dogs in Zurich and New York. Poodles lead in both, at 4.4% and 4.6%. Shih Tzus are 0.9% in Zurich and 4.1% in New York.
+
+### Before you press Submit
+
+- Submitting means agreeing to the gallery's rules. The city may use and change what you send, for
+  good and without paying. You confirm the work is original and described truthfully, and you agree
+  to cover the city's costs if your entry causes a claim. New York law applies.
+- You are expected to keep the page online.
+- Their rubric asks whether you interpreted or changed any AI output. Do the spot-check below, and
+  put anything you would say differently into your own words.
 
 ### Spot-check, about ten minutes
 
@@ -53,23 +97,25 @@ Recounted on 25 December 2026: the published script gave the same file from fres
 downloads, and a second count written separately agreed for the Zurich poodles,
 dachshunds, small spitz, Lagotto, Westie, Cairn, Labrador, poodle crosses and totals.
 
-## Zurich: the data set's page, under showcases
+## Zurich: email opendata@zuerich.ch
 
-https://data.stadt-zuerich.ch/dataset/sid_stapo_hundebestand_od1001 names Open
-Data Zürich as its contact.
+That is the contact on the data set's own page, which lists five showcases.
+
+**Subject:** Showcase zum Datensatz «Hundebestände der Stadt Zürich»
 
 > Guten Tag
 >
-> Ich habe die Hundebestände seit 2014 ausgewertet und mit New York verglichen:
-> https://pawlabs.org/guides/zurich-and-new-york-dogs (auf Englisch). Pudelmischlinge
-> stiegen von 79 auf 577, der Lagotto von 48 auf 144. Alte und neue Rassenamen
-> sind zusammengezählt. Skript und Zahlen sind frei verfügbar. Passt das als
-> Showcase zum Datensatz?
+> PawLabs, eine Website über Hunderassen, hat die Hundebestände der Stadt Zürich seit 2014 ausgewertet und mit New York verglichen (auf Englisch):
+> https://pawlabs.org/guides/zurich-and-new-york-dogs
 >
-> Noch ein Hinweis zu den Daten: 87 der 88 «Pudelpointer» von 2014 sind als
-> kleinwüchsig erfasst und dürften Pudel sein.
+> Von 2014 bis 2025 stiegen die Pudelmischlinge von 79 auf 577 und der Lagotto von 48 auf 144. Alte und neue Rassenamen sind zusammengezählt. Skript und Zahlen sind frei verfügbar. Beim Skript und beim Text hat eine KI geholfen.
+>
+> Passt das als Showcase zum Datensatz «Hundebestände der Stadt Zürich, seit 2014»?
+>
+> Noch ein Hinweis zu den Daten: 87 der 88 «Pudelpointer» von 2014 sind als kleinwüchsig erfasst und dürften Pudel sein.
 >
 > Freundliche Grüsse
+> PawLabs
 
 ## When to stop
 
