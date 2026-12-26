@@ -132,6 +132,17 @@ video. No link in the post: give it in a reply when somebody asks where the figu
 
 The Jack Russell post below also fits these days. Use it without its last paragraph.
 
+### Jack Russell, the reel (video: `video/fireworks-most-afraid.mp4`)
+
+For the Jack Russell group (`818958473071158`), 27 December in the evening, as PawLabs. The
+group already had the card, so this one asks something new.
+
+> Two Russells made the ten breeds most afraid of fireworks. Can you guess where before the video ends?
+>
+> 13,715 dogs, as told by their owners in Finland.
+>
+> What does yours do when the bangs start: bark, hide or sleep through it?
+
 ## Later, one every two weeks
 
 ### 4. Lagotto Romagnolo (chart: `lagotto-romagnolo-thunder.png`)
