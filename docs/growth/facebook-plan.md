@@ -9,6 +9,7 @@ professional accounts to two link posts a month, and four have gone out or been
 scheduled already.
 
 **All ten posts below were scheduled on 25 December** and checked in the page's Planner.
+Posts 12 and 13 (guess the breed, and the answer) were added on 26 December.
 When scheduling, answer Facebook's "Call Now" pop-up with "Not now": closing the page
 instead loses the post.
 
@@ -30,9 +31,9 @@ alone reach almost nobody at this size.
 | Mon 4 Jan, 6 PM | 11. The year you were born | `plan-7-born-year.png` | /guides/most-popular-dog-breeds-by-year |
 | Tue 5 Jan, 6 PM | 6. Zurich's doodles | `plan-4-zurich-doodles.png` | /guides/zurich-and-new-york-dogs |
 | Thu 7 Jan, 6 PM | 7. Your dog is seven | `plan-5-dog-age.png` | /tools/dog-age-calculator |
-| Fri 8 Jan, 6 PM | 12. Guess the breed (not scheduled yet) | `plan-8-guess-breed.jpg` | /breeds/nova-scotia-duck-tolling-retriever |
+| Fri 8 Jan, 6 PM | 12. Guess the breed | `plan-8-guess-breed.jpg` | /breeds/nova-scotia-duck-tolling-retriever |
 | Sat 9 Jan, 6 PM | 8. Show us your dog | none | |
-| Sun 10 Jan, 6 PM | 13. The answer (not scheduled yet) | `plan-9-guess-answer.jpg` | /compare/golden-retriever-vs-nova-scotia-duck-tolling-retriever |
+| Sun 10 Jan, 6 PM | 13. The answer | `plan-9-guess-answer.jpg` | /compare/golden-retriever-vs-nova-scotia-duck-tolling-retriever |
 | Mon 11 Jan, 6 PM | 9. Hypoallergenic | `plan-6-hypoallergenic.png` | /guides/hypoallergenic-dogs |
 
 **The breed race video** (62 seconds, silent). America's ten most registered
