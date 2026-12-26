@@ -11,7 +11,8 @@
 #      remote "pawlabs-gdrive" exists (see COMMANDS.md). Not encrypted.
 #   5. Keep 14 days of database dumps and the 2 newest image archives, here
 #      and on Google Drive.
-#   6. Warn if the disk is more than 85% full.
+#   6. Warn if the disk is more than 85% full. On its own this sends a disk
+#      warning and the unit still succeeds, because the backup itself is fine.
 #
 # Any problem is emailed through scripts/notify.sh and makes the unit fail.
 # The hand-made dumps in /var/backups/pawlabs are not touched.
@@ -133,7 +134,15 @@ ls -1t "$DEST"/media-*.tar 2>/dev/null | tail -n +3 | while read -r OLD; do rm -
 
 # 6. Disk space
 USED=$(df --output=pcent / | tail -1 | tr -dc '0-9')
-if (( USED > 85 )); then problem "disk / is ${USED}% full"; else say "disk / ${USED}% used"; fi
+if (( USED > 85 )) && (( ${#PROBLEMS[@]} == 0 )); then
+  say "WARNING: disk / is ${USED}% full"
+  printf 'The nightly backup on %s worked, but the disk is %s%% full. Free some space before it fills up.\n' "$(hostname)" "$USED" \
+    | "$ROOT/scripts/notify.sh" "PawLabs disk is ${USED}% full (backup OK)" -
+elif (( USED > 85 )); then
+  problem "disk / is ${USED}% full"
+else
+  say "disk / ${USED}% used"
+fi
 
 if (( ${#PROBLEMS[@]} )); then
   printf 'The nightly backup on %s found problems:\n\n%s\n\nSee: journalctl -u pawlabs-backup\n' \
