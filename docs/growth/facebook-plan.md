@@ -219,6 +219,14 @@ page moves twice a day. No links. Questions have no picture. All seven were sche
 
 > What surprised you most about your breed once you lived with one?
 
+**First comment under R1**, as PawLabs:
+
+> Tell us your breed and we'll reply with its fireworks number. We have figures for 75 breeds, and for mixed breeds.
+
+Answer people who name a breed with `python3 scripts/breed-reply.py <breed>`, a few minutes
+apart, and say so when a breed had too few dogs. Elsewhere the rule stays: like comments, and
+reply only when it is needed.
+
 The reels are made by `scripts/video_countdown.py`, from `src/data/firework-fear.json`.
 It also takes the thunder file. **Judge on 11 January:** if a reel gets more than 500 views,
 make the thunder pair. If the noon questions average under two comments, stop them.
