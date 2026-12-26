@@ -71,6 +71,18 @@ Shepherds Family, Golden Retriever lovers (`goldenlover`), Jack Russell Lovers, 
 French Bulldog groups `353625223740941`, `7138117442873230`, `971704870368960` and
 `989481682452191`.
 
+Picked on 26 December for the next cards; all three let pages post and list no rules:
+Life with Sheltie (`lifewithsheltie`, 47,000), RoughCollies Lovers (`1844717799344958`,
+18,800) and Cairn Terrier Lovers Group (`318499140971504`, 10,700). Texts are in
+`facebook-posts.md`.
+
+Skip Rottweiler Owners (`rottweilerowners`), which bans posts from pages; Chihuahua Friends
+(`564856111816423`), Siberian Husky Lover Community (`huskyhavenacommunityforhuskylovers`)
+and Cairn Terrier Lovers (`1112376836834979`), which ban self-promotion. No post box for
+pages: Husky groups `840458549767376`, `3724583487821804` and `huskyownerscommunity`;
+Chihuahua groups `1529765007843483`, `ilovechihuahua2` and `364720920212694`; Collie groups
+`weloveroughcollie` and `956373755572163`.
+
 **Answering comments:** like or heart them. Reply only when it is needed, for example when
 a dog is suffering or somebody asks a question, and leave time between replies.
 

@@ -106,6 +106,30 @@ video. No link in the post: give it in a reply when somebody asks where the figu
 >
 > Does yours notice the bangs at all? Or is it only the snacks that matter?
 
+### Shetland Sheepdog (chart: `shetland-sheepdog-fireworks.png`, for Life with Sheltie)
+
+> What does your Sheltie do when the fireworks start?
+>
+> In a Finnish survey, 119 of 411 Shelties were often afraid of them. That is about three in ten, a little more than the one in four for all 13,715 dogs.
+>
+> Does yours bark at the bangs, hide, or come and find you?
+
+### Rough Collie (chart: `collie-fireworks.png`, for RoughCollies Lovers)
+
+> Is your Collie worried by fireworks?
+>
+> In a Finnish survey, 79 of 249 Rough Collies were often afraid of them. That is nearly one in three, against one in four of all 13,715 dogs. Smooth Collies were a little lower, at 56 of 203.
+>
+> How is yours on New Year's Eve? And has it changed with age?
+
+### Cairn Terrier (chart: `cairn-terrier-fireworks.png`, for Cairn Terrier Lovers Group)
+
+> Is your Cairn afraid of fireworks?
+>
+> In a Finnish survey, 54 of 105 Cairn Terriers were often afraid of them. That is about half, against one in four of all 13,715 dogs. Only the Bearded Collie came out higher.
+>
+> 105 dogs is not many, so we'd like to know if it sounds right to you. Does yours mind the bangs? And has anything helped?
+
 The Jack Russell post below also fits these days. Use it without its last paragraph.
 
 ## Later, one every two weeks
