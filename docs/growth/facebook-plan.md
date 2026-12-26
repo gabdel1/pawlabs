@@ -169,6 +169,59 @@ this post gets 20 replies. Count them on 15 January.
 >
 > Did you get it right? And has anyone ever guessed your dog's breed wrong?
 
+## Bringing the page to life (added 26 December)
+
+By the 26th the page had two posts and three picture updates, at 12 views or fewer each. The
+group posts had about 2,000 views and brought no followers. So: two reels, which
+Facebook shows to people who do not follow the page, and a short question at noon, so the
+page moves twice a day. No links. Questions have no picture. **Not scheduled yet.**
+
+| Date | Post | File |
+|---|---|---|
+| Sat 26 Dec, evening | R1. Most afraid of fireworks (reel, then pin it) | `video/fireworks-most-afraid.mp4` |
+| Sun 27 Dec, 12 noon | Q1. The name | none |
+| Mon 28 Dec, 12 noon | R2. Least afraid of fireworks (reel) | `video/fireworks-least-afraid.mp4` |
+| Tue 29 Dec, 12 noon | Q2. The bed | none |
+| Wed 30 Dec, 12 noon | Q3. The first dog | none |
+| Sat 2 Jan, 12 noon | Q4. The word | none |
+| Sun 3 Jan, 12 noon | Q5. The surprise | none |
+
+**R1**
+
+> Which dogs are most afraid of fireworks? Watch it count down to number one.
+>
+> 13,715 dogs, as told by their owners in Finland. Is yours in the ten?
+
+**R2**
+
+> And the calmest dogs on New Year's Eve? Number one may be snoring on your sofa.
+>
+> 13,715 dogs, as told by their owners in Finland. Does yours sleep through it?
+
+**Q1**
+
+> What is your dog called, and who chose the name?
+
+**Q2**
+
+> Where does your dog sleep: own bed, your bed, or your bed while you get the edge?
+
+**Q3**
+
+> Which breed was your very first dog? And would you have the same one again?
+
+**Q4**
+
+> Which word can nobody say out loud in your house because of the dog?
+
+**Q5**
+
+> What surprised you most about your breed once you lived with one?
+
+The reels are made by `scripts/video_countdown.py`, from `src/data/firework-fear.json`.
+It also takes the thunder file. **Judge on 11 January:** if a reel gets more than 500 views,
+make the thunder pair. If the noon questions average under two comments, stop them.
+
 ## Getting followers
 
 1. **Invite friends** from the page (the "..." or "Invite friends" button). It is the quickest start.
