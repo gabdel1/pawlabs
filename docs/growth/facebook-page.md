@@ -50,6 +50,26 @@ whose rules ban self-promotion; Cocker Spaniel Group and Cocker Spaniel
 Skip Labrador Lovers Group (298,000), whose rules ban promotion and outside pages; Types
 Of Dogs In The World, which is puppy adverts; and Dog Cat Lovers Community, which is quiet.
 
+Fireworks cards before New Year's Eve, one per breed, no link:
+
+| Group | Members | Status |
+|---|---|---|
+| Golden Retriever Lovers (`1457143294481325`) | 350,600 | Sent 26 December, waiting for an admin |
+| Jack Russell (`818958473071158`) | 194,000 | Live 26 December, approved within minutes |
+| German Shepherd Lover Club (`284049824275540`) | 100,500 | Sent 26 December, waiting for an admin |
+| Labrador retriever family (`929571352210294`) | 73,900 | Sent 26 December, waiting for an admin |
+| French bulldog Lover Community (`641822890557551`) | 55,500 | Sent 26 December, waiting for an admin |
+
+Skip Golden Retriever Owners (`goldenretrieverowners`), which bans posts from other pages;
+German Shepherd Community, where only admins promote; and French Bulldog Lovers World,
+which bans self-promotion. These give pages no post box: German Shepherd Owners, German
+Shepherds Family, Golden Retriever lovers (`goldenlover`), Jack Russell Lovers, and the
+French Bulldog groups `353625223740941`, `7138117442873230`, `971704870368960` and
+`989481682452191`.
+
+**Answering comments:** like or heart them. Reply only when it is needed, for example when
+a dog is suffering or somebody asks a question, and leave time between replies.
+
 **What the first day showed (25 December):** 627 views, all from people who do not follow
 the page, and no new followers. About 555 of the views were on pictures. The Corgi card got
 13 commenters in six hours; the video had no comments and was watched for about five
