@@ -2,6 +2,12 @@
 
 Written 30 November 2026, from fifteen days of server logs and Search Console.
 
+
+**Count everything at once:** `npx tsx scripts/growth-report.ts` prints visitors by source, tagged
+links, printable downloads and breed page visitors who opened a head-to-head, each against
+its target. It also saves the daily totals on the server, because the logs go back only two
+weeks: run it at least every ten days. Visits by the owner are counted too, so the first
+Facebook numbers include our own checks.
 ## Where things stood
 
 | | |

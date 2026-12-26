@@ -1,0 +1,129 @@
+/**
+ * Counts real visitors for the tests in docs/growth/plan-2026-12-24.md.
+ *
+ *   npx tsx scripts/growth-report.ts [--days=14] [--dry]
+ *
+ * The server keeps two weeks of logs, so each run saves the daily totals to
+ * /var/backups/pawlabs/growth-counts.json. Run it at least every ten days.
+ * Only totals are saved, never an address or a browser name.
+ *
+ * A visitor is one address and browser on one day that opened a page and then
+ * loaded a file for it, which most robots do not. Robots that say so and this
+ * server's own checks are left out. The owner's visits are not.
+ */
+import fs from 'node:fs';
+import os from 'node:os';
+import readline from 'node:readline';
+import { spawn } from 'node:child_process';
+
+const LOGS = '/var/log/nginx';
+const STORE = '/var/backups/pawlabs/growth-counts.json';
+const args = process.argv.slice(2);
+const DAYS = Number(args.find((a) => a.startsWith('--days='))?.slice(7) ?? 14);
+const DRY = args.includes('--dry');
+
+const LINE = /^(\S+) \S+ \S+ \[(\d+)\/(\w+)\/(\d+):[^\]]+\] "(\S+) (\S+)[^"]*" (\d+) \S+ "([^"]*)" "([^"]*)"/;
+const ROBOT = /bot|crawl|spider|slurp|facebookexternalhit|meta-|preview|curl|wget|python|headless|node|axios|go-http|java\/|scan|monitor|uptime|lighthouse/i;
+const MONTHS = 'JanFebMarAprMayJunJulAugSepOctNovDec';
+const SOURCES: [RegExp, string][] = [
+  [/(^|\.)google\./, 'Google'], [/(^|\.)bing\./, 'Bing'], [/chatgpt\.com|openai\.com/, 'ChatGPT'],
+  [/duckduckgo\./, 'DuckDuckGo'], [/facebook\.|fb\./, 'Facebook'], [/pinterest\./, 'Pinterest'], [/reddit\./, 'Reddit'],
+];
+
+interface Visitor { first?: string; pages: string[]; loaded: boolean; tags: Set<string>; files: Set<string> }
+interface Day { lines: number; visitors: number; sources: Record<string, number>; tags: Record<string, number>; downloads: Record<string, number>; googleBreed: number; googleBreedToCompare: number }
+
+const own = new Set(['127.0.0.1', '::1', ...Object.values(os.networkInterfaces()).flat().map((n) => n!.address)]);
+const lines: Record<string, number> = {};
+const seen = new Map<string, Visitor>();
+
+function source(url: URL, referrer: string): string {
+  const tag = url.searchParams.get('from');
+  if (tag?.startsWith('fb')) return 'Facebook';
+  if (/chatgpt/.test(url.searchParams.get('utm_source') ?? '')) return 'ChatGPT';
+  let host = '';
+  try { host = new URL(referrer).hostname; } catch { return tag ? `tag ${tag}` : 'Direct or unknown'; }
+  if (host.endsWith('pawlabs.org')) return 'Direct or unknown';
+  return SOURCES.find(([re]) => re.test(host))?.[1] ?? 'Other sites';
+}
+
+// Oldest first, so that the first page of a visit really is the first.
+const files = fs.readdirSync(LOGS).filter((f) => /^access\.log/.test(f))
+  .sort((a, b) => Number(b.match(/\d+/)?.[0] ?? 0) - Number(a.match(/\d+/)?.[0] ?? 0));
+const cat = spawn('zcat', ['-f', ...files.map((f) => `${LOGS}/${f}`)]);
+for await (const line of readline.createInterface({ input: cat.stdout })) {
+  const m = LINE.exec(line);
+  if (!m) continue;
+  const [, ip, d, mon, y, method, target, status, referrer, agent] = m;
+  const day = `${y}-${String(MONTHS.indexOf(mon) / 3 + 1).padStart(2, '0')}-${d}`;
+  lines[day] = (lines[day] ?? 0) + 1;
+  if (method !== 'GET' || !/^(200|206|304)$/.test(status) || own.has(ip) || agent.length < 20 || ROBOT.test(agent)) continue;
+  let url: URL;
+  try { url = new URL(target, 'https://pawlabs.org'); } catch { continue; }
+  const key = `${day} ${ip} ${agent}`;
+  let v = seen.get(key);
+  if (!v) seen.set(key, (v = { pages: [], loaded: false, tags: new Set(), files: new Set() }));
+  const file = /\.[a-z0-9]{2,5}$/i.test(url.pathname);
+  if (file) {
+    if (referrer.startsWith('https://pawlabs.org')) v.loaded = true;
+    const pdf = /^\/downloads\/pawlabs-(.+?)-(a4|letter)\.pdf$/.exec(url.pathname);
+    if (pdf) v.files.add(pdf[1]);
+  } else {
+    v.first ??= source(url, referrer);
+    v.pages.push(url.pathname);
+    const tag = url.searchParams.get('from');
+    if (tag && /^[a-z0-9-]{2,30}$/.test(tag)) v.tags.add(tag);
+  }
+}
+
+const add = (o: Record<string, number>, k: string) => { o[k] = (o[k] ?? 0) + 1; };
+const days: Record<string, Day> = {};
+for (const [day, n] of Object.entries(lines))
+  days[day] = { lines: n, visitors: 0, sources: {}, tags: {}, downloads: {}, googleBreed: 0, googleBreedToCompare: 0 };
+for (const [key, v] of seen) {
+  if (!v.loaded || !v.pages.length) continue;
+  const day = days[key.slice(0, 10)];
+  day.visitors++;
+  add(day.sources, v.first!);
+  v.tags.forEach((t) => add(day.tags, t));
+  v.files.forEach((f) => add(day.downloads, f));
+  if (v.first === 'Google' && /^\/breeds\/./.test(v.pages[0])) {
+    day.googleBreed++;
+    if (v.pages.some((p) => /-vs-/.test(p) && p.startsWith('/compare/'))) day.googleBreedToCompare++;
+  }
+}
+
+// A day half gone from the logs has fewer lines than when it was saved whole: keep the fuller count.
+const store: Record<string, Day> = fs.existsSync(STORE) ? JSON.parse(fs.readFileSync(STORE, 'utf8')) : {};
+for (const [day, now] of Object.entries(days)) if (!store[day] || now.lines >= store[day].lines) store[day] = now;
+if (!DRY) {
+  const sorted = Object.fromEntries(Object.entries(store).sort());
+  fs.writeFileSync(`${STORE}.tmp`, JSON.stringify(sorted, null, 1), { mode: 0o600 });
+  fs.renameSync(`${STORE}.tmp`, STORE);
+}
+
+const sum = (pick: (d: Day) => Record<string, number>, over = Object.values(store)) => {
+  const t: Record<string, number> = {};
+  for (const d of over) for (const [k, n] of Object.entries(pick(d))) t[k] = (t[k] ?? 0) + n;
+  return Object.entries(t).sort((a, b) => b[1] - a[1]);
+};
+const show = (rows: [string, number][]) => rows.map(([k, n]) => `${k} ${n}`).join(', ') || 'none';
+const recent = Object.entries(store).sort().slice(-DAYS);
+const known = (d: Day) => Object.entries(d.sources).reduce((t, [k, n]) => t + (k === 'Direct or unknown' ? 0 : n), 0);
+
+console.log(`Day          Known source  Direct  Where from`);
+for (const [day, d] of recent)
+  console.log(`${day}  ${String(known(d)).padStart(12)}  ${String(d.sources['Direct or unknown'] ?? 0).padStart(6)}  ${show(Object.entries(d.sources).filter(([k]) => k !== 'Direct or unknown').sort((a, b) => b[1] - a[1]))}`);
+const total = recent.reduce((t, [, d]) => t + known(d), 0);
+console.log(`\nFrom a known source: ${(total / recent.length).toFixed(1)} a day over ${recent.length} days (5.6 when the plan was made)`);
+
+const all = Object.values(store);
+const plan = Object.entries(store).filter(([d]) => d >= '2026-12-24').map(([, d]) => d);
+const count = (rows: [string, number][], test: (k: string) => boolean) => rows.filter(([k]) => test(k)).reduce((t, [, n]) => t + n, 0);
+const tags = sum((d) => d.tags, plan);
+const downloads = sum((d) => d.downloads, all);
+console.log(`Facebook links:      ${count(tags, (k) => k.startsWith('fb'))} of 30 (${show(tags.filter(([k]) => k.startsWith('fb')))})`);
+console.log(`Other tagged links:  ${show(tags.filter(([k]) => !k.startsWith('fb')))}`);
+console.log(`Puppy plan:          ${count(downloads, (k) => k === 'puppy-plan')} of 30 downloads`);
+console.log(`Fireworks night:     ${count(downloads, (k) => k === 'fireworks-night')} downloads`);
+console.log(`Google to a breed:   ${plan.reduce((t, d) => t + d.googleBreed, 0)} of 40 visitors, ${plan.reduce((t, d) => t + d.googleBreedToCompare, 0)} opened a head-to-head`);
