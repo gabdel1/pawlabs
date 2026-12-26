@@ -130,8 +130,8 @@ needs a vet, who can prescribe something before the night. The guide is
 https://pawlabs.org/guides/dogs-and-fireworks (add the same `?from=` tag).
 Don't give medical advice yourself.
 
-**Are you selling something?** The site is free to read. Some of its other pages
-have affiliate links, which pay a commission; the page you linked to has none.
+**Are you selling something?** No. The site is free to read, and at the moment it has no
+affiliate links.
 
 ## When to stop
 

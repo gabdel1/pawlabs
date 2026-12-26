@@ -27,9 +27,26 @@ The breed race video, 25 December 2026 (also on the page as a reel):
 | Life with Labs | 76,100 | Joined, pages cannot post |
 | Dogs Lovers Group | 164,800 | Joined, pages cannot post |
 
-Next, all showing a post box and no rules: French bulldog lover (141,900,
-groups/335469679334075), Labrador Retriever (67,600, groups/771790738418162), Dog Lover
-2025 (43,800, groups/277368055049106), Dog Breeds (3,800, groups/1284597805508870).
+Second round, just after midnight on 26 December:
+
+| Group | Members | Status an hour later or less |
+|---|---|---|
+| French bulldog lover (`335469679334075`) | 141,900 | Published |
+| Labrador Retriever (`771790738418162`) | 67,700 | Published |
+| Dog Lover 2025 (`277368055049106`) | 43,800 | Waiting for an admin |
+| Poodle Owners (`193201317163099`) | 135,500 | Waiting for an admin |
+| Cocker Spaniel Family (`cockerspanielfamily`) | 32,200 | Waiting for an admin |
+
+The four waiting from the 25th, and Samoyed Owners, were still waiting then.
+
+Each breed group got an opening line about its own breed, worked out from
+`docs/growth/video/`. Breeds left to try: German Shepherd, Golden Retriever, Rottweiler,
+Beagle, Dachshund, Yorkshire Terrier.
+
+Skip Dog Breeds (`1284597805508870`, joined), which is full of unrelated news posts; The
+Beauty of German Shepherds (`484067376010582`) and Life is better with Cocker Spaniel,
+whose rules ban self-promotion; Cocker Spaniel Group and Cocker Spaniel
+(`606810615724820`), which give pages no post box.
 Skip Labrador Lovers Group (298,000), whose rules ban promotion and outside pages; Types
 Of Dogs In The World, which is puppy adverts; and Dog Cat Lovers Community, which is quiet.
 
