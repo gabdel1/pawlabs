@@ -2,8 +2,11 @@
 
 The page is https://pawlabs.org/guides/zurich-and-new-york-dogs. Offer it once
 to each city's project gallery, by 31 January 2027: New York aims to review
-projects in February, May, August and November. You submit both yourself, and
-nothing has been sent. Read the page and check a few numbers first.
+projects in February, May, August and November.
+
+**Status:** New York's form was submitted on 26 December 2026, with PawLabs as the contact name
+and contact@pawlabs.org as the email. The decision comes by email. Keep the page online while
+they review it. Zurich's email has not been sent.
 
 ## New York: https://www.nyc.gov/opendata/get-started/gallery/submit-a-project
 
@@ -51,6 +54,10 @@ The page leads to an Airtable form, read on 26 December 2026. These are its fiel
 **Shared at Open Data Week before:** leave empty
 
 **Did you use AI:** Yes
+
+**How did you use AI?** (this question appears after answering Yes)
+
+> Claude, an AI assistant, wrote the counting script, proposed the counting rules, drafted the findings and the text, and drew the chart. The figures come from running the script on the two registers, not from the AI itself, and anyone can rerun it. The owner of PawLabs reviews the pages it publishes.
 
 **Tags, method:** Python, Visualization, AI. **Tags, topic:** Health, the city's own category for the
 data set. **Other tags:** Dogs, Pets
