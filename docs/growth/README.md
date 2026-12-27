@@ -118,6 +118,7 @@ put the puppy plan back on top then.
 Its Pinterest pin is `public/pins/fireworks-night.jpg`, drawn by the same script with `--pin`. Upload
 `pinterest/printable-pins.csv` for both printables: the fireworks pin has no date, so it goes out at once, and the puppy
 plan follows on 2 January. Uploaded on 26 December 2026.
+The fireworks pin has been live since 27 December 2026. The Pinterest profile got the new logo and the TikTok bio the same day.
 
 ## Most popular breeds by year (26 December 2026)
 
