@@ -23,6 +23,12 @@ afternoon for the US. The aim is comments. Times are Morocco time. Pictures come
 | Wed 6 Jan, 6 PM | P4. Not a terrier | `puzzle-4-not-a-terrier.png` | Tibetan Terrier |
 | Fri 8 Jan, 6 PM | The Toller | see `facebook-plan.md` | answered on 10 January |
 
+All four were scheduled on 27 December. Each answer goes under its puzzle as a comment the
+next evening: 29 and 31 December, 2 and 7 January.
+
+When scheduling, Facebook sometimes asks to add a "Call Now" button after the last click.
+Choose "Not now", or the post is not saved. Always check the Scheduled list afterwards.
+
 ## The posts
 
 **P1**
