@@ -1,5 +1,6 @@
 /**
- * /data/breed-trait-scores.csv — every published breed's 14 trait scores.
+ * /data/breed-trait-scores.csv — every published breed's trait scores, without
+ * child-friendliness, which is the American Kennel Club's rating converted.
  *
  * Generated at build from the same records as the profile pages, so the file
  * and the site always agree. Linked from /data/breed-trait-rankings.

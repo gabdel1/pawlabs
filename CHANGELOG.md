@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-27 — Child-friendly scores leave the free download
+
+- `/data/breed-trait-scores.csv` no longer has the `child_friendly` column. It is the American Kennel Club's rating converted, so it is not ours to license. The scores still show on the site. `scripts/check-trait-csv.ts` fails if the column comes back.
+- The About page, the Affiliate Disclosure, `llms.txt` and the note under comparisons now say which scores use the AKC's ratings. The About page used to say all 14 were checked against them.
+
 ## 2026-12-27 — The rankings page says where the scores come from
 
 - `/data/breed-trait-rankings` now names the American Kennel Club as the source of the child-friendly score, which is a direct conversion of its rating (1 → 2, 3 → 6, 4 → 7, 5 → 8). Checked for all 200 breeds the AKC rates; the Jack Russell Terrier is the exception.

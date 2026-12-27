@@ -140,8 +140,15 @@ const csvCell = (v: unknown) => {
 /** snake_case column names, so the file opens cleanly in any tool. */
 const column = (key: string) => key.replace(/[A-Z]/g, (c) => `_${c.toLowerCase()}`);
 
+/**
+ * Not in the download: child-friendliness is a direct conversion of the
+ * American Kennel Club's rating, so it is not ours to license for reuse.
+ */
+export const NOT_IN_CSV = new Set(['childFriendly']);
+export const CSV_TRAITS = SHOWN_TRAITS.filter((t) => !NOT_IN_CSV.has(t.key));
+
 export function scoresCsv(breeds: ScoredBreed[], site = 'https://pawlabs.org'): string {
-  const header = ['breed', 'slug', 'profile_url', 'breed_group', 'size', ...SHOWN_TRAITS.map((t) => column(t.key))];
+  const header = ['breed', 'slug', 'profile_url', 'breed_group', 'size', ...CSV_TRAITS.map((t) => column(t.key))];
   const rows = [...breeds]
     .sort((a, b) => a.name.localeCompare(b.name))
     .map((b) => [
@@ -150,7 +157,7 @@ export function scoresCsv(breeds: ScoredBreed[], site = 'https://pawlabs.org'): 
       `${site}/breeds/${b.slug}`,
       b.breedGroup ?? '',
       b.size ?? '',
-      ...SHOWN_TRAITS.map((t) => t.value(b.traits) ?? ''),
+      ...CSV_TRAITS.map((t) => t.value(b.traits) ?? ''),
     ]);
   return [header, ...rows].map((r) => r.map(csvCell).join(',')).join('\n') + '\n';
 }

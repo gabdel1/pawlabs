@@ -1,7 +1,7 @@
 ---
 /**
  * /data/breed-trait-rankings — the highest and lowest ten breeds on each of
- * the 14 traits, the method behind the scores, and the full dataset as CSV.
+ * the 14 traits, the method behind the scores, and 13 of the scores as CSV.
  *
  * Built from the same breed records as the profile pages. The "last updated"
  * date is the sitemap's lastmod for this URL (scripts/compute-lastmod.ts), so
@@ -11,7 +11,7 @@ import fs from 'node:fs';
 import ContentPage from '../../layouts/ContentPage.astro';
 import { getBreeds } from '../../lib/payload';
 import { SITE_URL } from '../../lib/seo';
-import { assertFullDataset, rankTraits, SHOWN_TRAITS, traitPageFor, type RankedEntry } from '../../lib/trait-rankings';
+import { assertFullDataset, CSV_TRAITS, rankTraits, traitPageFor, type RankedEntry } from '../../lib/trait-rankings';
 
 const breeds = await getBreeds();
 assertFullDataset(breeds);
@@ -41,11 +41,11 @@ const datasetLd = JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'Dataset',
   name: 'PawLabs dog breed trait scores',
-  description: `Scores from 1 to 10 on 14 traits — ${SHOWN_TRAITS.map((t) => t.label).join(', ')} — for ${breeds.length} dog breeds, with the highest and lowest ten breeds on each trait.`,
+  description: `Scores from 1 to 10 on ${CSV_TRAITS.length} traits — ${CSV_TRAITS.map((t) => t.label).join(', ')} — for ${breeds.length} dog breeds.`,
   url: `${SITE_URL}${PATH}`,
   creator: { '@type': 'Organization', name: 'PawLabs', url: SITE_URL },
   ...(updated ? { dateModified: updated } : {}),
-  variableMeasured: SHOWN_TRAITS.map((t) => t.label),
+  variableMeasured: CSV_TRAITS.map((t) => t.label),
   license: 'https://creativecommons.org/licenses/by/4.0/',
   sameAs: [
     'https://github.com/gabdel1/dog-breed-trait-scores',
@@ -62,9 +62,9 @@ const datasetLd = JSON.stringify({
 <ContentPage
   title="Dog breed trait rankings"
   metaTitle={`Dog Breed Trait Rankings: 14 Traits, ${breeds.length} Breeds | PawLabs`}
-  description={`The highest and lowest ten dog breeds on 14 traits, from trainability to shedding, across ${breeds.length} breeds. How the scores are made, and the full dataset as CSV.`}
+  description={`The highest and lowest ten dog breeds on 14 traits, from trainability to shedding, across ${breeds.length} breeds. How the scores are made, and the scores as CSV.`}
   canonicalUrl={PATH}
-  lede={`Every breed we profile is scored from 1 to 10 on the same 14 traits. Here are the ten highest and ten lowest on each, across all ${breeds.length} breeds — with how the scores are made, and every score as a download.`}
+  lede={`Every breed we profile is scored from 1 to 10 on the same 14 traits. Here are the ten highest and ten lowest on each, across all ${breeds.length} breeds — with how the scores are made, and the scores as a download.`}
   updated={updated}
   jsonLd={[datasetLd]}
   toc={toc}
@@ -158,21 +158,22 @@ const datasetLd = JSON.stringify({
   <h2 id="download">Download the data</h2>
   <p>
     <a href={CSV} download="pawlabs-breed-trait-scores.csv">pawlabs-breed-trait-scores.csv</a> has
-    one row per breed: name, profile URL, breed group, size and all 14 scores. It is generated from
+    one row per breed: name, profile URL, breed group, size and 13 of the 14 scores. The
+    child-friendly score is left out because it is the AKC's rating converted. The file is generated from
     the same records as the breed profiles each time the site is built, so it always matches them.
   </p>
   <p>
     The data is free to use, including commercially, under the
     <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">Creative Commons Attribution 4.0</a>
-    licence. The one condition is credit: name PawLabs and link to this page. The child-friendly
-    column restates the AKC's ratings, so please credit the American Kennel Club for that column too.
+    licence. The one condition is credit: name PawLabs and link to this page.
   </p>
   <p>
     An older copy, from 30 November 2026, is also on
     <a href="https://github.com/gabdel1/dog-breed-trait-scores" rel="noopener">GitHub</a> and
     <a href="https://www.kaggle.com/datasets/abderrahimgadmy/dog-breed-trait-scores-201-breeds-14-traits" rel="noopener">Kaggle</a>.
     It was made before the child-friendly, energy, shedding and barking scores were checked against the
-    AKC's ratings, so those four columns differ. The file on this page is the current one.
+    AKC's ratings, so its child-friendly column is our own earlier rating and the other three columns
+    differ. The file on this page is the current one.
   </p>
 </ContentPage>
 
