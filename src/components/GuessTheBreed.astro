@@ -19,11 +19,9 @@ interface Props {
   names: Record<string, string>;
 }
 const { names } = Astro.props;
-/** `ai` marks our own AI-made picture; the rest are real dogs with a credit. */
-type Photo = { by: string; ai?: boolean; licence?: string; licenceUrl?: string; page?: string };
-const dogs = game.dogs.map((d) => ({ ...d, photo: d.photo as Photo })).map((d) => ({
+const dogs = game.dogs.map((d) => ({
   s: d.slug, i: d.image, w: d.width, h: d.height, q: d.hint, f: d.fact,
-  c: d.lookalikes, b: d.photo.by, l: d.photo.licence, u: d.photo.page,
+  c: d.lookalikes,
 }));
 const used = new Set(dogs.flatMap((d) => [d.s, ...d.c]));
 const data = { dogs, names: Object.fromEntries([...used].map((s) => [s, names[s]])) };
@@ -165,11 +163,7 @@ const data = { dogs, names: Object.fromEntries([...used].map((s) => [s, names[s]
       profile.href = `/breeds/${dog.s}?from=game`;
       profile.textContent = `Read the ${names[dog.s]} profile`;
       const credit = $('credit');
-      if (dog.u) {
-        const a = document.createElement('a');
-        a.href = dog.u; a.rel = 'noopener'; a.target = '_blank'; a.textContent = dog.b;
-        credit.replaceChildren('Photo: ', a, `, ${dog.l}, retouched`);
-      } else credit.textContent = 'Picture: PawLabs, made with an AI tool';
+      credit.textContent = 'Picture: PawLabs, made with an AI tool';
       next.textContent = at === 4 ? 'See my score' : 'Next dog';
       answer.hidden = false;
       next.focus({ preventScroll: true });
@@ -298,7 +292,7 @@ const data = { dogs, names: Object.fromEntries([...used].map((s) => [s, names[s]
   .gb-answer { margin-top: 1rem; }
   .gb-verdict { font-family: var(--font-display); font-weight: 800; font-size: 1.2rem; color: var(--color-ink); }
   .gb-panel .gb-links { margin: 0.35rem 0 0.9rem; }
-  .gb-links a, .gb-credit a { color: var(--color-brand-700); text-decoration: underline; text-underline-offset: 3px; }
+  .gb-links a { color: var(--color-brand-700); text-decoration: underline; text-underline-offset: 3px; }
   .gb-links a { font-weight: 700; }
   .gb-main, .gb-second { padding: 0.85rem 1.6rem; border-radius: 999px; font-weight: 700; cursor: pointer; }
   .gb-main { background: var(--color-ink); color: #fff; }

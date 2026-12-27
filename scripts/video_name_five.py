@@ -1,10 +1,10 @@
-"""A 24-second upright "name all five" video: five real dogs as shadows, easy to expert, each one lit up with its name.
+"""A 24-second upright "name all five" video: five dogs as shadows, easy to expert, each one lit up with its name.
 
     python3 scripts/video_name_five.py logo.png Outfit.ttf out.mp4 "Easy=corgi.png=Pembroke Welsh Corgi" ... (five)
     ... out.png --at=5     one frame only
 
-The pictures are dogs on a transparent background, cut from free photos (credits in
-src/data/guess-the-breed.json). The answers are in the video, so no answer comment is needed.
+The pictures are dogs on a transparent background, made for the game
+(public/games/dogs). The answers are in the video, so no answer comment is needed.
 Needs Pillow, numpy and ffmpeg, which the live server does not have: run it elsewhere.
 Words stay between y 285 and 1500, so nothing is lost in a 4:5 crop or under Facebook's buttons.
 """

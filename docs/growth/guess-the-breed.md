@@ -15,15 +15,15 @@ Tags: `fb-game` is the link in the Facebook puzzle answers, `share-game` is a sh
 
 ## The dogs
 
-40 dogs, so eight days pass before one comes back. 25 are real dogs, most of them from one Swedish dog show, photographed side-on by the venue, Svenska Mässan, and shared on Wikimedia Commons under CC BY 2.0. That licence needs the credit and the note that we retouched the photos, so keep both. The other 15 are our own AI-made pictures, marked `"ai": true`. The page says how many there are and names them.
+40 dogs, so eight days pass before one comes back. All the pictures are our own side views, made with Higgsfield from the breed photos on our breed pages. The page says they are made with AI and are not photos of real dogs. The first version, live for a few hours, used real photos from a Swedish dog show; the owner asked for the generated set on the same day.
 
 **The rule for choosing a dog:** you must be able to tell the breed from its black outline alone. On 27 December we took out 16 dogs that failed this (Rottweiler, Great Dane, Dalmatian, Rhodesian Ridgeback and other plain short-coated shapes, the sighthounds that look like the Whippet, and blobs such as the Havanese), and replaced a clipped Komondor with one in full cords.
 
 To add one:
 
 1. Pick a breed with a clear outline: ears, muzzle, tail, coat or legs that no common breed shares. The head should be in profile or show both ears.
-2. Use a real photo of the whole dog from the side, under CC0, CC BY or public domain, and check the licence on its page. If there is none, make a side view from our own breed photo and mark it `"photo": {"by": "PawLabs", "ai": true}`.
-3. Clean a real photo with an AI image editor (we used gpt_image_2_6 in Higgsfield, edit mode, transparent background, about 1.25 credits a dog). Ask for the same dog, pose and markings, with the background, lead and collar removed. Put the result next to the original and redo it if the dog has changed.
+2. Make a side view in Higgsfield with gpt_image_2_6 (edit mode, 1k, quality high, transparent background, about 1.25 credits). Use our own breed photo as the reference, and describe the breed standard in the prompt: proportions, head, ears, coat and trim, tail.
+3. Check it against the breed standard: four legs, the right ears, the right tail. Redo it if anything is wrong.
 4. Turn the picture solid black and look at it. If you can't name the breed, don't use it.
 5. Save it as WebP in `public/games/dogs`, at most 900 by 680, with a random name that does not give the breed away. Use a new name whenever a picture changes, or browsers keep showing the old one.
 6. Add it to `src/data/guess-the-breed.json`. The hint and the fact must come from our own profile of the breed. The three wrong answers must have a clearly different shape: never a near twin such as Norfolk for Norwich, or Maltese for Havanese.

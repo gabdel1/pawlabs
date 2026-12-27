@@ -148,19 +148,19 @@ Answer, the next evening:
 
 ## Name all five
 
-Twenty-four seconds, five real dogs from easy to expert. Each one lights up with its name, so
+Twenty-four seconds, five dogs from easy to expert. Each one lights up with its name, so
 there is no hint and no answer to post later. The last card names pawlabs.org, for the
 [daily game](guess-the-breed.md). Made in seconds with `scripts/video_name_five.py`; 30 of the
-game's 40 dogs are still unused.
+game's 40 dogs are still unused. The dogs are the game's own AI-made pictures, so never call them real.
 
-| Proposed, not yet approved | Video | Dogs |
+| Approved 27 December | Video | Dogs |
 |---|---|---|
 | Sun 3 Jan: TikTok and YouTube 8 PM, Facebook and Instagram 9 PM | `video/name-five.mp4` | Pembroke Welsh Corgi, Afghan Hound, Bichon Frise, Basenji, Cirneco dell'Etna |
-| Sun 10 Jan: the same times | `video/name-five-2.mp4` | Dachshund, Chow Chow, Boston Terrier, Kerry Blue Terrier, Schipperke |
+| Sun 10 Jan: the same times | `video/name-five-2.mp4` | Dachshund, Chow Chow, Boston Terrier, Kerry Blue Terrier, Cesky Terrier |
 
 **3 January**
 
-> Five real dogs, only their shadows. The first is easy. The last is for experts.
+> Five dogs, only their shadows. The first is easy. The last is for experts.
 >
 > How many did you get?
 
@@ -175,7 +175,7 @@ First comment, Facebook only:
 > Five new shadows every day, the same five for everyone: https://pawlabs.org/games/guess-the-breed?from=fb-game
 
 On Instagram, TikTok and YouTube, end the caption with "Five new ones every day on pawlabs.org.
-Photos: Svenska Mässan, CC BY 2.0, retouched." and the usual hashtags. The video carries the credit too.
+Pictures made with AI." and the usual hashtags. The video says so too.
 
 ## Photos
 
