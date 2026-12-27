@@ -12,8 +12,14 @@ export const SITE_NAME = 'PawLabs';
 /** Monitored inbox. Affiliate networks and ad reviewers do send test mail here. */
 export const CONTACT_EMAIL = 'contact@pawlabs.org';
 
-/** The site's own Facebook page. Linked from the footer and named in the Organization data. */
-export const FACEBOOK_URL = 'https://www.facebook.com/pawlabs.org';
+/** The site's own accounts. Linked from the footer and named in the Organization data. */
+export const SOCIAL_LINKS = [
+  { label: 'Facebook', href: 'https://www.facebook.com/pawlabs.org' },
+  { label: 'Instagram', href: 'https://www.instagram.com/pawlabsorg/' },
+  { label: 'TikTok', href: 'https://www.tiktok.com/@pawlabsorg' },
+  { label: 'YouTube', href: 'https://www.youtube.com/@pawlabsorg' },
+  { label: 'Pinterest', href: 'https://www.pinterest.com/pawlabs_org/' },
+];
 
 /**
  * Google Search Console HTML-tag verification token — the value from the
