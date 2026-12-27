@@ -78,7 +78,7 @@ Advert settings filled in on 27 December: page visits and follows, United States
 interested in dogs, Facebook only, $2 a day for 5 days ($10). Reels have no "engagement" goal.
 Stop it if the first $4 brings fewer than four comments from other people.
 
-The next one after these is needed by 10 January. Made with `scripts/video_guess_breed.py`, which needs a
+The two "name all five" videos below cover 3 and 10 January; the next after them is needed by 13 January. The single-dog ones are made with `scripts/video_guess_breed.py`, which needs a
 machine with Pillow and ffmpeg. Choose photos that show the whole dog from the side, with
 nothing in front of it: leads, fences and long grass spoil the shadow.
 
@@ -145,6 +145,37 @@ Answer, the next evening:
 **Facebook only** (the link can't be clicked on Instagram, TikTok or YouTube), a last line after a blank one:
 
 > More shadows to guess, five new ones every day: https://pawlabs.org/games/guess-the-breed?from=fb-game
+
+## Name all five
+
+Twenty-four seconds, five real dogs from easy to expert. Each one lights up with its name, so
+there is no hint and no answer to post later. The last card names pawlabs.org, for the
+[daily game](guess-the-breed.md). Made in seconds with `scripts/video_name_five.py`; 30 of the
+game's 40 dogs are still unused.
+
+| Proposed, not yet approved | Video | Dogs |
+|---|---|---|
+| Sun 3 Jan: TikTok and YouTube 8 PM, Facebook and Instagram 9 PM | `video/name-five.mp4` | Pembroke Welsh Corgi, Afghan Hound, Bichon Frise, Basenji, Cirneco dell'Etna |
+| Sun 10 Jan: the same times | `video/name-five-2.mp4` | Dachshund, Chow Chow, Boston Terrier, Kerry Blue Terrier, Schipperke |
+
+**3 January**
+
+> Five real dogs, only their shadows. The first is easy. The last is for experts.
+>
+> How many did you get?
+
+**10 January**
+
+> Five more shadows, from easy to experts only. Kennel club judges may skip to number five.
+>
+> How far did you get?
+
+First comment, Facebook only:
+
+> Five new shadows every day, the same five for everyone: https://pawlabs.org/games/guess-the-breed?from=fb-game
+
+On Instagram, TikTok and YouTube, end the caption with "Five new ones every day on pawlabs.org.
+Photos: Svenska Mässan, CC BY 2.0, background removed." and the usual hashtags. The video carries the credit too.
 
 ## Photos
 
