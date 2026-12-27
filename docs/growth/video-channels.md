@@ -95,6 +95,16 @@ hand after each puzzle goes live.
 >
 > Sources: Ghirlanda, Acerbi and Herzog (figshare, 2013) to 2005; American Kennel Club from 2006.
 
+**The puzzles**: the title is the Facebook text from facebook-puzzles.md. The description:
+
+> The shadow of a real dog, and a five-second clock.
+>
+> More about dog breeds: https://pawlabs.org/breeds?from=youtube
+
+On TikTok, the Facebook text plus `#dogsoftiktok #guessthebreed #dogbreeds #dogfacts`. On both,
+the hint goes in the first comment and the answer in a comment the next evening. The Bull Terrier
+answer waits until the Facebook advert ends on 1 January.
+
 Not made for children. No paid promotion.
 
 ## Replies
@@ -111,7 +121,16 @@ As on Facebook: answer people who name a breed with `scripts/breed-reply.py`, li
 | 28 Dec, 20:00 | YouTube | V2 | Scheduled: https://youtube.com/shorts/DwUbzTQL9e8 |
 | 30 Dec, 20:00 | TikTok | V3 | Scheduled |
 | 30 Dec, 20:00 | YouTube | V3 | Scheduled: https://youtube.com/shorts/yE4eEVv46aU |
+| 31 Dec, 20:00 | TikTok | Bull Terrier puzzle | Scheduled |
+| 31 Dec, 20:00 | YouTube | Bull Terrier puzzle | Scheduled: https://youtube.com/shorts/oXJJaHdLRsI |
+| 2 Jan, 20:00 | TikTok | Leonberger puzzle | Scheduled |
+| 2 Jan, 20:00 | YouTube | Leonberger puzzle | Scheduled: https://youtube.com/shorts/SgrT9p9pvoM |
+| 5 Jan, 20:00 | TikTok | Saluki puzzle | Scheduled |
+| 5 Jan, 20:00 | YouTube | Saluki puzzle | Scheduled: https://youtube.com/shorts/h-7zE-TV3jk |
+| 8 Jan, 20:00 | TikTok | Doberman puzzle | Scheduled |
+| 8 Jan, 20:00 | YouTube | Doberman puzzle | Scheduled: https://youtube.com/shorts/pmZyArm780k |
 
 YouTube Studio opens whichever channel is active. Switch to PawLabs before uploading, and
 back to the owner's channel afterwards. On TikTok, wait for "Content check lite" to finish
-before scheduling: before that, the only button offered is "Post now".
+before scheduling: before that, the only button offered is "Post now". If the check hangs for more
+than ten minutes, switch it off and on again.
