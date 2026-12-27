@@ -6,6 +6,7 @@ import Nav from '../../components/Nav.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import NewsletterSignup from '../../components/NewsletterSignup.astro';
 import QuizPromo from '../../components/QuizPromo.astro';
+import GamePromo from '../../components/GamePromo.astro';
 import BreedIdQuick from '../../components/BreedIdQuick.astro';
 import NoiseFearBox from '../../components/NoiseFearBox.astro';
 import AuthorByline from '../../components/AuthorByline.astro';
@@ -661,6 +662,11 @@ const ANXIETY_STUDY_BREEDS = new Set([
       </div>
     </section>
   )}
+
+  <!-- Daily shadow game -->
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 mt-10 reveal">
+    <GamePromo source="breed" />
+  </div>
 
   <!-- Breed Match Quiz -->
   <div class="max-w-6xl mx-auto px-4 sm:px-6 mt-10 reveal">
