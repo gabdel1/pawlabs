@@ -19,7 +19,9 @@ interface Props {
   names: Record<string, string>;
 }
 const { names } = Astro.props;
-const dogs = game.dogs.map((d) => ({
+/** `ai` marks our own AI-made picture; the rest are real dogs with a credit. */
+type Photo = { by: string; ai?: boolean; licence?: string; licenceUrl?: string; page?: string };
+const dogs = game.dogs.map((d) => ({ ...d, photo: d.photo as Photo })).map((d) => ({
   s: d.slug, i: d.image, w: d.width, h: d.height, q: d.hint, f: d.fact,
   c: d.lookalikes, b: d.photo.by, l: d.photo.licence, u: d.photo.page,
 }));
@@ -163,9 +165,11 @@ const data = { dogs, names: Object.fromEntries([...used].map((s) => [s, names[s]
       profile.href = `/breeds/${dog.s}?from=game`;
       profile.textContent = `Read the ${names[dog.s]} profile`;
       const credit = $('credit');
-      const a = document.createElement('a');
-      a.href = dog.u; a.rel = 'noopener'; a.target = '_blank'; a.textContent = dog.b;
-      credit.replaceChildren('Photo: ', a, `, ${dog.l}, retouched`);
+      if (dog.u) {
+        const a = document.createElement('a');
+        a.href = dog.u; a.rel = 'noopener'; a.target = '_blank'; a.textContent = dog.b;
+        credit.replaceChildren('Photo: ', a, `, ${dog.l}, retouched`);
+      } else credit.textContent = 'Picture: PawLabs, made with an AI tool';
       next.textContent = at === 4 ? 'See my score' : 'Next dog';
       answer.hidden = false;
       next.focus({ preventScroll: true });

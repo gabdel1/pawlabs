@@ -2,8 +2,9 @@
 /**
  * /games/guess-the-breed: five dog shadows a day, four names each.
  *
- * Every photo is a real dog under a licence that allows this, credited after
- * each answer and in the list at the foot of the page. Hints and facts come
+ * Most pictures are real dogs under a licence that allows this, credited after
+ * each answer and in the list at the foot of the page. The ones marked `ai` in
+ * the data are our own AI-made pictures, and the page says so. Hints and facts come
  * from our own breed profiles. Leave out a dog while its video puzzle is still
  * unanswered.
  */
@@ -22,7 +23,10 @@ const description = `Can you name a dog from its shadow? Five new dogs every day
 
 const names = Object.fromEntries((await getBreeds()).map((b) => [b.slug, b.name]));
 for (const d of game.dogs) for (const s of [d.slug, ...d.lookalikes]) if (!names[s]) throw new Error(`Guess the breed: no profile called "${s}"`);
-const credits = [...game.dogs].sort((a, b) => names[a.slug].localeCompare(names[b.slug]));
+type Photo = { by: string; ai?: boolean; licence?: string; licenceUrl?: string; page?: string };
+const sorted = game.dogs.map((d) => ({ slug: d.slug, photo: d.photo as Photo })).sort((a, b) => names[a.slug].localeCompare(names[b.slug]));
+const credits = sorted.filter((d) => !d.photo.ai);
+const made = sorted.filter((d) => d.photo.ai);
 
 const jsonLd = JSON.stringify({
   '@context': 'https://schema.org',
@@ -81,19 +85,21 @@ const jsonLd = JSON.stringify({
 
       <h2>The dogs and the facts</h2>
       <p>
-        Every photo shows a real dog, and most were taken at a dog show in Sweden. We cleaned the photos with an AI tool, so small details such as fur
-        edges may differ from the original. The hints and facts come from our
+        {credits.length} of the {game.dogs.length} dogs are real, and most of those were photographed at a dog show in Sweden. We cleaned
+        the photos with an AI tool, so small details such as fur edges may differ from the original. The other {made.length} are
+        our own pictures, made with an AI tool to show the typical outline of the breed. The hints and facts come from our
         <a href="/breeds">breed profiles</a>, which list their sources. Your score is kept in your own browser. We count how many rounds are
         finished and shared, but not who played.
       </p>
       <details>
-        <summary>Photo credits (contains the answers)</summary>
+        <summary>Picture credits (contains the answers)</summary>
         <p>We retouched each photo with an AI tool: we removed the background, leads and collars, corrected the colour and repaired the edges. Each link goes to the original.</p>
         <ul class="game-credits">
           {credits.map((d) => (
             <li><a href={`/breeds/${d.slug}`}>{names[d.slug]}</a>: <a href={d.photo.page} rel="noopener nofollow" target="_blank">photo by {d.photo.by}</a>, <a href={d.photo.licenceUrl} rel="noopener nofollow" target="_blank">{d.photo.licence}</a></li>
           ))}
         </ul>
+        <p>Our own pictures, made with an AI tool: {made.map((d, i) => (<>{i > 0 && ', '}<a href={`/breeds/${d.slug}`}>{names[d.slug]}</a></>))}.</p>
       </details>
     </div>
   </main>

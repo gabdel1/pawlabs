@@ -1,9 +1,9 @@
 {
- "note": "Real dogs only, under a licence that allows changes. Hints and facts come from our own breed profiles. Leave out any dog whose video puzzle has not been answered yet.",
+ "note": "Pick dogs whose outline alone gives the breed away, and wrong answers with a clearly different shape. Use real photos under a licence that allows changes, or our own AI-made picture marked \"ai\". Hints and facts come from our own breed profiles. Leave out any dog whose video puzzle has not been answered yet.",
  "dogs": [
   {
    "slug": "afghan-hound",
-   "image": "60b489e",
+   "image": "66273ff",
    "width": 805,
    "height": 680,
    "hint": "A mountain hunter in a very long coat.",
@@ -11,7 +11,7 @@
    "lookalikes": [
     "borzoi",
     "irish-setter",
-    "briard"
+    "old-english-sheepdog"
    ],
    "photo": {
     "by": "Svenska Mässan",
@@ -21,35 +21,16 @@
    }
   },
   {
-   "slug": "american-staffordshire-terrier",
-   "image": "78e9eab",
-   "width": 823,
-   "height": 666,
-   "hint": "An American breed, larger and heavier than its English cousin.",
-   "fact": "The AKC accepted it in 1936 as the Staffordshire Terrier. “American” was added later.",
-   "lookalikes": [
-    "staffordshire-bull-terrier",
-    "boxer",
-    "bulldog"
-   ],
-   "photo": {
-    "by": "Svenska Mässan",
-    "licence": "CC BY 2.0",
-    "licenceUrl": "https://creativecommons.org/licenses/by/2.0/",
-    "page": "https://commons.wikimedia.org/wiki/File:Grupp_3,_AMERICAN_STAFFORDSHIRE_TERRIER,_Estrela_Nova_Idol_Of_Carmi_Chael_(24227702481).jpg"
-   }
-  },
-  {
    "slug": "australian-terrier",
-   "image": "23705d8",
+   "image": "80d0b8e",
    "width": 732,
    "height": 670,
    "hint": "One of the smallest working terriers, bred to deal with rats and snakes.",
    "fact": "It was the first Australian breed to be recognised in other countries.",
    "lookalikes": [
-    "norwich-terrier",
-    "cairn-terrier",
-    "silky-terrier"
+    "dachshund",
+    "miniature-schnauzer",
+    "papillon"
    ],
    "photo": {
     "by": "Svenska Mässan",
@@ -60,15 +41,15 @@
   },
   {
    "slug": "basenji",
-   "image": "a2936f9",
+   "image": "8d54d07",
    "width": 748,
    "height": 668,
    "hint": "The famous “barkless” dog. It yodels instead.",
    "fact": "The AKC says one of its African names means “the jumping-up-and-down dog”.",
    "lookalikes": [
     "shiba-inu",
-    "canaan-dog",
-    "toy-fox-terrier"
+    "miniature-pinscher",
+    "whippet"
    ],
    "photo": {
     "by": "Svenska Mässan",
@@ -78,15 +59,32 @@
    }
   },
   {
+   "slug": "bedlington-terrier",
+   "image": "fdc3c3b",
+   "width": 801,
+   "height": 680,
+   "hint": "The lamb-like terrier of the coal mines.",
+   "fact": "It is named after a mining town in Northumberland, where it caught rats. The arched back may come from the Whippet.",
+   "lookalikes": [
+    "poodle",
+    "whippet",
+    "airedale-terrier"
+   ],
+   "photo": {
+    "by": "PawLabs",
+    "ai": true
+   }
+  },
+  {
    "slug": "belgian-sheepdog",
-   "image": "05bb126",
+   "image": "e707fc4",
    "width": 579,
    "height": 675,
    "hint": "One of four Belgian herding dogs that differ mainly in their coats. This one is black.",
    "fact": "In Europe it is known as the Groenendael. In 1891 a vet sorted the local sheepdogs by their coats.",
    "lookalikes": [
-    "belgian-tervuren",
     "german-shepherd-dog",
+    "chow-chow",
     "flat-coated-retriever"
    ],
    "photo": {
@@ -97,35 +95,16 @@
    }
   },
   {
-   "slug": "bernese-mountain-dog",
-   "image": "554ba84",
-   "width": 900,
-   "height": 660,
-   "hint": "A Swiss farm dog that pulled carts to market.",
-   "fact": "It drove cattle, watched the farm and pulled carts. The AKC says it can pull many times its own weight.",
-   "lookalikes": [
-    "great-swiss-mountain-dog",
-    "entlebucher-mountain-dog",
-    "newfoundland"
-   ],
-   "photo": {
-    "by": "Svenska Mässan",
-    "licence": "CC BY 2.0",
-    "licenceUrl": "https://creativecommons.org/licenses/by/2.0/",
-    "page": "https://commons.wikimedia.org/wiki/File:Grupp_2_BERNER_SENNENHUND,_FI_UCH_SE_UCH_Berntiers_On_Demand_(23659980764).jpg"
-   }
-  },
-  {
    "slug": "bichon-frise",
-   "image": "a30c552",
+   "image": "96f48a5",
    "width": 781,
    "height": 645,
    "hint": "A little white favourite of the royal courts of Spain, Italy and France.",
    "fact": "Sailors made it popular on Tenerife, and it can be seen in paintings by Goya.",
    "lookalikes": [
-    "poodle",
+    "pomeranian",
     "maltese",
-    "coton-de-tulear"
+    "west-highland-white-terrier"
    ],
    "photo": {
     "by": "Svenska Mässan",
@@ -135,16 +114,35 @@
    }
   },
   {
+   "slug": "bloodhound",
+   "image": "2d5c829",
+   "width": 817,
+   "height": 675,
+   "hint": "Its nose is trusted in almost any court.",
+   "fact": "The name is not about trailing blood. It means a hound of “blooded”, or aristocratic, breeding.",
+   "lookalikes": [
+    "basset-hound",
+    "great-dane",
+    "weimaraner"
+   ],
+   "photo": {
+    "by": "Cleanboot",
+    "licence": "Public domain",
+    "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Bloodhound_black_and_tan.jpg"
+   }
+  },
+  {
    "slug": "boston-terrier",
-   "image": "3a855ca",
+   "image": "4c36458",
    "width": 745,
    "height": 680,
    "hint": "One of the few breeds made in America.",
    "fact": "Almost every Boston goes back to one dog, Judge, who was sold to a Boston man in 1870.",
    "lookalikes": [
-    "french-bulldog",
-    "miniature-pinscher",
-    "staffordshire-bull-terrier"
+    "bulldog",
+    "chihuahua",
+    "pug"
    ],
    "photo": {
     "by": "Svenska Mässan",
@@ -155,15 +153,15 @@
   },
   {
    "slug": "bracco-italiano",
-   "image": "d5c0541",
+   "image": "2a22bb2",
    "width": 853,
    "height": 669,
    "hint": "Perhaps the oldest pointing dog in Europe.",
    "fact": "The Medici family bred them, and they were most popular during the Renaissance.",
    "lookalikes": [
-    "bloodhound",
-    "german-shorthaired-pointer",
-    "redbone-coonhound"
+    "greyhound",
+    "labrador-retriever",
+    "boxer"
    ],
    "photo": {
     "by": "Svenska Mässan",
@@ -173,16 +171,33 @@
    }
   },
   {
+   "slug": "bulldog",
+   "image": "750eddb",
+   "width": 900,
+   "height": 625,
+   "hint": "It was bred for a blood sport that England banned in 1835.",
+   "fact": "After the ban the breed nearly died out. Admirers then turned it “from brawler to companion”.",
+   "lookalikes": [
+    "french-bulldog",
+    "boxer",
+    "bullmastiff"
+   ],
+   "photo": {
+    "by": "PawLabs",
+    "ai": true
+   }
+  },
+  {
    "slug": "cardigan-welsh-corgi",
-   "image": "b353b13",
+   "image": "b7332ab",
    "width": 900,
    "height": 639,
    "hint": "The older of two cousins from Wales, and the one with the long tail.",
    "fact": "The AKC calls it one of the oldest British breeds. Its low build let it dodge a cow’s kick.",
    "lookalikes": [
-    "pembroke-welsh-corgi",
-    "swedish-vallhund",
-    "basset-hound"
+    "basset-hound",
+    "dachshund",
+    "french-bulldog"
    ],
    "photo": {
     "by": "Svenska Mässan",
@@ -193,15 +208,15 @@
   },
   {
    "slug": "cesky-terrier",
-   "image": "7d1c6ca",
+   "image": "c1d1f1e",
    "width": 900,
    "height": 623,
    "hint": "The work of one man, a Czech breeder who loved to hunt.",
    "fact": "Frantisek Horak made it by crossing Scottish and Sealyham Terriers. You say the name “chess-kee”.",
    "lookalikes": [
-    "scottish-terrier",
-    "sealyham-terrier",
-    "skye-terrier"
+    "west-highland-white-terrier",
+    "dachshund",
+    "miniature-schnauzer"
    ],
    "photo": {
     "by": "Svenska Mässan",
@@ -211,16 +226,33 @@
    }
   },
   {
+   "slug": "chihuahua",
+   "image": "ba67a0f",
+   "width": 572,
+   "height": 680,
+   "hint": "Named after a state in Mexico.",
+   "fact": "It is thought to come from the Techichi, a larger dog kept by the Toltecs about a thousand years ago.",
+   "lookalikes": [
+    "papillon",
+    "miniature-pinscher",
+    "pug"
+   ],
+   "photo": {
+    "by": "PawLabs",
+    "ai": true
+   }
+  },
+  {
    "slug": "chow-chow",
-   "image": "b508963",
+   "image": "e077e74",
    "width": 716,
    "height": 660,
    "hint": "Under that lion’s ruff, its tongue is blue-black.",
    "fact": "A Tang Dynasty emperor was said to keep about 5,000 of them.",
    "lookalikes": [
-    "keeshond",
-    "samoyed",
-    "tibetan-mastiff"
+    "newfoundland",
+    "bernese-mountain-dog",
+    "german-shepherd-dog"
    ],
    "photo": {
     "by": "Svenska Mässan",
@@ -231,15 +263,15 @@
   },
   {
    "slug": "cirneco-dell-etna",
-   "image": "32d7182",
+   "image": "96154e0",
    "width": 856,
    "height": 663,
    "hint": "It hunts rabbits on the slopes of a volcano.",
    "fact": "The volcano is Mount Etna in Sicily. Dogs like it were on Sicilian coins by 500 BC.",
    "lookalikes": [
-    "pharaoh-hound",
-    "ibizan-hound",
-    "whippet"
+    "whippet",
+    "dalmatian",
+    "basenji"
    ],
    "photo": {
     "by": "Svenska Mässan",
@@ -250,34 +282,32 @@
   },
   {
    "slug": "collie",
-   "image": "d1ec4a0",
-   "width": 764,
-   "height": 673,
+   "image": "dbb179a",
+   "width": 848,
+   "height": 680,
    "hint": "A sheepdog that Queen Victoria made fashionable.",
    "fact": "The Queen met the local herding dogs on her long stays at Balmoral, and her court soon wanted them too.",
    "lookalikes": [
-    "shetland-sheepdog",
-    "border-collie",
-    "belgian-tervuren"
+    "golden-retriever",
+    "german-shepherd-dog",
+    "samoyed"
    ],
    "photo": {
-    "by": "Svenska Mässan",
-    "licence": "CC BY 2.0",
-    "licenceUrl": "https://creativecommons.org/licenses/by/2.0/",
-    "page": "https://commons.wikimedia.org/wiki/File:Grupp_1,_COLLIE,_L%C3%85NGH%C3%85RIG,_SE_JV-14_Speedycrown%E2%80%99s_Black_Sparkler_(24202013772).jpg"
+    "by": "PawLabs",
+    "ai": true
    }
   },
   {
    "slug": "dachshund",
-   "image": "9689478",
+   "image": "ed2cb93",
    "width": 900,
    "height": 582,
    "hint": "Bred in Germany to go down a hole after a badger.",
    "fact": "The name is German for “badger dog”. The low, long body was made for digging into a badger’s den.",
    "lookalikes": [
     "basset-hound",
-    "cardigan-welsh-corgi",
-    "petit-basset-griffon-vendeen"
+    "pembroke-welsh-corgi",
+    "beagle"
    ],
    "photo": {
     "by": "Svenska Mässan",
@@ -287,35 +317,35 @@
    }
   },
   {
-   "slug": "dalmatian",
-   "image": "43ee55b",
-   "width": 900,
-   "height": 665,
-   "hint": "Its old job was to trot beside horse-drawn coaches.",
-   "fact": "It guarded the horses and the carriage when nobody was there. One old nickname was the Plum Pudding Dog.",
+   "slug": "french-bulldog",
+   "image": "6fd6820",
+   "width": 672,
+   "height": 680,
+   "hint": "Lace workers took it from England to France.",
+   "fact": "Americans of the early 1900s insisted on the upright “bat” ears. They became the breed’s trademark.",
    "lookalikes": [
-    "pointer",
-    "german-shorthaired-pointer",
-    "vizsla"
+    "bulldog",
+    "pug",
+    "boxer"
    ],
    "photo": {
-    "by": "Svenska Mässan",
+    "by": "danny O.",
     "licence": "CC BY 2.0",
-    "licenceUrl": "https://creativecommons.org/licenses/by/2.0/",
-    "page": "https://commons.wikimedia.org/wiki/File:Grupp_6_DALMATINER,_Bell-A-Mirs%E2%80%99s_Honolulu_Hotshot_(24205678101).jpg"
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:French_Bulldog_cream_standing.jpg"
    }
   },
   {
    "slug": "german-shepherd-dog",
-   "image": "05543f0",
+   "image": "358de8d",
    "width": 850,
    "height": 680,
    "hint": "A cavalry officer set out to breed the ideal herding dog.",
    "fact": "Film dogs such as Rin-Tin-Tin helped to make the breed popular in America in the early 1900s.",
    "lookalikes": [
-    "belgian-malinois",
-    "belgian-tervuren",
-    "norwegian-elkhound"
+    "siberian-husky",
+    "collie",
+    "rhodesian-ridgeback"
    ],
    "photo": {
     "by": "Hans Kemperman, Pixabay",
@@ -325,73 +355,33 @@
    }
   },
   {
-   "slug": "great-dane",
-   "image": "7c9a884",
-   "width": 851,
-   "height": 679,
-   "hint": "Named after one country, but it comes from another.",
-   "fact": "It is a German breed, and in Germany it is called the “German dog”. The AKC says nobody knows how it came to be linked with Denmark.",
+   "slug": "irish-setter",
+   "image": "507dc8b",
+   "width": 895,
+   "height": 673,
+   "hint": "A red bird dog that has been shown since the 1870s.",
+   "fact": "Eleven of them have won the Sporting Group at the Westminster show.",
    "lookalikes": [
-    "mastiff",
-    "bullmastiff",
-    "cane-corso"
+    "labrador-retriever",
+    "afghan-hound",
+    "vizsla"
    ],
    "photo": {
-    "by": "localpups",
-    "licence": "CC BY 2.0",
-    "licenceUrl": "https://creativecommons.org/licenses/by/2.0/",
-    "page": "https://commons.wikimedia.org/wiki/File:3186-great-dane-dog-breeds_(20313764130).jpg"
-   }
-  },
-  {
-   "slug": "havanese",
-   "image": "36a0d6e",
-   "width": 820,
-   "height": 644,
-   "hint": "The national dog of a Caribbean island.",
-   "fact": "The island is Cuba. Many families who left after the 1959 revolution took their dogs to the United States.",
-   "lookalikes": [
-    "maltese",
-    "lhasa-apso",
-    "coton-de-tulear"
-   ],
-   "photo": {
-    "by": "Svenska Mässan",
-    "licence": "CC BY 2.0",
-    "licenceUrl": "https://creativecommons.org/licenses/by/2.0/",
-    "page": "https://commons.wikimedia.org/wiki/File:Grupp_9,_BICHON_HAVANAIS,_C.I.B._DK_V-13_NO_JV-12_NORD_UCH_NORD_V-14_Pelvix_Lady_Stardust_(23683386323).jpg"
-   }
-  },
-  {
-   "slug": "keeshond",
-   "image": "f586548",
-   "width": 792,
-   "height": 674,
-   "hint": "A barge dog with “spectacles” round its eyes.",
-   "fact": "It guarded boats on the Dutch canals and became the symbol of a political party, the Dutch Patriots.",
-   "lookalikes": [
-    "norwegian-elkhound",
-    "samoyed",
-    "pomeranian"
-   ],
-   "photo": {
-    "by": "Svenska Mässan",
-    "licence": "CC BY 2.0",
-    "licenceUrl": "https://creativecommons.org/licenses/by/2.0/",
-    "page": "https://commons.wikimedia.org/wiki/File:Grupp_5_KEESHOND,_DK_UCH_NO_UCH_NO_V-14_NORD_UCH_SE_UCH_Infinity%E2%80%99s_Ticket_to_The_Top_(23660041174).jpg"
+    "by": "PawLabs",
+    "ai": true
    }
   },
   {
    "slug": "kerry-blue-terrier",
-   "image": "7861d24",
+   "image": "cde0e70",
    "width": 748,
    "height": 651,
    "hint": "Named after an Irish county and the colour of its coat.",
    "fact": "It was a farm dog, and a mascot for the people fighting for Irish independence.",
    "lookalikes": [
-    "soft-coated-wheaten-terrier",
-    "airedale-terrier",
-    "irish-terrier"
+    "poodle",
+    "scottish-terrier",
+    "bedlington-terrier"
    ],
    "photo": {
     "by": "Svenska Mässan",
@@ -402,34 +392,32 @@
   },
   {
    "slug": "komondor",
-   "image": "4f80b50",
-   "width": 869,
-   "height": 666,
+   "image": "815ac2a",
+   "width": 812,
+   "height": 680,
    "hint": "A giant sheep guard whose coat hangs in cords.",
    "fact": "The cords protect it from bad weather and sharp teeth, and help it to blend in with the sheep.",
    "lookalikes": [
-    "puli",
-    "bergamasco-sheepdog",
-    "old-english-sheepdog"
+    "old-english-sheepdog",
+    "great-pyrenees",
+    "afghan-hound"
    ],
    "photo": {
-    "by": "Kari",
-    "licence": "CC BY 2.5",
-    "licenceUrl": "https://creativecommons.org/licenses/by/2.5/",
-    "page": "https://commons.wikimedia.org/wiki/File:Komondor_IMG_0329.JPG"
+    "by": "PawLabs",
+    "ai": true
    }
   },
   {
    "slug": "lakeland-terrier",
-   "image": "65a437d",
+   "image": "10cc86e",
    "width": 796,
    "height": 650,
    "hint": "Farmers in the north of England kept it to protect their sheep from foxes.",
    "fact": "It is named after the Lake District, and it is one of the oldest British terriers.",
    "lookalikes": [
-    "welsh-terrier",
-    "airedale-terrier",
-    "irish-terrier"
+    "smooth-fox-terrier",
+    "scottish-terrier",
+    "beagle"
    ],
    "photo": {
     "by": "Svenska Mässan",
@@ -439,35 +427,16 @@
    }
   },
   {
-   "slug": "manchester-terrier",
-   "image": "eb3ec52",
-   "width": 695,
-   "height": 662,
-   "hint": "Mill workers wanted one dog for both rats and rabbits.",
-   "fact": "They crossed a ratting terrier with the Whippet, which is where the slim outline comes from.",
-   "lookalikes": [
-    "miniature-pinscher",
-    "german-pinscher",
-    "toy-fox-terrier"
-   ],
-   "photo": {
-    "by": "Svenska Mässan",
-    "licence": "CC BY 2.0",
-    "licenceUrl": "https://creativecommons.org/licenses/by/2.0/",
-    "page": "https://commons.wikimedia.org/wiki/File:Grupp_3,_MANCHESTERTERRIER,_NORD_UCH_Tsar-Ping%E2%80%99s_roller_Coaster_Sigyn_(24227701621).jpg"
-   }
-  },
-  {
    "slug": "miniature-pinscher",
-   "image": "3cf04eb",
+   "image": "488c85e",
    "width": 769,
    "height": 660,
    "hint": "People often take it for a tiny Doberman. It isn’t one.",
    "fact": "It is thought to come from the Dachshund and the Italian Greyhound, and it is known as the “King of Toys”.",
    "lookalikes": [
-    "manchester-terrier",
-    "italian-greyhound",
-    "toy-fox-terrier"
+    "chihuahua",
+    "basenji",
+    "italian-greyhound"
    ],
    "photo": {
     "by": "Svenska Mässan",
@@ -477,54 +446,84 @@
    }
   },
   {
-   "slug": "norwich-terrier",
-   "image": "6bce1e6",
-   "width": 746,
-   "height": 648,
-   "hint": "Cambridge students made it a craze in the 1870s and ’80s.",
-   "fact": "About 10 inches tall, it is one of the smallest working terriers. It was bred to control rats.",
+   "slug": "miniature-schnauzer",
+   "image": "99a9178",
+   "width": 808,
+   "height": 680,
+   "hint": "A small, bearded ratter from German farms.",
+   "fact": "It came from the Standard Schnauzer, the Affenpinscher and the Poodle. The AKC says it is unusual among terriers in having no British blood.",
    "lookalikes": [
-    "norfolk-terrier",
-    "cairn-terrier",
-    "australian-terrier"
+    "scottish-terrier",
+    "poodle",
+    "cairn-terrier"
    ],
    "photo": {
-    "by": "Svenska Mässan",
-    "licence": "CC BY 2.0",
-    "licenceUrl": "https://creativecommons.org/licenses/by/2.0/",
-    "page": "https://commons.wikimedia.org/wiki/File:Grupp_3,_NORWICHTTERRIER,_Nelson_von_Den_Zwei_Eichen_(24227701881).jpg"
+    "by": "PawLabs",
+    "ai": true
    }
   },
   {
-   "slug": "parson-russell-terrier",
-   "image": "48786df",
-   "width": 900,
-   "height": 621,
-   "hint": "A clergyman who loved foxhunting gave it his name.",
-   "fact": "The Reverend John Russell, “the Sporting Parson”, bred his terriers to work alongside foxhounds.",
+   "slug": "old-english-sheepdog",
+   "image": "4ea18ca",
+   "width": 705,
+   "height": 680,
+   "hint": "Its nickname is the Bobtail.",
+   "fact": "It is not especially old. It dates from around the late 1700s, and it walked cattle and sheep along the roads to market.",
    "lookalikes": [
-    "smooth-fox-terrier",
-    "rat-terrier",
-    "toy-fox-terrier"
+    "komondor",
+    "bichon-frise",
+    "newfoundland"
    ],
    "photo": {
-    "by": "Svenska Mässan",
-    "licence": "CC BY 2.0",
-    "licenceUrl": "https://creativecommons.org/licenses/by/2.0/",
-    "page": "https://commons.wikimedia.org/wiki/File:Grupp_3,_PARSON_RUSSEL_TERRIER,_JEUW-15_JWW-15_Revefotens_Lilo_(23664806353).jpg"
+    "by": "PawLabs",
+    "ai": true
+   }
+  },
+  {
+   "slug": "papillon",
+   "image": "b78aa7f",
+   "width": 754,
+   "height": 680,
+   "hint": "Its name is a French word, and its ears explain it.",
+   "fact": "Papillon means butterfly. Rubens, Rembrandt and Goya all painted dogs like this one.",
+   "lookalikes": [
+    "chihuahua",
+    "pomeranian",
+    "cavalier-king-charles-spaniel"
+   ],
+   "photo": {
+    "by": "PawLabs",
+    "ai": true
+   }
+  },
+  {
+   "slug": "pekingese",
+   "image": "1b980c3",
+   "width": 900,
+   "height": 562,
+   "hint": "In a Chinese legend, it is a lion that was shrunk.",
+   "fact": "In 1912, a Pekingese was one of only three dogs to survive the sinking of the Titanic.",
+   "lookalikes": [
+    "pug",
+    "papillon",
+    "pomeranian"
+   ],
+   "photo": {
+    "by": "PawLabs",
+    "ai": true
    }
   },
   {
    "slug": "pembroke-welsh-corgi",
-   "image": "561e9d2",
+   "image": "edcf996",
    "width": 895,
    "height": 636,
    "hint": "Queen Elizabeth II got her first one in 1933.",
    "fact": "That first dog was called Dookie. Corgis are cattle dogs, low enough to nip at a cow’s heels.",
    "lookalikes": [
-    "cardigan-welsh-corgi",
-    "swedish-vallhund",
-    "lancashire-heeler"
+    "dachshund",
+    "basset-hound",
+    "shiba-inu"
    ],
    "photo": {
     "by": "Svenska Mässan",
@@ -534,149 +533,120 @@
    }
   },
   {
-   "slug": "pumi",
-   "image": "9f5768d",
-   "width": 781,
-   "height": 671,
-   "hint": "A curly Hungarian herding dog with ears that tip over.",
-   "fact": "It comes from the Puli, crossed with herding dogs and terriers from Western Europe 300 to 400 years ago.",
+   "slug": "pointer",
+   "image": "acf3c04",
+   "width": 900,
+   "height": 498,
+   "hint": "Its whole job is in its name.",
+   "fact": "Before hunters used guns, this dog found the hare and the hounds gave chase.",
    "lookalikes": [
-    "puli",
-    "mudi",
-    "portuguese-water-dog"
-   ],
-   "photo": {
-    "by": "Svenska Mässan",
-    "licence": "CC BY 2.0",
-    "licenceUrl": "https://creativecommons.org/licenses/by/2.0/",
-    "page": "https://commons.wikimedia.org/wiki/File:Grupp_1,_PUMI,_DK_V-15_JWW-13_NO_UCH_NORD_UCH_SE_V-13_Camms_Ceger_(24014621660).jpg"
-   }
-  },
-  {
-   "slug": "rhodesian-ridgeback",
-   "image": "b400600",
-   "width": 875,
-   "height": 649,
-   "hint": "It held lions at bay until the hunter arrived.",
-   "fact": "The ridge of hair on its back comes from the dogs of the Khoikhoi people of southern Africa.",
-   "lookalikes": [
-    "vizsla",
-    "bullmastiff",
-    "redbone-coonhound"
-   ],
-   "photo": {
-    "by": "Svenska Mässan",
-    "licence": "CC BY 2.0",
-    "licenceUrl": "https://creativecommons.org/licenses/by/2.0/",
-    "page": "https://commons.wikimedia.org/wiki/File:Grupp_6_RHODESIAN_RIDGEBACK,_NO_JV-15_SE_VCH_Kadamo_I%E2%80%99m_In_It_For_The_Gold_(23920356649).jpg"
-   }
-  },
-  {
-   "slug": "rottweiler",
-   "image": "5019bc4",
-   "width": 893,
-   "height": 664,
-   "hint": "Its ancestors moved cattle for the Roman army.",
-   "fact": "It is named after Rottweil, a German cattle town, where it was known as the butcher’s dog.",
-   "lookalikes": [
-    "great-swiss-mountain-dog",
-    "bullmastiff",
-    "cane-corso"
-   ],
-   "photo": {
-    "by": "Svenska Mässan",
-    "licence": "CC BY 2.0",
-    "licenceUrl": "https://creativecommons.org/licenses/by/2.0/",
-    "page": "https://commons.wikimedia.org/wiki/File:Grupp_2_ROTTWEILER,_ASKELONS_IDUN_(24260990736).jpg"
-   }
-  },
-  {
-   "slug": "saint-bernard",
-   "image": "58bc53c",
-   "width": 861,
-   "height": 680,
-   "hint": "Monks in the Alps used it to find travellers buried in snow.",
-   "fact": "The AKC estimates that the monks’ dogs saved over 2,000 lives.",
-   "lookalikes": [
-    "newfoundland",
-    "great-swiss-mountain-dog",
-    "bullmastiff"
-   ],
-   "photo": {
-    "by": "Svenska Mässan",
-    "licence": "CC BY 2.0",
-    "licenceUrl": "https://creativecommons.org/licenses/by/2.0/",
-    "page": "https://commons.wikimedia.org/wiki/File:Grupp_2_SANK_BERNHARDSHUND,_KORTH%C3%85RIG,_St_Zamba%E2%80%99s_Downtown_Diamond_(isolated).png"
-   }
-  },
-  {
-   "slug": "schipperke",
-   "image": "3032bb9",
-   "width": 717,
-   "height": 674,
-   "hint": "A small black watchdog from the canal barges of Belgium.",
-   "fact": "Its job was to kill rats on the barges and guard them. The Kennel Club translates the name as “little skipper”.",
-   "lookalikes": [
-    "pomeranian",
-    "finnish-spitz",
-    "norwich-terrier"
-   ],
-   "photo": {
-    "by": "Svenska Mässan",
-    "licence": "CC BY 2.0",
-    "licenceUrl": "https://creativecommons.org/licenses/by/2.0/",
-    "page": "https://commons.wikimedia.org/wiki/File:Grupp_1,_SCHIPPERKE,_RLD_N_K%C3%A4rret%E2%80%99s_Heartbeat_(24284065626).jpg"
-   }
-  },
-  {
-   "slug": "scottish-deerhound",
-   "image": "54d1666",
-   "width": 785,
-   "height": 646,
-   "hint": "Clan chieftains used packs of these to run down red deer.",
-   "fact": "The breed is so old that the AKC says its true origin cannot be separated from myth and legend.",
-   "lookalikes": [
-    "irish-wolfhound",
     "greyhound",
-    "otterhound"
+    "irish-setter",
+    "beagle"
+   ],
+   "photo": {
+    "by": "PawLabs",
+    "ai": true
+   }
+  },
+  {
+   "slug": "pomeranian",
+   "image": "5b25600",
+   "width": 706,
+   "height": 680,
+   "hint": "Queen Victoria fell for this one in Florence.",
+   "fact": "She is credited with bringing the breed down from about 30 pounds to its toy size.",
+   "lookalikes": [
+    "papillon",
+    "bichon-frise",
+    "pekingese"
+   ],
+   "photo": {
+    "by": "PawLabs",
+    "ai": true
+   }
+  },
+  {
+   "slug": "poodle",
+   "image": "b2fe49f",
+   "width": 689,
+   "height": 680,
+   "hint": "The French call it the “duck dog”.",
+   "fact": "The show clip had a job. Hunters shaved the legs, neck and tail for easy swimming, and left the chest, hips and joints covered against the cold.",
+   "lookalikes": [
+    "bichon-frise",
+    "bedlington-terrier",
+    "old-english-sheepdog"
+   ],
+   "photo": {
+    "by": "PawLabs",
+    "ai": true
+   }
+  },
+  {
+   "slug": "puli",
+   "image": "3e11751",
+   "width": 795,
+   "height": 680,
+   "hint": "Nomads are thought to have brought it to Hungary a thousand years ago.",
+   "fact": "The corded coat protected it through brutal winters on the Hungarian plains. It will try to herd anything, even birds.",
+   "lookalikes": [
+    "old-english-sheepdog",
+    "poodle",
+    "chow-chow"
+   ],
+   "photo": {
+    "by": "PawLabs",
+    "ai": true
+   }
+  },
+  {
+   "slug": "scottish-terrier",
+   "image": "665bfdb",
+   "width": 887,
+   "height": 664,
+   "hint": "King James gave these Highland dogs as gifts.",
+   "fact": "The first one the AKC registered was a male called Prince Charlie.",
+   "lookalikes": [
+    "miniature-schnauzer",
+    "dachshund",
+    "cairn-terrier"
    ],
    "photo": {
     "by": "Svenska Mässan",
     "licence": "CC BY 2.0",
-    "licenceUrl": "https://creativecommons.org/licenses/by/2.0/",
-    "page": "https://commons.wikimedia.org/wiki/File:Grupp_10,_SKOTSK_HJORTHUND,_SEJV-12_SE_UCH_Necesse%E2%80%99s_Ars_Amandi_(23664806293).jpg"
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:SKOTSK_TERRIER,_IT_CH_Raglan_Rachel_Rose_(23662651374)_(cropped).jpg"
    }
   },
   {
    "slug": "shiba-inu",
-   "image": "c8639e0",
-   "width": 647,
-   "height": 660,
+   "image": "0d3128a",
+   "width": 720,
+   "height": 680,
    "hint": "Japan’s smallest native breed.",
    "fact": "It was nearly extinct by the end of the Second World War. “Inu” simply means dog.",
    "lookalikes": [
-    "akita",
-    "finnish-spitz",
-    "basenji"
+    "basenji",
+    "pembroke-welsh-corgi",
+    "beagle"
    ],
    "photo": {
-    "by": "Svenska Mässan",
-    "licence": "CC BY 2.0",
-    "licenceUrl": "https://creativecommons.org/licenses/by/2.0/",
-    "page": "https://commons.wikimedia.org/wiki/File:Grupp_5_SHIBA,_C.I.B._NOUCH_NO_V-09_NORD_UCH_NORD_V-08_SE_V-09_Noven%E2%80%99s_Takara_(23661435253).jpg"
+    "by": "PawLabs",
+    "ai": true
    }
   },
   {
    "slug": "shih-tzu",
-   "image": "8d0cea4",
+   "image": "d634aae",
    "width": 808,
    "height": 648,
    "hint": "Its name means “lion dog”.",
    "fact": "It lived in the palace of the Chinese emperor, and was little known outside until the 1930s.",
    "lookalikes": [
-    "lhasa-apso",
-    "pekingese",
-    "havanese"
+    "pug",
+    "bichon-frise",
+    "papillon"
    ],
    "photo": {
     "by": "Svenska Mässan",
@@ -686,35 +656,35 @@
    }
   },
   {
-   "slug": "sloughi",
-   "image": "a98a86c",
-   "width": 729,
-   "height": 672,
-   "hint": "A North African hunting hound. Its home country is listed as Morocco.",
-   "fact": "Berber kings and desert nomads kept packs of them to hunt hare, fox and gazelle.",
+   "slug": "skye-terrier",
+   "image": "44b6ac1",
+   "width": 900,
+   "height": 602,
+   "hint": "Queen Victoria championed this long, low island dog.",
+   "fact": "Farmers on the Isle of Skye bred it to control foxes and badgers. Today it is rare, and the Kennel Club lists it as a vulnerable native breed.",
    "lookalikes": [
-    "greyhound",
-    "azawakh",
-    "pharaoh-hound"
+    "dachshund",
+    "pembroke-welsh-corgi",
+    "yorkshire-terrier"
    ],
    "photo": {
-    "by": "Svenska Mässan",
-    "licence": "CC BY 2.0",
-    "licenceUrl": "https://creativecommons.org/licenses/by/2.0/",
-    "page": "https://commons.wikimedia.org/wiki/File:Grupp_10,_SLOUGHI,_SE_JV-14_JV-15_Mahaleo_Schuru-Esch-Schams_(23683386483).jpg"
+    "by": "Michal Maňas",
+    "licence": "CC BY 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Skyeterrier.jpg"
    }
   },
   {
    "slug": "smooth-fox-terrier",
-   "image": "f2f271c",
+   "image": "2d0e49b",
    "width": 736,
    "height": 680,
    "hint": "It rode to the hunt in a saddlebag.",
    "fact": "When the fox went underground, the terrier was let out to chase it back into the open.",
    "lookalikes": [
-    "parson-russell-terrier",
-    "rat-terrier",
-    "manchester-terrier"
+    "beagle",
+    "whippet",
+    "miniature-schnauzer"
    ],
    "photo": {
     "by": "Svenska Mässan",
@@ -725,15 +695,15 @@
   },
   {
    "slug": "west-highland-white-terrier",
-   "image": "d115903",
+   "image": "86c99a1",
    "width": 778,
    "height": 671,
    "hint": "A little white dog from an estate in the west of Scotland.",
    "fact": "It was bred to hunt the rats that raided grain stores, and was once called the Poltalloch Terrier.",
    "lookalikes": [
-    "cairn-terrier",
-    "scottish-terrier",
-    "sealyham-terrier"
+    "bichon-frise",
+    "miniature-schnauzer",
+    "pomeranian"
    ],
    "photo": {
     "by": "Svenska Mässan",
@@ -744,15 +714,15 @@
   },
   {
    "slug": "whippet",
-   "image": "347244f",
+   "image": "2538e96",
    "width": 896,
    "height": 654,
    "hint": "Its nickname was the Poor Man’s Racehorse.",
    "fact": "English coal miners bred it because they wanted a racing dog but could not afford to feed a Greyhound.",
    "lookalikes": [
-    "italian-greyhound",
-    "greyhound",
-    "azawakh"
+    "dalmatian",
+    "basenji",
+    "vizsla"
    ],
    "photo": {
     "by": "Svenska Mässan",
