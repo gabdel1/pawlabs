@@ -70,8 +70,8 @@ else people like to answer, at least every three days; the still puzzles carry o
 |---|---|---|
 | Sun 27 Dec, 4:03 PM (live, hint added) | `video/guess-bull-terrier.mp4` | `facebook/puzzle-answer-bull-terrier.jpg` |
 | Fri 1 Jan, 9 PM (scheduled) | `video/guess-leonberger.mp4` | `facebook/puzzle-answer-leonberger.jpg` |
-| Mon 4 Jan, 9 PM (proposed) | `video/guess-saluki.mp4` | `facebook/puzzle-answer-saluki.jpg` |
-| Thu 7 Jan, 9 PM (proposed) | `video/guess-doberman.mp4` | `facebook/puzzle-answer-doberman.jpg` |
+| Mon 4 Jan, 9 PM (scheduled) | `video/guess-saluki.mp4` | `facebook/puzzle-answer-saluki.jpg` |
+| Thu 7 Jan, 9 PM (scheduled) | `video/guess-doberman.mp4` | `facebook/puzzle-answer-doberman.jpg` |
 
 Facebook only boosts posts that are already live, so the first went out early for the advert.
 Advert settings filled in on 27 December: page visits and follows, United States, 18 and over,

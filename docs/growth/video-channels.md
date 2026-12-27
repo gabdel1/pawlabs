@@ -52,7 +52,7 @@ Bio:
 
 Link: https://pawlabs.org/?from=instagram
 
-Proposed, not scheduled yet:
+All scheduled on 27 December:
 
 | When (Morocco time) | Video | Text |
 |---|---|---|
@@ -62,6 +62,11 @@ Proposed, not scheduled yet:
 | Fri 1 Jan, 9 PM | `video/guess-leonberger.mp4` | As on Facebook, see facebook-puzzles.md |
 | Mon 4 Jan, 9 PM | `video/guess-saluki.mp4` | As on Facebook |
 | Thu 7 Jan, 9 PM | `video/guess-doberman.mp4` | As on Facebook |
+
+Business Suite's "Create reel" screen drops the caption when it schedules, on both Facebook and
+Instagram. After scheduling, open Content, Scheduled: a row titled "Your reel" has no caption.
+Add it with Manage post, Edit, which keeps the date. Hints and answers are added as comments by
+hand after each puzzle goes live.
 
 ## YouTube
 
