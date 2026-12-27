@@ -60,6 +60,7 @@ Fireworks cards before New Year's Eve, one per breed, no link:
 |---|---|---|
 | Golden Retriever Lovers (`1457143294481325`) | 350,600 | Sent 26 December, waiting for an admin |
 | Jack Russell (`818958473071158`) | 194,000 | Live 26 December, approved within minutes |
+| Jack Russell (`818958473071158`), the reel | 194,600 | Sent 27 December, 23:49; waiting for an admin |
 | German Shepherd Lover Club (`284049824275540`) | 100,500 | Sent 26 December, waiting for an admin |
 | Labrador retriever family (`929571352210294`) | 73,900 | Sent 26 December, waiting for an admin |
 | French bulldog Lover Community (`641822890557551`) | 55,500 | Sent 26 December, waiting for an admin |
