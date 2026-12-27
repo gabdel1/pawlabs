@@ -15,6 +15,7 @@ import Footer from '../../components/Footer.astro';
 import PageStage from '../../components/PageStage.astro';
 import FearTable from '../../components/FearTable.astro';
 import ShareButtons from '../../components/ShareButtons.astro';
+import FireworksSheet from '../../components/FireworksSheet.astro';
 import NoiseCardPicker from '../../components/NoiseCardPicker.astro';
 import { SITE_URL } from '../../lib/seo';
 import data from '../../data/firework-fear.json';
@@ -137,11 +138,14 @@ const jsonLd = JSON.stringify({
           <li><strong>Least often afraid:</strong> French Bulldog (5%), Hovawart (9%), Labrador Retriever (11%), Flat Coated Retriever (11%) and American Staffordshire Terrier (13%).</li>
           <li><strong>All dogs:</strong> {avg}%. Mixed breeds were well above that, at {data.mixed.pct}% of {data.mixed.dogs} dogs.</li>
         </ul>
+
+        <h2 id="print">Is yours one of the frightened ones?</h2>
         <p>
-          If your dog is one of the frightened ones, the guide to
-          <a href="/guides/dogs-and-fireworks">what actually helps on the night</a> is the page to read
-          first. It has a free <a href="/guides/dogs-and-fireworks#print">one-page plan to print</a>.
+          Here is a free one-page plan for the night: what to do now, before dark and when it bangs,
+          with a record to show your vet. No sign-up. The guide to
+          <a href="/guides/dogs-and-fireworks">what actually helps</a> explains each step.
         </p>
+        <FireworksSheet />
 
         <NoiseCardPicker />
 

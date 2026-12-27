@@ -1,0 +1,26 @@
+---
+/** The free one-page fireworks plan: a preview and a download for each paper size. */
+import { Download } from 'lucide-astro';
+
+const SIZES = [
+  ['a4', 'A4'],
+  ['letter', 'US Letter'],
+];
+---
+
+<div class="not-prose my-4 flex flex-col sm:flex-row gap-5 sm:items-center">
+  <a href="/downloads/pawlabs-fireworks-night-a4.pdf" class="shrink-0 self-start" tabindex="-1" aria-hidden="true">
+    <img src="/downloads/fireworks-night-preview.webp" width="480" height="679" alt="" loading="lazy" class="w-36 h-auto rounded-lg border border-ink/10" />
+  </a>
+  <div>
+    <div class="flex flex-wrap gap-3">
+      {SIZES.map(([file, size]) => (
+        <a href={`/downloads/pawlabs-fireworks-night-${file}.pdf`} class="btn-primary inline-flex items-center justify-center gap-2 bg-ink text-white font-bold py-3 px-5 rounded-full">
+          <Download class="w-4 h-4" aria-hidden="true" />
+          Download in {size}
+        </a>
+      ))}
+    </div>
+    <p class="text-sm text-ink-muted mt-3">One-page PDF. Print it and share it freely.</p>
+  </div>
+</div>
