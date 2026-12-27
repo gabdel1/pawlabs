@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-27 — The rankings page says where the scores come from
+
+- `/data/breed-trait-rankings` now names the American Kennel Club as the source of the child-friendly score, which is a direct conversion of its rating (1 → 2, 3 → 6, 4 → 7, 5 → 8). Checked for all 200 breeds the AKC rates; the Jack Russell Terrier is the exception.
+- Energy, shedding and barking use the AKC's ratings as a guide. The other ten traits have not changed since 30 November and are PawLabs' own.
+- The copies on GitHub and Kaggle date from 30 November, before the AKC-based changes. The page says so.
+
 ## 2026-12-24 — Which dogs live in Zurich and New York
 
 - New guide, `/guides/zurich-and-new-york-dogs`: 24 breeds and poodle crosses in Zurich's register from 2014 to 2025, beside New York's 2026 licence records. The counts are downloadable (`/data/city-dogs.csv`), and so is the script that makes them (`public/data/count-city-dogs.py`).

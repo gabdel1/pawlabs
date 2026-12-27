@@ -122,27 +122,30 @@ const datasetLd = JSON.stringify({
 
   <h2 id="method">How the scores are made</h2>
   <p>
-    Each breed is scored from 1 to 10 on the 14 traits above. The scores are assigned against the
-    same sources as the breed profiles:
+    Each breed is scored from 1 to 10 on the 14 traits above. The scores come from three places:
   </p>
   <ul>
     <li>
-      <strong>Kennel club breed standards</strong> — what a breed is meant to be: size, coat,
-      original working purpose and described temperament.
+      <strong>Child friendly: the American Kennel Club's rating.</strong> This score converts the AKC's
+      1–5 rating for how good a breed is with young children: 1 becomes 2, 3 becomes 6, 4 becomes 7 and
+      5 becomes 8. No breed here has an AKC rating of 2. The one exception is the Jack Russell Terrier,
+      which the AKC does not rate, so its score is our own.
     </li>
     <li>
-      <strong>Veterinary and breed-health references</strong> — for health robustness, the
-      conditions a breed is known to be predisposed to.
+      <strong>Energy, shedding and barking: the AKC's ratings as a guide.</strong> Most of these match a
+      simple conversion of the AKC's number. Others are higher or lower, for example where the AKC's own
+      description, a breed club or The Kennel Club (UK) says something the number does not show.
     </li>
     <li>
-      <strong>The breed's working history</strong> — what it was bred to do, which explains most of
-      its energy, independence and drive.
+      <strong>The other ten traits: our own ratings.</strong> They are based on kennel club breed
+      standards, veterinary and breed-health references, and what each breed was bred to do. They are
+      not taken from the AKC's ratings and can differ from them. They are deliberately spread across the
+      range: if every breed scored 8, the scores would tell you nothing.
     </li>
   </ul>
   <p>
-    The scores were drafted with AI assistance — a large language model working from that material —
-    and reviewed by a person before the profile was published. They are deliberately spread across
-    the range: if every breed scored 8, the scores would tell you nothing.
+    Our own ratings were drafted with AI assistance — a large language model working from that
+    material — and reviewed by a person before the profile was published.
   </p>
   <p>
     What the scores are not: a measurement of any individual dog, or veterinary advice. They describe
@@ -161,13 +164,15 @@ const datasetLd = JSON.stringify({
   <p>
     The data is free to use, including commercially, under the
     <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">Creative Commons Attribution 4.0</a>
-    licence. The one condition is credit: name PawLabs and link to this page.
+    licence. The one condition is credit: name PawLabs and link to this page. The child-friendly
+    column restates the AKC's ratings, so please credit the American Kennel Club for that column too.
   </p>
   <p>
-    A dated copy is also on
+    An older copy, from 30 November 2026, is also on
     <a href="https://github.com/gabdel1/dog-breed-trait-scores" rel="noopener">GitHub</a> and
     <a href="https://www.kaggle.com/datasets/abderrahimgadmy/dog-breed-trait-scores-201-breeds-14-traits" rel="noopener">Kaggle</a>.
-    The file on this page is the current one.
+    It was made before the child-friendly, energy, shedding and barking scores were checked against the
+    AKC's ratings, so those four columns differ. The file on this page is the current one.
   </p>
 </ContentPage>
 
