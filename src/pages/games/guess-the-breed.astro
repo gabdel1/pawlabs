@@ -1,0 +1,117 @@
+---
+/**
+ * /games/guess-the-breed: five dog shadows a day, four names each.
+ *
+ * Every photo is a real dog under a licence that allows this, credited after
+ * each answer and in the list at the foot of the page. Hints and facts come
+ * from our own breed profiles. Leave out a dog while its video puzzle is still
+ * unanswered.
+ */
+import Layout from '../../layouts/Layout.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import GuessTheBreed from '../../components/GuessTheBreed.astro';
+import { getBreeds } from '../../lib/payload';
+import { SITE_URL } from '../../lib/seo';
+import game from '../../data/guess-the-breed.json';
+
+const PATH = '/games/guess-the-breed';
+const title = 'Guess the Dog Breed: A Free Daily Shadow Game';
+const description = `Can you name a dog from its shadow? Five new dogs every day, a hint if you are stuck, and one fact about each breed. Free, no signup.`;
+
+const names = Object.fromEntries((await getBreeds()).map((b) => [b.slug, b.name]));
+for (const d of game.dogs) for (const s of [d.slug, ...d.lookalikes]) if (!names[s]) throw new Error(`Guess the breed: no profile called "${s}"`);
+const credits = [...game.dogs].sort((a, b) => names[a.slug].localeCompare(names[b.slug]));
+
+const jsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': ['WebApplication', 'Game'],
+  name: 'Guess the Breed',
+  url: `${SITE_URL}${PATH}`,
+  description,
+  applicationCategory: 'GameApplication',
+  operatingSystem: 'Any',
+  genre: 'Quiz',
+  isAccessibleForFree: true,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+  image: `${SITE_URL}/og/guess-the-breed.png`,
+  publisher: { '@type': 'Organization', name: 'PawLabs', url: SITE_URL },
+});
+---
+
+<Layout
+  title={`${title} | PawLabs`}
+  description={description}
+  ogTitle="Guess the breed: can you name a dog from its shadow?"
+  canonicalUrl={PATH}
+  ogImage="/og/guess-the-breed.png"
+  jsonLd={[jsonLd]}
+>
+  <Nav activePage="game" />
+
+  <main id="content" class="game-page">
+    <div class="game-top">
+      <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Guess the Breed' }]} />
+      <h1>Guess the dog breed from its shadow</h1>
+      <p>Five dogs, four names each. The same five for everyone today, and a new set tomorrow.</p>
+    </div>
+
+    <GuessTheBreed names={names} />
+
+    <div class="game-text">
+      <h2>How to play</h2>
+      <p>
+        Look at the outline, then pick a name. If you are stuck, ask for the hint first: you still get
+        the point, but the square in your score turns yellow instead of green. Each answer lights up the
+        photo and tells you one thing about the breed. On a keyboard, 1 to 4 pick a name and H gives the hint.
+      </p>
+
+      <h2>What to look at in a shadow</h2>
+      <ul>
+        <li><strong>The legs.</strong> Very short legs rule out most breeds at once. Then look at how long the back is.</li>
+        <li><strong>The ears.</strong> Upright ears stand out in an outline. Ears that hang down disappear into the head.</li>
+        <li><strong>The tail.</strong> A tail curled over the back is typical of the northern spitz breeds, such as the <a href="/breeds/keeshond">Keeshond</a> and <a href="/breeds/shiba-inu">Shiba Inu</a>.</li>
+        <li><strong>The belly.</strong> A deep chest and a belly tucked up high mean a dog built to run, such as the <a href="/breeds/whippet">Whippet</a>.</li>
+      </ul>
+      <p>
+        Got a dog of your own to name? The <a href="/what-breed-is-my-dog?from=game">photo identifier</a> shows which
+        breeds yours looks like. Choosing one? Try the <a href="/quiz?from=game">Breed Match quiz</a>.
+      </p>
+
+      <h2>The dogs and the facts</h2>
+      <p>
+        Every photo shows a real dog, and most were taken at a dog show in Sweden. The hints and facts come from our
+        <a href="/breeds">breed profiles</a>, which list their sources. Your score is kept in your own browser. We count how many rounds are
+        finished and shared, but not who played.
+      </p>
+      <details>
+        <summary>Photo credits (contains the answers)</summary>
+        <p>We removed the background from each photo.</p>
+        <ul class="game-credits">
+          {credits.map((d) => (
+            <li><a href={`/breeds/${d.slug}`}>{names[d.slug]}</a>: <a href={d.photo.page} rel="noopener nofollow" target="_blank">photo by {d.photo.by}</a>, <a href={d.photo.licenceUrl} rel="noopener nofollow" target="_blank">{d.photo.licence}</a></li>
+          ))}
+        </ul>
+      </details>
+    </div>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  .game-page { max-width: 70rem; margin: 0 auto; padding: 6.6rem 1rem 4rem; }
+  .game-top { padding-bottom: 1.1rem; }
+  .game-top h1 { margin: 0.7rem 0 0.35rem; font-family: var(--font-display); font-weight: 800; font-size: clamp(1.75rem, 4.6vw, 3rem); line-height: 1.05; letter-spacing: -0.03em; color: var(--color-ink); text-wrap: balance; }
+  .game-top p { color: var(--color-ink-light); font-size: 1.05rem; line-height: 1.5; text-wrap: pretty; }
+  .game-text { max-width: 44rem; margin: 3rem auto 0; color: var(--color-ink-light); line-height: 1.7; }
+  .game-text h2 { margin: 2.2rem 0 0.6rem; font-family: var(--font-display); font-weight: 800; font-size: 1.5rem; letter-spacing: -0.02em; color: var(--color-ink); }
+  .game-text p { margin: 0 0 1rem; }
+  .game-text ul { margin: 0 0 1rem; padding-left: 1.2rem; list-style: disc; }
+  .game-text li { margin-bottom: 0.45rem; }
+  .game-text a { color: var(--color-brand-700); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .game-text summary { cursor: pointer; font-weight: 700; color: var(--color-ink); padding: 0.4rem 0; }
+  .game-text .game-credits { margin-top: 0.8rem; font-size: 0.92rem; }
+  @media (min-width: 640px) { .game-page { padding-top: 8rem; } }
+</style>

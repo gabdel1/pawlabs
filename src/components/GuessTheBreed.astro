@@ -1,0 +1,327 @@
+---
+/**
+ * The "Guess the breed" game: five dogs, shown as shadows, four names each.
+ *
+ * Everyone gets the same five on the same day, so scores can be compared; after
+ * that a player can have as many random rounds as they like. The shadow is the
+ * photo itself, blacked out with a filter, so answering just switches the light
+ * on. The dogs, hints and facts live in src/data/guess-the-breed.json,
+ * with their pictures in public/games/dogs.
+ *
+ * Finished, extra and shared rounds are counted from three empty files in
+ * public/games/count by scripts/growth-report.ts. Nothing about the player is sent.
+ */
+import game from '../data/guess-the-breed.json';
+import { LOCKUP, lockupSvg } from '../lib/brand-mark';
+
+interface Props {
+  /** Breed names by slug, for the choices. */
+  names: Record<string, string>;
+}
+const { names } = Astro.props;
+const dogs = game.dogs.map((d) => ({
+  s: d.slug, i: d.image, w: d.width, h: d.height, q: d.hint, f: d.fact,
+  c: d.lookalikes, b: d.photo.by, l: d.photo.licence, u: d.photo.page,
+}));
+const used = new Set(dogs.flatMap((d) => [d.s, ...d.c]));
+const data = { dogs, names: Object.fromEntries([...used].map((s) => [s, names[s]])) };
+---
+
+<section class="gb" data-gb aria-labelledby="gb-q">
+  <div class="gb-stage" data-gb-stage>
+    <p class="gb-count" data-gb-count>Dog 1 of 5</p>
+    <img class="gb-dog" data-gb-dog alt="" decoding="async" />
+    <svg class="gb-logo" viewBox={`0 0 ${LOCKUP.width} ${LOCKUP.height}`} role="img" aria-label="PawLabs" set:html={lockupSvg('colour', 'gb-logo')} />
+  </div>
+
+  <div class="gb-panel" data-gb-play>
+    <ol class="gb-dots" data-gb-dots aria-hidden="true">{[0, 1, 2, 3, 4].map(() => <li />)}</ol>
+    <h2 class="gb-q" id="gb-q" data-gb-q tabindex="-1">Which breed is this?</h2>
+    <p class="gb-hint" data-gb-hint hidden></p>
+    <div class="gb-options" data-gb-options>
+      {[0, 1, 2, 3].map(() => <button type="button" disabled>&nbsp;</button>)}
+    </div>
+    <button type="button" class="gb-hint-btn" data-gb-hint-btn>Give me a hint</button>
+    <div class="gb-answer" data-gb-answer hidden>
+      <p class="gb-verdict" data-gb-verdict role="status"></p>
+      <p data-gb-fact></p>
+      <p class="gb-links"><a data-gb-profile href="/breeds">Read the profile</a></p>
+      <button type="button" class="gb-main" data-gb-next>Next dog</button>
+      <p class="gb-credit" data-gb-credit></p>
+    </div>
+  </div>
+
+  <div class="gb-panel gb-end" data-gb-end hidden>
+    <h2 class="gb-q" data-gb-score tabindex="-1"></h2>
+    <p class="gb-marks" data-gb-marks></p>
+    <p data-gb-words></p>
+    <ul class="gb-list" data-gb-list></ul>
+    <div class="gb-actions">
+      <button type="button" class="gb-main" data-gb-share>Share my score</button>
+      <button type="button" class="gb-second" data-gb-again>Play five more</button>
+    </div>
+    <p class="gb-credit">A new set of five every day.</p>
+  </div>
+  <noscript><p class="gb-credit">The game needs JavaScript.</p></noscript>
+</section>
+<script type="application/json" id="gb-data" set:html={JSON.stringify(data)} />
+
+<script>
+  interface Dog { s: string; i: string; w: number; h: number; q: string; f: string; c: string[]; b: string; l: string; u: string }
+  type Mark = 0 | 1 | 2; // wrong, right with the hint, right without it
+
+  const root = document.querySelector<HTMLElement>('[data-gb]');
+  const raw = document.getElementById('gb-data')?.textContent;
+  if (root && raw) {
+    const { dogs, names }: { dogs: Dog[]; names: Record<string, string> } = JSON.parse(raw);
+    const $ = <T extends HTMLElement>(name: string) => root.querySelector<T>(`[data-gb-${name}]`)!;
+    const stage = $('stage'), img = $<HTMLImageElement>('dog'), options = $('options'), hint = $('hint'), hintBtn = $<HTMLButtonElement>('hint-btn');
+    const answer = $('answer'), next = $<HTMLButtonElement>('next'), dots = [...$('dots').children], share = $<HTMLButtonElement>('share');
+    const KEY = 'pawlabs-guess-the-breed';
+    const SQUARE = ['⬛', '🟨', '🟩'];
+
+    /** Small seeded generator, so a day gives every player the same dogs in the same order. */
+    const random = (seed: number) => () => {
+      seed = (seed + 0x6d2b79f5) | 0;
+      let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+    const shuffle = <T,>(list: T[], rnd: () => number) => {
+      const out = [...list];
+      for (let i = out.length - 1; i > 0; i--) {
+        const j = Math.floor(rnd() * (i + 1));
+        [out[i], out[j]] = [out[j], out[i]];
+      }
+      return out;
+    };
+
+    const now = new Date();
+    const day = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 864e5);
+    const perCycle = Math.floor(dogs.length / 5);
+    // Goes through every dog before one comes back.
+    const todays = shuffle(dogs, random(Math.floor(day / perCycle) * 7919)).slice((day % perCycle) * 5, (day % perCycle) * 5 + 5);
+
+    let round = todays;
+    let daily = true;
+    let rnd = random(day);
+    let at = 0;
+    let hinted = false;
+    let marks: Mark[] = [];
+    const seen = new Set<string>();
+
+    const count = (what: string) => { fetch(`/games/count/${what}.txt`, { cache: 'no-store' }).catch(() => {}); };
+    const read = (): { day: number; marks: Mark[] } | null => {
+      try { return JSON.parse(localStorage.getItem(KEY) ?? 'null'); } catch { return null; }
+    };
+    const src = (d: Dog) => `/games/dogs/${d.i}.webp`;
+
+    function ask() {
+      const dog = round[at];
+      hinted = false;
+      stage.className = 'gb-stage is-shadow';
+      img.width = dog.w; img.height = dog.h;
+      img.alt = 'The shadow of a dog, standing';
+      img.src = src(dog);
+      $('count').textContent = `Dog ${at + 1} of 5`;
+      $('q').textContent = 'Which breed is this?';
+      hint.hidden = true;
+      hint.textContent = dog.q;
+      hintBtn.hidden = false;
+      answer.hidden = true;
+      dots.forEach((d, i) => { d.className = i < at ? `m${marks[i]}` : i === at ? 'now' : ''; });
+      options.replaceChildren(...shuffle([dog.s, ...dog.c], rnd).map((slug) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = names[slug];
+        b.dataset.slug = slug;
+        b.addEventListener('click', () => pick(b));
+        return b;
+      }));
+      if (round[at + 1]) new Image().src = src(round[at + 1]);
+    }
+
+    function pick(chosen: HTMLButtonElement) {
+      const dog = round[at];
+      const right = chosen.dataset.slug === dog.s;
+      const mark: Mark = right ? (hinted ? 1 : 2) : 0;
+      marks.push(mark);
+      seen.add(dog.s);
+      options.querySelectorAll('button').forEach((b) => {
+        b.disabled = true;
+        if (b.dataset.slug === dog.s) b.classList.add('is-right');
+        else if (b === chosen) b.classList.add('is-wrong');
+      });
+      dots[at].className = `m${mark}`;
+      stage.classList.replace('is-shadow', 'is-lit');
+      img.alt = names[dog.s];
+      hint.hidden = true;
+      hintBtn.hidden = true;
+      $('verdict').textContent = `${right ? 'Yes' : 'No'}, it’s ${/^[AEIOU]/.test(names[dog.s]) ? 'an' : 'a'} ${names[dog.s]}.`;
+      $('fact').textContent = dog.f;
+      const profile = $<HTMLAnchorElement>('profile');
+      profile.href = `/breeds/${dog.s}?from=game`;
+      profile.textContent = `Read the ${names[dog.s]} profile`;
+      const credit = $('credit');
+      const a = document.createElement('a');
+      a.href = dog.u; a.rel = 'noopener'; a.target = '_blank'; a.textContent = dog.b;
+      credit.replaceChildren('Photo: ', a, `, ${dog.l}, background removed`);
+      next.textContent = at === 4 ? 'See my score' : 'Next dog';
+      answer.hidden = false;
+      next.focus({ preventScroll: true });
+      if (next.getBoundingClientRect().bottom > innerHeight) answer.scrollIntoView({ block: 'end', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    }
+
+    const WORDS = [
+      'Shadows are hard. The next five may be kinder.', 'One is a start. Have another go.', 'Not bad, from an outline alone.',
+      'More right than wrong. You know your dogs.', 'Very good. Only one got away.', 'All five. You should be judging at a dog show.',
+    ];
+
+    function end(focus = true) {
+      const right = marks.filter(Boolean).length;
+      $('play').hidden = true;
+      $('end').hidden = false;
+      stage.className = 'gb-stage is-end';
+      $('score').textContent = `${right} out of 5`;
+      const row = $('marks');
+      row.replaceChildren(...marks.map((m) => { const b = document.createElement('b'); b.className = `m${m}`; return b; }));
+      row.setAttribute('role', 'img');
+      row.setAttribute('aria-label', marks.map((m, i) => `Dog ${i + 1}: ${['wrong', 'right with a hint', 'right'][m]}`).join('. '));
+      $('words').textContent = WORDS[right];
+      $('list').replaceChildren(...round.map((d) => {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = `/breeds/${d.s}?from=game`;
+        const pic = new Image();
+        pic.src = src(d); pic.alt = ''; pic.width = d.w; pic.height = d.h;
+        a.append(pic, names[d.s]);
+        li.append(a);
+        return li;
+      }));
+      if (focus) { $('score').focus({ preventScroll: true }); root!.scrollIntoView(); }
+    }
+
+    function start() {
+      at = 0; marks = [];
+      $('end').hidden = true;
+      $('play').hidden = false;
+      ask();
+    }
+
+    hintBtn.addEventListener('click', () => {
+      hinted = true;
+      hint.hidden = false;
+      hintBtn.hidden = true;
+      options.querySelector('button')?.focus({ preventScroll: true });
+    });
+    next.addEventListener('click', () => {
+      at++;
+      if (at < 5) { ask(); $('q').focus({ preventScroll: true }); if (root.getBoundingClientRect().top < 80) root.scrollIntoView(); return; }
+      if (daily) try { localStorage.setItem(KEY, JSON.stringify({ day, marks })); } catch { /* private mode */ }
+      count('finished');
+      end();
+    });
+    $('again').addEventListener('click', () => {
+      count('again');
+      daily = false;
+      rnd = random((Math.random() * 2 ** 31) | 0);
+      todays.forEach((d) => seen.add(d.s));
+      let left = dogs.filter((d) => !seen.has(d.s));
+      if (left.length < 5) { seen.clear(); left = dogs; }
+      round = shuffle(left, rnd).slice(0, 5);
+      start();
+      $('q').focus({ preventScroll: true });
+      root.scrollIntoView();
+    });
+    share.addEventListener('click', async () => {
+      const url = `${location.origin}/games/guess-the-breed?from=share-game`;
+      const when = daily ? now.toLocaleDateString('en-GB', { day: 'numeric', month: 'long' }) : 'extra round';
+      const text = `Guess the Breed, ${when}\n${marks.map((m) => SQUARE[m]).join('')} ${marks.filter(Boolean).length}/5`;
+      count('shared');
+      try {
+        if (navigator.share) await navigator.share({ text, url });
+        else {
+          await navigator.clipboard.writeText(`${text}\n${url}`);
+          share.textContent = 'Copied!';
+          window.setTimeout(() => (share.textContent = 'Share my score'), 2000);
+        }
+      } catch (error) {
+        if ((error as Error).name !== 'AbortError') window.prompt('Copy this:', `${text} ${url}`);
+      }
+    });
+    // Keys 1 to 4 answer, H gives the hint.
+    document.addEventListener('keydown', (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey || $('play').hidden || !answer.hidden) return;
+      if (/^[1-4]$/.test(e.key)) options.querySelectorAll('button')[Number(e.key) - 1]?.click();
+      else if (e.key.toLowerCase() === 'h' && !hintBtn.hidden) hintBtn.click();
+    });
+
+    const saved = read();
+    if (saved?.day === day && saved.marks?.length === 5) { marks = saved.marks; end(false); }
+    else start();
+  }
+</script>
+
+<style is:global>
+  .gb { display: grid; overflow: hidden; border-radius: 1.75rem; background: #fff; box-shadow: 0 30px 60px -30px rgba(10, 15, 26, 0.25); scroll-margin-top: 5.6rem; }
+  .gb [hidden] { display: none; }
+  .gb-stage { position: relative; display: flex; align-items: flex-end; justify-content: center; height: clamp(13.5rem, 34svh, 21rem); padding: 2.4rem 1rem 2.4rem; background: #d9f28f; }
+  .gb-stage::before { content: ''; position: absolute; inset: auto 0 0; height: 3.4rem; background: #c6e56f; }
+  .gb-dog { position: relative; width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; object-position: bottom; }
+  .gb-stage.is-shadow .gb-dog { filter: brightness(0); }
+  .gb-stage.is-lit .gb-dog { filter: brightness(1); transition: filter 0.7s ease; }
+  .gb-stage.is-end { display: none; }
+  .gb-count { position: absolute; top: 0.9rem; left: 1.1rem; margin: 0; font-weight: 700; font-size: 0.92rem; color: var(--color-brand-950); }
+  .gb-logo { position: absolute; right: 1.1rem; bottom: 0.85rem; width: 6.6rem; height: auto; }
+  .gb-panel { padding: 1.2rem 1.1rem 1.4rem; color: var(--color-ink-light); line-height: 1.55; }
+  .gb-panel p { margin: 0; }
+  .gb-dots { display: flex; gap: 0.4rem; margin: 0 0 0.8rem; padding: 0; list-style: none; }
+  .gb-dots li { flex: 1; height: 0.4rem; border-radius: 1rem; background: #e3e8e6; }
+  .gb-dots .now { background: var(--color-ink); }
+  .gb-dots .m0, .gb-marks .m0 { background: #c9503c; }
+  .gb-dots .m1, .gb-marks .m1 { background: #e6b422; }
+  .gb-dots .m2, .gb-marks .m2 { background: var(--color-brand-600); }
+  .gb-q { margin: 0 0 0.8rem; font-family: var(--font-display); font-weight: 800; font-size: 1.55rem; line-height: 1.1; letter-spacing: -0.02em; color: var(--color-ink); }
+  .gb-q:focus { outline: none; }
+  .gb-panel .gb-hint { margin-bottom: 0.9rem; padding: 0.7rem 0.95rem; border-radius: 0.9rem; background: #fdf1cd; color: var(--color-ink); }
+  .gb-options { display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem; }
+  .gb-options button { min-height: 3.4rem; padding: 0.5rem 0.7rem; border: 2px solid #d5dcd9; border-radius: 0.95rem; background: #fff; color: var(--color-ink); font-weight: 700; font-size: 0.98rem; line-height: 1.2; cursor: pointer; }
+  .gb-options button:not(:disabled):hover { border-color: var(--color-brand-700); background: var(--color-brand-50); }
+  .gb-options button:disabled { cursor: default; color: var(--color-ink-muted); }
+  .gb-options .is-right:disabled { border-color: var(--color-brand-700); background: var(--color-brand-700); color: #fff; }
+  .gb-options .is-wrong:disabled { border-color: #b23c29; background: #fbe6e1; color: #8d2b1b; }
+  .gb-hint-btn { margin-top: 0.8rem; padding: 0.55rem 0; background: none; color: var(--color-brand-700); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .gb-answer { margin-top: 1rem; }
+  .gb-verdict { font-family: var(--font-display); font-weight: 800; font-size: 1.2rem; color: var(--color-ink); }
+  .gb-panel .gb-links { margin: 0.35rem 0 0.9rem; }
+  .gb-links a, .gb-credit a { color: var(--color-brand-700); text-decoration: underline; text-underline-offset: 3px; }
+  .gb-links a { font-weight: 700; }
+  .gb-main, .gb-second { padding: 0.85rem 1.6rem; border-radius: 999px; font-weight: 700; cursor: pointer; }
+  .gb-main { background: var(--color-ink); color: #fff; }
+  .gb-main:hover { background: var(--color-brand-900); }
+  .gb-second { background: var(--color-brand-100); color: var(--color-brand-900); }
+  .gb-second:hover { background: var(--color-brand-200); }
+  .gb-panel .gb-credit { margin-top: 0.9rem; font-size: 0.84rem; color: var(--color-ink-muted); }
+  .gb-end { grid-column: 1 / -1; padding: 1.8rem 1.2rem; }
+  .gb-end .gb-q { font-size: 2.3rem; margin-bottom: 0.4rem; }
+  .gb-panel .gb-marks { display: flex; gap: 0.4rem; margin-bottom: 0.8rem; }
+  .gb-marks b { width: 1.7rem; height: 1.7rem; border-radius: 0.4rem; }
+  .gb-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; margin: 1.2rem 0; padding: 0; list-style: none; }
+  .gb-list a { display: flex; flex-direction: column; gap: 0.5rem; height: 100%; padding: 0.9rem 0.8rem 0.7rem; border-radius: 1rem; background: #eff8cf; color: var(--color-ink); font-weight: 700; font-size: 0.95rem; line-height: 1.2; }
+  .gb-list a:hover { background: #e2f3ab; }
+  .gb-list img { width: 100%; height: 5.6rem; object-fit: contain; object-position: bottom left; }
+  .gb-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  @media (min-width: 640px) {
+    .gb-list { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .gb-end { padding: 2.4rem; }
+  }
+  @media (min-width: 900px) {
+    .gb { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+    .gb-stage { height: auto; min-height: 33rem; padding: 3.5rem 2.5rem 4.2rem; }
+    .gb-stage::before { height: 6rem; }
+    .gb-dog { max-height: 25rem; }
+    .gb-panel { padding: 2rem; }
+    .gb-q { font-size: 2rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .gb-stage.is-lit .gb-dog { transition: none; } }
+</style>

@@ -10,6 +10,7 @@ import Layout from '../../layouts/Layout.astro';
 import Nav from '../../components/Nav.astro';
 import Footer from '../../components/Footer.astro';
 import QuizPromo from '../../components/QuizPromo.astro';
+import GamePromo from '../../components/GamePromo.astro';
 import { TOOLS } from '../../lib/tools/registry';
 import { SITE_URL } from '../../lib/seo';
 import '../../styles/tools.css';
@@ -93,6 +94,8 @@ const itemList = JSON.stringify({
         resembles.
       </p>
     </section>
+
+    <section class="tool-section"><GamePromo source="tools-hub" /></section>
 
     <section class="tool-section">
       <QuizPromo

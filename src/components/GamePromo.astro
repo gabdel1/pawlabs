@@ -1,0 +1,36 @@
+---
+/** The way in to the daily shadow game, for the homepage and the tools page. */
+import { ArrowRight } from 'lucide-astro';
+
+interface Props {
+  /** Appended to the link so we can see which placement works. */
+  source: string;
+}
+const { source } = Astro.props;
+---
+
+<a class="gp" href={`/games/guess-the-breed?from=${source}`}>
+  <span class="gp-text">
+    <span class="gp-title">Can you name these dogs?</span>
+    <span class="gp-sub">Guess the Breed: five new shadows every day, and one fact about each dog.</span>
+    <span class="gp-btn">Play today's five <ArrowRight class="w-4 h-4" /></span>
+  </span>
+  <img src="/art/shadows-960.webp" srcset="/art/shadows-480.webp 480w, /art/shadows-960.webp 960w" sizes="(min-width: 800px) 640px, 92vw" width="960" height="275" alt="The shadows of four dogs of different shapes" loading="lazy" decoding="async" />
+</a>
+
+<style>
+  .gp { display: flex; flex-direction: column; justify-content: space-between; gap: 1.2rem; overflow: hidden; border-radius: 1.75rem; padding: 1.6rem 1.4rem 0; background: #d9f28f; color: var(--color-ink); text-decoration: none; }
+  .gp-text { display: flex; flex-direction: column; align-items: flex-start; }
+  .gp-title { font-family: var(--font-display); font-weight: 800; font-size: 1.7rem; line-height: 1.08; letter-spacing: -0.025em; text-wrap: balance; }
+  .gp-sub { margin-top: 0.6rem; line-height: 1.5; color: var(--color-ink-light); text-wrap: pretty; }
+  .gp-btn { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 3rem; margin-top: 1.1rem; padding: 0.7rem 1.35rem; border-radius: 999px; background: var(--color-ink); color: #fff; font-family: var(--font-display); font-weight: 700; white-space: nowrap; }
+  .gp-btn :global(svg) { transition: transform 0.2s ease; }
+  .gp:hover .gp-btn :global(svg) { transform: translateX(3px); }
+  .gp img { width: 100%; height: auto; }
+  @media (min-width: 800px) {
+    .gp { flex-direction: row; align-items: flex-end; gap: 2rem; padding: 0 2.25rem; }
+    .gp-text { flex: 1 1 40%; align-self: center; padding: 2.2rem 0; }
+    .gp-title { font-size: 2.1rem; }
+    .gp img { flex: 0 1 56%; min-width: 0; max-width: 40rem; padding-top: 2.2rem; }
+  }
+</style>

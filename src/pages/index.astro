@@ -6,6 +6,7 @@ import Footer from '../components/Footer.astro';
 import NewsletterSignup from '../components/NewsletterSignup.astro';
 import QuizPromo from '../components/QuizPromo.astro';
 import BreedIdPromo from '../components/BreedIdPromo.astro';
+import GamePromo from '../components/GamePromo.astro';
 import BreedIdQuick from '../components/BreedIdQuick.astro';
 import { withoutRetired } from '../lib/retired';
 import ToolCard from '../components/ToolCard.astro';
@@ -152,6 +153,7 @@ const methodology = [
       <BreedIdPromo variant="banner" source="home" />
       <QuizPromo variant="hero" breedCount={breeds.length} source="home-hero" />
     </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 mt-12 lg:mt-6"><GamePromo source="home" /></div>
   </section>
 
   <!-- Calculators. Short, practical answers — the reason most people arrive. -->

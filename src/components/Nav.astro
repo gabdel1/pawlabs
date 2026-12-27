@@ -1,10 +1,10 @@
 ---
 import Logo from './Logo.astro';
-import { PawPrint, Scale, Sparkles, ScanSearch, Wrench, Heart } from 'lucide-astro';
+import { PawPrint, Scale, Sparkles, ScanSearch, Wrench, Heart, Gamepad2 } from 'lucide-astro';
 import { DONATE_ENABLED } from '../lib/donate';
 
 interface Props {
-  activePage?: 'breeds' | 'compare' | 'quiz' | 'identify' | 'tools';
+  activePage?: 'breeds' | 'compare' | 'quiz' | 'identify' | 'tools' | 'game';
 }
 
 const { activePage } = Astro.props;
@@ -13,6 +13,7 @@ const navLinks = [
   { href: '/quiz', label: 'Breed Quiz', key: 'quiz' },
   { href: '/what-breed-is-my-dog', label: 'Identify My Dog', key: 'identify' },
   { href: '/tools', label: 'Tools', key: 'tools' },
+  { href: '/games/guess-the-breed', label: 'Game', key: 'game' },
   { href: '/breeds', label: 'Breeds', key: 'breeds' },
   { href: '/compare', label: 'Compare', key: 'compare' },
 ];
@@ -78,6 +79,7 @@ const navLinks = [
   </div>
   <a href="/quiz" class="flex items-center gap-2.5"><Sparkles class="w-[18px] h-[18px] opacity-70" /> Breed Quiz</a>
   <a href="/what-breed-is-my-dog" class="flex items-center gap-2.5"><ScanSearch class="w-[18px] h-[18px] opacity-70" /> Identify My Dog</a>
+  <a href="/games/guess-the-breed" class="flex items-center gap-2.5"><Gamepad2 class="w-[18px] h-[18px] opacity-70" /> Guess the Breed</a>
   <a href="/tools" class="flex items-center gap-2.5"><Wrench class="w-[18px] h-[18px] opacity-70" /> Calculators</a>
   <a href="/breeds" class="flex items-center gap-2.5"><PawPrint class="w-[18px] h-[18px] opacity-70" /> Breeds</a>
   <a href="/compare" class="flex items-center gap-2.5"><Scale class="w-[18px] h-[18px] opacity-70" /> Compare</a>

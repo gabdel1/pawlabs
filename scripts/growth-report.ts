@@ -30,8 +30,8 @@ const SOURCES: [RegExp, string][] = [
   [/duckduckgo\./, 'DuckDuckGo'], [/facebook\.|fb\./, 'Facebook'], [/pinterest\./, 'Pinterest'], [/reddit\./, 'Reddit'],
 ];
 
-interface Visitor { first?: string; pages: string[]; loaded: boolean; tags: Set<string>; files: Set<string> }
-interface Day { lines: number; visitors: number; sources: Record<string, number>; tags: Record<string, number>; downloads: Record<string, number>; googleBreed: number; googleBreedToCompare: number }
+interface Visitor { first?: string; pages: string[]; loaded: boolean; tags: Set<string>; files: Set<string>; game: string[] }
+interface Day { lines: number; visitors: number; sources: Record<string, number>; tags: Record<string, number>; downloads: Record<string, number>; googleBreed: number; googleBreedToCompare: number; game?: Record<string, number> }
 
 const own = new Set(['127.0.0.1', '::1', ...Object.values(os.networkInterfaces()).flat().map((n) => n!.address)]);
 const lines: Record<string, number> = {};
@@ -62,12 +62,14 @@ for await (const line of readline.createInterface({ input: cat.stdout })) {
   try { url = new URL(target, 'https://pawlabs.org'); } catch { continue; }
   const key = `${day} ${ip} ${agent}`;
   let v = seen.get(key);
-  if (!v) seen.set(key, (v = { pages: [], loaded: false, tags: new Set(), files: new Set() }));
+  if (!v) seen.set(key, (v = { pages: [], loaded: false, tags: new Set(), files: new Set(), game: [] }));
   const file = /\.[a-z0-9]{2,5}$/i.test(url.pathname);
   if (file) {
     if (referrer.startsWith('https://pawlabs.org')) v.loaded = true;
     const pdf = /^\/downloads\/pawlabs-(.+?)-(a4|letter)\.pdf$/.exec(url.pathname);
     if (pdf) v.files.add(pdf[1]);
+    const game = /^\/games\/count\/(finished|again|shared)\.txt$/.exec(url.pathname);
+    if (game) v.game.push(game[1]);
   } else {
     v.first ??= source(url, referrer);
     v.pages.push(url.pathname);
@@ -87,6 +89,12 @@ for (const [key, v] of seen) {
   add(day.sources, v.first!);
   v.tags.forEach((t) => add(day.tags, t));
   v.files.forEach((f) => add(day.downloads, f));
+  if (v.game.includes('finished')) {
+    day.game ??= {};
+    add(day.game, 'players');
+    if (v.game.some((g) => g !== 'finished')) add(day.game, 'back');
+    day.game.rounds = (day.game.rounds ?? 0) + v.game.filter((g) => g === 'finished').length;
+  }
   if (v.first === 'Google' && /^\/breeds\/./.test(v.pages[0])) {
     day.googleBreed++;
     if (v.pages.some((p) => /-vs-/.test(p) && p.startsWith('/compare/'))) day.googleBreedToCompare++;
@@ -127,3 +135,5 @@ console.log(`Other tagged links:  ${show(tags.filter(([k]) => !k.startsWith('fb'
 console.log(`Puppy plan:          ${count(downloads, (k) => k === 'puppy-plan')} of 30 downloads`);
 console.log(`Fireworks night:     ${count(downloads, (k) => k === 'fireworks-night')} downloads`);
 console.log(`Google to a breed:   ${plan.reduce((t, d) => t + d.googleBreed, 0)} of 40 visitors, ${plan.reduce((t, d) => t + d.googleBreedToCompare, 0)} opened a head-to-head`);
+const game = Object.fromEntries(sum((d) => d.game ?? {}, all));
+console.log(`Guess the breed:     ${game.rounds ?? 0} of 50 finished rounds, ${game.back ?? 0} of ${game.players ?? 0} players shared or played again (1 in 10 needed)`);

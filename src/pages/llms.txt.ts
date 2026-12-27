@@ -46,6 +46,7 @@ export const GET: APIRoute = async () => {
     '## Tools',
     '',
     `- [What breed is my dog?](${SITE}/what-breed-is-my-dog): upload a photo, get the breeds the dog most resembles. A guess from appearance, not a DNA result. Photos are not stored.`,
+    `- [Guess the breed](${SITE}/games/guess-the-breed): a daily game. Name five dogs from their shadows; each answer shows the photo and a fact about the breed.`,
     `- [Breed match quiz](${SITE}/quiz): ten questions, matched against every breed.`,
     ...TOOLS.map((t) => `- [${t.shortName}](${SITE}/tools/${t.slug}): ${t.cardBlurb}`),
     '',

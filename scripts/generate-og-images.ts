@@ -43,11 +43,22 @@ interface CardSpec {
   ground: string;
   /** Light text, for a dark ground. */
   dark?: boolean;
+  /** The picture runs along the whole bottom edge, with the words above it. */
+  wide?: boolean;
   /** Width kept for the words; the picture gets the rest. */
   textWidth?: number;
 }
 
 const CARDS: CardSpec[] = [
+  {
+    name: 'guess-the-breed',
+    title: 'Can you name these dogs?',
+    subtitle: 'Guess the Breed: five new shadows every day.',
+    art: 'shadows',
+    ground: '#D9F28F',
+    wide: true,
+    textWidth: 1072,
+  },
   {
     name: 'home',
     title: 'Every dog breed, scored the same way',
@@ -250,6 +261,7 @@ function cardHtml(spec: CardSpec): string {
   p { margin-top: 22px; font-size: 31px; line-height: 1.3; font-weight: 400; text-wrap: pretty; color: ${spec.dark ? '#DEFAF0' : '#2A3649'}; }
   svg { position: absolute; left: ${PAD}px; bottom: 40px; height: 44px; width: ${(44 * LOCKUP.width) / LOCKUP.height}px; }
   img { position: absolute; right: 40px; bottom: 0; max-width: ${W - PAD - textWidth - 50}px; max-height: ${H - 45}px; }
+  ${spec.wide ? `div { top: 48px; bottom: auto; } p { margin-top: 12px; } img { left: ${PAD}px; right: auto; max-width: none; width: ${W - 2 * PAD}px; } svg { left: auto; bottom: auto; top: 158px; right: ${PAD}px; }` : ''}
   </style><img src="file://${path.join(ART_DIR, widest[0])}"><div><h1>${escapeXml(spec.title)}</h1><p>${escapeXml(spec.subtitle)}</p></div><svg viewBox="0 0 ${LOCKUP.width} ${LOCKUP.height}" xmlns="http://www.w3.org/2000/svg">${lockupSvg(spec.dark ? 'white' : 'colour')}</svg>`;
 }
 

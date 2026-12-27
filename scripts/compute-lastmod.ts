@@ -54,6 +54,7 @@ const STATIC_ROUTES: Record<string, string> = {
   '/affiliate-disclosure': 'src/pages/affiliate-disclosure.astro',
   '/terms': 'src/pages/terms.astro',
   '/quiz': 'src/pages/quiz.astro',
+  '/games/guess-the-breed': 'src/pages/games/guess-the-breed.astro',
   '/what-breed-is-my-dog': 'src/pages/what-breed-is-my-dog.astro',
   '/embed': 'src/pages/embed/index.astro',
   '/donate': 'src/pages/donate.astro',
