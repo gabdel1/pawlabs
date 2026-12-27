@@ -88,7 +88,7 @@ First comment:
 
 > Hint: General Patton had one called Willy.
 
-Answer, the next evening:
+Answer, held until the advert ends on the evening of 1 January so its viewers can still guess:
 
 > It's a Bull Terrier. The long, egg-shaped head gives it away. James Hinks bred the first ones in Birmingham, England, in the early 1860s, and his were all white.
 
