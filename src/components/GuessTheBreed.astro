@@ -165,7 +165,7 @@ const data = { dogs, names: Object.fromEntries([...used].map((s) => [s, names[s]
       const credit = $('credit');
       const a = document.createElement('a');
       a.href = dog.u; a.rel = 'noopener'; a.target = '_blank'; a.textContent = dog.b;
-      credit.replaceChildren('Photo: ', a, `, ${dog.l}, background removed`);
+      credit.replaceChildren('Photo: ', a, `, ${dog.l}, retouched`);
       next.textContent = at === 4 ? 'See my score' : 'Next dog';
       answer.hidden = false;
       next.focus({ preventScroll: true });

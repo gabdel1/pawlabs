@@ -15,13 +15,15 @@ Tags: `fb-game` is the link in the Facebook puzzle answers, `share-game` is a sh
 
 ## The dogs
 
-40 real dogs, so eight days pass before one comes back. Most are from one Swedish dog show, photographed side-on by the venue, Svenska Mässan, and shared on Wikimedia Commons under CC BY 2.0. That licence needs the credit and the note that we removed the background, so keep both.
+40 real dogs, so eight days pass before one comes back. Most are from one Swedish dog show, photographed side-on by the venue, Svenska Mässan, and shared on Wikimedia Commons under CC BY 2.0. That licence needs the credit and the note that we retouched the photos, so keep both.
 
 To add one:
 
 1. Use a real photo of the whole dog from the side, under CC0, CC BY or public domain. Check the licence on its page.
-2. Remove the background, leads and hands. Save it as WebP in `public/games/dogs`, at most 900 by 680, with a name that does not give the breed away.
-3. Add it to `src/data/guess-the-breed.json`. The hint and the fact must come from our own profile of the breed.
-4. Keep the total a multiple of five. Changing the list changes which dogs come up that day.
+2. Clean the photo with an AI image editor (we used gpt_image_2_6 in Higgsfield, edit mode, transparent background, about 1.25 credits a dog). Ask for the same dog, pose and markings, with the background, lead and collar removed and the colour cast from the carpet corrected. Never use an invented dog: the page says every dog is real.
+3. Put the result next to the original and check the markings, ears, tail and legs. Redo it if the dog has changed.
+4. Save it as WebP in `public/games/dogs`, at most 900 by 680, with a random name that does not give the breed away. Use a new name whenever a picture changes, or browsers keep showing the old one.
+5. Add it to `src/data/guess-the-breed.json`. The hint and the fact must come from our own profile of the breed.
+6. Keep the total a multiple of five. Changing the list changes which dogs come up that day.
 
 Leave a breed out until its video puzzle has been answered. The Bull Terrier can join after 1 January, the Leonberger after 3 January, the Saluki after 6 January, the Doberman after 9 January and the Toller after 10 January.

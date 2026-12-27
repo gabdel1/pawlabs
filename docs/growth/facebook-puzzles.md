@@ -175,7 +175,7 @@ First comment, Facebook only:
 > Five new shadows every day, the same five for everyone: https://pawlabs.org/games/guess-the-breed?from=fb-game
 
 On Instagram, TikTok and YouTube, end the caption with "Five new ones every day on pawlabs.org.
-Photos: Svenska Mässan, CC BY 2.0, background removed." and the usual hashtags. The video carries the credit too.
+Photos: Svenska Mässan, CC BY 2.0, retouched." and the usual hashtags. The video carries the credit too.
 
 ## Photos
 
