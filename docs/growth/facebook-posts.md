@@ -130,6 +130,30 @@ video. No link in the post: give it in a reply when somebody asks where the figu
 >
 > 105 dogs is not many, so we'd like to know if it sounds right to you. Does yours mind the bangs? And has anything helped?
 
+### Bearded Collie (chart: `bearded-collie-fireworks.png`, for Bearded Collie Lovers family)
+
+> Is your Beardie scared of fireworks?
+>
+> In a Finnish survey, 29 of 52 Bearded Collies were often afraid of them. That is more than half, and the highest share of all 75 breeds and varieties. For all 13,715 dogs it was about one in four.
+>
+> But 52 dogs is a small group, so we'd like to hear from people who live with them. How is yours when the bangs start? And has anything helped?
+
+### Lagotto Romagnolo (chart: `lagotto-romagnolo-fireworks.png`, for Lagotto Romagnolo Lovers)
+
+> How does your Lagotto cope with fireworks?
+>
+> In a Finnish survey, 89 of 248 Lagottos were often afraid of them. That is more than one in three, against about one in four of all 13,715 dogs. It put them tenth of 75 breeds and varieties.
+>
+> Does yours hide, bark or sleep through it? And what do you do on New Year's Eve?
+
+### Border Terrier (chart: `border-terrier-fireworks.png`, for Border Terrier Lovers Club)
+
+> Are Border Terriers hard to rattle?
+>
+> In a Finnish survey, only 18 of 123 were often afraid of fireworks. That is about one in seven, against one in four of all 13,715 dogs.
+>
+> Is yours one of the calm ones? Or do the bangs get to them after all?
+
 The Jack Russell post below also fits these days. Use it without its last paragraph.
 
 ### Jack Russell, the reel (video: `video/fireworks-most-afraid.mp4`)

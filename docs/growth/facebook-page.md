@@ -79,6 +79,17 @@ Life with Sheltie (`lifewithsheltie`, 47,000), RoughCollies Lovers (`18447177993
 18,800) and Cairn Terrier Lovers Group (`318499140971504`, 10,700). Texts are in
 `facebook-posts.md`.
 
+Picked on 27 December for the next cards, not joined yet; all three are active and list no
+rules: Lagotto Romagnolo Lovers (`390543976723922`, 16,700), Border Terrier Lovers Club
+(`2408548589333423`, 4,600) and Bearded Collie Lovers family (`966020655208596`, 4,300).
+
+Skip Boxer Dog Owners (`boxerowners`), which bans posts from other pages; Bearded Collie
+World (`222125124205154`), Border Terrier Lovers (`1463495850881656`), `iloveborderterrier`
+and Everyday Boxer (`1691110887872805`), which ban promotion; Bearded Collie Lovers
+(`380150378114553`), which has had no posts for a month; Boxer lovers and owners club
+(`1001164604627327`), where hardly anyone answers; and Lagotto Romagnolo Lovers Group
+(`932408254913960`), which is full of adverts.
+
 Skip Rottweiler Owners (`rottweilerowners`), which bans posts from pages; Chihuahua Friends
 (`564856111816423`), Siberian Husky Lover Community (`huskyhavenacommunityforhuskylovers`)
 and Cairn Terrier Lovers (`1112376836834979`), which ban self-promotion. No post box for
@@ -88,6 +99,12 @@ Chihuahua groups `1529765007843483`, `ilovechihuahua2` and `364720920212694`; Co
 
 **Answering comments:** like or heart them. Reply only when it is needed, for example when
 a dog is suffering or somebody asks a question, and leave time between replies.
+
+**Checked at 14:00 on 27 December:** the five cards marked as waiting above were still
+waiting, and so was the video in I Love Dogs Forever and Dog Lover 2025. Samoyed Owners and
+Labrador Retriever Lovers were not checked. The Labrador video had 1,333 views, 14
+reactions, 6 comments and 4 shares. The Jack Russell card had 277 views, the Rough Collie
+card 122 and the Cairn card 37. No group post has brought a follower yet.
 
 **What the first day showed (25 December):** 627 views, all from people who do not follow
 the page, and no new followers. About 555 of the views were on pictures. The Corgi card got

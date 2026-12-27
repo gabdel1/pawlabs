@@ -76,8 +76,8 @@ As on Facebook: answer people who name a breed with `scripts/breed-reply.py`, li
 
 | Date | Channel | Video | Result |
 |---|---|---|---|
-| 26 Dec, 22:45 | TikTok | V1 | Public after a short review |
-| 26 Dec, 23:00 | YouTube | V1 | Public: https://youtube.com/shorts/GBCO-_b8JuI |
+| 26 Dec, 22:45 | TikTok | V1 | Public after a short review. 124 views by 27 December |
+| 26 Dec, 23:00 | YouTube | V1 | Public: https://youtube.com/shorts/GBCO-_b8JuI . 39 views and 1 comment, answered, by 27 December |
 | 28 Dec, 20:00 | TikTok | V2 | Scheduled |
 | 28 Dec, 20:00 | YouTube | V2 | Scheduled: https://youtube.com/shorts/DwUbzTQL9e8 |
 | 30 Dec, 20:00 | TikTok | V3 | Scheduled |
