@@ -73,4 +73,6 @@ await choices('3-true-name', ['Only one of these', 'comes from the place', 'in i
 await choices('4-not-a-terrier', ['One of these is not', 'a true terrier.', 'Which one?'], ['Airedale Terrier', 'Border Terrier', 'Tibetan Terrier', 'Cairn Terrier']);
 await answer('bull-terrier', 'Bull Terrier', "The long, egg-shaped head gives it away.");
 await answer('leonberger', 'Leonberger', 'A German giant, made to be a companion.');
-console.log('[puzzle-cards] 6 written');
+await answer('saluki', 'Saluki', 'Among the oldest dog breeds.');
+await answer('doberman', 'Doberman', 'With the ears and tail it was born with.');
+console.log('[puzzle-cards] 8 written');

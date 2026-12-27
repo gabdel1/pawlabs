@@ -70,13 +70,15 @@ else people like to answer, at least every three days; the still puzzles carry o
 |---|---|---|
 | Sun 27 Dec, 4:03 PM (live, hint added) | `video/guess-bull-terrier.mp4` | `facebook/puzzle-answer-bull-terrier.jpg` |
 | Fri 1 Jan, 9 PM (scheduled) | `video/guess-leonberger.mp4` | `facebook/puzzle-answer-leonberger.jpg` |
+| Mon 4 Jan, 9 PM (proposed) | `video/guess-saluki.mp4` | `facebook/puzzle-answer-saluki.jpg` |
+| Thu 7 Jan, 9 PM (proposed) | `video/guess-doberman.mp4` | `facebook/puzzle-answer-doberman.jpg` |
 
 Facebook only boosts posts that are already live, so the first went out early for the advert.
 Advert settings filled in on 27 December: page visits and follows, United States, 18 and over,
 interested in dogs, Facebook only, $2 a day for 5 days ($10). Reels have no "engagement" goal.
 Stop it if the first $4 brings fewer than four comments from other people.
 
-The next one is needed by 4 January. Made with `scripts/video_guess_breed.py`, which needs a
+The next one after these is needed by 10 January. Made with `scripts/video_guess_breed.py`, which needs a
 machine with Pillow and ffmpeg. Choose photos that show the whole dog from the side, with
 nothing in front of it: leads, fences and long grass spoil the shadow.
 
@@ -104,6 +106,30 @@ Answer, the next evening:
 
 > It's a Leonberger, named after the town of Leonberg, near Stuttgart. Heinrich Essig used Saint Bernards, Newfoundlands and other large breeds to make it.
 
+**A3, Saluki**
+
+> Look at the ears and the tail. Real dog, only its shadow. Which breed is it?
+
+First comment:
+
+> Hint: the pharaohs of Egypt liked these dogs. So did Alexander the Great.
+
+Answer, the next evening:
+
+> It's a Saluki, among the oldest dog breeds. The long silky hair on the ears and tail gives it away. There is also a smooth Saluki, with none of it.
+
+**A4, Doberman**
+
+> You know this breed. You may not know its shadow. Which one is it?
+
+First comment:
+
+> Hint: a German tax collector bred the first ones, to keep him safe on his rounds.
+
+Answer, the next evening:
+
+> It's a Doberman, named after Louis Dobermann, a tax collector from Apolda in Germany. In the US the ears are normally cropped and the tail docked. This one has the ears and tail it was born with.
+
 ## Photos
 
 All from Wikimedia Commons, public domain or CC0, cropped:
@@ -116,6 +142,8 @@ All from Wikimedia Commons, public domain or CC0, cropped:
 - Borzoi: https://commons.wikimedia.org/wiki/File:Borzaya.jpg (AntonSorokoletov)
 - Bull Terrier: https://commons.wikimedia.org/wiki/File:Bullterrier-3453301920.jpg (TC-TORRES, CC0)
 - Leonberger: https://commons.wikimedia.org/wiki/File:Olli.JPG (Anita Strømme, public domain)
+- Saluki: https://commons.wikimedia.org/wiki/File:Persian_Saluki.JPG (Netbios, CC0)
+- Doberman: https://commons.wikimedia.org/wiki/File:DobermannSparte.jpg (JoSaba11, CC0)
 
 `Malamutfigyel.jpg` is no use: its name says Malamute and its description says Husky.
 
