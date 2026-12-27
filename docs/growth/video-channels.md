@@ -2,11 +2,11 @@
 
 Post only from a PawLabs account, never from a personal one. One video a day at most on each.
 
-| Channel | Account | State on 26 December 2026 |
+| Channel | Account | State on 27 December 2026 |
 |---|---|---|
 | TikTok | @pawlabsorg | Signed in. 593 followers. New logo and bio since 26 December |
 | YouTube | @pawlabsorg | Made on 26 December. Links in descriptions are not clickable until the channel is verified. No banner yet |
-| Instagram | none signed in | Needs a PawLabs account |
+| Instagram | @pawlabsorg | Made on 27 December and linked to the Facebook page. No logo, bio or link yet: Meta wants the account verified first |
 
 | Video | File | Length |
 |---|---|---|
@@ -39,6 +39,29 @@ another like it.
 > What was America's No. 1 dog the year you were born? Since 1970 there have only been four. Watch 56 years in a minute. #dogsoftiktok #dogbreeds #dogfacts #dogtok #datavisualization
 
 On Instagram, use `#dogsofinstagram` in place of `#dogsoftiktok`.
+
+## Instagram
+
+Post through Meta Business Suite with the PawLabs page chosen. Instagram's own site is signed in
+to the owner's personal account in Chrome, so never post from there.
+
+Bio:
+
+> Every dog breed, scored the same way.
+> Puzzles, charts and tips for dog people.
+
+Link: https://pawlabs.org/?from=instagram
+
+Proposed, not scheduled yet:
+
+| When (Morocco time) | Video | Text |
+|---|---|---|
+| Mon 28 Dec, 8 PM | V1 | The V1 caption above |
+| Tue 29 Dec, 8 PM | V2 | The V2 caption above |
+| Wed 30 Dec, 8 PM | V3 | The V3 caption above |
+| Fri 1 Jan, 9 PM | `video/guess-leonberger.mp4` | As on Facebook, see facebook-puzzles.md |
+| Mon 4 Jan, 9 PM | `video/guess-saluki.mp4` | As on Facebook |
+| Thu 7 Jan, 9 PM | `video/guess-doberman.mp4` | As on Facebook |
 
 ## YouTube
 
