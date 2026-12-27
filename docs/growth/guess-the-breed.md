@@ -11,7 +11,7 @@ By 26 January 2027:
 
 `npx tsx scripts/growth-report.ts` prints both. If either is missed, we do not build the two other games we talked about ("Higher or lower" and "Safe or not?"). The numbers are our own guess at a fair test, not an industry figure.
 
-Tags: `share-game` is a shared score, `home` and `tools-hub` are the two banners, `game` is a click from the game to the rest of the site.
+Tags: `fb-game` is the link in the Facebook puzzle answers, `share-game` is a shared score, `home` and `tools-hub` are the two banners, `game` is a click from the game to the rest of the site.
 
 ## The dogs
 

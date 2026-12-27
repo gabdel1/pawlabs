@@ -94,6 +94,10 @@ Answer, held until the advert ends on the evening of 1 January so its viewers ca
 
 > It's a Bull Terrier. The long, egg-shaped head gives it away. James Hinks bred the first ones in Birmingham, England, in the early 1860s, and his were all white.
 
+**Facebook only** (the link can't be clicked on Instagram, TikTok or YouTube), a last line after a blank one:
+
+> More shadows to guess, five new ones every day: https://pawlabs.org/games/guess-the-breed?from=fb-game
+
 **A2, Leonberger**
 
 > This one is harder. Real dog, only its shadow. Which breed is it?
@@ -105,6 +109,10 @@ First comment:
 Answer, the next evening:
 
 > It's a Leonberger, named after the town of Leonberg, near Stuttgart. Heinrich Essig used Saint Bernards, Newfoundlands and other large breeds to make it.
+
+**Facebook only** (the link can't be clicked on Instagram, TikTok or YouTube), a last line after a blank one:
+
+> More shadows to guess, five new ones every day: https://pawlabs.org/games/guess-the-breed?from=fb-game
 
 **A3, Saluki**
 
@@ -118,6 +126,10 @@ Answer, the next evening:
 
 > It's a Saluki, among the oldest dog breeds. The long silky hair on the ears and tail gives it away. There is also a smooth Saluki, with none of it.
 
+**Facebook only** (the link can't be clicked on Instagram, TikTok or YouTube), a last line after a blank one:
+
+> More shadows to guess, five new ones every day: https://pawlabs.org/games/guess-the-breed?from=fb-game
+
 **A4, Doberman**
 
 > You know this breed. You may not know its shadow. Which one is it?
@@ -129,6 +141,10 @@ First comment:
 Answer, the next evening:
 
 > It's a Doberman, named after Louis Dobermann, a tax collector from Apolda in Germany. In the US the ears are normally cropped and the tail docked. This one has the ears and tail it was born with.
+
+**Facebook only** (the link can't be clicked on Instagram, TikTok or YouTube), a last line after a blank one:
+
+> More shadows to guess, five new ones every day: https://pawlabs.org/games/guess-the-breed?from=fb-game
 
 ## Photos
 
