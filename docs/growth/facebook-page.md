@@ -84,7 +84,7 @@ Joined on 27 December; all three are active and list no rules:
 | Group | Members | Status |
 |---|---|---|
 | Lagotto Romagnolo Lovers (`390543976723922`) | 16,700 | Sent 27 December, 13:42, waiting for an admin |
-| Border Terrier Lovers Club (`2408548589333423`) | 4,600 | Card due 27 December, afternoon |
+| Border Terrier Lovers Club (`2408548589333423`) | 4,600 | **Live**, sent 27 December, 15:45, approved within a minute |
 | Bearded Collie Lovers family (`966020655208596`) | 4,300 | Card due 28 December, morning |
 
 Skip Boxer Dog Owners (`boxerowners`), which bans posts from other pages; Bearded Collie
