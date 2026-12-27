@@ -6,7 +6,7 @@ Post only from a PawLabs account, never from a personal one. One video a day at 
 |---|---|---|
 | TikTok | @pawlabsorg | Signed in. 593 followers. New logo and bio since 26 December |
 | YouTube | @pawlabsorg | Made on 26 December. Links in descriptions are not clickable until the channel is verified. No banner yet |
-| Instagram | @pawlabsorg | Made on 27 December and linked to the Facebook page. No logo, bio or link yet: Meta wants the account verified first |
+| Instagram | @pawlabsorg | Made on 27 December and linked to the Facebook page. Logo and bio added on 27 December. The link can only be added in the phone app |
 
 | Video | File | Length |
 |---|---|---|
@@ -42,8 +42,9 @@ On Instagram, use `#dogsofinstagram` in place of `#dogsoftiktok`.
 
 ## Instagram
 
-Post through Meta Business Suite with the PawLabs page chosen. Instagram's own site is signed in
-to the owner's personal account in Chrome, so never post from there.
+Post through Meta Business Suite with the PawLabs page chosen. Instagram's own site in Chrome can
+be signed in to either PawLabs or the owner's personal account: do nothing there unless the
+profile picture in the side bar is the PawLabs logo.
 
 Bio:
 
