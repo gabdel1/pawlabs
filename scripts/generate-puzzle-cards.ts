@@ -50,6 +50,15 @@ async function choices(name: string, title: string[], options: string[]) {
     .toFile(path.join(DIR, `puzzle-${name}.png`));
 }
 
+/** The answer to an animated puzzle: the whole photo, for the comment the next evening. */
+async function answer(file: string, breed: string, fact: string) {
+  const h = 1080;
+  const card = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${h}"><rect width="${W}" height="${h}" fill="${GREEN}"/><g font-family="Outfit">${
+    text(60, 112, `It's a ${breed}`, 80, 800, LIME) + text(60, 176, fact, 36, 500, '#FFFFFF') + watermark(W - 60, h - 46, 60, 'white') + text(60, h - 60, 'pawlabs.org', 32, 700, '#FFFFFF')
+  }</g></svg>`);
+  await sharp(card).composite([{ input: await tile(`${file}.jpg`, W, 720), left: 0, top: 220 }]).jpeg({ quality: 90 }).toFile(path.join(DIR, `puzzle-answer-${file}.jpg`));
+}
+
 await photos('1-husky-malamute', ['Which one is the Husky?'], 'The other is an Alaskan Malamute.', [
   { file: 'malamute.jpg', x: 0, y: 230, w: 535, h: 960 },
   { file: 'siberian-husky.jpg', x: 545, y: 230, w: 535, h: 960 },
@@ -62,4 +71,6 @@ await photos('2-close-up', ['Can you name all four?'], 'Four breeds, one clue ea
 ]);
 await choices('3-true-name', ['Only one of these', 'comes from the place', 'in its name. Which?'], ['Great Dane', 'Australian Shepherd', 'Norwegian Elkhound']);
 await choices('4-not-a-terrier', ['One of these is not', 'a true terrier.', 'Which one?'], ['Airedale Terrier', 'Border Terrier', 'Tibetan Terrier', 'Cairn Terrier']);
-console.log('[puzzle-cards] 4 written');
+await answer('bull-terrier', 'Bull Terrier', "The long, egg-shaped head gives it away.");
+await answer('leonberger', 'Leonberger', 'A German giant, made to be a companion.');
+console.log('[puzzle-cards] 6 written');

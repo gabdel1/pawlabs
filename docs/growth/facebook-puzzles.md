@@ -59,6 +59,46 @@ Answer to P4, as a comment on 7 January:
 
 > It's the Tibetan Terrier. It does come from Tibet, but it was never a terrier. Westerners gave it the name and it stuck.
 
+## Animated puzzles
+
+Twelve-second videos: the shadow of a real dog, a torch that shows a little of its coat, and
+a five-second clock. The video never gives the answer. A hint goes in the first comment,
+the answer picture in a comment the next evening. Post an animated puzzle, or something
+else people like to answer, at least every three days; the still puzzles carry on as well.
+
+| Proposed | Video | Answer picture |
+|---|---|---|
+| Tue 29 Dec, 9 PM | `video/guess-bull-terrier.mp4` | `facebook/puzzle-answer-bull-terrier.jpg` |
+| Fri 1 Jan, 9 PM | `video/guess-leonberger.mp4` | `facebook/puzzle-answer-leonberger.jpg` |
+
+The next one is needed by 4 January. Made with `scripts/video_guess_breed.py`, which needs a
+machine with Pillow and ffmpeg. Choose photos that show the whole dog from the side, with
+nothing in front of it: leads, fences and long grass spoil the shadow.
+
+**A1, Bull Terrier**
+
+> Real dog. Only its shadow. Which breed is it?
+
+First comment:
+
+> Hint: General Patton had one called Willy.
+
+Answer, the next evening:
+
+> It's a Bull Terrier. The long, egg-shaped head gives it away. James Hinks bred the first ones in Birmingham, England, in the early 1860s, and his were all white.
+
+**A2, Leonberger**
+
+> This one is harder. Real dog, only its shadow. Which breed is it?
+
+First comment:
+
+> Hint: a town alderman in southern Germany created this breed, and Napoleon III owned one.
+
+Answer, the next evening:
+
+> It's a Leonberger, named after the town of Leonberg, near Stuttgart. Heinrich Essig used Saint Bernards, Newfoundlands and other large breeds to make it.
+
 ## Photos
 
 All from Wikimedia Commons, public domain or CC0, cropped:
@@ -69,10 +109,12 @@ All from Wikimedia Commons, public domain or CC0, cropped:
 - Pug: https://commons.wikimedia.org/wiki/File:Carlino-Pierugo-2013.JPG (Gillo1976)
 - Chinese Crested: https://commons.wikimedia.org/wiki/File:Chinese_Crested_Dog_-_hairy_hairless.jpg (Frank Röhm)
 - Borzoi: https://commons.wikimedia.org/wiki/File:Borzaya.jpg (AntonSorokoletov)
+- Bull Terrier: https://commons.wikimedia.org/wiki/File:Bullterrier-3453301920.jpg (TC-TORRES, CC0)
+- Leonberger: https://commons.wikimedia.org/wiki/File:Olli.JPG (Anita Strømme, public domain)
 
 `Malamutfigyel.jpg` is no use: its name says Malamute and its description says Husky.
 
 ## When to judge
 
 On 11 January, count the comments from other people on each puzzle. If a puzzle gets ten or
-more, make four more of that kind. If none gets five, stop.
+more, make four more of that kind. Count the animated ones apart, and any with an advert apart again. If none gets five, stop.
