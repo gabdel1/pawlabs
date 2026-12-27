@@ -129,6 +129,10 @@ As on Facebook: answer people who name a breed with `scripts/breed-reply.py`, li
 | 5 Jan, 20:00 | YouTube | Saluki puzzle | Scheduled: https://youtube.com/shorts/h-7zE-TV3jk |
 | 8 Jan, 20:00 | TikTok | Doberman puzzle | Scheduled |
 | 8 Jan, 20:00 | YouTube | Doberman puzzle | Scheduled: https://youtube.com/shorts/pmZyArm780k |
+| 3 Jan, 20:00 | TikTok | Name all five, 1 | Scheduled, with the AI label |
+| 3 Jan, 20:00 | YouTube | Name all five, 1 | Scheduled, with the AI label: https://youtube.com/shorts/pPSj4MImqQc |
+| 10 Jan, 20:00 | TikTok | Name all five, 2 | Scheduled, with the AI label |
+| 10 Jan, 20:00 | YouTube | Name all five, 2 | Scheduled, with the AI label: https://youtube.com/shorts/JeHfzsmwTeE |
 
 YouTube Studio opens whichever channel is active. Switch to PawLabs before uploading, and
 back to the owner's channel afterwards. On TikTok, wait for "Content check lite" to finish

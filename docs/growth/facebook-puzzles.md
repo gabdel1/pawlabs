@@ -177,6 +177,10 @@ First comment, Facebook only:
 On Instagram, TikTok and YouTube, end the caption with "Five new ones every day on pawlabs.org.
 Pictures made with AI." and the usual hashtags. The video says so too.
 
+Scheduled on 27 December on all four channels. YouTube titles stop at 100 characters, so on
+10 January the kennel club line is in the description there. The first comment is still to be
+added on Facebook, just after 9 PM each time.
+
 ## Photos
 
 All from Wikimedia Commons, public domain or CC0, cropped:
