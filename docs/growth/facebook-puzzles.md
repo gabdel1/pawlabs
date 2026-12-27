@@ -66,10 +66,15 @@ a five-second clock. The video never gives the answer. A hint goes in the first 
 the answer picture in a comment the next evening. Post an animated puzzle, or something
 else people like to answer, at least every three days; the still puzzles carry on as well.
 
-| Proposed | Video | Answer picture |
+| When | Video | Answer picture |
 |---|---|---|
-| Tue 29 Dec, 9 PM | `video/guess-bull-terrier.mp4` | `facebook/puzzle-answer-bull-terrier.jpg` |
-| Fri 1 Jan, 9 PM | `video/guess-leonberger.mp4` | `facebook/puzzle-answer-leonberger.jpg` |
+| Sun 27 Dec, 4:03 PM (live, hint added) | `video/guess-bull-terrier.mp4` | `facebook/puzzle-answer-bull-terrier.jpg` |
+| Fri 1 Jan, 9 PM (scheduled) | `video/guess-leonberger.mp4` | `facebook/puzzle-answer-leonberger.jpg` |
+
+Facebook only boosts posts that are already live, so the first went out early for the advert.
+Advert settings filled in on 27 December: page visits and follows, United States, 18 and over,
+interested in dogs, Facebook only, $2 a day for 5 days ($10). Reels have no "engagement" goal.
+Stop it if the first $4 brings fewer than four comments from other people.
 
 The next one is needed by 4 January. Made with `scripts/video_guess_breed.py`, which needs a
 machine with Pillow and ffmpeg. Choose photos that show the whole dog from the side, with

@@ -239,7 +239,7 @@ make the thunder pair. If the noon questions average under two comments, stop th
 4. **The site footer** links to the page.
 5. **Breed groups:** one post per group, as in `facebook-posts.md`.
 
-No adverts, bought followers or giveaways.
+No giveaways. Adverts only as small tests with a set budget and a stop rule: see `facebook-puzzles.md`.
 
 ## When to change course
 
