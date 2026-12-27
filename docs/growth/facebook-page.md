@@ -79,9 +79,13 @@ Life with Sheltie (`lifewithsheltie`, 47,000), RoughCollies Lovers (`18447177993
 18,800) and Cairn Terrier Lovers Group (`318499140971504`, 10,700). Texts are in
 `facebook-posts.md`.
 
-Picked on 27 December for the next cards, not joined yet; all three are active and list no
-rules: Lagotto Romagnolo Lovers (`390543976723922`, 16,700), Border Terrier Lovers Club
-(`2408548589333423`, 4,600) and Bearded Collie Lovers family (`966020655208596`, 4,300).
+Joined on 27 December; all three are active and list no rules:
+
+| Group | Members | Status |
+|---|---|---|
+| Lagotto Romagnolo Lovers (`390543976723922`) | 16,700 | Sent 27 December, 13:42, waiting for an admin |
+| Border Terrier Lovers Club (`2408548589333423`) | 4,600 | Card due 27 December, afternoon |
+| Bearded Collie Lovers family (`966020655208596`) | 4,300 | Card due 28 December, morning |
 
 Skip Boxer Dog Owners (`boxerowners`), which bans posts from other pages; Bearded Collie
 World (`222125124205154`), Border Terrier Lovers (`1463495850881656`), `iloveborderterrier`
@@ -100,7 +104,7 @@ Chihuahua groups `1529765007843483`, `ilovechihuahua2` and `364720920212694`; Co
 **Answering comments:** like or heart them. Reply only when it is needed, for example when
 a dog is suffering or somebody asks a question, and leave time between replies.
 
-**Checked at 14:00 on 27 December:** the five cards marked as waiting above were still
+**Checked at 13:35 on 27 December:** the five cards marked as waiting above were still
 waiting, and so was the video in I Love Dogs Forever and Dog Lover 2025. Samoyed Owners and
 Labrador Retriever Lovers were not checked. The Labrador video had 1,333 views, 14
 reactions, 6 comments and 4 shares. The Jack Russell card had 277 views, the Rough Collie
