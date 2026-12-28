@@ -86,7 +86,7 @@ Joined on 27 December; all three are active and list no rules:
 |---|---|---|
 | Lagotto Romagnolo Lovers (`390543976723922`) | 16,700 | Sent 27 December, 13:42, waiting for an admin |
 | Border Terrier Lovers Club (`2408548589333423`) | 4,600 | **Live**, sent 27 December, 15:45, approved within a minute |
-| Bearded Collie Lovers family (`966020655208596`) | 4,300 | Card due 28 December, morning |
+| Bearded Collie Lovers family (`966020655208596`) | 4,300 | Sent 28 December, 12:10; waiting for an admin |
 
 Skip Boxer Dog Owners (`boxerowners`), which bans posts from other pages; Bearded Collie
 World (`222125124205154`), Border Terrier Lovers (`1463495850881656`), `iloveborderterrier`
@@ -110,6 +110,12 @@ waiting, and so was the video in I Love Dogs Forever and Dog Lover 2025. Samoyed
 Labrador Retriever Lovers were not checked. The Labrador video had 1,333 views, 14
 reactions, 6 comments and 4 shares. The Jack Russell card had 277 views, the Rough Collie
 card 122 and the Cairn card 37. No group post has brought a follower yet.
+
+**Checked at 12:10 on 28 December:** the Lagotto card and the Jack Russell reel were still
+waiting. The Labrador video had 1,658 views and 8 comments, the Border Terrier card 233
+views and its first comment, the Jack Russell card 307 views, the Rough Collie card 175 and
+the Cairn card 60. The Bull Terrier puzzle on the page had 162 views and 3 follows, ad
+included.
 
 **What the first day showed (25 December):** 627 views, all from people who do not follow
 the page, and no new followers. About 555 of the views were on pictures. The Corgi card got
