@@ -308,3 +308,34 @@ affiliate links.
 After six posts, stop if fewer than three got ten replies and the links brought
 fewer than 30 visits in all. Stop at once if two groups remove a post. Visits
 show in the server log as `?from=fb-`.
+
+## Mixed dogs: what do people guess?
+
+Drafted 28 December, not approved. For groups open to every dog, and for the page. Most
+people who use the photo identifier have a mix (20 of the last 25 photos), and breed groups
+never reach them. No link in groups. Picture: `npx tsx scripts/generate-mix-card.ts`. Source:
+Gunter, Barber and Wynne 2018, https://doi.org/10.1371/journal.pone.0202633 (San Diego
+shelter; the guesses were written down before the DNA results came back).
+
+| When | Where | Status |
+|---|---|---|
+| Tue 29 Dec, 2:10 PM | All Breed Dog Lovers (12,400) | proposed |
+| Wed 30 Dec, 2:10 PM | Dog Lovers In USA (41,000) | proposed |
+| Mon 4 Jan, 2:10 PM | Mixed Breed and Mutt Dog Lovers (`153001514811686`, 12,800, private; join first) | proposed |
+| Tue 12 Jan, 6 PM | The PawLabs page, with a link to /what-breed-is-my-dog?from=fb-mix | proposed |
+
+Stop after the first two if they bring fewer than five comments together.
+
+> Is your dog a mix? What does everyone guess, and what do you think it really is?
+>
+> At a San Diego shelter, staff wrote down which breeds they saw in 384 dogs before the DNA
+> results came back. They got at least one breed right for about two dogs in three. They got
+> both main breeds right for only 40, and more than half of those turned out to be purebred.
+>
+> If yours has had a DNA test, what was the surprise?
+
+On the page, add a last line: "Want one more guess? Our free photo tool will have a go:" and
+the link.
+
+Left out: Mixed Breed Dogs (`354344654750829`), whose rules ban AI content and promotion; Beagle
+Mix Dogs & Other "Mutts" (`beaglemix`), which gives pages no post box.
