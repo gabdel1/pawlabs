@@ -30,8 +30,8 @@ const SOURCES: [RegExp, string][] = [
   [/duckduckgo\./, 'DuckDuckGo'], [/facebook\.|fb\./, 'Facebook'], [/pinterest\./, 'Pinterest'], [/reddit\./, 'Reddit'],
 ];
 
-interface Visitor { first?: string; pages: string[]; loaded: boolean; tags: Set<string>; files: Set<string>; game: string[] }
-interface Day { lines: number; visitors: number; sources: Record<string, number>; tags: Record<string, number>; downloads: Record<string, number>; googleBreed: number; googleBreedToCompare: number; game?: Record<string, number> }
+interface Visitor { first?: string; pages: string[]; loaded: boolean; tags: Set<string>; files: Set<string>; game: string[]; photos: number; onward: boolean }
+interface Day { lines: number; visitors: number; sources: Record<string, number>; tags: Record<string, number>; downloads: Record<string, number>; googleBreed: number; googleBreedToCompare: number; game?: Record<string, number>; identifier?: Record<string, number> }
 
 const own = new Set(['127.0.0.1', '::1', ...Object.values(os.networkInterfaces()).flat().map((n) => n!.address)]);
 const lines: Record<string, number> = {};
@@ -57,12 +57,14 @@ for await (const line of readline.createInterface({ input: cat.stdout })) {
   const [, ip, d, mon, y, method, target, status, referrer, agent] = m;
   const day = `${y}-${String(MONTHS.indexOf(mon) / 3 + 1).padStart(2, '0')}-${d}`;
   lines[day] = (lines[day] ?? 0) + 1;
-  if (method !== 'GET' || !/^(200|206|304)$/.test(status) || own.has(ip) || agent.length < 20 || ROBOT.test(agent)) continue;
+  const photo = method === 'POST' && target === '/api/breed-identify';
+  if ((method !== 'GET' && !photo) || !/^(200|206|304)$/.test(status) || own.has(ip) || agent.length < 20 || ROBOT.test(agent)) continue;
   let url: URL;
   try { url = new URL(target, 'https://pawlabs.org'); } catch { continue; }
   const key = `${day} ${ip} ${agent}`;
   let v = seen.get(key);
-  if (!v) seen.set(key, (v = { pages: [], loaded: false, tags: new Set(), files: new Set(), game: [] }));
+  if (!v) seen.set(key, (v = { pages: [], loaded: false, tags: new Set(), files: new Set(), game: [], photos: 0, onward: false }));
+  if (photo) { v.photos++; continue; }
   const file = /\.[a-z0-9]{2,5}$/i.test(url.pathname);
   if (file) {
     if (referrer.startsWith('https://pawlabs.org')) v.loaded = true;
@@ -73,6 +75,7 @@ for await (const line of readline.createInterface({ input: cat.stdout })) {
   } else {
     v.first ??= source(url, referrer);
     v.pages.push(url.pathname);
+    if (v.photos && /^\/(breeds|compare|tools)\b/.test(url.pathname)) v.onward = true;
     const tag = url.searchParams.get('from');
     if (tag && /^[a-z0-9-]{2,30}$/.test(tag)) v.tags.add(tag);
   }
@@ -94,6 +97,12 @@ for (const [key, v] of seen) {
     add(day.game, 'players');
     if (v.game.some((g) => g !== 'finished')) add(day.game, 'back');
     day.game.rounds = (day.game.rounds ?? 0) + v.game.filter((g) => g === 'finished').length;
+  }
+  if (v.photos) {
+    day.identifier ??= {};
+    add(day.identifier, 'users');
+    if (v.onward) add(day.identifier, 'onward');
+    day.identifier.photos = (day.identifier.photos ?? 0) + v.photos;
   }
   if (v.first === 'Google' && /^\/breeds\/./.test(v.pages[0])) {
     day.googleBreed++;
@@ -137,3 +146,6 @@ console.log(`Fireworks night:     ${count(downloads, (k) => k === 'fireworks-nig
 console.log(`Google to a breed:   ${plan.reduce((t, d) => t + d.googleBreed, 0)} of 40 visitors, ${plan.reduce((t, d) => t + d.googleBreedToCompare, 0)} opened a head-to-head`);
 const game = Object.fromEntries(sum((d) => d.game ?? {}, all));
 console.log(`Guess the breed:     ${game.rounds ?? 0} of 50 finished rounds, ${game.back ?? 0} of ${game.players ?? 0} players shared or played again (1 in 10 needed)`);
+const id = (from: string, to = '9') => Object.fromEntries(sum((d) => d.identifier ?? {}, Object.entries(store).filter(([d]) => d >= from && d < to).map(([, d]) => d)));
+const idLine = (o: Record<string, number>) => `${o.users ?? 0} people, ${o.photos ?? 0} photos, ${o.onward ?? 0} then opened a breed, comparison or tool`;
+console.log(`Photo identifier:    ${idLine(id('2026-12-29'))} since the result page changed (goal 4 in 10); before: ${idLine(id('0', '2026-12-29'))}`);
