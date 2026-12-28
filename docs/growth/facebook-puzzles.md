@@ -181,9 +181,9 @@ Scheduled on 27 December on all four channels. YouTube titles stop at 100 charac
 10 January the kennel club line is in the description there. The first comment is still to be
 added on Facebook, just after 9 PM each time.
 
-### Drafted 28 December, not approved or scheduled yet
+### Scheduled 28 December, after the user's yes
 
-| Proposed | Video | Dogs |
+| When | Video | Dogs |
 |---|---|---|
 | Wed 13 Jan: TikTok and YouTube 8 PM, Facebook and Instagram 9 PM | `video/name-five-3.mp4` | Scottish, Bedlington, West Highland White, Skye and Lakeland Terriers |
 | Sat 16 Jan: the same times | `video/name-five-4.mp4` | Poodle, Old English Sheepdog, Bloodhound, Papillon, Belgian Sheepdog |
