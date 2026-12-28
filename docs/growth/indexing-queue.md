@@ -25,6 +25,9 @@ Asking for one page more than once does not help, so ask once.
 
 ### Request, first day
 
+**All ten requested on 2026-12-28.** Irish Red and White Setter and Irish Water
+Spaniel were already indexed by then, so leave both out of the count.
+
 https://pawlabs.org/breeds/canaan-dog
 https://pawlabs.org/breeds/cirneco-dell-etna
 https://pawlabs.org/breeds/clumber-spaniel
@@ -49,7 +52,7 @@ https://pawlabs.org/breeds/toy-fox-terrier
 https://pawlabs.org/breeds/welsh-springer-spaniel
 https://pawlabs.org/breeds/xoloitzcuintli
 
-### Do not request before 2027-01-15
+### Do not request before the result is read
 
 https://pawlabs.org/breeds/american-hairless-terrier
 https://pawlabs.org/breeds/american-water-spaniel
@@ -90,7 +93,11 @@ https://pawlabs.org/breeds/smooth-fox-terrier
 https://pawlabs.org/breeds/spanish-water-dog
 https://pawlabs.org/breeds/swedish-vallhund
 
-### Reading the result, on 2027-01-15 or later
+### Reading the result, 21 days after the second ten are requested
+
+That is 2027-01-19 if they go in on 29 December. Some of the pages left alone may
+also have been indexed before 28 December, so leave out any that Google last
+crawled before that date and already had in its index.
 
 Look up all 55 in Search Console and count how many of each group are indexed.
 
