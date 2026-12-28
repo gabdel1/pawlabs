@@ -72,6 +72,15 @@ const MORE_PAIRS: [string, string][] = [
 const morePairs = MORE_PAIRS.map((slugs) => ({ names: slugs.map((slug) => bySlug.get(slug)?.name), article: articleFor(slugs) }))
   .filter((p) => p.article);
 
+// For the "which of the two" block under a result: slugs in alphabetical order.
+const pairKey = (slugs: string[]) => [...slugs].sort().join('|');
+const pairArticles: Record<string, string> = {};
+for (const c of comparisons) {
+  const own = (c.breeds || []).map((b) => (typeof b === 'object' ? b.slug : ''));
+  if (own.length === 2 && own.every((slug) => bySlug.has(slug))) pairArticles[pairKey(own)] ??= c.slug;
+}
+const pairTells = Object.fromEntries(LOOKALIKES.map(({ slugs, tell }) => [pairKey(slugs), tell]));
+
 const faqs = [
   {
     question: 'How accurate is the dog breed identifier?',
@@ -127,6 +136,8 @@ const pageData = {
   // last build has none yet, and falls back to shareUrl.
   sharePages: breeds.map((b) => b.slug),
   donate: DONATE_ENABLED,
+  pairArticles,
+  pairTells,
 };
 const pageDataJson = JSON.stringify(pageData).replace(/</g, '\\u003c');
 ---
@@ -341,6 +352,8 @@ const pageDataJson = JSON.stringify(pageData).replace(/</g, '\\u003c');
       shareUrl: string;
       sharePages: string[];
       donate: boolean;
+      pairArticles: Record<string, string>;
+      pairTells: Record<string, string>;
     };
 
     const tool = document.getElementById('bid-tool')!;
@@ -429,12 +442,22 @@ const pageDataJson = JSON.stringify(pageData).replace(/</g, '\\u003c');
       const timeout = window.setTimeout(() => controller.abort(), 60000);
 
       try {
-        const res = await fetch(DATA.apiUrl, {
+        const send = () => fetch(DATA.apiUrl, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ image: photoDataUrl }),
           signal: controller.signal,
         });
+        // A phone on a weak signal can drop the upload. Try once more before giving up.
+        const again = (reason: string) => {
+          track('breed_id_retry', { reason });
+          return send();
+        };
+        let res = await send().catch((e: Error) => {
+          if (e.name === 'AbortError') throw e;
+          return again('network');
+        });
+        if (res.status === 408) res = await again('http_408');
         const body = await res.json().catch(() => ({}));
         if (!res.ok) {
           track('breed_id_error', { reason: `http_${res.status}` });
@@ -476,6 +499,27 @@ const pageDataJson = JSON.stringify(pageData).replace(/</g, '\\u003c');
       const life = formatRange(c.lifeExpectancyMin, c.lifeExpectancyMax, ' yrs');
       if (life) parts.push(life);
       return parts.join(' · ');
+    }
+
+    /** The top two side by side: what to check on the dog, and where to read more. */
+    function whichOfTwo(r: Result): HTMLElement | null {
+      const [a, b] = r.matches;
+      if (!a || !b || b.percent < 10) return null;
+      const key = [a.slug, b.slug].sort().join('|');
+      const article = DATA.pairArticles[key];
+      const tell = r.likelyMixed ? '' : DATA.pairTells[key];
+      const box = el('div', 'bid-which');
+      box.append(
+        el('h3', 'bid-res-h3', r.likelyMixed ? `${a.name} and ${b.name}, side by side` : `${a.name} or ${b.name}?`),
+        el('p', undefined, tell || (r.likelyMixed
+          ? 'See how the two breeds differ in size, shedding, energy and trainability.'
+          : 'See how the two differ in size, shedding, energy and trainability.')),
+      );
+      const link = el('a', 'bid-cta', 'Compare the two');
+      link.href = article ? `/compare/${article}` : `/compare?breeds=${a.slug},${b.slug}`;
+      link.addEventListener('click', () => track('breed_id_compare_click', { pair: key, article: !!article }));
+      box.append(link);
+      return box;
     }
 
     function render(r: Result) {
@@ -574,6 +618,8 @@ const pageDataJson = JSON.stringify(pageData).replace(/</g, '\\u003c');
           'Percentages show how strongly the photo points to each breed. They are a guess from appearance, not a DNA result.',
         ),
       );
+      const which = whichOfTwo(r);
+      if (which) matchesWrap.append(which);
       resultEl.append(matchesWrap);
 
       // Share: the picture itself, drawn here so people see what they are sending.
@@ -1134,6 +1180,9 @@ const pageDataJson = JSON.stringify(pageData).replace(/</g, '\\u003c');
 
     .bid-support { margin-top: 1.5rem; text-align: center; font-size: 0.88rem; color: var(--color-ink-muted); }
     .bid-support a { color: var(--color-brand-700); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+    .bid-which { margin-top: 1.5rem; padding: 1.25rem; border-radius: 1.25rem; background: rgba(58, 191, 142, 0.1); }
+    .bid-which .bid-res-h3 { margin-bottom: 0.35rem; }
+    .bid-which p { font-size: 0.95rem; line-height: 1.55; color: var(--color-ink-muted); margin-bottom: 1rem; }
     .bid-dna { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(10, 15, 26, 0.08); }
     .bid-dna .bid-res-h3 { margin-bottom: 0.3rem; }
     .bid-dna-sub { font-size: 0.9rem; color: var(--color-ink-muted); margin-bottom: 0.9rem; }
