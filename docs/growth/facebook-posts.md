@@ -311,7 +311,7 @@ show in the server log as `?from=fb-`.
 
 ## Mixed dogs: what do people guess?
 
-Drafted 28 December, not approved. For groups open to every dog, and for the page. Most
+Approved 28 December. For groups open to every dog, and for the page. Most
 people who use the photo identifier have a mix (20 of the last 25 photos), and breed groups
 never reach them. No link in groups. Picture: `npx tsx scripts/generate-mix-card.ts`. Source:
 Gunter, Barber and Wynne 2018, https://doi.org/10.1371/journal.pone.0202633 (San Diego
@@ -319,10 +319,10 @@ shelter; the guesses were written down before the DNA results came back).
 
 | When | Where | Status |
 |---|---|---|
-| Tue 29 Dec, 2:10 PM | All Breed Dog Lovers (12,400) | proposed |
-| Wed 30 Dec, 2:10 PM | Dog Lovers In USA (41,000) | proposed |
-| Mon 4 Jan, 2:10 PM | Mixed Breed and Mutt Dog Lovers (`153001514811686`, 12,800, private; join first) | proposed |
-| Tue 12 Jan, 6 PM | The PawLabs page, with a link to /what-breed-is-my-dog?from=fb-mix | proposed |
+| Tue 29 Dec, 2:10 PM | All Breed Dog Lovers (`356283119586719`, 12,400) | to post by hand |
+| Wed 30 Dec, 2:10 PM | Dog Lovers In USA (`1154878492943658`, 41,000) | to post by hand |
+| Mon 4 Jan, 2:10 PM | Mixed Breed and Mutt Dog Lovers (`153001514811686`, 12,800, private) | asked to join 28 December; admins' two questions not answered yet |
+| Tue 12 Jan, 6 PM | The PawLabs page, with a link to /what-breed-is-my-dog?from=fb-mix | scheduled on Facebook |
 
 Stop after the first two if they bring fewer than five comments together.
 

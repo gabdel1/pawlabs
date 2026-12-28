@@ -13,6 +13,10 @@ Join and post only as the page. Read the rules first. Groups that accept pages s
 "Write something..." before you join; the others let a page in but give it no post box.
 A few posts a day at most, no link, and a different opening line each time.
 
+Meta Business Suite can schedule a post straight into a group: in the post window open "Post
+to", then "See more groups", and untick the page and Instagram. It lists only the seven
+groups joined last (seen 28 December; not yet tried with a real post).
+
 The breed race video, 25 December 2026 (also on the page as a reel):
 
 | Group | Members | Status that evening |
