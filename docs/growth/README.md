@@ -140,3 +140,24 @@ When the AKC publishes a new ranking, add the year to
 Shared years carry `?from=share-year`. Count them with:
 
     zcat -f /var/log/nginx/access.log* | grep "from=share-year" | grep -viE "bot|crawl|spider|facebookexternal|curl|headless" | awk '{print $1}' | sort -u | wc -l
+
+## Search Console, read on 28 December 2026
+
+28 days to 26 December: 80 clicks (37 in the 28 days before) and 27,100 views.
+
+- **Leave out "age calculator of dog".** It made 8,028 of those views at position
+  2.9: all on desktop, scattered over many countries, no clicks. That is a robot,
+  so the calculator is not a near miss. Real views are nearer 19,000, and the
+  average position looks better than it is.
+- **Leave out "best dog breeds for baristas" and the like** (freelancers, back
+  sleepers, "best newt breeds for toddlers"). A tool is making those up. Do not
+  build pages for them.
+- **Google's AI answers** (Performance, Generative AI): 14 of the 80 clicks from
+  1,130 views. Views went from 24 on 22 December to 124 on 26 December, 70% on
+  phones, mostly the US and UK, over 85 pages. Head-to-heads and the breed-group
+  rankings got most of the clicks.
+- **Head-to-heads:** 13 clicks from 31 pages. The nine where both dogs are popular
+  got 1; the 21 with a lesser-known dog got 12. Small numbers, so treat it as a
+  lean, not a rule. The four queued pairs with two popular dogs now go last.
+
+Read again on 4 January: are AI views still above 100 a day, and do they bring clicks?
