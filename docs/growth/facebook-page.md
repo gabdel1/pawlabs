@@ -14,8 +14,13 @@ Join and post only as the page. Read the rules first. Groups that accept pages s
 A few posts a day at most, no link, and a different opening line each time.
 
 Meta Business Suite can schedule a post straight into a group: in the post window open "Post
-to", then "See more groups", and untick the page and Instagram. It lists only the seven
-groups joined last (seen 28 December; not yet tried with a real post).
+to", then "See more groups", and untick the page and Instagram. It lists only
+seven groups at a time, and not always the same seven: reload the page if one is missing.
+Choose the group before adding the picture. First used for the Cairn and Rough Collie cards
+of 2 January 2027; the scheduled list shows them without naming the group.
+
+"Failed to publish" in the scheduled list can be wrong. The Samoyed post of 27 December
+carries that label but went out on time, so look under Published before posting again.
 
 The breed race video, 25 December 2026 (also on the page as a reel):
 
