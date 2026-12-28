@@ -9,6 +9,15 @@ its target. It also saves the daily totals on the server, because the logs go ba
 weeks: run it at least every ten days. Visits by the owner are counted too, so the first
 Facebook numbers include our own checks.
 
+**Meta's assistant uses the fireworks guide (found 28 December 2026).** A program calling itself
+HatchFeed, which other sites link to Meta's assistant Muse, opened it 4,450 times from 23 to 28
+December to build link cards. Meta has not documented it. One visitor at most landed on the guide
+with no source in that time, so people get the answer without clicking. Since the afternoon of
+28 December the card offers what an answer cannot: the one-page plan to print. The report counts
+cards and landings.
+- **Read it on 2 January.** Ten or more landings or sheet downloads: make cards like this for the
+  other pages assistants use. Fewer: leave cards alone and count this as being read, not visited.
+
 ## Where things stood
 
 | | |

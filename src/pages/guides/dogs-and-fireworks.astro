@@ -19,7 +19,7 @@ import FireworksSheet from '../../components/FireworksSheet.astro';
 import { Phone } from 'lucide-astro';
 
 const PATH = '/guides/dogs-and-fireworks';
-const title = 'Dogs and Fireworks: What Actually Helps a Scared Dog';
+const title = 'Dogs and Fireworks: What Helps, and a Free Plan to Print';
 const description =
   "How to help a dog scared of fireworks on New Year's Eve, July 4th or Bonfire Night: what worked for 1,225 owners, what did not, and what to do before, during and after.";
 
@@ -95,9 +95,10 @@ const jsonLd = JSON.stringify({
 <Layout
   title={`${title} | PawLabs`}
   description={description}
-  ogTitle="Dogs and fireworks: what actually helps"
+  ogTitle="Dogs and fireworks: what helps, and a free one-page plan to print"
   canonicalUrl={PATH}
-  ogImage="/og/dogs-and-fireworks.png"
+  ogImage="/og/fireworks-night-plan.png"
+  ogImageAlt="The PawLabs fireworks night plan: a one-page checklist to print"
   ogType="article"
   jsonLd={[jsonLd]}
 >
@@ -109,6 +110,9 @@ const jsonLd = JSON.stringify({
         A researcher asked 1,225 dog owners what they had tried for firework fear and whether it
         worked. The most successful technique needs nothing but treats, and some of the most popular products
         did no better than you would expect from a placebo.
+      </p>
+      <p class="!mt-6">
+        <a href="#print" class="btn-primary !no-underline !font-bold inline-flex items-center justify-center bg-ink text-white font-bold py-3 px-5 rounded-full">Print the free one-page plan</a>
       </p>
     </PageStage>
 
@@ -129,7 +133,7 @@ const jsonLd = JSON.stringify({
         </p>
         <FireworksSheet />
         <p class="font-bold">Know someone with a nervous dog?</p>
-        <ShareButtons class="not-prose mb-6" url={`${SITE_URL}${PATH}`} breedName="" imageUrl={`${SITE_URL}/og/dogs-and-fireworks.png`} text="Fireworks and a nervous dog? What helped for 1,225 owners, with a free one-page plan to print:" />
+        <ShareButtons class="not-prose mb-6" url={`${SITE_URL}${PATH}`} breedName="" imageUrl={`${SITE_URL}/og/fireworks-night-plan.png`} text="Fireworks and a nervous dog? What helped for 1,225 owners, with a free one-page plan to print:" />
 
         <h2 id="what-works">What worked for 1,225 owners</h2>
         <p>

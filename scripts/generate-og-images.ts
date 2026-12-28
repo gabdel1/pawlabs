@@ -39,6 +39,8 @@ interface CardSpec {
   subtitle: string;
   /** Picture from public/art, without the width. */
   art: string;
+  /** Show this file from public/ as a sheet of paper, instead of the art. */
+  sheet?: string;
   /** Background. */
   ground: string;
   /** Light text, for a dark ground. */
@@ -182,6 +184,16 @@ const CARDS: CardSpec[] = [
     textWidth: 560,
   },
   {
+    // The guide's card since 28 December 2026. The one above stays for links shared before.
+    name: 'fireworks-night-plan',
+    title: 'Fireworks and a nervous dog? Print this plan',
+    subtitle: 'One free page for the fridge. No sign-up.',
+    art: 'group-hound',
+    sheet: 'downloads/fireworks-night-preview.webp',
+    ground: '#F6E3B8',
+    textWidth: 600,
+  },
+  {
     name: 'dogs-scared-of-fireworks-by-breed',
     title: 'Which dog breeds are most afraid of fireworks?',
     subtitle: '75 breeds and varieties ranked, from 13,715 dogs.',
@@ -250,6 +262,7 @@ function cardHtml(spec: CardSpec): string {
     .sort((a, b) => Number(b[1]) - Number(a[1]))[0];
   if (!widest) throw new Error(`No picture called "${spec.art}" in public/art`);
   const textWidth = spec.textWidth ?? 620;
+  const picture = spec.sheet ? path.resolve(process.cwd(), 'public', spec.sheet) : path.join(ART_DIR, widest[0]);
 
   return `<!doctype html><meta charset="utf-8"><style>
   @font-face { font-family: Outfit; src: url("file://${FONT}"); font-weight: 100 900; }
@@ -262,7 +275,8 @@ function cardHtml(spec: CardSpec): string {
   svg { position: absolute; left: ${PAD}px; bottom: 40px; height: 44px; width: ${(44 * LOCKUP.width) / LOCKUP.height}px; }
   img { position: absolute; right: 40px; bottom: 0; max-width: ${W - PAD - textWidth - 50}px; max-height: ${H - 45}px; }
   ${spec.wide ? `div { top: 48px; bottom: auto; } p { margin-top: 12px; } img { left: ${PAD}px; right: auto; max-width: none; width: ${W - 2 * PAD}px; } svg { left: auto; bottom: auto; top: 158px; right: ${PAD}px; }` : ''}
-  </style><img src="file://${path.join(ART_DIR, widest[0])}"><div><h1>${escapeXml(spec.title)}</h1><p>${escapeXml(spec.subtitle)}</p></div><svg viewBox="0 0 ${LOCKUP.width} ${LOCKUP.height}" xmlns="http://www.w3.org/2000/svg">${lockupSvg(spec.dark ? 'white' : 'colour')}</svg>`;
+  ${spec.sheet ? 'img { right: 84px; bottom: auto; top: 44px; width: 420px; max-width: none; max-height: none; border-radius: 10px; transform: rotate(3deg); box-shadow: 0 18px 50px rgba(10, 15, 26, 0.28); }' : ''}
+  </style><img src="file://${picture}"><div><h1>${escapeXml(spec.title)}</h1><p>${escapeXml(spec.subtitle)}</p></div><svg viewBox="0 0 ${LOCKUP.width} ${LOCKUP.height}" xmlns="http://www.w3.org/2000/svg">${lockupSvg(spec.dark ? 'white' : 'colour')}</svg>`;
 }
 
 async function renderCard(spec: CardSpec, file: string) {

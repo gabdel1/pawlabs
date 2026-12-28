@@ -31,10 +31,13 @@ const SOURCES: [RegExp, string][] = [
 ];
 
 interface Visitor { first?: string; pages: string[]; loaded: boolean; tags: Set<string>; files: Set<string>; game: string[]; photos: number; onward: boolean }
-interface Day { lines: number; visitors: number; sources: Record<string, number>; tags: Record<string, number>; downloads: Record<string, number>; googleBreed: number; googleBreedToCompare: number; game?: Record<string, number>; identifier?: Record<string, number> }
+interface Day { lines: number; visitors: number; sources: Record<string, number>; tags: Record<string, number>; downloads: Record<string, number>; googleBreed: number; googleBreedToCompare: number; game?: Record<string, number>; identifier?: Record<string, number>; muse?: Record<string, number> }
 
 const own = new Set(['127.0.0.1', '::1', ...Object.values(os.networkInterfaces()).flat().map((n) => n!.address)]);
 const lines: Record<string, number> = {};
+const FIREWORKS = '/guides/dogs-and-fireworks';
+// Pages opened by the program that builds link cards in Meta's assistant, Muse. The name is only what it calls itself.
+const muse: Record<string, Record<string, number>> = {};
 const seen = new Map<string, Visitor>();
 
 function source(url: URL, referrer: string): string {
@@ -57,6 +60,15 @@ for await (const line of readline.createInterface({ input: cat.stdout })) {
   const [, ip, d, mon, y, method, target, status, referrer, agent] = m;
   const day = `${y}-${String(MONTHS.indexOf(mon) / 3 + 1).padStart(2, '0')}-${d}`;
   lines[day] = (lines[day] ?? 0) + 1;
+  if (/^HatchFeed\//.test(agent) && method === 'GET' && status === '200') {
+    const page = target.split('?')[0];
+    if (!/\.[a-z0-9]{2,5}$/i.test(page)) {
+      const m = (muse[day] ??= { cards: 0, fireworks: 0 });
+      m.cards++;
+      if (page === FIREWORKS) m.fireworks++;
+    }
+    continue;
+  }
   const photo = method === 'POST' && target === '/api/breed-identify';
   if ((method !== 'GET' && !photo) || !/^(200|206|304)$/.test(status) || own.has(ip) || agent.length < 20 || ROBOT.test(agent)) continue;
   let url: URL;
@@ -84,12 +96,13 @@ for await (const line of readline.createInterface({ input: cat.stdout })) {
 const add = (o: Record<string, number>, k: string) => { o[k] = (o[k] ?? 0) + 1; };
 const days: Record<string, Day> = {};
 for (const [day, n] of Object.entries(lines))
-  days[day] = { lines: n, visitors: 0, sources: {}, tags: {}, downloads: {}, googleBreed: 0, googleBreedToCompare: 0 };
+  days[day] = { lines: n, visitors: 0, sources: {}, tags: {}, downloads: {}, googleBreed: 0, googleBreedToCompare: 0, ...(muse[day] && { muse: { ...muse[day], landed: 0 } }) };
 for (const [key, v] of seen) {
   if (!v.loaded || !v.pages.length) continue;
   const day = days[key.slice(0, 10)];
   day.visitors++;
   add(day.sources, v.first!);
+  if (day.muse && v.pages[0] === FIREWORKS && v.first === 'Direct or unknown') day.muse.landed++;
   v.tags.forEach((t) => add(day.tags, t));
   v.files.forEach((f) => add(day.downloads, f));
   if (v.game.includes('finished')) {
@@ -149,3 +162,5 @@ console.log(`Guess the breed:     ${game.rounds ?? 0} of 50 finished rounds, ${g
 const id = (from: string, to = '9') => Object.fromEntries(sum((d) => d.identifier ?? {}, Object.entries(store).filter(([d]) => d >= from && d < to).map(([, d]) => d)));
 const idLine = (o: Record<string, number>) => `${o.users ?? 0} people, ${o.photos ?? 0} photos, ${o.onward ?? 0} then opened a breed, comparison or tool`;
 console.log(`Photo identifier:    ${idLine(id('2026-12-29'))} since the result page changed (goal 4 in 10); before: ${idLine(id('0', '2026-12-29'))}`);
+const museDays = Object.entries(store).filter(([d, x]) => d >= '2026-12-23' && x.muse).map(([d, x]) => `${d.slice(5)} ${x.muse!.fireworks}/${x.muse!.landed}`);
+console.log(`Meta AI cards:       fireworks guide, cards made / people who then landed with no source: ${museDays.slice(-10).join(', ') || 'none'} (new card since 28 December)`);
