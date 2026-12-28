@@ -6,7 +6,7 @@ Post only from a PawLabs account, never from a personal one. One video a day at 
 |---|---|---|
 | TikTok | @pawlabsorg | Signed in. 593 followers. New logo and bio since 26 December |
 | YouTube | @pawlabsorg | Made on 26 December. Links in descriptions are not clickable until the channel is verified. No banner yet |
-| Instagram | @pawlabsorg | Made on 27 December and linked to the Facebook page. Logo and bio added on 27 December. The link can only be added in the phone app |
+| Instagram | @pawlabsorg | Made on 27 December and linked to the Facebook page. Logo, bio and link added on 27 December |
 
 | Video | File | Length |
 |---|---|---|
@@ -57,7 +57,7 @@ All scheduled on 27 December:
 
 | When (Morocco time) | Video | Text |
 |---|---|---|
-| Mon 28 Dec, 8 PM | V1 | The V1 caption above |
+| Mon 28 Dec, 8 PM | V1. Live at 8:01 PM with its caption; 4 views and no comments by 10:20 PM | The V1 caption above |
 | Tue 29 Dec, 8 PM | V2 | The V2 caption above |
 | Wed 30 Dec, 8 PM | V3 | The V3 caption above |
 | Fri 1 Jan, 9 PM | `video/guess-leonberger.mp4` | As on Facebook, see facebook-puzzles.md |
