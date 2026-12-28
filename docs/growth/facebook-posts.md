@@ -167,6 +167,76 @@ group already had the card, so this one asks something new.
 >
 > What does yours do when the bangs start: bark, hide or sleep through it?
 
+## The morning after, 1 and 2 January
+
+Drafted 28 December, not approved or scheduled yet. Only for groups that have already
+published a post of ours. Everyone there will be talking about the night, and the card lets
+people answer with one number. No link. Pictures: `npx tsx scripts/generate-night-cards.ts`.
+The survey of owners is Riemer's (1,225 owners), as on /guides/dogs-and-fireworks.
+
+Skip a group if a post of ours is still waiting there. Times are Morocco time, late morning
+in the eastern United States.
+
+| When | Group | Picture |
+|---|---|---|
+| Fri 1 Jan, 2:10 PM | Corgi Owners (`corgiloverscommunity`) | `night-corgi.png` |
+| Fri 1 Jan, 3:40 PM | Jack Russell (`818958473071158`) | `night-jack-russell.png` |
+| Fri 1 Jan, 5:10 PM | Border Terrier Lovers Club (`2408548589333423`) | `night-border-terrier.png` |
+| Sat 2 Jan, 2:10 PM | Cairn Terrier Lovers Group (`318499140971504`) | `night-cairn.png` |
+| Sat 2 Jan, 3:40 PM | RoughCollies Lovers (`1844717799344958`) | `night-collie.png` |
+| Sat 2 Jan, 5:10 PM | Labrador Retriever (`771790738418162`) | `night-labrador.png` |
+
+`night-dog.png` is for the page's own post on 1 January at noon, which has no picture yet.
+
+**Corgi**
+
+> How did your Corgi get through last night?
+>
+> In the Finnish survey we shared before New Year, 46 of 112 Pembrokes were often afraid of fireworks. So about six in ten were not.
+>
+> What number was yours?
+
+**Jack Russell**
+
+> Is your Jack Russell still sulking this morning, or acting as if nothing happened?
+>
+> In a survey of owners, almost three-quarters of dogs that fear fireworks were back to normal by the next morning.
+>
+> What number was last night?
+
+**Border Terrier**
+
+> Were your Border Terriers as calm as the survey said?
+>
+> In Finland, only 18 of 123 were often afraid of fireworks. Last night was a good test.
+>
+> Which number was yours, one to five?
+
+**Cairn Terrier**
+
+> We were thinking of the Cairns on New Year's Eve.
+>
+> In the Finnish survey, 54 of 105 were often afraid of fireworks, about twice the average. How was yours, one to five? And did anything help?
+
+**Rough Collie**
+
+> Is your Collie back to normal after New Year's Eve?
+>
+> In a survey of owners, about one in ten dogs that fear fireworks needed up to a day, and some took longer.
+>
+> What number was the night itself?
+
+**Labrador**
+
+> Did your Lab even notice the fireworks?
+>
+> In a Finnish survey, 51 of 465 Labradors were often afraid of them. That is about one in nine, against one in four of all 13,715 dogs.
+>
+> What number was yours on New Year's Eve?
+
+**Afterwards:** count the numbers people give in each group. With 30 or more answers in all,
+the count can be a post of its own. It is a count of comments, not a survey, so say so.
+
 ## Later, one every two weeks
 
 ### 4. Lagotto Romagnolo (chart: `lagotto-romagnolo-thunder.png`)
