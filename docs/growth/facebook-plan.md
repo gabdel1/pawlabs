@@ -25,7 +25,7 @@ alone reach almost nobody at this size.
 | Tue 29 Dec, 6 PM | 1. What helped | `plan-1-what-helped.png` | /guides/dogs-and-fireworks |
 | Wed 30 Dec, 6 PM | 2. The quiet signs | `plan-2-quiet-signs.png` | /guides/dogs-and-fireworks |
 | Thu 31 Dec, 10 AM | 3. Tonight's list | `plan-3-tonight.png` | /guides/dogs-and-fireworks |
-| Fri 1 Jan, 12 noon | 4. The morning after | none | /guides/dogs-and-fireworks |
+| Fri 1 Jan, 12 noon | 4. The morning after | `night-dog.png` | /guides/dogs-and-fireworks |
 | Sat 2 Jan, 6 PM | 10. The puppy plan | `puppy-plan.png` | /guides/puppy-first-year-plan |
 | Sun 3 Jan, 6 PM | 5. Golden or Labrador | `public/share/compare/golden-retriever-vs-labrador-comparison.jpg` | /compare/golden-retriever-vs-labrador-comparison |
 | Mon 4 Jan, 6 PM | 11. The year you were born | `plan-7-born-year.png` | /guides/most-popular-dog-breeds-by-year |

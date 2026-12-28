@@ -169,7 +169,7 @@ group already had the card, so this one asks something new.
 
 ## The morning after, 1 and 2 January
 
-Drafted 28 December, not approved or scheduled yet. Only for groups that have already
+Approved 28 December; each is posted by hand at its time. Only for groups that have already
 published a post of ours. Everyone there will be talking about the night, and the card lets
 people answer with one number. No link. Pictures: `npx tsx scripts/generate-night-cards.ts`.
 The survey of owners is Riemer's (1,225 owners), as on /guides/dogs-and-fireworks.
@@ -186,7 +186,7 @@ in the eastern United States.
 | Sat 2 Jan, 3:40 PM | RoughCollies Lovers (`1844717799344958`) | `night-collie.png` |
 | Sat 2 Jan, 5:10 PM | Labrador Retriever (`771790738418162`) | `night-labrador.png` |
 
-`night-dog.png` is for the page's own post on 1 January at noon, which has no picture yet.
+`night-dog.png` was added on 28 December to the page's own post for 1 January at noon.
 
 **Corgi**
 
