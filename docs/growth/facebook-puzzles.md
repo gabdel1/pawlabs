@@ -150,7 +150,7 @@ Answer, the next evening:
 
 Twenty-four seconds, five dogs from easy to expert. Each one lights up with its name, so
 there is no hint and no answer to post later. The last card names pawlabs.org, for the
-[daily game](guess-the-breed.md). Made in seconds with `scripts/video_name_five.py`; 30 of the
+[daily game](guess-the-breed.md). Made in seconds with `scripts/video_name_five.py`; 20 of the
 game's 40 dogs are still unused. The dogs are the game's own AI-made pictures, so never call them real.
 
 | Approved 27 December | Video | Dogs |
@@ -180,6 +180,28 @@ Pictures made with AI." and the usual hashtags. The video says so too.
 Scheduled on 27 December on all four channels. YouTube titles stop at 100 characters, so on
 10 January the kennel club line is in the description there. The first comment is still to be
 added on Facebook, just after 9 PM each time.
+
+### Drafted 28 December, not approved or scheduled yet
+
+| Proposed | Video | Dogs |
+|---|---|---|
+| Wed 13 Jan: TikTok and YouTube 8 PM, Facebook and Instagram 9 PM | `video/name-five-3.mp4` | Scottish, Bedlington, West Highland White, Skye and Lakeland Terriers |
+| Sat 16 Jan: the same times | `video/name-five-4.mp4` | Poodle, Old English Sheepdog, Bloodhound, Papillon, Belgian Sheepdog |
+
+**13 January**
+
+> Five terriers, only their shadows. Terrier people should get four. The fifth is for experts.
+>
+> How many did you get?
+
+**16 January**
+
+> One has a famous haircut. One is following its nose. Can you name all five from their shadows?
+>
+> Which one had you stuck?
+
+The first comment on Facebook and the endings on the other channels are the same as above.
+Look at how the 3 and 10 January videos did first: if both got under 100 views everywhere, try something else.
 
 ## Photos
 

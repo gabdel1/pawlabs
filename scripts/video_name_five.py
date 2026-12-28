@@ -2,6 +2,7 @@
 
     python3 scripts/video_name_five.py logo.png Outfit.ttf out.mp4 "Easy=corgi.png=Pembroke Welsh Corgi" ... (five)
     ... out.png --at=5     one frame only
+    ... --title="Name these five terriers"     another line at the top
 
 The pictures are dogs on a transparent background, made for the game
 (public/games/dogs). The answers are in the video, so no answer comment is needed.
@@ -99,7 +100,7 @@ def frame(t):
     layer = Image.blend(shade, dog, ease((u - GUESS) / 0.18)) if lit else shade
     layer = layer.resize((round(dog.width * size), round(dog.height * size)), Image.BICUBIC)
     im.paste(layer, (CX - layer.width // 2, CY + 275 - layer.height), layer)
-    words(im, CX, 345, 'Can you name all five?', 88)
+    words(im, CX, 345, opt.get('title', 'Can you name all five?'), 88)
     words(im, CX, 412, f'{n + 1}. {level}', 52, LIME, weight=700)
     dots(im, n, lit)
     if lit:
