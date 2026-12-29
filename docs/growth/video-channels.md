@@ -139,7 +139,7 @@ As on Facebook: answer people who name a breed with `scripts/breed-reply.py`, li
 | 16 Jan, 20:00 | YouTube | Name all five, 4 | Scheduled, with the AI label: https://youtube.com/shorts/Sff8FmYNuYU |
 | 27 Jan, 20:00 | TikTok | Westminster winners | Scheduled |
 | 27 Jan, 20:00 | YouTube | Westminster winners | Scheduled: https://youtube.com/shorts/FRNU34wsrkc |
-| 27 Jan, 20:00 | Facebook and Instagram | Westminster winners | To schedule on the evening of 29 December: reels can be set at most 29 days ahead |
+| 27 Jan, 20:00 | Facebook and Instagram | Westminster winners | Scheduled on both. Reels can be set at most 29 days ahead |
 
 On Facebook and Instagram an upright video has to go through "Create reel": the ordinary post screen
 refuses its shape for Instagram. If the upload stays at 0%, open the reel screen afresh.
