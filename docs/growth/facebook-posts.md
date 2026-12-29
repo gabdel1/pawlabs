@@ -319,12 +319,13 @@ shelter; the guesses were written down before the DNA results came back).
 
 | When | Where | Status |
 |---|---|---|
-| Tue 29 Dec, 2:10 PM | All Breed Dog Lovers (`356283119586719`, 12,400) | to post by hand |
+| Tue 29 Dec, 2:10 PM | All Breed Dog Lovers (`356283119586719`, 12,400) | not posted: our breed video of 25 December is still waiting for the admins |
 | Wed 30 Dec, 2:10 PM | Dog Lovers In USA (`1154878492943658`, 41,000) | to post by hand |
 | Mon 4 Jan, 2:10 PM | Mixed Breed and Mutt Dog Lovers (`153001514811686`, 12,800, private) | asked to join and answered the admins' questions 28 December; waiting for them |
 | Tue 12 Jan, 6 PM | The PawLabs page, with a link to /what-breed-is-my-dog?from=fb-mix | scheduled on Facebook |
 
-Stop after the first two if they bring fewer than five comments together.
+Skip the Mixed Breed and Mutt group if Dog Lovers In USA, now the only test before it, brings fewer than
+three comments.
 
 > Is your dog a mix? What does everyone guess, and what do you think it really is?
 >
