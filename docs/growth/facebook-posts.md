@@ -324,8 +324,7 @@ shelter; the guesses were written down before the DNA results came back).
 | Mon 4 Jan, 2:10 PM | Mixed Breed and Mutt Dog Lovers (`153001514811686`, 12,800, private) | asked to join and answered the admins' questions 28 December; waiting for them |
 | Tue 12 Jan, 6 PM | The PawLabs page, with a link to /what-breed-is-my-dog?from=fb-mix | scheduled on Facebook |
 
-Skip the Mixed Breed and Mutt group if Dog Lovers In USA, now the only test before it, brings fewer than
-three comments.
+Stop after the first two if they bring fewer than five comments together.
 
 > Is your dog a mix? What does everyone guess, and what do you think it really is?
 >
