@@ -233,13 +233,40 @@ make the thunder pair. If the noon questions average under two comments, stop th
 
 ## Getting followers
 
-1. **Invite friends** from the page (the "..." or "Invite friends" button). It is the quickest start.
-2. **Answer every comment** as PawLabs, the same day if possible.
-3. **Invite people who liked a post** when Facebook offers it.
-4. **The site footer** links to the page.
-5. **Breed groups:** one post per group, as in `facebook-posts.md`.
+Rewritten on 29 December, from what the first four days showed.
 
-No giveaways. Adverts only as small tests with a set budget and a stop rule: see `facebook-puzzles.md`.
+| What we tried | People reached | Follows |
+|---|---|---|
+| Shadow puzzle reel, advert (US, dog lovers), $5.72 | 166 | 11, about 52 cents each before VAT |
+| Shadow puzzle reel, unpaid | about 80 views | none counted apart from the advert's |
+| Text questions and fireworks cards on the page | 1 to 8 viewers each | 0 |
+| Breed cards and video in groups | over 2,000 views | 0, but 23 people reacted and can be invited |
+
+Eleven is a small number, so the price will move. What to do, best first:
+
+1. **Invite the people who reacted.** Business Dashboard, Engagement, Invite people: one
+   button per post. It includes people from the groups. On 29 December 28 were waiting:
+   breed race video 18, Bull Terrier puzzle 5, Corgi card 4, Rough Collie card 1. Send only
+   with the user's yes, then look again after every group post.
+2. **Put the puzzles in the big general groups**, with the answer on our page the next
+   evening. That gives people a reason to come to the page, which a breed card does not.
+   One group per puzzle. Texts are below.
+3. **Advertise one puzzle at a time**, $2 a day, the same settings. Go on only while a follow
+   costs under $1. The user pays and publishes.
+4. **Invite friends** from the user's own profile. Only the user can do that.
+5. **Every group card is worth posting for the invites it earns**, not for its views.
+
+Not worth the time now: a "follow us" box on the site, which has about 30 visits a day.
+No giveaways, and no asking for likes, shares or tags.
+
+**In groups, Leonberger puzzle** (not approved yet; `video/guess-leonberger.mp4`,
+Dog Lovers Association, 1 January, after the page's own post at 9 PM):
+
+> Real dog, only its shadow. Which breed is it?
+>
+> Our page has the answer tomorrow evening.
+
+**Judge on 11 January:** follows from invites, from the group puzzle and from the advert, counted apart.
 
 ## When to change course
 
