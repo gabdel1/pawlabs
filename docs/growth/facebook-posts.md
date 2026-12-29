@@ -339,3 +339,20 @@ the link.
 
 Left out: Mixed Breed Dogs (`354344654750829`), whose rules ban AI content and promotion; Beagle
 Mix Dogs & Other "Mutts" (`beaglemix`), which gives pages no post box.
+
+## Westminster, 25 January to 3 February
+
+Nothing here is posted or scheduled yet. The video is `video/westminster-winners.mp4` and the page is
+https://pawlabs.org/guides/westminster-winners-by-breed.
+
+**Our page, the video, Wednesday 27 January 8 PM** (Facebook and Instagram; TikTok and YouTube the same evening)
+
+> Five of America's ten favourite breeds have never won Best in Show at Westminster. The Labrador is one of them.
+> The next show is on 1 and 2 February. Which breed would you like to see win?
+
+First comment on Facebook: "Every winner since 1907, by breed: https://pawlabs.org/guides/westminster-winners-by-breed?from=fb-westminster"
+
+**Our page, the day after the show, Wednesday 3 February** (needs the winner)
+
+> [Breed] won Best in Show at Westminster last night. It is the breed's [first/second/...] win since 1907.
+> The year before, it was America's [n]th most popular breed.

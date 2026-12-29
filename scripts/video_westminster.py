@@ -55,9 +55,9 @@ def frame(t):
     def box(x0, y0, x1, y1, fill):
         d.rounded_rectangle([x0 * K, y0 * K, x1 * K, y1 * K], 8 * K, fill=fill)
 
-    text(X, 290, 'How often have America\'s', 68, 800)
-    text(X, 370, 'favourite dogs won?', 68, 800, LIME)
-    text(X, 428, f'Westminster Best in Show, 1907 to {show["winners"][-1]["year"]}', 34, 500, MUTED)
+    text(X, 290, 'Has your dog\'s breed', 68, 800)
+    text(X, 370, 'ever won Westminster?', 68, 800, LIME)
+    text(X, 428, f'Best in Show wins, 1907 to {show["winners"][-1]["year"]}. America\'s top ten breeds.', 30, 500, MUTED)
     for place, (name, n) in enumerate(ten, 1):
         y = TOP + (place - 1) * PITCH
         mid = y + ROW / 2
@@ -76,7 +76,7 @@ def frame(t):
         text(X + FULL - 24, mid, str(round(n * ease)) if n else 'Never', 42, 800, INK if n else mix(TRACK, LIME, ease), 'rm')
     done = min(max((t - when[1] - 0.8) / 0.4, 0), 1)
     if done:
-        text(X, 1412, 'Is yours a winner?', 56, 800, mix(BG, LIME, done))
+        text(X, 1412, 'Will one of the five win in 2027?', 56, 800, mix(BG, LIME, done))
     text(X, 1462, f'Order: American Kennel Club, {year["year"]}. All Poodle sizes together.', 25, 500, MUTED)
     text(X, 1494, 'Wins: Westminster Kennel Club.', 25, 500, MUTED)
     im.paste(logo, (X * K, 1530 * K), logo)

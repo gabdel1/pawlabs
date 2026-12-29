@@ -18,6 +18,20 @@ cards and landings.
 - **Read it on 2 January.** Ten or more landings or sheet downloads: make cards like this for the
   other pages assistants use. Fewer: leave cards alone and count this as being read, not visited.
 
+**No daily news section (decided 29 December 2026).** Rewriting other sites' stories every day is what
+Google's spam rules warn about, and AdSense has already refused us for low value content. We publish
+our own figures just before big dog events instead, when people are searching:
+
+| Event | Date | Our page |
+|---|---|---|
+| Westminster | 30 January to 2 February 2027 | [Which breeds win](https://pawlabs.org/guides/westminster-winners-by-breed), live 29 December |
+| Crufts | 4 to 7 March 2027 | To decide by mid-February, if winners and registrations can be matched |
+| American Kennel Club ranking | About mid-March 2027 | Update the most popular breeds page the same day |
+
+After Westminster: add the winner and its rank to `scripts/build-westminster.py`, run it, and reread
+the page's sentences. Goal: 50 visits to the page between 25 January and 5 February. Fewer means the
+Crufts page is not worth building.
+
 ## Where things stood
 
 | | |
