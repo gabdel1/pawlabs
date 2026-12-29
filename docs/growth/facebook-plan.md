@@ -259,12 +259,16 @@ Eleven is a small number, so the price will move. What to do, best first:
 Not worth the time now: a "follow us" box on the site, which has about 30 visits a day.
 No giveaways, and no asking for likes, shares or tags.
 
-**In groups, Leonberger puzzle** (not approved yet; `video/guess-leonberger.mp4`,
-Dog Lovers Association, 1 January, after the page's own post at 9 PM):
+**In groups, Leonberger puzzle** (approved 29 December; `video/guess-leonberger.mp4`,
+Dog Lovers Association, `301989663212504`, 1 January at 9:23 PM, after the page's own post at 9 PM):
 
 > Real dog, only its shadow. Which breed is it?
 >
 > Our page has the answer tomorrow evening.
+
+**Advert on the Leonberger reel:** approved 29 December, to be filled in on 1 January at
+9:37 PM. The user pays and publishes. While it runs, the answer of 2 January goes up as
+its own post on the page and stays out of the reel's comments until the advert ends.
 
 **Judge on 11 January:** follows from invites, from the group puzzle and from the advert, counted apart.
 
