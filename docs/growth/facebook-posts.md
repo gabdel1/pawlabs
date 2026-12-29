@@ -342,7 +342,8 @@ Mix Dogs & Other "Mutts" (`beaglemix`), which gives pages no post box.
 
 ## Westminster, 25 January to 3 February
 
-Nothing here is posted or scheduled yet. The video is `video/westminster-winners.mp4` and the page is
+The video was approved on 29 December; `video-channels.md` says where it is scheduled. The post for the
+day after the show is not approved yet. The video is `video/westminster-winners.mp4` and the page is
 https://pawlabs.org/guides/westminster-winners-by-breed.
 
 **Our page, the video, Wednesday 27 January 8 PM** (Facebook and Instagram; TikTok and YouTube the same evening)
