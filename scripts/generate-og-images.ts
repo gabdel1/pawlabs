@@ -168,6 +168,14 @@ const CARDS: CardSpec[] = [
     textWidth: 600,
   },
   {
+    name: 'westminster-winners-by-breed',
+    title: 'Which dog breeds win Westminster?',
+    subtitle: 'Five of America\'s ten favourites never have.',
+    art: 'group-terrier',
+    ground: '#F1DFC4',
+    textWidth: 560,
+  },
+  {
     name: 'christmas-foods-for-dogs',
     title: 'What can dogs eat at Christmas?',
     subtitle: 'What to keep off the plate, and what is fine to share.',

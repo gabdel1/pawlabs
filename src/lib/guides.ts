@@ -40,6 +40,15 @@ export const GUIDES: Guide[] = [
     accent: 'var(--color-brand-800)',
   },
   {
+    slug: 'westminster-winners-by-breed',
+    title: 'Which dog breeds win Westminster?',
+    shortName: 'Westminster Winners',
+    cardBlurb: "Every winning breed since 1907, and five of America's favourites that never have.",
+    art: 'group-terrier',
+    tint: '#f1dfc4',
+    accent: 'var(--color-brand-800)',
+  },
+  {
     slug: 'puppy-first-year-plan',
     title: "Your puppy's first year: a free plan to print",
     shortName: 'Puppy First-Year Plan',

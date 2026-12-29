@@ -1,0 +1,237 @@
+---
+/**
+ * Westminster Best in Show winners against how common their breed was.
+ *
+ * Every figure comes from src/data/westminster.json, built by
+ * scripts/build-westminster.py. After each show (February): add the winner and
+ * its breed's rank to that script, run it, and reread the sentences below.
+ */
+import Layout from '../../layouts/Layout.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import PageStage from '../../components/PageStage.astro';
+import ShareButtons from '../../components/ShareButtons.astro';
+import WestminsterChart from '../../components/WestminsterChart.astro';
+import { SITE_URL } from '../../lib/seo';
+import data from '../../data/westminster.json';
+import popular from '../../data/breed-popularity.json';
+
+const PATH = '/guides/westminster-winners-by-breed';
+const CSV = '/data/westminster-winners-by-breed.csv';
+const title = 'Which Dog Breeds Win Westminster? Every Winner Since 1907, Counted';
+const description =
+  "The Labrador, Golden Retriever, French Bulldog, Dachshund and Rottweiler have never won Best in Show at Westminster. Wins by breed, and how popular each winner's breed was.";
+
+const wins = new Map(data.breeds.map((b) => [b.slug, b]));
+const favourites = popular.years[popular.years.length - 1].top.map((b, i) => ({ ...b, place: i + 1, won: wins.get(b.slug) }));
+const often = data.breeds.filter((b) => b.wins >= 4);
+const newestFirst = [...data.winners].reverse();
+
+const faqs = [
+  {
+    question: 'Which breed has won Westminster the most?',
+    answer: 'The Wire Fox Terrier, with 15 Best in Show wins from 1915 to 2019. Poodles have 11 across their three sizes, and the Scottish Terrier has eight.',
+  },
+  {
+    question: 'Has a Labrador ever won Westminster?',
+    answer: 'No. The Labrador Retriever was the most registered breed in America for 31 years in a row, but it has never won Best in Show at Westminster. Neither has the Golden Retriever or the French Bulldog.',
+  },
+  {
+    question: 'What breed won Westminster in 2026?',
+    answer: 'A Doberman Pinscher. It was the fifth win for the breed, after 1939, 1952, 1953 and 1989.',
+  },
+  {
+    question: 'When is the 2027 Westminster dog show?',
+    answer: 'Agility is on 30 January 2027. The breed judging is on 1 and 2 February in New York, with the evening groups and Best in Show at Madison Square Garden, live on Netflix.',
+  },
+];
+
+const jsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      '@id': `${SITE_URL}${PATH}#article`,
+      headline: 'Which dog breeds win Westminster?',
+      description,
+      url: `${SITE_URL}${PATH}`,
+      datePublished: '2026-12-29',
+      publisher: { '@type': 'Organization', name: 'PawLabs', url: SITE_URL },
+      citation: ['https://www.westminsterkennelclub.org/conformation-records/best-in-show-winners/', 'https://doi.org/10.6084/m9.figshare.715895', 'https://doi.org/10.2460/javma.2004.225.365'],
+    },
+    {
+      '@type': 'Dataset',
+      '@id': `${SITE_URL}${PATH}#dataset`,
+      name: 'Westminster Best in Show winners and the popularity of their breed, 1927 to 2026',
+      description: "The breed of each Westminster Best in Show winner from 1927 to 2026, with that breed's rank in American Kennel Club registrations the year before the show.",
+      url: `${SITE_URL}${PATH}`,
+      creator: { '@type': 'Organization', name: 'PawLabs', url: SITE_URL },
+      isBasedOn: 'https://doi.org/10.6084/m9.figshare.715895',
+      temporalCoverage: '1927/2026',
+      distribution: { '@type': 'DataDownload', encodingFormat: 'text/csv', contentUrl: `${SITE_URL}${CSV}` },
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${SITE_URL}${PATH}#faq`,
+      mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+    },
+  ],
+});
+---
+
+<Layout
+  title="Westminster Dog Show Winners by Breed, 1907 to 2026 | PawLabs"
+  description={description}
+  ogTitle={title}
+  canonicalUrl={PATH}
+  ogImage="/og/westminster-winners-by-breed.png"
+  ogType="article"
+  jsonLd={[jsonLd]}
+>
+  <Nav />
+
+  <main id="content" class="min-h-screen bg-surface">
+    <PageStage flush width="60rem" art="group-terrier" tint="#f1dfc4" title="Which dog breeds win Westminster?" items={[{ label: 'Home', href: '/' }, { label: 'Guides', href: '/guides' }, { label: 'Westminster winners by breed' }]}>
+      <p>
+        Mostly not the ones America lives with. We matched the show's winners with a century of breed
+        registrations to see how common each winning breed was.
+      </p>
+    </PageStage>
+
+    <article class="max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+      <div class="glass-card rounded-2xl p-6 sm:p-8 breed-prose breed-prose-top">
+        <h2 id="short-answer">The short answer</h2>
+        <ul>
+          <li><strong>Most wins:</strong> the <a href="/breeds/wire-fox-terrier">Wire Fox Terrier</a>, with 15 of the {data.shows} Best in Show titles since 1907.</li>
+          <li><strong>Never won:</strong> five of America's ten favourite breeds, including the Labrador, Golden Retriever and French Bulldog.</li>
+          <li><strong>The No. 1 breed:</strong> it has won only four times in the last 100 shows, and not since a Poodle in 1973.</li>
+        </ul>
+        <p>
+          The next show is on 1 and 2 February 2027 in New York, with agility on 30 January. It is on Netflix
+          for the first time.
+        </p>
+
+        <h2 id="chart">How popular were the winners' breeds?</h2>
+        <p>
+          Of the last 100 winners, 28 came from a top-ten breed. The middle one stood 23rd. Point at the
+          chart, or slide a finger along it, to see each year.
+        </p>
+        <WestminsterChart />
+        <p>
+          Winners have become rarer. In the 50 shows up to 1976 the middle winner's breed stood 16th. In the 50
+          since, it stood 44th, and 12 winners came from outside the top 100. Part of that is simply more
+          breeds: about 70 were counted in 1926 and about 200 are now.
+        </p>
+        <p>
+          The rarest was the <a href="/breeds/petit-basset-griffon-vendeen">Petit Basset Griffon Vendéen</a> that
+          won in 2023, a breed that stood 154th the year before.
+        </p>
+
+        <h2 id="favourites">America's ten favourites at Westminster</h2>
+        <table class="wt not-prose">
+          <caption class="sr-only">Westminster wins for the ten most popular breeds of 2025</caption>
+          <thead><tr><th scope="col">Breed, by popularity in 2025</th><th scope="col" class="wt-num">Wins</th><th scope="col" class="wt-num">Last win</th></tr></thead>
+          <tbody>
+            {favourites.map((b) => (
+              <tr>
+                <th scope="row">{b.place}. <a href={`/breeds/${b.slug}`}>{b.breed}</a></th>
+                <td class="wt-num">{b.won ? b.won.wins : 'Never'}</td>
+                <td class="wt-num">{b.won ? b.won.last : ''}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p>
+          That does not make the Labrador a lesser dog. Judges compare each dog with the written standard for
+          its own breed, not with what makes an easy pet.
+        </p>
+
+        <h2 id="most-wins">The breeds that win most</h2>
+        <table class="wt not-prose">
+          <caption class="sr-only">Breeds with four or more Best in Show wins, 1907 to 2026</caption>
+          <thead><tr><th scope="col">Breed</th><th scope="col" class="wt-num">Wins</th><th scope="col" class="wt-num">Last win</th></tr></thead>
+          <tbody>
+            {often.map((b) => (
+              <tr>
+                <th scope="row"><a href={`/breeds/${b.slug}`}>{b.breed}</a></th>
+                <td class="wt-num">{b.wins}</td>
+                <td class="wt-num">{b.last}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p>
+          Terriers have won {data.terrierWins} of the {data.shows} titles. Their best years are long gone, though: they won 14 of
+          the 25 shows from 1927 to 1951, but only five since 2002. The last was a Wire Fox Terrier in 2019.
+          In all, {data.breeds.length} breeds have won.
+        </p>
+
+        <h2 id="effect">Does winning make a breed popular?</h2>
+        <p>
+          It does not seem to. A 2004 study of registrations from 1946 to 2002 compared the five years before
+          and after each win and found no real difference. Winning breeds did no better than similar breeds that
+          had not won. Films seem to do more: see <a href="/guides/most-popular-dog-breeds-by-year#why">why breeds come and go</a>.
+        </p>
+
+        <h2 id="table">All 100 winners since 1927</h2>
+        <div class="wt-scroll not-prose" tabindex="0" role="region" aria-label="Winners since 1927 and their breed's popularity">
+          <table class="wt">
+            <caption class="sr-only">Winning breed each year, and its popularity the year before, 2026 back to 1927</caption>
+            <thead><tr><th scope="col">Year</th><th scope="col">Breed</th><th scope="col" class="wt-num">Popularity the year before</th></tr></thead>
+            <tbody>
+              {newestFirst.map((w) => <tr><th scope="row">{w.year}</th><td>{w.breed}</td><td class="wt-num">{w.rank}</td></tr>)}
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="limits">How we counted</h2>
+        <ul>
+          <li><strong>The year before.</strong> We used each breed's place in the year before the show, so the win itself could not have changed it.</li>
+          <li><strong>Two kinds of ranks.</strong> For most winners up to 2005, we put the registration counts in order ourselves. The rest are the American Kennel Club's published ranks. Where both exist, they are usually within three places.</li>
+          <li><strong>Sizes and varieties.</strong> The show judges the three Poodle sizes separately. We count them as one breed, as the registrations do. Before 1946 the counts put American and English Cockers together, and before 1985 the two Fox Terriers.</li>
+          <li><strong>Missing years.</strong> There was no Best in Show in 1923, and our registrations start in 1926. The chart therefore starts with the 1927 show.</li>
+          <li><strong>Registered dogs only.</strong> Mixed breeds and unregistered dogs are not in these figures.</li>
+        </ul>
+
+        <h2 id="use">Use the figures</h2>
+        <p>
+          <a href={CSV} download="westminster-winners-by-breed.csv">Download the table (CSV)</a>. You are welcome to use
+          it and the chart. Please credit the Westminster Kennel Club for the winners and the American Kennel Club for
+          the registrations, and link to this page.
+        </p>
+        <ShareButtons class="not-prose" url={`${SITE_URL}${PATH}`} breedName="" imageUrl={`${SITE_URL}/og/westminster-winners-by-breed.png`} text="Five of America's ten favourite dog breeds have never won Westminster. Can you name them?" />
+
+        <h2 id="faq">Questions</h2>
+        {faqs.map((f) => (
+          <div class="mb-4">
+            <h3>{f.question}</h3>
+            <p>{f.answer}</p>
+          </div>
+        ))}
+
+        <h2 id="sources">Sources</h2>
+        <ul>
+          <li>Westminster Kennel Club, <a href="https://www.westminsterkennelclub.org/conformation-records/best-in-show-winners/" rel="noopener">Best in Show winners</a> and <a href="https://www.westminsterkennelclub.org/westminster-week/" rel="noopener">2027 schedule</a></li>
+          <li>Registrations, 1926 to 2005: Ghirlanda S, Acerbi A, Herzog H. <a href="https://doi.org/10.6084/m9.figshare.715895" rel="noopener">American Kennel Club breed popularity statistics</a>. figshare, 2013</li>
+          <li>Later ranks: American Kennel Club, <a href="https://www.akc.org/most-popular-breeds/" rel="noopener">most popular dog breeds</a>, and its registration statistics archived in <a href="https://web.archive.org/web/20090606233815/http://www.akc.org/reg/dogreg_stats.cfm" rel="noopener">2009</a>, <a href="https://web.archive.org/web/20110510080813/http://www.akc.org/reg/dogreg_stats.cfm" rel="noopener">2011</a>, <a href="https://web.archive.org/web/20120603085344/http://www.akc.org/reg/dogreg_stats.cfm" rel="noopener">2012</a> and <a href="https://web.archive.org/web/20130524085616/http://www.akc.org:80/reg/dogreg_stats.cfm" rel="noopener">2013</a></li>
+          <li>Herzog HA, Elias SM. <a href="https://doi.org/10.2460/javma.2004.225.365" rel="noopener">Effects of winning the Westminster Kennel Club Dog Show on breed popularity</a>. Journal of the American Veterinary Medical Association, 2004</li>
+        </ul>
+        <p class="text-sm">PawLabs is not connected with the Westminster Kennel Club or the American Kennel Club.</p>
+      </div>
+    </article>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  .wt { width: 100%; border-collapse: collapse; font-size: 0.875rem; margin: 1rem 0 1.5rem; }
+  .wt th, .wt td { text-align: left; padding: 0.45rem 0.75rem 0.45rem 0; border-bottom: 1px solid color-mix(in srgb, var(--color-ink) 7%, transparent); }
+  .wt thead th { color: var(--color-ink-muted); font-weight: 600; vertical-align: bottom; }
+  .wt tbody th { font-weight: 600; color: var(--color-ink); }
+  .wt tbody th a { text-decoration: underline; text-decoration-color: var(--color-brand-300); text-underline-offset: 3px; }
+  .wt .wt-num { text-align: right; font-variant-numeric: tabular-nums; }
+  .wt-scroll { max-height: 26rem; overflow: auto; margin: 1rem 0 1.5rem; padding-left: 0.75rem; border: 1px solid color-mix(in srgb, var(--color-ink) 10%, transparent); border-radius: 0.75rem; }
+  .wt-scroll .wt { margin: 0; }
+  .wt-scroll thead th { position: sticky; top: 0; background: #fff; }
+</style>
