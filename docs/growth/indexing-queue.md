@@ -41,6 +41,10 @@ https://pawlabs.org/breeds/miniature-bull-terrier
 
 ### Request, second day
 
+**All ten requested on 2026-12-29.** None was indexed beforehand. Google last
+visited Schipperke on 7 December, Xoloitzcuintli on 4 November and the other
+eight in October, all before the rewrites.
+
 https://pawlabs.org/breeds/mudi
 https://pawlabs.org/breeds/norwegian-buhund
 https://pawlabs.org/breeds/portuguese-podengo-pequeno
@@ -95,7 +99,7 @@ https://pawlabs.org/breeds/swedish-vallhund
 
 ### Reading the result, 21 days after the second ten are requested
 
-That is 2027-01-19 if they go in on 29 December. Some of the pages left alone may
+That is **2027-01-19**: they went in on 29 December. Some of the pages left alone may
 also have been indexed before 28 December, so leave out any that Google last
 crawled before that date and already had in its index.
 
