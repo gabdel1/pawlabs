@@ -107,11 +107,12 @@ answer waits until the Facebook advert ends on 1 January.
 
 Not made for children. No paid promotion.
 
-## The treat tip (draft, 30 December 2026)
+## The treat tip (31 December 2026)
 
 `video/fireworks-treat-tip.mp4`, 11 seconds, made by `scripts/video_treat_tip.py`. One tip, like the clips
 that did best on TikTok. The sound is a few soft notes and no bangs. The Corgi is AI-made, so
-switch on the AI label. Meant for New Year's Eve at noon, before the puzzle at 8 PM. **Not approved yet.**
+switch on the AI label. Approved and scheduled on 30 December for New Year's Eve at noon,
+before the puzzle at 8 PM. Meta's reel and edit screens offer no AI label: it is on for TikTok and YouTube only.
 
 **TikTok, Instagram and Facebook** (no hashtags on Facebook; `#dogsofinstagram` on Instagram)
 
@@ -142,6 +143,9 @@ As on Facebook: answer people who name a breed with `scripts/breed-reply.py`, li
 | 28 Dec, 20:00 | YouTube | V2 | Scheduled: https://youtube.com/shorts/DwUbzTQL9e8 |
 | 30 Dec, 20:00 | TikTok | V3 | Public. 36 views by 21:35 the same evening |
 | 30 Dec, 20:00 | YouTube | V3 | Scheduled: https://youtube.com/shorts/yE4eEVv46aU |
+| 31 Dec, 12:00 | TikTok | Treat tip | Scheduled, with the AI label |
+| 31 Dec, 12:00 | YouTube | Treat tip | Scheduled, with the AI label: https://youtube.com/shorts/ASLEpim-t_8 |
+| 31 Dec, 12:00 | Facebook and Instagram | Treat tip | Scheduled on both, captions checked |
 | 31 Dec, 20:00 | TikTok | Bull Terrier puzzle | Scheduled |
 | 31 Dec, 20:00 | YouTube | Bull Terrier puzzle | Scheduled: https://youtube.com/shorts/oXJJaHdLRsI |
 | 2 Jan, 20:00 | TikTok | Leonberger puzzle | Scheduled |
