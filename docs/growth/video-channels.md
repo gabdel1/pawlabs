@@ -107,6 +107,27 @@ answer waits until the Facebook advert ends on 1 January.
 
 Not made for children. No paid promotion.
 
+## The treat tip (draft, 30 December 2026)
+
+`video/fireworks-treat-tip.mp4`, 11 seconds, made by `scripts/video_treat_tip.py`. One tip, like the clips
+that did best on TikTok. The sound is a few soft notes and no bangs. The Corgi is AI-made, so
+switch on the AI label. Meant for New Year's Eve at noon, before the puzzle at 8 PM. **Not approved yet.**
+
+**TikTok, Instagram and Facebook** (no hashtags on Facebook; `#dogsofinstagram` on Instagram)
+
+> Fireworks tonight? Bang, then treat. Every single time. In a survey of dog owners, over 70% of those who tried treats or play straight after each bang said it helped. No bangs in this video, so it's safe to watch next to your dog. #dogsoftiktok #fireworks #newyearseve #dogtips
+
+**YouTube title:** Fireworks tonight? The treat trick for scared dogs
+
+> Give a treat or start a game straight after every bang, so the noise starts to mean something good. Over 70% of the 694 owners who had tried it said it helped. These are owners' opinions, not a controlled trial. If your dog is too scared to eat, let it hide. If it panics, ring your vet.
+>
+> The full plan, free to print: https://pawlabs.org/guides/dogs-and-fireworks?from=youtube
+>
+> Source: Riemer 2020, Journal of Veterinary Behavior.
+
+**The test:** if it passes 129 views on TikTok, our best since December, by 7 January, make more
+short tips and fewer counts.
+
 ## Replies
 
 As on Facebook: answer people who name a breed with `scripts/breed-reply.py`, like the rest.
@@ -115,11 +136,11 @@ As on Facebook: answer people who name a breed with `scripts/breed-reply.py`, li
 
 | Date | Channel | Video | Result |
 |---|---|---|---|
-| 26 Dec, 22:45 | TikTok | V1 | Public after a short review. 124 views by 27 December |
+| 26 Dec, 22:45 | TikTok | V1 | Public after a short review. 124 views by 27 December, 129 by 30 December |
 | 26 Dec, 23:00 | YouTube | V1 | Public: https://youtube.com/shorts/GBCO-_b8JuI . 39 views and 1 comment, answered, by 27 December |
-| 28 Dec, 20:00 | TikTok | V2 | Scheduled |
+| 28 Dec, 20:00 | TikTok | V2 | Public. 89 views, 2 likes by 30 December |
 | 28 Dec, 20:00 | YouTube | V2 | Scheduled: https://youtube.com/shorts/DwUbzTQL9e8 |
-| 30 Dec, 20:00 | TikTok | V3 | Scheduled |
+| 30 Dec, 20:00 | TikTok | V3 | Public. 36 views by 21:35 the same evening |
 | 30 Dec, 20:00 | YouTube | V3 | Scheduled: https://youtube.com/shorts/yE4eEVv46aU |
 | 31 Dec, 20:00 | TikTok | Bull Terrier puzzle | Scheduled |
 | 31 Dec, 20:00 | YouTube | Bull Terrier puzzle | Scheduled: https://youtube.com/shorts/oXJJaHdLRsI |
