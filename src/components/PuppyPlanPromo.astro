@@ -1,0 +1,45 @@
+---
+/**
+ * The free puppy plan, with its two downloads, for breed and comparison pages.
+ * Downloads are counted from the server log; the referring page shows which kind of page they came from.
+ */
+import { DOWNLOADS } from '../lib/puppy-plan';
+import { Download } from 'lucide-astro';
+
+interface Props {
+  heading: string;
+  /** Appended to the link so we can see which placement works. */
+  source: string;
+}
+const { heading, source } = Astro.props;
+const sizes = [...DOWNLOADS].reverse(); // US Letter first: most readers of these pages are in the US
+---
+
+<aside class="pp" aria-label="Free puppy plan">
+  <img src="/downloads/puppy-plan-card.webp" width="760" height="510" alt="Two pages of the puppy plan: the cover and the year at a glance" loading="lazy" decoding="async" />
+  <div class="pp-text">
+    <h2 class="pp-title">{heading}</h2>
+    <p>Our first-year plan covers meals by age, vet visits, toilet training and new things to meet. Six pages to print, free, with no sign-up.</p>
+    <div class="pp-links">
+      {sizes.map((d) => (
+        <a class="pp-btn" href={`/downloads/${d.file}`}><Download class="w-4 h-4" aria-hidden="true" /> {d.size} PDF</a>
+      ))}
+    </div>
+    <a class="pp-more" href={`/guides/puppy-first-year-plan?from=${source}`}>Read the plan online</a>
+  </div>
+</aside>
+
+<style>
+  .pp { display: grid; gap: 1.3rem; padding: 1.3rem 1.2rem 1.5rem; border-radius: 1.75rem; background: #cbe6ee; color: var(--color-ink); }
+  .pp img { width: 100%; height: auto; border-radius: 0.6rem; }
+  .pp-title { margin: 0 0 0.6rem; font-family: var(--font-display); font-weight: 800; font-size: 1.6rem; line-height: 1.1; letter-spacing: -0.02em; text-wrap: balance; }
+  .pp p { margin: 0; line-height: 1.55; color: var(--color-ink-light); text-wrap: pretty; }
+  .pp-links { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.1rem 0 0.9rem; }
+  .pp-btn { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 3rem; padding: 0.7rem 1.3rem; border-radius: 999px; background: var(--color-ink); color: #fff; font-weight: 700; white-space: nowrap; }
+  .pp-btn:hover { background: var(--color-brand-900); }
+  .pp-more { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  @media (min-width: 800px) {
+    .pp { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; gap: 2.2rem; padding: 2rem; }
+    .pp-title { font-size: 1.9rem; }
+  }
+</style>

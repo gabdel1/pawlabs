@@ -81,7 +81,11 @@ for await (const line of readline.createInterface({ input: cat.stdout })) {
   if (file) {
     if (referrer.startsWith('https://pawlabs.org')) v.loaded = true;
     const pdf = /^\/downloads\/pawlabs-(.+?)-(a4|letter)\.pdf$/.exec(url.pathname);
-    if (pdf) v.files.add(pdf[1]);
+    if (pdf) {
+      v.files.add(pdf[1]);
+      const from = /^https:\/\/pawlabs\.org\/(breeds|compare)\/./.exec(referrer);
+      if (from) v.files.add(`${pdf[1]} from ${from[1]}`);
+    }
     const game = /^\/games\/count\/(finished|again|shared|tried)\.txt$/.exec(url.pathname);
     if (game) v.game.push(game[1]);
   } else {
@@ -155,7 +159,7 @@ const tags = sum((d) => d.tags, plan);
 const downloads = sum((d) => d.downloads, all);
 console.log(`Facebook links:      ${count(tags, (k) => k.startsWith('fb'))} of 30 (${show(tags.filter(([k]) => k.startsWith('fb')))})`);
 console.log(`Other tagged links:  ${show(tags.filter(([k]) => !k.startsWith('fb')))}`);
-console.log(`Puppy plan:          ${count(downloads, (k) => k === 'puppy-plan')} of 30 downloads`);
+console.log(`Puppy plan:          ${count(downloads, (k) => k === 'puppy-plan')} of 30 downloads (${count(downloads, (k) => k === 'puppy-plan from breeds')} straight from a breed page, ${count(downloads, (k) => k === 'puppy-plan from compare')} from a comparison)`);
 console.log(`Fireworks night:     ${count(downloads, (k) => k === 'fireworks-night')} downloads`);
 console.log(`Google to a breed:   ${plan.reduce((t, d) => t + d.googleBreed, 0)} of 40 visitors, ${plan.reduce((t, d) => t + d.googleBreedToCompare, 0)} opened a head-to-head`);
 const game = Object.fromEntries(sum((d) => d.game ?? {}, all));

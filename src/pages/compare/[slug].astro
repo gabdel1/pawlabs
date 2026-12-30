@@ -4,7 +4,7 @@ import Layout from '../../layouts/Layout.astro';
 import Nav from '../../components/Nav.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import BreedComparisonTable from '../../components/BreedComparisonTable.astro';
-import NewsletterSignup from '../../components/NewsletterSignup.astro';
+import PuppyPlanPromo from '../../components/PuppyPlanPromo.astro';
 import QuizPromo from '../../components/QuizPromo.astro';
 import ShadowQuestion from '../../components/ShadowQuestion.astro';
 import AuthorByline from '../../components/AuthorByline.astro';
@@ -244,6 +244,9 @@ const breadcrumbs = [
         </section>
       )}
 
+      <!-- Free puppy plan -->
+      <div class="mb-12 reveal"><PuppyPlanPromo heading="Bringing one of them home?" source="compare" /></div>
+
       <!-- FAQs — mirrored exactly by the FAQPage JSON-LD -->
       {faqs.length > 0 && (
         <section id="faq" class="glass-card rounded-2xl p-6 sm:p-8 mb-12 reveal">
@@ -311,15 +314,6 @@ const breadcrumbs = [
           variant="hero"
           heading="Still can't call it?"
           subtitle="Ten questions about your home, your week and your household — then a straight answer on which of these actually suits you, and what you'd be signing up for."
-          source="comparison-detail"
-        />
-      </div>
-
-      <div class="mb-12 reveal">
-        <NewsletterSignup
-          variant="banner"
-          heading="More Breed Comparisons"
-          subtitle="New head-to-head breed breakdowns and profile updates, once a week."
           source="comparison-detail"
         />
       </div>

@@ -131,6 +131,13 @@ Test: 30 downloads by people. Count them from the server log, one per visitor, l
 
     zcat -f /var/log/nginx/access.log* | grep "GET /downloads/pawlabs-puppy-plan" | grep -viE "bot|crawl|spider|curl|headless" | awk '{print $1}' | sort -u | wc -l
 
+**Download card on breed and comparison pages (30 December 2026).** In 15 days, 176 people saw a breed page and 87 a comparison
+page (some saw both). At most 15 of them opened the plan, and one downloaded it. The newsletter box at the bottom of those pages had no
+sign-ups in that time, so `src/components/PuppyPlanPromo.astro` took its place there, with the PDFs one click away. The
+box stays on the homepage and the two list pages. Read it on 13 January with the shadow question: the report shows how many downloads came
+straight from these pages. If there are fewer than five, the plan is not what these readers want: stop promoting it and drop
+the idea of a paid version.
+
 ## Fireworks night sheet (26 December 2026)
 
 A one-page PDF on `/guides/dogs-and-fireworks#print`, in `public/downloads/pawlabs-fireworks-night-*.pdf`. Its text is in

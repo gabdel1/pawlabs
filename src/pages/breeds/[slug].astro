@@ -4,7 +4,7 @@ import path from 'node:path';
 import Layout from '../../layouts/Layout.astro';
 import Nav from '../../components/Nav.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
-import NewsletterSignup from '../../components/NewsletterSignup.astro';
+import PuppyPlanPromo from '../../components/PuppyPlanPromo.astro';
 import QuizPromo from '../../components/QuizPromo.astro';
 import ShadowQuestion from '../../components/ShadowQuestion.astro';
 import BreedIdQuick from '../../components/BreedIdQuick.astro';
@@ -678,15 +678,9 @@ const ANXIETY_STUDY_BREEDS = new Set([
     />
   </div>
 
-  <!-- Newsletter -->
+  <!-- Free puppy plan -->
   <div class="max-w-6xl mx-auto px-4 sm:px-6 mt-10 mb-12 reveal">
-    <NewsletterSignup
-      variant="hero"
-      heading={`More on the ${breed.name}`}
-      subtitle={`Care tips, training notes, and new comparisons featuring the ${breed.name}. One email per week.`}
-      source="breed-detail"
-      breed={breed.name}
-    />
+    <PuppyPlanPromo heading={`Getting a ${breed.name} puppy?`} source="breed" />
   </div>
 
   <Footer />
