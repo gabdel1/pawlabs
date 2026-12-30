@@ -31,15 +31,15 @@ const {
 } = Astro.props;
 
 const defaultHeadings: Record<string, string> = {
-  hero: 'New Breed Profiles, Weekly',
+  hero: 'New Breed Profiles, Now and Then',
   inline: 'Stay in the Loop',
   banner: 'Find Your Breed',
 };
 
 const defaultSubtitles: Record<string, string> = {
-  hero: 'New breed profiles, updated trait ratings, and fresh head-to-head comparisons — one email per week. No spam, no fluff.',
-  inline: 'One email per week with new breed profiles and comparisons.',
-  banner: 'Join dog people who get our weekly breed profiles, care notes, and head-to-head comparisons — free.',
+  hero: 'New breed profiles and head-to-head comparisons, by email now and then. No spam.',
+  inline: 'An email now and then with new breed profiles and comparisons.',
+  banner: 'Get new breed profiles, care notes and head-to-head comparisons by email, now and then. Free.',
 };
 
 const h = heading || defaultHeadings[variant];
@@ -146,7 +146,7 @@ const uid = `nl-${variant}-${Math.random().toString(36).slice(2, 8)}`;
       <div class="flex-1 min-w-0">
         <div class="flex items-center gap-2.5 mb-2">
           <PawPrint class="w-5 h-5 text-brand-300" />
-          <span class="text-sm font-semibold text-brand-300">Free Weekly Newsletter</span>
+          <span class="text-sm font-semibold text-brand-300">Free Newsletter</span>
         </div>
         <h3 class="font-display font-bold text-white text-xl sm:text-2xl mb-1.5">{h}</h3>
         <p class="text-sm text-white/80 font-medium max-w-lg">{sub}</p>
