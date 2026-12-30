@@ -84,6 +84,14 @@ before step 3 to force a fully clean build.
 The build step is deliberately kept out of the systemd unit: with `Restart=always` and
 `RestartSec=5`, an `ExecStartPre` build would turn any startup crash into a rebuild loop.
 
+### Emails
+
+Everything goes through Brevo, from `contact@pawlabs.org`. The domain's Brevo records are in Namecheap (Advanced DNS); the mailbox is at Zoho.
+
+- **Server alerts:** `scripts/notify.sh`, to `ALERT_EMAIL` in `cms/.env`. It prints "sent" as soon as Brevo accepts the request, so check delivery in Brevo under Transactional.
+- **Visitors:** `cms/src/lib/emails.ts` holds the welcome email and the quiz result. Rebuild and restart the CMS after changing it. At most two a day per address and 200 a day in all, so the free plan's 300 leaves room for alerts.
+- **Unsubscribe:** `/api/unsubscribe` marks the contact as blocked in Brevo. Links are signed with `PAYLOAD_SECRET`, so changing that secret breaks the links in emails already sent.
+
 ### CMS Direct Commands (from `cms/` directory)
 
 > **Port conflict warning:** the commands below that start a server (`dev`, `devsafe`,
