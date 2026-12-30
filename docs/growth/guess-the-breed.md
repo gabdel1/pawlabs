@@ -13,6 +13,13 @@ By 26 January 2027:
 
 Tags: `fb-game` is the link in the Facebook puzzle answers, `share-game` is a shared score, `home`, `tools-hub` and `breed` (every breed page) are the banners, `game` is a click from the game to the rest of the site.
 
+**The single question (30 December 2026).** In six days only 8 of 259 visitors opened the game. Most people
+from search see one breed or comparison page and leave, and the comparison pages did not mention the game. So
+both now ask today's first shadow on the page itself (`src/components/ShadowQuestion.astro`), after the profile
+or the verdict. The game then starts at dog two, and the round counts like any other. The report counts people
+who answered. **Read it on 13 January:** if fewer than 1 in 20 visitors to those pages answered, go back
+to the plain banner. The tag for comparison pages is `compare`.
+
 ## The dogs
 
 40 dogs, so eight days pass before one comes back. All the pictures are our own side views, made with Higgsfield from the breed photos on our breed pages. The page says they are made with AI and are not photos of real dogs. The first version, live for a few hours, used real photos from a Swedish dog show; the owner asked for the generated set on the same day.

@@ -4,7 +4,11 @@
  *   npx tsx scripts/indexnow-submit.ts            # URLs new or changed since the last run
  *   npx tsx scripts/indexnow-submit.ts --all      # every indexable URL
  *   npx tsx scripts/indexnow-submit.ts --dry      # show what would be sent
+ *   npx tsx scripts/indexnow-submit.ts --record   # send nothing, remember the pages as they are now
  *   npx tsx scripts/indexnow-submit.ts --url=https://pawlabs.org/tools
+ *
+ * Use --record after a change to a shared part of many pages, such as a banner:
+ * their content is the same, so telling search engines they changed would be wrong.
  *
  * Runs after a deploy. Google ignores IndexNow, so this does nothing for
  * Google — it is for Bing, Yandex, Seznam and the other participants, where it
@@ -32,6 +36,7 @@ const STATE_FILE = path.join(ROOT, '.indexnow-state.json');
 const args = process.argv.slice(2);
 const dry = args.includes('--dry');
 const all = args.includes('--all');
+const record = args.includes('--record');
 const explicit = args.filter((a) => a.startsWith('--url=')).map((a) => a.slice('--url='.length));
 
 interface Config {
@@ -184,6 +189,12 @@ async function main() {
     for (const url of toSubmit.slice(0, 40)) console.log(`           ${url}`);
     if (toSubmit.length > 40) console.log(`           ... and ${toSubmit.length - 40} more`);
     console.log('[indexnow] --dry, nothing sent');
+    return;
+  }
+
+  if (record) {
+    fs.writeFileSync(STATE_FILE, JSON.stringify(nextState, null, 2));
+    console.log('[indexnow] --record, nothing sent; state saved');
     return;
   }
 

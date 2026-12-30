@@ -82,7 +82,7 @@ for await (const line of readline.createInterface({ input: cat.stdout })) {
     if (referrer.startsWith('https://pawlabs.org')) v.loaded = true;
     const pdf = /^\/downloads\/pawlabs-(.+?)-(a4|letter)\.pdf$/.exec(url.pathname);
     if (pdf) v.files.add(pdf[1]);
-    const game = /^\/games\/count\/(finished|again|shared)\.txt$/.exec(url.pathname);
+    const game = /^\/games\/count\/(finished|again|shared|tried)\.txt$/.exec(url.pathname);
     if (game) v.game.push(game[1]);
   } else {
     v.first ??= source(url, referrer);
@@ -105,10 +105,11 @@ for (const [key, v] of seen) {
   if (day.muse && v.pages[0] === FIREWORKS && v.first === 'Direct or unknown') day.muse.landed++;
   v.tags.forEach((t) => add(day.tags, t));
   v.files.forEach((f) => add(day.downloads, f));
+  if (v.game.includes('tried')) add((day.game ??= {}), 'tried');
   if (v.game.includes('finished')) {
     day.game ??= {};
     add(day.game, 'players');
-    if (v.game.some((g) => g !== 'finished')) add(day.game, 'back');
+    if (v.game.some((g) => g === 'again' || g === 'shared')) add(day.game, 'back');
     day.game.rounds = (day.game.rounds ?? 0) + v.game.filter((g) => g === 'finished').length;
   }
   if (v.photos) {
@@ -158,7 +159,7 @@ console.log(`Puppy plan:          ${count(downloads, (k) => k === 'puppy-plan')}
 console.log(`Fireworks night:     ${count(downloads, (k) => k === 'fireworks-night')} downloads`);
 console.log(`Google to a breed:   ${plan.reduce((t, d) => t + d.googleBreed, 0)} of 40 visitors, ${plan.reduce((t, d) => t + d.googleBreedToCompare, 0)} opened a head-to-head`);
 const game = Object.fromEntries(sum((d) => d.game ?? {}, all));
-console.log(`Guess the breed:     ${game.rounds ?? 0} of 50 finished rounds, ${game.back ?? 0} of ${game.players ?? 0} players shared or played again (1 in 10 needed)`);
+console.log(`Guess the breed:     ${game.rounds ?? 0} of 50 finished rounds, ${game.back ?? 0} of ${game.players ?? 0} players shared or played again (1 in 10 needed); ${game.tried ?? 0} people answered the single question on a breed or comparison page (since 30 December)`);
 const id = (from: string, to = '9') => Object.fromEntries(sum((d) => d.identifier ?? {}, Object.entries(store).filter(([d]) => d >= from && d < to).map(([, d]) => d)));
 const idLine = (o: Record<string, number>) => `${o.users ?? 0} people, ${o.photos ?? 0} photos, ${o.onward ?? 0} then opened a breed, comparison or tool`;
 console.log(`Photo identifier:    ${idLine(id('2026-12-29'))} since the result page changed (goal 4 in 10); before: ${idLine(id('0', '2026-12-29'))}`);

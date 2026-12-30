@@ -1,0 +1,117 @@
+---
+/**
+ * The first shadow of today's game, answered on the page itself, with a button to
+ * play the other four. The game page picks up the answer and starts at dog two.
+ *
+ * The page holds the plain banner. The question replaces it just before it comes
+ * into view, unless the reader has no JavaScript or has already answered today.
+ */
+import GamePromo from './GamePromo.astro';
+
+interface Props {
+  /** Appended to the links so we can see which placement works. */
+  source: string;
+}
+const { source } = Astro.props;
+---
+
+<div data-sq={source}>
+  <GamePromo source={source} />
+  <template>
+    <section class="sq" aria-label="Guess the breed: today's first shadow">
+      <div class="sq-stage"><img alt="The shadow of a dog, standing" decoding="async" /></div>
+      <div class="sq-panel">
+        <p class="sq-q">Which breed is this?</p>
+        <div class="sq-options">{[0, 1, 2, 3].map(() => <button type="button" />)}</div>
+        <div class="sq-answer" hidden>
+          <p class="sq-verdict" role="status"></p>
+          <p class="sq-fact"></p>
+          <a class="sq-next" href={`/games/guess-the-breed?from=${source}`}>Play the other four</a>
+        </div>
+        <p class="sq-note">A new shadow every day. Picture made by PawLabs with an AI tool.</p>
+      </div>
+    </section>
+  </template>
+</div>
+
+<script>
+  import { FIRST, KEY, count, dayNumber, dogsOf, random, read, save, shuffle, verdict, type Dog } from '../lib/guess-the-breed';
+
+  const day = dayNumber();
+  const holder = document.querySelector<HTMLElement>('[data-sq]');
+  const answered = [KEY, FIRST].some((k) => read<{ day: number }>(k)?.day === day);
+
+  async function show(box: HTMLElement) {
+    const { dogs, names }: { dogs: Dog[]; names: Record<string, string> } = await (await fetch('/games/dogs.json')).json();
+    const dog = dogsOf(day, dogs)[0];
+    const part = document.importNode(box.querySelector('template')!.content, true);
+    const $ = <T extends HTMLElement>(name: string) => part.querySelector<T>(name)!;
+    const stage = $('.sq-stage'), img = $<HTMLImageElement>('img'), answer = $('.sq-answer'), says = $('.sq-verdict'), fact = $('.sq-fact');
+    const buttons = [...part.querySelectorAll('button')];
+    img.width = dog.w; img.height = dog.h;
+    img.src = `/games/dogs/${dog.i}.webp`;
+    await img.decode();
+    shuffle([dog.s, ...dog.c], random(day)).forEach((slug, i) => {
+      const b = buttons[i];
+      b.textContent = names[slug];
+      b.dataset.slug = slug;
+      b.addEventListener('click', () => {
+        const right = slug === dog.s;
+        for (const x of buttons) {
+          x.disabled = true;
+          if (x.dataset.slug === dog.s) x.classList.add('is-right');
+          else if (x === b) x.classList.add('is-wrong');
+        }
+        stage.classList.add('is-lit');
+        img.alt = names[dog.s];
+        answer.hidden = false;
+        says.textContent = verdict(right, names[dog.s]);
+        fact.textContent = dog.f;
+        save(FIRST, { day, mark: right ? 2 : 0 });
+        count('tried');
+      });
+    });
+    box.replaceChildren(part);
+  }
+
+  if (holder && !answered) {
+    const seen = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      seen.disconnect();
+      show(holder).catch(() => { /* the banner stays */ });
+    }, { rootMargin: '900px 0px' });
+    seen.observe(holder);
+  }
+</script>
+
+<style>
+  .sq { display: grid; overflow: hidden; border-radius: 1.75rem; background: #fff; box-shadow: 0 30px 60px -30px rgba(10, 15, 26, 0.25); }
+  .sq [hidden] { display: none; }
+  .sq-stage { position: relative; display: flex; align-items: flex-end; justify-content: center; height: 14rem; padding: 1.6rem 1rem 1.8rem; background: #d9f28f; }
+  .sq-stage::before { content: ''; position: absolute; inset: auto 0 0; height: 2.8rem; background: #c6e56f; }
+  .sq-stage img { position: relative; width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; object-position: bottom; filter: brightness(0); }
+  .sq-stage.is-lit img { filter: brightness(1); transition: filter 0.7s ease; }
+  .sq-panel { padding: 1.3rem 1.1rem 1.4rem; color: var(--color-ink-light); line-height: 1.55; }
+  .sq-q { margin: 0 0 0.9rem; font-family: var(--font-display); font-weight: 800; font-size: 1.6rem; line-height: 1.1; letter-spacing: -0.02em; color: var(--color-ink); }
+  .sq-options { display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem; }
+  .sq-options button { min-height: 3.4rem; padding: 0.5rem 0.7rem; border: 2px solid #d5dcd9; border-radius: 0.95rem; background: #fff; color: var(--color-ink); font-weight: 700; font-size: 0.98rem; line-height: 1.2; cursor: pointer; }
+  .sq-options button:not(:disabled):hover { border-color: var(--color-brand-700); background: var(--color-brand-50); }
+  .sq-options button:disabled { cursor: default; color: var(--color-ink-muted); }
+  .sq-options .is-right:disabled { border-color: var(--color-brand-700); background: var(--color-brand-700); color: #fff; }
+  .sq-options .is-wrong:disabled { border-color: #b23c29; background: #fbe6e1; color: #8d2b1b; }
+  .sq-answer { margin-top: 1rem; }
+  .sq-verdict { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: 1.2rem; color: var(--color-ink); }
+  .sq-fact { margin: 0.2rem 0 1rem; }
+  .sq-next { display: inline-block; padding: 0.85rem 1.6rem; border-radius: 999px; background: var(--color-ink); color: #fff; font-weight: 700; }
+  .sq-next:hover { background: var(--color-brand-900); }
+  .sq-note { margin: 0.9rem 0 0; font-size: 0.84rem; color: var(--color-ink-muted); }
+  @media (min-width: 800px) {
+    .sq { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+    .sq-stage { height: auto; min-height: 24rem; padding: 2.5rem 2rem 3rem; }
+    .sq-stage::before { height: 4.6rem; }
+    .sq-stage img { max-height: 18rem; }
+    .sq-panel { padding: 2rem; align-self: center; }
+    .sq-q { font-size: 1.9rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .sq-stage.is-lit img { transition: none; } }
+</style>

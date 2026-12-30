@@ -6,6 +6,7 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import BreedComparisonTable from '../../components/BreedComparisonTable.astro';
 import NewsletterSignup from '../../components/NewsletterSignup.astro';
 import QuizPromo from '../../components/QuizPromo.astro';
+import ShadowQuestion from '../../components/ShadowQuestion.astro';
 import AuthorByline from '../../components/AuthorByline.astro';
 import Footer from '../../components/Footer.astro';
 import { getComparisons, getMediaUrl, comparisonBreedIds, comparisonDate } from '../../lib/payload';
@@ -211,6 +212,9 @@ const breadcrumbs = [
           <div class="verdict-body" set:html={comparison.verdict} />
         </section>
       )}
+
+      <!-- Daily shadow game -->
+      <div class="mb-12"><ShadowQuestion source="compare" /></div>
 
       <!-- Breeds in this comparison -->
       {linkedBreeds.length > 0 && (
