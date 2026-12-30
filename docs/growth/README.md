@@ -182,3 +182,9 @@ Shared years carry `?from=share-year`. Count them with:
   lean, not a rule. The four queued pairs with two popular dogs now go last.
 
 Read again on 4 January: are AI views still above 100 a day, and do they bring clicks?
+
+## Puppy reminders by email
+
+A birth date and an address on the puppy plan page and the puppy weight calculator bring up to seven emails timed to the puppy's age. People who sign up there get nothing else. Count sign-ups in Brevo: contacts with `PUPPY_BORN` set.
+
+**Rule:** fewer than five sign-ups from other people six weeks after launch, and the box comes off the calculator and moves to the foot of the plan page. Ten or more, and it also goes on the breed weight charts.

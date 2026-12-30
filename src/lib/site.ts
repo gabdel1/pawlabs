@@ -97,7 +97,7 @@ export const CONTENT_DISCLAIMER =
  * Last substantive revision of the policy pages.
  * Update when the wording changes, not on every deploy.
  */
-export const POLICY_UPDATED = '2026-12-25';
+export const POLICY_UPDATED = '2026-12-31';
 
 /** The Affiliate Disclosure changes on its own schedule, so it keeps its own date. */
 export const DISCLOSURE_UPDATED = '2026-12-25';

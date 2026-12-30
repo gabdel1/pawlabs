@@ -90,6 +90,7 @@ Everything goes through Brevo, from `contact@pawlabs.org`. The domain's Brevo re
 
 - **Server alerts:** `scripts/notify.sh`, to `ALERT_EMAIL` in `cms/.env`. It prints "sent" as soon as Brevo accepts the request, so check delivery in Brevo under Transactional.
 - **Visitors:** `cms/src/lib/emails.ts` holds the welcome email and the quiz result. Rebuild and restart the CMS after changing it. At most two a day per address and 200 a day in all, so the free plan's 300 leaves room for alerts.
+- **Subscribers:** `scripts/send-series.ts` runs daily at 14:00 (`pawlabs-emails.timer`) and sends whatever is due: the six-email series in `cms/src/lib/emails.ts`, or puppy reminders from `src/lib/puppy-reminders.ts`, which go by the puppy's birth date. `--dry` shows who would get what, without addresses. Add new series emails at the end only, and never reorder the reminders.
 - **Unsubscribe:** `/api/unsubscribe` marks the contact as blocked in Brevo. Links are signed with `PAYLOAD_SECRET`, so changing that secret breaks the links in emails already sent.
 
 ### CMS Direct Commands (from `cms/` directory)

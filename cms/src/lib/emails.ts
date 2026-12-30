@@ -98,21 +98,41 @@ export function matchMail(breeds: MailBreed[], unsubscribe: string): Mail {
   }
 }
 
+/** Sent at once when someone leaves a puppy's birth date. The rest is in src/lib/puppy-reminders.ts. */
+export const puppyMail = (unsubscribe: string): Mail =>
+  letterMail(
+    {
+      subject: 'Your puppy reminders are on',
+      paragraphs: [
+        "We'll email you when something changes for your puppy: meals, vaccines, training and what to ask the vet. The last one comes on its first birthday.",
+        'The first comes within a day or two, or when your puppy is 8 weeks old if that is later.',
+        'Until then, here is the whole first year on six pages to print.',
+      ],
+      button: ['/guides/puppy-first-year-plan#download', 'Get the puppy plan'],
+      after: 'Got the date wrong? Enter it again on the same page and we will use the new one.',
+    },
+    PUPPY_WHY,
+    'puppy-start',
+    unsubscribe,
+  )
+
+export const PUPPY_WHY = 'You got this because puppy reminders were requested for this address on pawlabs.org.'
+
 // ── The series: the same six emails for everyone, in this order ──
 // Every fact is on the page the button opens, with its source. Keep them true in
 // any month: no dates, seasons or "this year". Add new ones at the end only, since
 // each subscriber's place is stored as a number.
-interface Letter {
-  /** Days after signing up. */
-  day: number
+export interface Letter {
   subject: string
   paragraphs: string[]
+  /** Headed lists, after the paragraphs. */
+  lists?: [heading: string, items: string[]][]
   button: [path: string, label: string]
   after?: string
   image?: [file: string, alt: string]
 }
 
-export const SERIES: Letter[] = [
+export const SERIES: (Letter & { /** Days after signing up. */ day: number })[] = [
   {
     day: 4,
     subject: 'Can you name these four dogs?',
@@ -172,10 +192,13 @@ export const SERIES: Letter[] = [
   },
 ]
 
-export function seriesMail(step: number, unsubscribe: string): Mail {
-  const l = SERIES[step]
-  const why = 'You got this because you signed up for emails on pawlabs.org.'
-  const url = `${SITE}${l.button[0]}?from=email-${step + 1}`
+export const seriesMail = (step: number, unsubscribe: string): Mail =>
+  letterMail(SERIES[step], 'You got this because you signed up for emails on pawlabs.org.', `email-${step + 1}`, unsubscribe)
+
+export function letterMail(l: Letter, why: string, from: string, unsubscribe: string): Mail {
+  const [path, anchor] = l.button[0].split('#')
+  const url = `${SITE}${path}?from=${from}${anchor ? `#${anchor}` : ''}`
+  const lists = l.lists ?? []
   const picture = l.image
     ? `<p style="margin:0 0 18px"><a href="${url}"><img src="${SITE}/email/${l.image[0]}" width="504" alt="${esc(l.image[1])}" style="display:block;width:100%;height:auto;border:0;border-radius:14px"></a></p>`
     : ''
@@ -185,12 +208,15 @@ export function seriesMail(step: number, unsubscribe: string): Mail {
       l.subject,
       picture +
         l.paragraphs.map((p) => `<p style="${P}">${esc(p)}</p>`).join('') +
+        lists
+          .map(([h, items]) => `<p style="${P};margin-bottom:6px;font-weight:bold;color:#0a0f1a">${esc(h)}</p><ul style="${P};padding-left:22px">${items.map((i) => `<li style="margin-bottom:4px">${esc(i)}</li>`).join('')}</ul>`)
+          .join('') +
         button(url, l.button[1]) +
         (l.after ? `<p style="${P}">${esc(l.after)}</p>` : ''),
       why,
       unsubscribe,
     ),
-    text: `${l.subject}\n\n${l.paragraphs.join('\n\n')}\n\n${l.button[1]}: ${url}\n\n${l.after ? `${l.after}\n\n` : ''}${why}\nUnsubscribe: ${unsubscribe}`,
+    text: `${l.subject}\n\n${l.paragraphs.join('\n\n')}\n\n${lists.map(([h, items]) => `${h}:\n${items.map((i) => `- ${i}`).join('\n')}\n\n`).join('')}${l.button[1]}: ${url}\n\n${l.after ? `${l.after}\n\n` : ''}${why}\nUnsubscribe: ${unsubscribe}`,
   }
 }
 

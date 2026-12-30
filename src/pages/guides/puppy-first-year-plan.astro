@@ -10,6 +10,7 @@ import Layout from '../../layouts/Layout.astro';
 import Nav from '../../components/Nav.astro';
 import Footer from '../../components/Footer.astro';
 import PageStage from '../../components/PageStage.astro';
+import PuppyReminders from '../../components/PuppyReminders.astro';
 import ShareButtons from '../../components/ShareButtons.astro';
 import { SITE_URL } from '../../lib/seo';
 import { EMERGENCY_CONTACTS } from '../../lib/tools/toxicity';
@@ -112,6 +113,8 @@ const jsonLd = JSON.stringify({
           You may print and share it freely.
         </p>
       </section>
+
+      <PuppyReminders source="puppy-plan" />
 
       <div class="glass-card rounded-2xl p-6 sm:p-8 breed-prose breed-prose-top">
         <h2 id="stages">The year in four stages</h2>

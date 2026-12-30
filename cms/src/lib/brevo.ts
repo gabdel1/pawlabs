@@ -33,7 +33,7 @@ export function isValidEmail(email: string): boolean {
 
 export async function subscribeToBrevo(
   email: string,
-  attributes: Record<string, string> = {},
+  attributes: Record<string, string | number | boolean> = {},
 ): Promise<SubscribeResult> {
   const apiKey = process.env.BREVO_API_KEY
   if (!apiKey) {
@@ -76,4 +76,35 @@ export async function subscribeToBrevo(
     console.error('[brevo] Network error:', err)
     return { ok: false, error: 'Service unavailable. Please try again later.', status: 503 }
   }
+}
+
+/** Days since a yyyy-mm-dd birth date, or null when it is not a date. */
+function ageInDays(born: string): number | null {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(born)) return null
+  const at = Date.parse(born)
+  return Number.isNaN(at) || new Date(at).toISOString().slice(0, 10) !== born ? null : (Date.now() - at) / 864e5
+}
+
+/**
+ * Puppy reminders: store the birth date. Someone new gets the reminders only
+ * (PUPPY_ONLY), not the general series. `fresh` is false when nothing changed.
+ */
+export async function subscribePuppy(email: string, born: string, source: string): Promise<SubscribeResult & { fresh?: boolean }> {
+  const age = ageInDays(born)
+  // One day of slack: it may already be tomorrow where the visitor is.
+  if (age === null || age < -1) return { ok: false, error: "Please check the birth date.", status: 400 }
+  if (age >= 364) return { ok: false, error: 'These emails stop at the first birthday, and your dog is already past it.', status: 400 }
+  const normalized = email.trim().toLowerCase()
+  if (!isValidEmail(normalized)) return { ok: false, error: 'A valid email address is required', status: 400 }
+
+  const known = await brevo('GET', `/contacts/${encodeURIComponent(normalized)}`).catch(() => null)
+  if (!known || (!known.ok && known.status !== 404)) return { ok: false, error: 'Service unavailable. Please try again later.', status: 503 }
+  const before = (known.data as { attributes?: { PUPPY_BORN?: string } }).attributes
+  if (known.ok && before?.PUPPY_BORN === born) return { ok: true, fresh: false, status: 200 }
+  const result = await subscribeToBrevo(normalized, {
+    PUPPY_BORN: born,
+    PUPPY_STEP: 0,
+    ...(!known.ok && { SOURCE: source, PUPPY_ONLY: true }),
+  })
+  return { ...result, fresh: true }
 }

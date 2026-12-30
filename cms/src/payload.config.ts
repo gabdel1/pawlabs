@@ -12,8 +12,8 @@ import { Comparisons } from './collections/Comparisons'
 import { QuizQuestions } from './collections/QuizQuestions'
 import { QuizSubmissions } from './collections/QuizSubmissions'
 import { ContentPlan } from './collections/ContentPlan'
-import { subscribeToBrevo } from './lib/brevo'
-import { sendMail, unsubscribe, unsubscribePage, validUnsubscribe, welcomeMail } from './lib/emails'
+import { subscribePuppy, subscribeToBrevo } from './lib/brevo'
+import { sendMail, unsubscribe, unsubscribePage, validUnsubscribe, puppyMail, welcomeMail } from './lib/emails'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -110,7 +110,15 @@ export default buildConfig({
 
         const email = typeof body.email === 'string' ? body.email : ''
 
-        const attributes: Record<string, string> = {}
+        if (typeof body.puppyBorn === 'string') {
+          const source = typeof body.source === 'string' ? body.source.slice(0, 80) : 'puppy'
+          const puppy = await subscribePuppy(email, body.puppyBorn, source)
+          if (!puppy.ok) return Response.json({ error: puppy.error }, { status: puppy.status, headers: CORS })
+          if (puppy.fresh) await sendMail(email, puppyMail)
+          return Response.json({ ok: true }, { headers: CORS })
+        }
+
+        const attributes: Record<string, string | boolean> = { PUPPY_ONLY: false }
         if (typeof body.source === 'string') attributes.SOURCE = body.source
         if (typeof body.breed === 'string') attributes.BREED = body.breed
 

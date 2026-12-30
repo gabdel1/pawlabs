@@ -1,5 +1,6 @@
 ---
 import ToolPage from '../../components/ToolPage.astro';
+import PuppyReminders from '../../components/PuppyReminders.astro';
 import UnitSwitch from '../../components/UnitSwitch.astro';
 import { toolBySlug } from '../../lib/tools/registry';
 import { GROWTH_CLASSES, breedGrowthChart, fractionAt } from '../../lib/tools/puppy-weight';
@@ -164,6 +165,8 @@ const sources = [
       The free <a href="/guides/puppy-first-year-plan">first-year puppy plan</a> has a weight log to
       fill in, with meals, vaccines and training by age. Print it and keep it on the fridge.
     </p>
+
+    <PuppyReminders source="puppy-weight" />
 
     <h2 class="tool-h2">Put it on your own site</h2>
     <p>

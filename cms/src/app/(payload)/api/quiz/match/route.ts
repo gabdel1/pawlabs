@@ -294,6 +294,7 @@ export async function POST(req: NextRequest) {
     if (email && isValidEmail(email) && consent) {
       const topBreed = (results[0] as any)?.name ?? ''
       const sub = await subscribeToBrevo(email, {
+        PUPPY_ONLY: false,
         SOURCE: 'breed-quiz',
         BREED: topBreed,
         PET_TYPE: petType,

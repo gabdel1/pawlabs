@@ -1,0 +1,82 @@
+---
+/**
+ * Sign-up for the puppy reminders: an email address and the puppy's birth date.
+ * What is sent, and when, is in src/lib/puppy-reminders.ts.
+ */
+import { REMINDERS } from '../lib/puppy-reminders';
+import { Check, Mail } from 'lucide-astro';
+
+interface Props { source: string }
+const { source } = Astro.props;
+---
+
+<section class="pr-box not-prose glass-card rounded-2xl p-6 sm:p-8 my-8" id="reminders" aria-labelledby="pr-title" data-source={source}>
+  <h2 id="pr-title" class="font-display font-bold text-ink text-xl sm:text-2xl flex items-center gap-2.5 mt-0 mb-2">
+    <Mail class="w-5 h-5 text-brand-700 shrink-0" aria-hidden="true" />
+    Puppy reminders by email
+  </h2>
+  <p class="text-ink-muted mb-4">
+    Enter your puppy's birth date and we'll write when meals, vaccines or training change. Free: a confirmation, then up to {REMINDERS.length} emails until its first birthday, and nothing else.
+  </p>
+  <form class="pr-form grid gap-3 sm:grid-cols-[1fr_1.4fr_auto] sm:items-end">
+    <label class="block text-sm font-semibold text-ink">
+      Puppy's birth date
+      <input type="date" name="born" required class="mt-1 block w-full bg-white border border-ink/20 rounded-xl px-4 py-3 text-base font-medium text-ink min-h-[48px]" />
+    </label>
+    <label class="block text-sm font-semibold text-ink">
+      Your email
+      <input type="email" name="email" required autocomplete="email" class="mt-1 block w-full bg-white border border-ink/20 rounded-xl px-4 py-3 text-base font-medium text-ink min-h-[48px]" />
+    </label>
+    <button type="submit" class="bg-ink hover:bg-ink-light text-white font-bold px-6 py-3 rounded-xl min-h-[48px]">Remind me</button>
+  </form>
+  <p class="pr-done hidden items-start gap-2 font-semibold text-emerald-800" role="status">
+    <Check class="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" /><span></span>
+  </p>
+  <p class="pr-error hidden text-sm font-medium text-red-700 mt-3" role="alert"></p>
+  <p class="text-sm text-ink-muted mt-3">Not sure of the date? Your best guess is fine. Unsubscribe in one click. <a href="/privacy" class="underline underline-offset-2">Privacy</a>.</p>
+  <details class="mt-4 text-sm text-ink">
+    <summary class="cursor-pointer font-semibold">What we send, and when</summary>
+    <ul class="mt-2 space-y-1 list-disc pl-5">
+      {REMINDERS.map((r) => <li><strong>{r.from === 52 ? '1 year' : r.from >= 13 && r.from % 13 === 0 ? `${r.from / 13 * 3} months` : `${r.from} weeks`}:</strong> {r.about}</li>)}
+    </ul>
+  </details>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.pr-box').forEach((box) => {
+    const form = box.querySelector<HTMLFormElement>('.pr-form')!;
+    const born = form.elements.namedItem('born') as HTMLInputElement;
+    const email = form.elements.namedItem('email') as HTMLInputElement;
+    const button = form.querySelector('button')!;
+    const error = box.querySelector<HTMLElement>('.pr-error')!;
+    const day = (offset: number) => new Date(Date.now() + offset * 864e5).toISOString().slice(0, 10);
+    born.min = day(-363);
+    born.max = day(0);
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      error.classList.add('hidden');
+      button.disabled = true;
+      try {
+        const res = await fetch('https://pawlabs.org/api/subscribe', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: email.value.trim(), puppyBorn: born.value, source: box.dataset.source }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || 'That did not work. Please try again.');
+        const done = box.querySelector<HTMLElement>('.pr-done')!;
+        const weeks = (Date.now() - Date.parse(born.value)) / 6048e5;
+        done.querySelector('span')!.textContent = weeks < 8
+          ? 'Done. The first email comes when your puppy is 8 weeks old.'
+          : 'Done. The first email comes within a day or two.';
+        form.classList.add('hidden');
+        done.classList.remove('hidden');
+        done.classList.add('flex');
+      } catch (err) {
+        error.textContent = err instanceof TypeError ? 'That did not work. Please try again.' : (err as Error).message;
+        error.classList.remove('hidden');
+        button.disabled = false;
+      }
+    });
+  });
+</script>
