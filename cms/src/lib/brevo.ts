@@ -3,8 +3,21 @@
  * Breed Match quiz.
  */
 
+/** One call to Brevo's API with our key. */
+export async function brevo(method: string, path: string, body?: unknown): Promise<{ ok: boolean; status: number; data: unknown }> {
+  const res = await fetch(`https://api.brevo.com/v3${path}`, {
+    method,
+    headers: { 'api-key': process.env.BREVO_API_KEY ?? '', 'Content-Type': 'application/json', Accept: 'application/json' },
+    ...(body !== undefined && { body: JSON.stringify(body) }),
+    signal: AbortSignal.timeout(10000),
+  })
+  return { ok: res.ok, status: res.status, data: await res.json().catch(() => ({})) }
+}
+
 export interface SubscribeResult {
   ok: boolean
+  /** True when the address was not on the list before. */
+  created?: boolean
   existing?: boolean
   /** Message safe to show a visitor. */
   error?: string
@@ -45,7 +58,7 @@ export async function subscribeToBrevo(
     })
 
     if (res.status === 201 || res.status === 204) {
-      return { ok: true, status: 200 }
+      return { ok: true, created: res.status === 201, status: 200 }
     }
 
     const data = (await res.json().catch(() => ({}))) as Record<string, unknown>

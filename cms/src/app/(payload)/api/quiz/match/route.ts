@@ -8,6 +8,7 @@ import {
   type TraitKey,
 } from '../../../../../lib/quiz-match'
 import { isValidEmail, subscribeToBrevo } from '../../../../../lib/brevo'
+import { matchMail, sendMail, type MailBreed } from '../../../../../lib/emails'
 
 /**
  * Public Breed Match endpoint. Called from the static site's /quiz page.
@@ -289,6 +290,7 @@ export async function POST(req: NextRequest) {
 
     // ── Newsletter + lead capture ────────────────────────────────────
     let subscribed = false
+    let emailed = false
     if (email && isValidEmail(email) && consent) {
       const topBreed = (results[0] as any)?.name ?? ''
       const sub = await subscribeToBrevo(email, {
@@ -297,6 +299,7 @@ export async function POST(req: NextRequest) {
         PET_TYPE: petType,
       })
       subscribed = sub.ok
+      if (sub.ok) emailed = await sendMail(email, (link) => matchMail(results as unknown as MailBreed[], link))
     }
 
     try {
@@ -324,7 +327,7 @@ export async function POST(req: NextRequest) {
       console.error('[quiz-match] Failed to store submission:', err)
     }
 
-    return NextResponse.json({ ...responseBody, subscribed }, { headers: CORS_HEADERS })
+    return NextResponse.json({ ...responseBody, subscribed, emailed }, { headers: CORS_HEADERS })
   } catch (error: any) {
     console.error('[quiz-match] Request failed:', error)
     return NextResponse.json(

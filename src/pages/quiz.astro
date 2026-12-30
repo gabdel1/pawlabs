@@ -1276,6 +1276,7 @@ const petCopy: Record<string, { emoji: string; label: string; blurb: string }> =
     matchedBy: 'ai' | 'fallback';
     matches: MatchResult[];
     subscribed?: boolean;
+    emailed?: boolean;
   }
 
   const dataEl = document.getElementById('quiz-data');
@@ -1859,7 +1860,7 @@ const petCopy: Record<string, { emoji: string; label: string; blurb: string }> =
           ${runnersHtml ? `<div class="quiz-runners">${runnersHtml}</div>` : ''}
           ${tipsHtml ? `<div class="quiz-panel"><h3>What to do next</h3><div class="quiz-tips">${tipsHtml}</div></div>` : ''}
           ${
-            data.subscribed
+            data.emailed
               ? `<div class="quiz-panel"><h3>Check your inbox 📬</h3><p class="quiz-runner-text">Your match is on its way, and we'll write now and then with new breed profiles. Unsubscribe in one click, any time.</p></div>`
               : ''
           }

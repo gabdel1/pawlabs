@@ -13,6 +13,7 @@ import { QuizQuestions } from './collections/QuizQuestions'
 import { QuizSubmissions } from './collections/QuizSubmissions'
 import { ContentPlan } from './collections/ContentPlan'
 import { subscribeToBrevo } from './lib/brevo'
+import { sendMail, unsubscribe, unsubscribePage, validUnsubscribe, welcomeMail } from './lib/emails'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -70,6 +71,23 @@ export default buildConfig({
   }),
   sharp,
   endpoints: [
+    // Unsubscribe link in every email. Opening it posts the form, so mail
+    // scanners that only fetch links do not unsubscribe anyone.
+    ...(['get', 'post'] as const).map((method) => ({
+      path: '/unsubscribe',
+      method,
+      handler: async (req: { url?: string }) => {
+        const q = new URL(req.url ?? '', 'https://pawlabs.org').searchParams
+        const id = q.get('c') ?? ''
+        const page = (message: string, status = 200, form = false) =>
+          new Response(unsubscribePage(message, form), { status, headers: { 'Content-Type': 'text/html; charset=utf-8', 'X-Robots-Tag': 'noindex' } })
+        if (!validUnsubscribe(id, q.get('t') ?? '')) return page('This link does not work. Write to contact@pawlabs.org and we will take you off the list.', 400)
+        if (method === 'get') return page('Stop emails from PawLabs?', 200, true)
+        return (await unsubscribe(id).catch(() => false))
+          ? page('Done. We will not email you again.')
+          : page('That did not work. Write to contact@pawlabs.org and we will take you off the list.', 502)
+      },
+    })),
     // Newsletter subscribe
     {
       path: '/subscribe',
@@ -100,6 +118,8 @@ export default buildConfig({
         if (!result.ok) {
           return Response.json({ error: result.error }, { status: result.status, headers: CORS })
         }
+        // Once per address: someone already on the list is not welcomed again.
+        if (result.created) await sendMail(email, welcomeMail)
         return Response.json(
           result.existing ? { ok: true, existing: true } : { ok: true },
           { headers: CORS },
