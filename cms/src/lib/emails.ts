@@ -1,6 +1,7 @@
 /**
- * The two emails visitors get: a welcome after the newsletter box, and the
- * result after the Breed Match quiz. Sent through Brevo from contact@pawlabs.org.
+ * The emails visitors get: a welcome after the newsletter box, the result after
+ * the Breed Match quiz, and then SERIES, one at a time, from
+ * scripts/send-series.ts. Sent through Brevo from contact@pawlabs.org.
  *
  * Anyone can type any address into those forms, so nothing a visitor writes is
  * ever put in an email, each address gets at most two a day, and the site stops at
@@ -95,6 +96,110 @@ export function matchMail(breeds: MailBreed[], unsubscribe: string): Mail {
     ),
     text: `${title}\n\n${top.shortDescription ?? ''}\n\nRead the profile: ${url(top)}\n\n${others.length ? `Also a good fit:\n${others.map((b) => `${b.name}: ${url(b)}`).join('\n')}\n\n` : ''}${advice}\n${plan}\n\n${why}\nUnsubscribe: ${unsubscribe}`,
   }
+}
+
+// ── The series: the same six emails for everyone, in this order ──
+// Every fact is on the page the button opens, with its source. Keep them true in
+// any month: no dates, seasons or "this year". Add new ones at the end only, since
+// each subscriber's place is stored as a number.
+interface Letter {
+  /** Days after signing up. */
+  day: number
+  subject: string
+  paragraphs: string[]
+  button: [path: string, label: string]
+  after?: string
+  image?: [file: string, alt: string]
+}
+
+export const SERIES: Letter[] = [
+  {
+    day: 4,
+    subject: 'Can you name these four dogs?',
+    image: ['shadows.jpg', 'The shadows of four dogs of different shapes'],
+    paragraphs: [
+      'All four are in our daily game. You get five shadows a day, four names for each, and a hint if you are stuck.',
+      'Look at the legs, the ears and the tail first. A tail curled over the back is typical of the northern spitz breeds, such as the Keeshond.',
+    ],
+    button: ['/games/guess-the-breed', "Play today's five"],
+  },
+  {
+    day: 14,
+    subject: 'What to do right after a loud bang',
+    paragraphs: [
+      'When a firework goes off, give your dog a treat or start a game straight away. Do it after every bang.',
+      'In a survey of 1,225 owners, 694 had tried this and over 70% of them said it helped. No other method on the list scored higher.',
+      'If your dog panics, talk to your vet well before the next noisy night. Some dogs need medicine as well.',
+    ],
+    button: ['/guides/dogs-and-fireworks', 'Read what else helped'],
+  },
+  {
+    day: 28,
+    subject: "Your dog isn't seven times its age",
+    paragraphs: [
+      'A one-year-old dog is closer to 15 in human years, and a two-year-old is around 24.',
+      'After that, each year adds between four and seven, depending on size. Big dogs age faster than small ones.',
+    ],
+    button: ['/tools/dog-age-calculator', "Work out your dog's age"],
+  },
+  {
+    day: 45,
+    subject: 'Only four breeds have been No. 1 since 1970',
+    paragraphs: [
+      "The Poodle was America's most popular dog until 1982, then the Cocker Spaniel until 1990. The Labrador held first place for the next 31 years, until the French Bulldog took over in 2022.",
+      'We turned the American Kennel Club figures into a one-minute video. You can also look up the top ten for the year you were born, if that was 1970 or later.',
+    ],
+    button: ['/guides/most-popular-dog-breeds-by-year', 'Watch the race'],
+  },
+  {
+    day: 65,
+    subject: 'One to keep: chocolate and dogs',
+    paragraphs: [
+      'How dangerous it is depends on the kind of chocolate more than the amount. Cocoa powder is nearly thirteen times as strong as milk chocolate, and a 70% dark bar nearly five times.',
+      'If your dog eats any, call your vet or a pet poison line straight away. Our calculator shows how serious the amount is and lists the numbers to call.',
+    ],
+    button: ['/tools/dog-chocolate-toxicity-calculator', 'Open the calculator'],
+    after: 'Keep this email, so you can find it in a hurry.',
+  },
+  {
+    day: 90,
+    subject: 'Which two breeds should we compare?',
+    paragraphs: [
+      'Torn between two breeds, or just curious? Reply with their names. We read every reply, and yours may become our next comparison.',
+      'Your two may be there already.',
+    ],
+    button: ['/compare', 'See the comparisons'],
+  },
+]
+
+export function seriesMail(step: number, unsubscribe: string): Mail {
+  const l = SERIES[step]
+  const why = 'You got this because you signed up for emails on pawlabs.org.'
+  const url = `${SITE}${l.button[0]}?from=email-${step + 1}`
+  const picture = l.image
+    ? `<p style="margin:0 0 18px"><a href="${url}"><img src="${SITE}/email/${l.image[0]}" width="504" alt="${esc(l.image[1])}" style="display:block;width:100%;height:auto;border:0;border-radius:14px"></a></p>`
+    : ''
+  return {
+    subject: l.subject,
+    html: wrap(
+      l.subject,
+      picture +
+        l.paragraphs.map((p) => `<p style="${P}">${esc(p)}</p>`).join('') +
+        button(url, l.button[1]) +
+        (l.after ? `<p style="${P}">${esc(l.after)}</p>` : ''),
+      why,
+      unsubscribe,
+    ),
+    text: `${l.subject}\n\n${l.paragraphs.join('\n\n')}\n\n${l.button[1]}: ${url}\n\n${l.after ? `${l.after}\n\n` : ''}${why}\nUnsubscribe: ${unsubscribe}`,
+  }
+}
+
+/** Which letter is due, if any. A week always passes between two of them. */
+export function dueLetter(now: number, joined: string, step: number, last?: string): number | null {
+  const days = (from: string) => (now - Date.parse(from)) / 864e5
+  if (!SERIES[step] || days(joined) < SERIES[step].day) return null
+  if (last && days(last) < 7) return null
+  return step
 }
 
 // ── Unsubscribe links: a contact number and a signature, never the address ──
