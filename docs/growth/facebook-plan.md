@@ -277,3 +277,12 @@ its own post on the page and stays out of the reel's comments until the advert e
 On 11 January look at followers, comments per post and the best post. Do more of
 what drew comments. Under 10 followers: drop to one post a week, and put the time
 into breed groups instead.
+
+## Change of plan, 31 December 2026
+
+- Follow invites went to all 32 people who had reacted to our posts. Check the follower count on 11 January.
+- The Leonberger advert is dropped. The Bull Terrier advert brought 13 follows for $9.57, but only 2 of
+  them came from the last $3.84. The Leonberger puzzle and the group post still go out.
+- Trial: five 10-second cartoon clips with our own dog, one care tip each, on all four channels. If none
+  passes 1,000 views on TikTok within a week, stop. The only TikTok hits so far (4,000 to 51,000 views,
+  March 2026) had this format; charts and countdowns get about 100.
