@@ -10,7 +10,7 @@ Requests may help, but nobody has tested it here. Of the 16 profiles on the 2026
 visited again between 1 and 5 December, it indexed 12.
 There was no comparison group, so some may have come back without being asked.
 
-After the test come the days: new and changed pages first, then the profiles,
+The first version of this list went by day: new and changed pages first, then the profiles,
 highest search interest first (the relative scores in `data/search-demand.json`,
 a seed estimate, not measured volume), then the rebuilt rankings. The list is a
 snapshot and does not update itself.
@@ -106,41 +106,127 @@ crawled before that date and already had in its index.
 Look up all 55 in Search Console and count how many of each group are indexed.
 
 - The requested group is at least five ahead of the other: requests work, carry
-  on with the days below, starting with the 20 that were left alone.
+  on with the batches below, then the 20 that were left alone.
 - It is not: stop making requests. They are not what is holding the pages back.
 - Fewer than 8 of the 15 are indexed: Google has read the new text and still
   says no, so the doubt is more likely about the whole site than about any page.
 
 The fireworks and thunder guides came off this list because Google read both
-again on 2026-12-24. Pages from all three groups were taken out of the days
-below, which is why some days are short.
+again on 2026-12-24.
 
-## Day 1
+## Early look, 31 December 2026
 
-https://pawlabs.org/guides/dogs-and-fireworks
-https://pawlabs.org/guides
-https://pawlabs.org/guides/anxious-dog-breeds
+Two to three days after the requests, not the planned 21. Search Console, last 24 hours:
+
+| | Requested, leaving out the two already in | Left alone |
+|---|---|---|
+| Shown in Google searches | 18 of 18 | 0 of 20 |
+| Read again by Google (server log) | 18 of 18, the same evening | 7 of 20, all on 30 and 31 December |
+
+The Xoloitzcuintli page went from no views to 110 views and 5 clicks in a day, at an average position of 10. Part of that is
+word-game searches such as "animal with x", so do not expect it from every breed.
+
+What this does not show yet: whether the pages left alone catch up by themselves. That is what 19 January is for, so those
+20 stay untouched until then. If they do catch up, requests still save the weeks of waiting.
+
+## Next pages to request
+
+Made on 31 December from the old day lists: only pages Google has not read since the rewrites went live on 17 December, each
+listed once. The pages it reread by itself are gone. Rare breeds and lesser-known pairs come first, because those are the
+ones that rank; the most popular breeds come last. Ten a day at most, each page once.
+
+### Batch 1
+
 https://pawlabs.org/compare/neapolitan-mastiff-vs-tibetan-mastiff-comparison
 https://pawlabs.org/compare/cavalier-king-charles-spaniel-vs-tibetan-spaniel-comparison
 https://pawlabs.org/compare/gordon-setter-vs-irish-red-and-white-setter-comparison
-https://pawlabs.org/compare/airedale-terrier-vs-irish-terrier-comparison
-https://pawlabs.org/compare/cairn-terrier-vs-west-highland-white-terrier-comparison
-https://pawlabs.org/compare/great-dane-vs-mastiff-comparison
-https://pawlabs.org/he/dog-food-calculator
+https://pawlabs.org/breeds/affenpinscher
+https://pawlabs.org/breeds/boerboel
+https://pawlabs.org/breeds/borzoi
+https://pawlabs.org/breeds/brussels-griffon
+https://pawlabs.org/breeds/chinese-crested
+https://pawlabs.org/breeds/dogo-argentino
+https://pawlabs.org/breeds/dogue-de-bordeaux
 
-## Day 2
+### Batch 2
 
+https://pawlabs.org/breeds/icelandic-sheepdog
+https://pawlabs.org/breeds/neapolitan-mastiff
+https://pawlabs.org/breeds/norfolk-terrier
+https://pawlabs.org/breeds/tibetan-terrier
+https://pawlabs.org/breeds/finnish-lapphund
+https://pawlabs.org/compare/best-dogs-for-older-owners-low-energy
+https://pawlabs.org/compare/best-dogs-for-people-who-travel
+https://pawlabs.org/compare/best-dogs-for-hot-climates
+https://pawlabs.org/compare/best-dogs-for-therapy-assistance-work
+https://pawlabs.org/compare/best-dogs-small-houses-terraces
+
+### Batch 3
+
+https://pawlabs.org/compare/best-dog-breeds-for-homes-with-other-pets
+https://pawlabs.org/compare/best-dogs-active-families-older-kids
+https://pawlabs.org/compare/best-low-energy-dogs-sofa-companions
+https://pawlabs.org/compare/herding-breeds-ranked-for-family-life
+https://pawlabs.org/compare/terrier-breeds-ranked-for-family-life
+https://pawlabs.org/compare/working-group-breeds-family-life-ranking
+https://pawlabs.org/compare/dogs-lowest-chronic-health-risks
+https://pawlabs.org/compare/best-dogs-for-nervous-anxious-owners
+https://pawlabs.org/compare/best-dogs-apartment-living-no-yard
+https://pawlabs.org/compare/best-dogs-for-home-security
+
+### Batch 4
+
+https://pawlabs.org/compare/best-dogs-for-rural-properties
+https://pawlabs.org/compare/best-dogs-for-agility-obedience-scent-work
+https://pawlabs.org/breeds/basenji
+https://pawlabs.org/breeds/basset-hound
+https://pawlabs.org/breeds/bichon-frise
+https://pawlabs.org/breeds/bloodhound
+https://pawlabs.org/breeds/border-terrier
+https://pawlabs.org/breeds/bull-terrier
+https://pawlabs.org/breeds/bullmastiff
+https://pawlabs.org/breeds/chinese-shar-pei
+
+### Batch 5
+
+https://pawlabs.org/breeds/chow-chow
+https://pawlabs.org/breeds/cocker-spaniel
+https://pawlabs.org/breeds/english-setter
+https://pawlabs.org/breeds/english-springer-spaniel
+https://pawlabs.org/breeds/gordon-setter
+https://pawlabs.org/breeds/japanese-chin
+https://pawlabs.org/breeds/keeshond
+https://pawlabs.org/breeds/maltese
+https://pawlabs.org/breeds/miniature-pinscher
+https://pawlabs.org/breeds/newfoundland
+
+### Batch 6
+
+https://pawlabs.org/breeds/pekingese
+https://pawlabs.org/breeds/samoyed
+https://pawlabs.org/breeds/scottish-terrier
+https://pawlabs.org/breeds/soft-coated-wheaten-terrier
+https://pawlabs.org/breeds/staffordshire-bull-terrier
+https://pawlabs.org/breeds/west-highland-white-terrier
+https://pawlabs.org/breeds/shetland-sheepdog
+https://pawlabs.org/breeds/american-staffordshire-terrier
+https://pawlabs.org/breeds/belgian-sheepdog
+https://pawlabs.org/breeds/giant-schnauzer
+
+### Batch 7
+
+https://pawlabs.org/breeds/brittany-spaniel
+https://pawlabs.org/it/razze-di-cani-per-climi-caldi
+https://pawlabs.org/it/razze-di-cani-senza-toelettatura
 https://pawlabs.org/breeds/chesapeake-bay-retriever
-https://pawlabs.org/breeds/collie
 https://pawlabs.org/breeds/akita
 https://pawlabs.org/breeds/beagle
 https://pawlabs.org/breeds/bernese-mountain-dog
-https://pawlabs.org/breeds/border-collie
 https://pawlabs.org/breeds/boxer
 https://pawlabs.org/breeds/bulldog
 https://pawlabs.org/breeds/doberman-pinscher
 
-## Day 3
+### Batch 8
 
 https://pawlabs.org/breeds/french-bulldog
 https://pawlabs.org/breeds/german-shepherd-dog
@@ -151,211 +237,10 @@ https://pawlabs.org/breeds/mastiff
 https://pawlabs.org/breeds/pembroke-welsh-corgi
 https://pawlabs.org/breeds/shiba-inu
 https://pawlabs.org/breeds/siberian-husky
-
-## Day 4
-
 https://pawlabs.org/breeds/yorkshire-terrier
-https://pawlabs.org/breeds/afghan-hound
-https://pawlabs.org/breeds/basenji
-https://pawlabs.org/breeds/basset-hound
-https://pawlabs.org/breeds/bichon-frise
-https://pawlabs.org/breeds/bloodhound
 
-## Day 5
+### Batch 9
 
-https://pawlabs.org/breeds/border-terrier
-https://pawlabs.org/breeds/bull-terrier
-https://pawlabs.org/breeds/bullmastiff
-https://pawlabs.org/breeds/cardigan-welsh-corgi
-https://pawlabs.org/breeds/chinese-shar-pei
-https://pawlabs.org/breeds/chow-chow
-https://pawlabs.org/breeds/cocker-spaniel
-https://pawlabs.org/breeds/english-setter
-https://pawlabs.org/breeds/english-springer-spaniel
-
-## Day 6
-
-https://pawlabs.org/breeds/english-toy-spaniel
-https://pawlabs.org/breeds/gordon-setter
-https://pawlabs.org/breeds/irish-setter
-https://pawlabs.org/breeds/japanese-chin
-https://pawlabs.org/breeds/keeshond
-https://pawlabs.org/breeds/leonberger
-https://pawlabs.org/breeds/maltese
-https://pawlabs.org/breeds/miniature-pinscher
-https://pawlabs.org/breeds/newfoundland
-
-## Day 7
-
-https://pawlabs.org/breeds/nova-scotia-duck-tolling-retriever
-https://pawlabs.org/breeds/pekingese
-https://pawlabs.org/breeds/samoyed
-https://pawlabs.org/breeds/scottish-terrier
-https://pawlabs.org/breeds/soft-coated-wheaten-terrier
-https://pawlabs.org/breeds/staffordshire-bull-terrier
-https://pawlabs.org/breeds/west-highland-white-terrier
-https://pawlabs.org/breeds/affenpinscher
-
-## Day 8
-
-https://pawlabs.org/breeds/australian-terrier
-https://pawlabs.org/breeds/boerboel
-https://pawlabs.org/breeds/borzoi
-https://pawlabs.org/breeds/bouvier-des-flandres
-https://pawlabs.org/breeds/brussels-griffon
-
-## Day 9
-
-https://pawlabs.org/breeds/chinese-crested
-https://pawlabs.org/breeds/dogo-argentino
-https://pawlabs.org/breeds/dogue-de-bordeaux
-https://pawlabs.org/breeds/german-wirehaired-pointer
-
-## Day 10
-
-https://pawlabs.org/breeds/icelandic-sheepdog
-
-## Day 11
-
-https://pawlabs.org/breeds/neapolitan-mastiff
-https://pawlabs.org/breeds/norfolk-terrier
-
-## Day 12
-
-https://pawlabs.org/breeds/parson-russell-terrier
-
-## Day 13
-
-https://pawlabs.org/breeds/tibetan-mastiff
-https://pawlabs.org/breeds/tibetan-terrier
-
-## Day 14
-
-https://pawlabs.org/compare/best-toy-dogs-cold-climates
-https://pawlabs.org/compare/best-dogs-for-older-owners-low-energy
-https://pawlabs.org/compare/best-dogs-for-people-who-travel
-https://pawlabs.org/compare/best-dogs-for-hot-climates
-https://pawlabs.org/it/razze-di-cani-per-climi-caldi
-https://pawlabs.org/it/razze-di-cani-senza-toelettatura
-https://pawlabs.org/compare/best-dogs-for-therapy-assistance-work
-https://pawlabs.org/compare/best-dogs-small-houses-terraces
-https://pawlabs.org/compare/best-dogs-for-full-time-workers
-https://pawlabs.org/compare/best-dog-breeds-for-homes-with-other-pets
-https://pawlabs.org/compare/best-dogs-for-first-time-owners
-https://pawlabs.org/compare/best-dog-breeds-for-families-with-toddlers
-
-## Day 15
-
-https://pawlabs.org/compare/best-dogs-active-families-older-kids
-https://pawlabs.org/compare/best-low-energy-dogs-sofa-companions
-https://pawlabs.org/compare/best-dogs-for-households-with-teenagers
-https://pawlabs.org/compare/herding-breeds-ranked-for-family-life
-https://pawlabs.org/compare/terrier-breeds-ranked-for-family-life
-https://pawlabs.org/compare/working-group-breeds-family-life-ranking
-https://pawlabs.org/compare/best-non-sporting-breeds-family-life
-https://pawlabs.org/compare/sporting-breeds-ranked-family-life
-https://pawlabs.org/compare/toy-breeds-ranked-family-life
-https://pawlabs.org/compare/best-hound-breeds-for-family-life
-
-## Day 16
-
-https://pawlabs.org/breeds/labrador-retriever
-https://pawlabs.org/breeds/golden-retriever
-https://pawlabs.org/breeds/german-shepherd-dog
-https://pawlabs.org/breeds/miniature-schnauzer
-https://pawlabs.org/breeds/poodle
-https://pawlabs.org/breeds/border-collie
-https://pawlabs.org/breeds/pembroke-welsh-corgi
-https://pawlabs.org/breeds/collie
-https://pawlabs.org/breeds/jack-russell-terrier
-
-## Day 17
-
-https://pawlabs.org/breeds/bernese-mountain-dog
 https://pawlabs.org/breeds/cairn-terrier
-https://pawlabs.org/breeds/chinese-crested
-https://pawlabs.org/breeds/coton-de-tulear
-https://pawlabs.org/breeds/finnish-lapphund
-https://pawlabs.org/breeds/lagotto-romagnolo
-https://pawlabs.org/breeds/shetland-sheepdog
-https://pawlabs.org/breeds/soft-coated-wheaten-terrier
-https://pawlabs.org/breeds/staffordshire-bull-terrier
-
-## Day 18
-
-https://pawlabs.org/compare/best-dogs-for-cold-climates
-https://pawlabs.org/compare/easiest-small-dogs-to-train-for-beginners
-https://pawlabs.org/compare/best-dogs-for-low-grooming
-https://pawlabs.org/compare/lowest-shedding-dogs-for-allergy-sufferers
-https://pawlabs.org/compare/dogs-lowest-chronic-health-risks
-https://pawlabs.org/compare/best-dogs-for-nervous-anxious-owners
-https://pawlabs.org/compare/best-dogs-small-houses-terraces
-https://pawlabs.org/compare/best-dogs-apartment-living-no-yard
-https://pawlabs.org/compare/quietest-dog-breeds-thin-walls-night-shifts
-https://pawlabs.org/compare/best-dogs-for-home-security
-https://pawlabs.org/compare/best-dogs-for-rural-properties
-https://pawlabs.org/compare/best-dogs-for-agility-obedience-scent-work
-
-## Day 19
-
-https://pawlabs.org/compare/best-dogs-for-first-time-owners
-https://pawlabs.org/compare/toy-breeds-ranked-family-life
-https://pawlabs.org/compare/best-non-sporting-breeds-family-life
-https://pawlabs.org/breeds/whippet
-https://pawlabs.org/breeds/boxer
-https://pawlabs.org/breeds/rottweiler
-https://pawlabs.org/breeds/great-dane
-https://pawlabs.org/breeds/dalmatian
-https://pawlabs.org/breeds/doberman-pinscher
 https://pawlabs.org/breeds/australian-shepherd
-
-## Day 20
-
-https://pawlabs.org/breeds/siberian-husky
-https://pawlabs.org/breeds/samoyed
-https://pawlabs.org/breeds/cardigan-welsh-corgi
-https://pawlabs.org/breeds/nova-scotia-duck-tolling-retriever
-https://pawlabs.org/breeds/cavalier-king-charles-spaniel
-https://pawlabs.org/breeds/havanese
-https://pawlabs.org/breeds/french-bulldog
-https://pawlabs.org/breeds/papillon
-
-## Day 21
-
 https://pawlabs.org/breeds/boston-terrier
-https://pawlabs.org/breeds/american-staffordshire-terrier
-https://pawlabs.org/breeds/border-terrier
-https://pawlabs.org/breeds/parson-russell-terrier
-https://pawlabs.org/breeds/west-highland-white-terrier
-https://pawlabs.org/breeds/miniature-pinscher
-https://pawlabs.org/breeds/standard-schnauzer
-https://pawlabs.org/breeds/dachshund
-https://pawlabs.org/breeds/belgian-tervuren
-https://pawlabs.org/breeds/belgian-malinois
-
-## Day 22
-
-https://pawlabs.org/breeds/belgian-sheepdog
-https://pawlabs.org/breeds/giant-schnauzer
-https://pawlabs.org/breeds/flat-coated-retriever
-https://pawlabs.org/breeds/portuguese-water-dog
-https://pawlabs.org/breeds/brittany-spaniel
-https://pawlabs.org/breeds/irish-wolfhound
-https://pawlabs.org/breeds/bearded-collie
-https://pawlabs.org/breeds/golden-retriever
-https://pawlabs.org/breeds/tibetan-terrier
-https://pawlabs.org/breeds/english-springer-spaniel
-
-## Day 23
-
-https://pawlabs.org/breeds/australian-terrier
-https://pawlabs.org/breeds/akita
-https://pawlabs.org/breeds/beagle
-https://pawlabs.org/breeds/newfoundland
-https://pawlabs.org/breeds/bullmastiff
-https://pawlabs.org/breeds/german-wirehaired-pointer
-https://pawlabs.org/breeds/leonberger
-
-## Day 24
-
-https://pawlabs.org/breeds/keeshond
