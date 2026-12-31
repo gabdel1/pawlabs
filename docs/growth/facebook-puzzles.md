@@ -29,6 +29,8 @@ next evening: 29 and 31 December, 2 and 7 January.
 P1 result, 30 December at 10:20 AM: 10 views, no comments from other people. The answer went up
 then, half a day late, because Chrome did not answer on the evening of 29 December.
 
+P2 result, 31 December at 8:48 PM: 18 views, no comments from other people. The answer is up.
+
 When scheduling, Facebook sometimes asks to add a "Call Now" button after the last click.
 Choose "Not now", or the post is not saved. Always check the Scheduled list afterwards.
 
