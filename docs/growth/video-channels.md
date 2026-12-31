@@ -161,9 +161,9 @@ As on Facebook: answer people who name a breed with `scripts/breed-reply.py`, li
 | 28 Dec, 20:00 | YouTube | V2 | Scheduled: https://youtube.com/shorts/DwUbzTQL9e8 |
 | 30 Dec, 20:00 | TikTok | V3 | Public. 36 views by 21:35 the same evening |
 | 30 Dec, 20:00 | YouTube | V3 | Scheduled: https://youtube.com/shorts/yE4eEVv46aU |
-| 31 Dec, 12:00 | TikTok | Treat tip | Scheduled, with the AI label |
-| 31 Dec, 12:00 | YouTube | Treat tip | Scheduled, with the AI label: https://youtube.com/shorts/ASLEpim-t_8 |
-| 31 Dec, 12:00 | Facebook and Instagram | Treat tip | Scheduled on both, captions checked |
+| 31 Dec, 12:00 | TikTok | Treat tip | Live, with the AI label |
+| 31 Dec, 12:00 | YouTube | Treat tip | Live, with the AI label: https://youtube.com/shorts/ASLEpim-t_8 |
+| 31 Dec, 12:00 | Facebook and Instagram | Treat tip | Live on both. AI label added on Facebook after it went out (reel, three dots, Edit reel, "AI label off", Next, Save). Meta's scheduling screens don't offer it. Instagram's can only be added in the phone app |
 | 31 Dec, 20:00 | TikTok | Bull Terrier puzzle | Scheduled |
 | 31 Dec, 20:00 | YouTube | Bull Terrier puzzle | Scheduled: https://youtube.com/shorts/oXJJaHdLRsI |
 | 2 Jan, 20:00 | TikTok | Leonberger puzzle | Scheduled |
