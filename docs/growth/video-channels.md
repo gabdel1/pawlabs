@@ -133,7 +133,7 @@ short tips and fewer counts.
 
 `video/puppy-three-months.mp4`, 13 seconds, made by `scripts/video_three_months.py`. It ends on
 `pawlabs.org/puppy`, which opens the puppy reminders box. The puppy is AI-made, so switch on the AI label
-on TikTok and YouTube. Proposed for Wednesday 6 January 2027, 8 PM, on all four.
+on TikTok and YouTube. Proposed for Saturday 9 January 2027, 8 PM, on all four: no other post that day.
 
 **TikTok, Instagram and Facebook** (no hashtags on Facebook)
 
