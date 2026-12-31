@@ -24,6 +24,9 @@ import { retiredComparisons } from '../src/lib/retired';
  */
 const OUT = path.resolve(process.cwd(), 'deploy/nginx-comparison-redirects.conf');
 
+/** Short addresses to say or show in a video. Quoted: a bare # would start a comment. */
+const SHORT = { '/puppy': '/guides/puppy-first-year-plan?from=puppy#reminders' };
+
 const rows = retiredComparisons().filter((r) => r.redirectTo);
 const skipped = retiredComparisons().filter((r) => !r.redirectTo);
 
@@ -44,6 +47,7 @@ const lines = [
   '',
   'map $uri $comparison_redirect {',
   '    default "";',
+  ...Object.entries(SHORT).flatMap(([from, to]) => [`    ${from} "${to}";`, `    ${from}/ "${to}";`]),
   ...rows.flatMap((r) => [
     `    # ${r.why}`,
     `    /compare/${r.slug} ${r.redirectTo};`,

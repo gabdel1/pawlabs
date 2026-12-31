@@ -129,6 +129,24 @@ before the puzzle at 8 PM. Meta's reel and edit screens offer no AI label: it is
 **The test:** if it passes 129 views on TikTok, our best since December, by 7 January, make more
 short tips and fewer counts.
 
+## Three things at three months (not scheduled yet)
+
+`video/puppy-three-months.mp4`, 13 seconds, made by `scripts/video_three_months.py`. It ends on
+`pawlabs.org/puppy`, which opens the puppy reminders box. The puppy is AI-made, so switch on the AI label
+on TikTok and YouTube. Proposed for Wednesday 6 January 2027, 8 PM, on all four.
+
+**TikTok, Instagram and Facebook** (no hashtags on Facebook)
+
+> Puppy turning 3 months old? Meals go from four a day to three. The last puppy vaccine comes at 16 weeks or older, so check it's booked. And your puppy can wait about three hours between potty breaks, though some need to go more often. We can email you before the next changes, free: pawlabs.org/puppy #puppy #newpuppy #puppytips #dogtips
+
+**YouTube title:** Puppy turning 3 months old? 3 things change
+
+> Meals: from four a day to three (Merck Veterinary Manual).
+> Vaccines: the last puppy dose comes at 16 weeks or older (World Small Animal Veterinary Association, 2024). Your vet sets the date.
+> Potty breaks: about three hours apart, and some puppies need more (American Kennel Club).
+>
+> Free email reminders until the first birthday: https://pawlabs.org/puppy
+
 ## Replies
 
 As on Facebook: answer people who name a breed with `scripts/breed-reply.py`, like the rest.
