@@ -129,11 +129,11 @@ before the puzzle at 8 PM. Meta's reel and edit screens offer no AI label: it is
 **The test:** if it passes 129 views on TikTok, our best since December, by 7 January, make more
 short tips and fewer counts.
 
-## Three things at three months (not scheduled yet)
+## Three things at three months (12 January 2027)
 
 `video/puppy-three-months.mp4`, 13 seconds, made by `scripts/video_three_months.py`. It ends on
 `pawlabs.org/puppy`, which opens the puppy reminders box. The puppy is AI-made, so switch on the AI label
-on TikTok and YouTube. Proposed for Tuesday 12 January 2027, 8 PM, on all four: nothing else is planned that day.
+on TikTok and YouTube. Approved and scheduled on 31 December for Tuesday 12 January, 8 PM, on all four. The Facebook page also has the mixed-dog card that day, at 6 PM.
 
 **TikTok, Instagram and Facebook** (no hashtags on Facebook)
 
@@ -176,6 +176,9 @@ As on Facebook: answer people who name a breed with `scripts/breed-reply.py`, li
 | 3 Jan, 20:00 | YouTube | Name all five, 1 | Scheduled, with the AI label: https://youtube.com/shorts/pPSj4MImqQc |
 | 10 Jan, 20:00 | TikTok | Name all five, 2 | Scheduled, with the AI label |
 | 10 Jan, 20:00 | YouTube | Name all five, 2 | Scheduled, with the AI label: https://youtube.com/shorts/JeHfzsmwTeE |
+| 12 Jan, 20:00 | TikTok | Puppy, three months | Scheduled, with the AI label |
+| 12 Jan, 20:00 | YouTube | Puppy, three months | Scheduled, with the AI label: https://youtube.com/shorts/9_t941W4cro |
+| 12 Jan, 20:00 | Facebook and Instagram | Puppy, three months | Scheduled on both, captions checked |
 | 13 Jan, 20:00 | TikTok | Name all five, 3 (terriers) | Scheduled, with the AI label |
 | 13 Jan, 20:00 | YouTube | Name all five, 3 (terriers) | Scheduled, with the AI label: https://youtube.com/shorts/D6fV0Dm3PHU |
 | 16 Jan, 20:00 | TikTok | Name all five, 4 | Scheduled, with the AI label |
@@ -183,6 +186,9 @@ As on Facebook: answer people who name a breed with `scripts/breed-reply.py`, li
 | 27 Jan, 20:00 | TikTok | Westminster winners | Scheduled |
 | 27 Jan, 20:00 | YouTube | Westminster winners | Scheduled: https://youtube.com/shorts/FRNU34wsrkc |
 | 27 Jan, 20:00 | Facebook and Instagram | Westminster winners | Scheduled on both. Reels can be set at most 29 days ahead |
+
+The switch "Customize post for Facebook and Instagram" on the reel screen gives each its own text, so hashtags
+can go on Instagram only.
 
 On Facebook and Instagram an upright video has to go through "Create reel": the ordinary post screen
 refuses its shape for Instagram. If the upload stays at 0%, open the reel screen afresh.
