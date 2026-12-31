@@ -137,6 +137,9 @@ ones that rank; the most popular breeds come last. Ten a day at most, each page 
 
 ### Batch 1
 
+**All ten requested on 2026-12-31.** None was on Google before. The three comparisons were last read in October and
+November, while they were still redirects.
+
 https://pawlabs.org/compare/neapolitan-mastiff-vs-tibetan-mastiff-comparison
 https://pawlabs.org/compare/cavalier-king-charles-spaniel-vs-tibetan-spaniel-comparison
 https://pawlabs.org/compare/gordon-setter-vs-irish-red-and-white-setter-comparison
