@@ -73,7 +73,7 @@ else people like to answer, at least every three days; the still puzzles carry o
 
 | When | Video | Answer picture |
 |---|---|---|
-| Sun 27 Dec, 4:03 PM (live, hint added) | `video/guess-bull-terrier.mp4` | `facebook/puzzle-answer-bull-terrier.jpg` |
+| Sun 27 Dec, 4:03 PM (live, hint and answer added) | `video/guess-bull-terrier.mp4` | `facebook/puzzle-answer-bull-terrier.jpg` |
 | Fri 1 Jan, 9 PM (scheduled) | `video/guess-leonberger.mp4` | `facebook/puzzle-answer-leonberger.jpg` |
 | Mon 4 Jan, 9 PM (scheduled) | `video/guess-saluki.mp4` | `facebook/puzzle-answer-saluki.jpg` |
 | Thu 7 Jan, 9 PM (scheduled) | `video/guess-doberman.mp4` | `facebook/puzzle-answer-doberman.jpg` |
@@ -82,6 +82,10 @@ Facebook only boosts posts that are already live, so the first went out early fo
 Advert settings filled in on 27 December: page visits and follows, United States, 18 and over,
 interested in dogs, Facebook only, $2 a day for 5 days ($10). Reels have no "engagement" goal.
 Stop it if the first $4 brings fewer than four comments from other people.
+
+**Result, 1 January:** completed, $9.96 spent ($11.95 with VAT). 294 people reached, 414 views, 46 page visits
+and 14 follows, so 71 cents a follow before VAT. Seven people commented: six guessed right, one joked.
+Answer posted on Facebook at about 8:20 PM, once the advert had ended.
 
 The two "name all five" videos below cover 3 and 10 January; the next after them is needed by 13 January. The single-dog ones are made with `scripts/video_guess_breed.py`, which needs a
 machine with Pillow and ffmpeg. Choose photos that show the whole dog from the side, with
@@ -95,7 +99,7 @@ First comment:
 
 > Hint: General Patton had one called Willy.
 
-Answer, held until the advert ends on the evening of 1 January so its viewers can still guess:
+Answer, posted on Facebook on 1 January after the advert ended:
 
 > It's a Bull Terrier. The long, egg-shaped head gives it away. James Hinks bred the first ones in Birmingham, England, in the early 1860s, and his were all white.
 
