@@ -1,0 +1,30 @@
+{
+ "lines": [
+  {
+   "from": 0,
+   "to": 3.08,
+   "big": "\"What puddle?\"",
+   "size": 80,
+   "lime": -1,
+   "y": 70,
+   "logo": 1400
+  },
+  {
+   "from": 3.08,
+   "to": 6.58,
+   "big": "Accident? Don't punish it.",
+   "size": 66,
+   "y": 130,
+   "logo": 1690
+  },
+  {
+   "from": 6.58,
+   "to": 10.2,
+   "big": "Praise the right spot.",
+   "small": "Rewards work better than telling off.",
+   "size": 72,
+   "y": 80,
+   "logo": 1690
+  }
+ ]
+}

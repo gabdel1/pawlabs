@@ -1,0 +1,28 @@
+{
+ "lines": [
+  {
+   "from": 0,
+   "to": 2.3,
+   "big": "\"Just a few treats today.\"",
+   "size": 76,
+   "lime": -1,
+   "logo": 1580
+  },
+  {
+   "from": 2.3,
+   "to": 5.12,
+   "big": "Treats count as food.",
+   "size": 84,
+   "logo": 1580
+  },
+  {
+   "from": 5.12,
+   "to": 10.2,
+   "big": "10% of the day's calories. That's the limit.",
+   "small": "And cut dinner to make room.",
+   "size": 66,
+   "y": 150,
+   "logo": 1530
+  }
+ ]
+}
