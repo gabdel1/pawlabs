@@ -130,6 +130,9 @@ included.
 Club at 17:13 and is waiting for an admin. The Jack Russell card was not sent, because our
 reel of 27 December is still waiting there. The Corgi card goes out on 2 January instead.
 
+**Leonberger puzzle, 1 January:** posted in Dog Lovers Association (`301989663212504`, 211,800
+members) at 21:26, waiting for an admin. The answer must not appear there before 2 January, 20:00.
+
 **What the first day showed (25 December):** 627 views, all from people who do not follow
 the page, and no new followers. About 555 of the views were on pictures. The Corgi card got
 13 commenters in six hours; the video had no comments and was watched for about five
