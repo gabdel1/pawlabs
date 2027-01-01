@@ -7,7 +7,7 @@ Ten more Pip scripts are in [video/pip-next.md](video/pip-next.md).
 | Channel | Account | State on 27 December 2026 |
 |---|---|---|
 | TikTok | @pawlabsorg | Signed in. 593 followers. New logo and bio since 26 December |
-| YouTube | @pawlabsorg | Made on 26 December. Links in descriptions are not clickable until the channel is verified. Banner drawn on 1 January (`video/youtube-banner.png`), not up yet |
+| YouTube | @pawlabsorg | Made on 26 December. Links in descriptions are not clickable until the channel is verified. Banner up since 1 January (`video/youtube-banner.png`) |
 | Instagram | @pawlabsorg | Made on 27 December and linked to the Facebook page. Logo, bio and link added on 27 December |
 
 | Video | File | Length |
@@ -204,11 +204,16 @@ As on Facebook: answer people who name a breed with `scripts/breed-reply.py`, li
 | 27 Jan, 20:00 | YouTube | Westminster winners | Scheduled: https://youtube.com/shorts/FRNU34wsrkc |
 | 27 Jan, 20:00 | Facebook and Instagram | Westminster winners | Scheduled on both. Reels can be set at most 29 days ahead |
 
+The ten shadow puzzles of 6 to 25 January and their links are in [january-posts.md](january-posts.md).
+
 The switch "Customize post for Facebook and Instagram" on the reel screen gives each its own text, so hashtags
 can go on Instagram only.
 
 On Facebook and Instagram an upright video has to go through "Create reel": the ordinary post screen
 refuses its shape for Instagram. If the upload stays at 0%, open the reel screen afresh.
+
+YouTube stops new uploads after a daily number: on 1 January it refused one in the afternoon, after that day's
+batch, and asked to wait 24 hours or verify the channel once by phone.
 
 YouTube Studio opens whichever channel is active. Switch to PawLabs before uploading, and
 back to the owner's channel afterwards. On TikTok, wait for "Content check lite" to finish

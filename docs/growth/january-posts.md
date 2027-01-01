@@ -1,7 +1,11 @@
 # Posts for January, drafted on 1 January 2027
 
-**Not approved or scheduled yet.** Ten shadow puzzles and fourteen picture posts. All the dogs are AI-made, so the
-AI label goes on wherever a channel has one. Every fact is from our own breed pages, guides and calculators, with the sentence it rests on.
+**Approved and scheduled on 1 January.** Ten shadow puzzles and fourteen picture posts. All the dogs are AI-made, so the
+AI label goes on wherever a channel has one. Meta's screen for picture posts has none, so those went in without it.
+Every fact is from our own breed pages, guides and calculators, with the sentence it rests on.
+
+Five puzzles are still missing on YouTube (17, 19, 21, 23 and 25 January): the channel reached its daily upload limit on
+1 January. They are everywhere else. The hints and answers are added by hand on the day.
 
 ## Ten shadow puzzles
 
@@ -13,6 +17,8 @@ website game shows the same dog. Adding dogs to the game changes its days, so ch
 
 **Video:** [guess-french-bulldog.mp4](video/guess-french-bulldog.mp4)
 
+**YouTube:** https://youtube.com/shorts/of1g7OQYev4
+
 - **Caption:** This one should be easy. Which breed is it?
 - **First comment:** Hint: when English lace workers moved to northern France, they took these dogs with them.
 - **Answer, Thu 7 Jan, evening:** It's a French Bulldog, but its story starts with small Bulldogs in England. American fans in the early 1900s insisted on the upright bat ears. They became the breed's trademark.
@@ -20,6 +26,8 @@ website game shows the same dog. Adding dogs to the game changes its days, so ch
 ### Sat 9 Jan: German Shepherd Dog
 
 **Video:** [guess-german-shepherd-dog.mp4](video/guess-german-shepherd-dog.mp4)
+
+**YouTube:** https://youtube.com/shorts/0qflOMFUgoA
 
 - **Caption:** You have probably met one of these. Which breed is it?
 - **First comment:** Hint: Britain gave this breed another name around the First World War, and many British owners still prefer it.
@@ -29,6 +37,8 @@ website game shows the same dog. Adding dogs to the game changes its days, so ch
 
 **Video:** [guess-shiba-inu.mp4](video/guess-shiba-inu.mp4)
 
+**YouTube:** https://youtube.com/shorts/uFKyJwgstBI
+
 - **Caption:** Look at the tail. Which breed is it?
 - **First comment:** Hint: it was developed to hunt in the mountains, and part of its name means brushwood.
 - **Answer, Tue 12 Jan, evening:** It's a Shiba Inu, the smallest of Japan's native breeds. "Shiba" means brushwood and "Inu" means dog. The breed was nearly extinct by the end of the Second World War.
@@ -37,6 +47,8 @@ website game shows the same dog. Adding dogs to the game changes its days, so ch
 
 **Video:** [guess-collie.mp4](video/guess-collie.mp4)
 
+**YouTube:** https://youtube.com/shorts/eUkponhOKMo
+
 - **Caption:** The coat hides a lot, but not the long nose. Which breed is it?
 - **First comment:** Hint: Eric Knight wrote a novel about one in 1940. The films came later.
 - **Answer, Fri 15 Jan, evening:** It's a Collie, the breed of Lassie. This is the Rough Collie. There is also a Smooth one, with a short, flat coat.
@@ -44,6 +56,8 @@ website game shows the same dog. Adding dogs to the game changes its days, so ch
 ### Fri 15 Jan: Cocker Spaniel
 
 **Video:** [guess-cocker-spaniel.mp4](video/guess-cocker-spaniel.mp4)
+
+**YouTube:** https://youtube.com/shorts/gDjiRPCOz8k
 
 - **Caption:** Start with the head, then look at the feet. Which breed is it?
 - **First comment:** Hint: a black one called Brucie won Best in Show at Westminster two years running, in 1940 and 1941.

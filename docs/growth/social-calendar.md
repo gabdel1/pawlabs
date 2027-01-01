@@ -3,26 +3,32 @@
 Started on 1 January, when the aim became two videos a day on every channel: a tip at 5 PM and a
 puzzle at 8 PM (TikTok and YouTube) or 9 PM (Facebook and Instagram). Times are Morocco time.
 Everything listed is scheduled; **free** means nothing is. Details and links are in
-[video-channels.md](video-channels.md), [facebook-puzzles.md](facebook-puzzles.md) and
+[video-channels.md](video-channels.md), [january-posts.md](january-posts.md), [facebook-puzzles.md](facebook-puzzles.md) and
 [facebook-plan.md](facebook-plan.md).
 
-| Day | 5 PM, all four | Evening, TikTok and YouTube | Evening, Facebook and Instagram | Facebook page as well |
-|---|---|---|---|---|
-| Fri 1 | Pip 1, treats | free | Leonberger shadow | The morning after; the true name |
-| Sat 2 | free | Leonberger shadow | free | The word; puppy plan |
-| Sun 3 | free | Name all five, 1 | Name all five, 1 | The surprise; Golden or Labrador |
-| Mon 4 | Pip 2, puddle | free | Saluki shadow | The year you were born |
-| Tue 5 | free | Saluki shadow | free | Zurich's doodles |
-| Wed 6 | Pip 3, raisins | free | free | Not a terrier |
-| Thu 7 | free | free | Doberman shadow | Your dog is seven |
-| Fri 8 | free | Doberman shadow | free | Guess the Toller |
-| Sat 9 | Pip 4, toilet breaks | free | free | Show us your dog |
-| Sun 10 | free | Name all five, 2 | Name all five, 2 | The Toller's answer |
-| Mon 11 | Pip 5, loud bang | free | free | Hypoallergenic |
-| Tue 12 | free | Puppy, three months | Puppy, three months (8 PM) | Mixed-dog card |
-| Wed 13 | free | Name all five, 3 | Name all five, 3 | |
-| Thu 14 | free | free | free | |
-| Fri 15 | free | free | free | |
-| Sat 16 | free | Name all five, 4 | Name all five, 4 | |
-| 17 to 26 | free | free | free | |
-| Wed 27 | free | Westminster winners | Westminster winners (8 PM) | |
+| Day | Noon picture, Facebook and Instagram | 5 PM clip, all four | Evening, TikTok and YouTube (8 PM) | Evening, Facebook and Instagram (9 PM) | Facebook page as well |
+|---|---|---|---|---|---|
+| Fri 1 | free | Pip 1, treats | free | Leonberger shadow | The morning after; the true name |
+| Sat 2 | free | free | Leonberger shadow | free | The word; puppy plan |
+| Sun 3 | free | free | Name all five, 1 | Name all five, 1 | The surprise; Golden or Labrador |
+| Mon 4 | free | Pip 2, puddle | free | Saluki shadow | The year you were born |
+| Tue 5 | Schnauzers | free | Saluki shadow | free | Zurich's doodles |
+| Wed 6 | Chihuahua | Pip 3, raisins | French Bulldog shadow | French Bulldog shadow | Not a terrier |
+| Thu 7 | Weight check | free | free | Doberman shadow | Your dog is seven |
+| Fri 8 | Silky or Yorkie | free | Doberman shadow | free | Guess the Toller |
+| Sat 9 | French Bulldog | Pip 4, toilet breaks | German Shepherd shadow | German Shepherd shadow | Show us your dog |
+| Sun 10 | Malinois or Shepherd | free | Name all five, 2 | Name all five, 2 | The Toller's answer |
+| Mon 11 | Cold morning | Pip 5, loud bang | Shiba Inu shadow | Shiba Inu shadow | Hypoallergenic |
+| Tue 12 | Two corgis | free | Puppy, three months | Puppy, three months (8 PM) | Mixed-dog card |
+| Wed 13 | Chocolate | free | Name all five, 3 | Name all five, 3 | |
+| Thu 14 | Energy scores | free | Collie shadow | Collie shadow | |
+| Fri 15 | Dalmatian | free | Cocker Spaniel shadow | Cocker Spaniel shadow | |
+| Sat 16 | What worries your dog | free | Name all five, 4 | Name all five, 4 | |
+| Sun 17 | Puppy's adult size | free | Pomeranian shadow (YouTube to come) | Pomeranian shadow | |
+| Mon 18 | Shih Tzu | free | free | free | |
+| Tue 19 | free | free | Miniature Schnauzer shadow (YouTube to come) | Miniature Schnauzer shadow | |
+| Thu 21 | free | free | Pointer shadow (YouTube to come) | Pointer shadow | |
+| Sat 23 | free | free | Komondor shadow (YouTube to come) | Komondor shadow | |
+| Mon 25 | free | free | Pekingese shadow (YouTube to come) | Pekingese shadow | |
+| 20, 22, 24, 26 | free | free | free | free | |
+| Wed 27 | free | free | Westminster winners | Westminster winners (8 PM) | |
