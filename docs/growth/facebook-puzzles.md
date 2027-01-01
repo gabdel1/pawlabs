@@ -74,7 +74,7 @@ else people like to answer, at least every three days; the still puzzles carry o
 | When | Video | Answer picture |
 |---|---|---|
 | Sun 27 Dec, 4:03 PM (live, hint and answer added) | `video/guess-bull-terrier.mp4` | `facebook/puzzle-answer-bull-terrier.jpg` |
-| Fri 1 Jan, 9 PM (scheduled) | `video/guess-leonberger.mp4` | `facebook/puzzle-answer-leonberger.jpg` |
+| Fri 1 Jan, 9 PM (live, hint added) | `video/guess-leonberger.mp4` | `facebook/puzzle-answer-leonberger.jpg` |
 | Mon 4 Jan, 9 PM (scheduled) | `video/guess-saluki.mp4` | `facebook/puzzle-answer-saluki.jpg` |
 | Thu 7 Jan, 9 PM (scheduled) | `video/guess-doberman.mp4` | `facebook/puzzle-answer-doberman.jpg` |
 
