@@ -179,9 +179,9 @@ in the eastern United States.
 
 | When | Group | Picture |
 |---|---|---|
-| Fri 1 Jan, 2:10 PM | Corgi Owners (`corgiloverscommunity`) | `night-corgi.png` |
-| Fri 1 Jan, 3:40 PM | Jack Russell (`818958473071158`) | `night-jack-russell.png` |
-| Fri 1 Jan, 5:10 PM | Border Terrier Lovers Club (`2408548589333423`) | `night-border-terrier.png` |
+| Sat 2 Jan, 12:40 PM (moved from 1 January) | Corgi Owners (`corgiloverscommunity`) | `night-corgi.png` |
+| Not sent: our reel is still waiting there | Jack Russell (`818958473071158`) | `night-jack-russell.png` |
+| Sent Fri 1 Jan, 5:13 PM, waiting for an admin | Border Terrier Lovers Club (`2408548589333423`) | `night-border-terrier.png` |
 | Sat 2 Jan, 2:00 PM, scheduled on Facebook | Cairn Terrier Lovers Group (`318499140971504`) | `night-cairn.png` |
 | Sat 2 Jan, 3:30 PM, scheduled on Facebook | RoughCollies Lovers (`1844717799344958`) | `night-collie.png` |
 | Sat 2 Jan, 5:10 PM | Labrador Retriever (`771790738418162`) | `night-labrador.png` |

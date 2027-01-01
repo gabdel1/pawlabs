@@ -126,6 +126,10 @@ views and its first comment, the Jack Russell card 307 views, the Rough Collie c
 the Cairn card 60. The Bull Terrier puzzle on the page had 162 views and 3 follows, ad
 included.
 
+**Morning-after cards, 1 January:** the Border Terrier card was sent to Border Terrier Lovers
+Club at 17:13 and is waiting for an admin. The Jack Russell card was not sent, because our
+reel of 27 December is still waiting there. The Corgi card goes out on 2 January instead.
+
 **What the first day showed (25 December):** 627 views, all from people who do not follow
 the page, and no new followers. About 555 of the views were on pictures. The Corgi card got
 13 commenters in six hours; the video had no comments and was watched for about five
