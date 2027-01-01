@@ -171,10 +171,18 @@ As on Facebook: answer people who name a breed with `scripts/breed-reply.py`, li
 | 1 Jan, 17:00 | Facebook and Instagram | Pip 1, treats | Scheduled on both, texts checked. Add the AI label on Facebook once it is live |
 | 2 Jan, 20:00 | TikTok | Leonberger puzzle | Scheduled |
 | 2 Jan, 20:00 | YouTube | Leonberger puzzle | Scheduled: https://youtube.com/shorts/SgrT9p9pvoM |
+| 4 Jan, 17:00 | TikTok | Pip 2, puddle | Scheduled, with the AI label |
+| 4 Jan, 17:00 | YouTube | Pip 2, puddle | Scheduled, with the AI label: https://youtube.com/shorts/l9UgjIVQ0Lc |
+| 4 Jan, 17:00 | Facebook and Instagram | Pip 2, puddle | Scheduled on both. Add the AI label on Facebook once it is live |
 | 5 Jan, 20:00 | TikTok | Saluki puzzle | Scheduled |
 | 5 Jan, 20:00 | YouTube | Saluki puzzle | Scheduled: https://youtube.com/shorts/h-7zE-TV3jk |
+| 6 Jan, 17:00 | TikTok | Pip 3, raisins | Scheduled, with the AI label |
+| 6 Jan, 17:00 | YouTube | Pip 3, raisins | Scheduled, with the AI label: https://youtube.com/shorts/mGaUoSVZUnQ |
+| 6 Jan, 17:00 | Facebook and Instagram | Pip 3, raisins | Scheduled on both. Add the AI label on Facebook once it is live |
 | 8 Jan, 20:00 | TikTok | Doberman puzzle | Scheduled |
 | 8 Jan, 20:00 | YouTube | Doberman puzzle | Scheduled: https://youtube.com/shorts/pmZyArm780k |
+| 9 Jan, 17:00 | TikTok | Pip 4, puppy toilet breaks | Scheduled, with the AI label |
+| 11 Jan, 17:00 | TikTok | Pip 5, loud bang | Scheduled, with the AI label |
 | 3 Jan, 20:00 | TikTok | Name all five, 1 | Scheduled, with the AI label |
 | 3 Jan, 20:00 | YouTube | Name all five, 1 | Scheduled, with the AI label: https://youtube.com/shorts/pPSj4MImqQc |
 | 10 Jan, 20:00 | TikTok | Name all five, 2 | Scheduled, with the AI label |
