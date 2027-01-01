@@ -208,6 +208,15 @@ added on Facebook, just after 9 PM each time.
 The first comment on Facebook and the endings on the other channels are the same as above.
 Look at how the 3 and 10 January videos did first: if both got under 100 views everywhere, try something else.
 
+## Replies to guesses (since 1 January 2027)
+
+- **Wrong guess, puzzle still open:** reply as soon as it is seen, with one short, friendly, true line
+  that points to something visible or to the hint, worded differently each time. It lifts the post.
+  Never name the answer, its group or a near name.
+- **Right guess:** no like and no reply until our answer is up. Then like it and say well done.
+- One reply per person per puzzle, and no links. Checked every 20 minutes from 8 PM to midnight, and
+  in the two-hourly round the rest of the day.
+
 ## Photos
 
 All from Wikimedia Commons, public domain or CC0, cropped:

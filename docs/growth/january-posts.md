@@ -577,7 +577,7 @@ Facebook and Instagram, one a day at 12 noon from 5 January.
 
 ## Three more picture posts, 2 to 4 January
 
-**Drafts: not approved yet.** 12 noon. On 2 and 3 January the Facebook page already has a question
+**Approved and scheduled on 1 January.** 12 noon. On 2 and 3 January the Facebook page already has a question
 at noon, so those two are for Instagram only. The third is for both.
 
 ### Sat 2 Jan. Pair: Beagle or Dachshund (Instagram only)

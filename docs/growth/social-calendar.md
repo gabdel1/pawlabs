@@ -9,9 +9,9 @@ Everything listed is scheduled; **free** means nothing is. Details and links are
 | Day | Noon picture, Facebook and Instagram | 5 PM clip, all four | Evening, TikTok and YouTube (8 PM) | Evening, Facebook and Instagram (9 PM) | Facebook page as well |
 |---|---|---|---|---|---|
 | Fri 1 | free | Pip 1, treats | free | Leonberger shadow | The morning after; the true name |
-| Sat 2 | free | free | Leonberger shadow | free | The word; puppy plan |
-| Sun 3 | free | free | Name all five, 1 | Name all five, 1 | The surprise; Golden or Labrador |
-| Mon 4 | free | Pip 2, puddle | free | Saluki shadow | The year you were born |
+| Sat 2 | Beagle or Dachshund (Instagram only) | free | Leonberger shadow | free | The word; puppy plan |
+| Sun 3 | Xoloitzcuintli (Instagram only) | free | Name all five, 1 | Name all five, 1 | The surprise; Golden or Labrador |
+| Mon 4 | Back to work | Pip 2, puddle | free | Saluki shadow | The year you were born |
 | Tue 5 | Schnauzers | free | Saluki shadow | free | Zurich's doodles |
 | Wed 6 | Chihuahua | Pip 3, raisins | French Bulldog shadow | French Bulldog shadow | Not a terrier |
 | Thu 7 | Weight check | free | free | Doberman shadow | Your dog is seven |
