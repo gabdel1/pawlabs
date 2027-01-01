@@ -4,7 +4,7 @@ Written 1 January 2027. Ranked by how likely each is to do well; the ranking is 
 
 ## Made on 1 January 2027
 
-Clips 1 to 5 are made: pip-scoot.mp4, pip-hug.mp4, pip-slipper.mp4, pip-stick.mp4 and pip-fluff.mp4 in this folder. Scoot and fluff took two renders each. Proposed for 5 PM: scoot 2 January, hug 3 January, slipper 5 January, stick 7 January, fluff 8 January. **Not scheduled until approved.** The captions below are the ones to use. Clips 6 to 10 are still only scripts.
+Clips 1 to 5 are made: pip-scoot.mp4, pip-hug.mp4, pip-slipper.mp4, pip-stick.mp4 and pip-fluff.mp4 in this folder. Scoot and fluff took two renders each. Approved and scheduled on 1 January on TikTok, YouTube, Facebook and Instagram, all at 5 PM: scoot 2 January, hug 3 January, slipper 5 January, stick 7 January, fluff 8 January. The captions below are the ones used. Clips 6 to 10 are still only scripts.
 
 ## Before making any
 

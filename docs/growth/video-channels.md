@@ -189,6 +189,21 @@ As on Facebook: answer people who name a breed with `scripts/breed-reply.py`, li
 | 11 Jan, 17:00 | TikTok | Pip 5, loud bang | Scheduled, with the AI label |
 | 11 Jan, 17:00 | YouTube | Pip 5, loud bang | Scheduled, with the AI label: https://youtube.com/shorts/aatd4O57PWs |
 | 11 Jan, 17:00 | Facebook and Instagram | Pip 5, loud bang | Scheduled on both. Add the AI label on Facebook once it is live |
+| 2 Jan, 17:00 | TikTok | Pip, scoot | Scheduled, with the AI label |
+| 2 Jan, 17:00 | YouTube | Pip, scoot | Scheduled, with the AI label: https://youtube.com/shorts/INZA81oGMTs |
+| 2 Jan, 17:00 | Facebook and Instagram | Pip, scoot | Scheduled on both. Add the AI label on Facebook once it is live |
+| 3 Jan, 17:00 | TikTok | Pip, hug | Scheduled, with the AI label |
+| 3 Jan, 17:00 | YouTube | Pip, hug | Scheduled, with the AI label: https://youtube.com/shorts/_0iXzLHgT7Q |
+| 3 Jan, 17:00 | Facebook and Instagram | Pip, hug | Scheduled on both. Add the AI label on Facebook once it is live |
+| 5 Jan, 17:00 | TikTok | Pip, slipper | Scheduled, with the AI label |
+| 5 Jan, 17:00 | YouTube | Pip, slipper | Scheduled, with the AI label: https://youtube.com/shorts/5LNYdeo61oA |
+| 5 Jan, 17:00 | Facebook and Instagram | Pip, slipper | Scheduled on both. Add the AI label on Facebook once it is live |
+| 7 Jan, 17:00 | TikTok | Pip, stick | Scheduled, with the AI label |
+| 7 Jan, 17:00 | YouTube | Pip, stick | Scheduled, with the AI label: https://youtube.com/shorts/rE1B7PXdZpc |
+| 7 Jan, 17:00 | Facebook and Instagram | Pip, stick | Scheduled on both. Add the AI label on Facebook once it is live |
+| 8 Jan, 17:00 | TikTok | Pip, fluff | Scheduled, with the AI label |
+| 8 Jan, 17:00 | YouTube | Pip, fluff | Scheduled, with the AI label: https://youtube.com/shorts/28kdxhFah4E |
+| 8 Jan, 17:00 | Facebook and Instagram | Pip, fluff | Scheduled on both. Add the AI label on Facebook once it is live |
 | 3 Jan, 20:00 | TikTok | Name all five, 1 | Scheduled, with the AI label |
 | 3 Jan, 20:00 | YouTube | Name all five, 1 | Scheduled, with the AI label: https://youtube.com/shorts/pPSj4MImqQc |
 | 10 Jan, 20:00 | TikTok | Name all five, 2 | Scheduled, with the AI label |

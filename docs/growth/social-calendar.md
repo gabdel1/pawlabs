@@ -9,13 +9,13 @@ Everything listed is scheduled; **free** means nothing is. Details and links are
 | Day | Noon picture, Facebook and Instagram | 5 PM clip, all four | Evening, TikTok and YouTube (8 PM) | Evening, Facebook and Instagram (9 PM) | Facebook page as well |
 |---|---|---|---|---|---|
 | Fri 1 | free | Pip 1, treats | free | Leonberger shadow | The morning after; the true name |
-| Sat 2 | Beagle or Dachshund (Instagram only) | free | Leonberger shadow | free | The word; puppy plan |
-| Sun 3 | Xoloitzcuintli (Instagram only) | free | Name all five, 1 | Name all five, 1 | The surprise; Golden or Labrador |
+| Sat 2 | Beagle or Dachshund (Instagram only) | Pip, scoot | Leonberger shadow | free | The word; puppy plan |
+| Sun 3 | Xoloitzcuintli (Instagram only) | Pip, hug | Name all five, 1 | Name all five, 1 | The surprise; Golden or Labrador |
 | Mon 4 | Back to work | Pip 2, puddle | free | Saluki shadow | The year you were born |
-| Tue 5 | Schnauzers | free | Saluki shadow | free | Zurich's doodles |
+| Tue 5 | Schnauzers | Pip, slipper | Saluki shadow | free | Zurich's doodles |
 | Wed 6 | Chihuahua | Pip 3, raisins | French Bulldog shadow | French Bulldog shadow | Not a terrier |
-| Thu 7 | Weight check | free | free | Doberman shadow | Your dog is seven |
-| Fri 8 | Silky or Yorkie | free | Doberman shadow | free | Guess the Toller |
+| Thu 7 | Weight check | Pip, stick | free | Doberman shadow | Your dog is seven |
+| Fri 8 | Silky or Yorkie | Pip, fluff | Doberman shadow | free | Guess the Toller |
 | Sat 9 | French Bulldog | Pip 4, toilet breaks | German Shepherd shadow | German Shepherd shadow | Show us your dog |
 | Sun 10 | Malinois or Shepherd | free | Name all five, 2 | Name all five, 2 | The Toller's answer |
 | Mon 11 | Cold morning | Pip 5, loud bang | Shiba Inu shadow | Shiba Inu shadow | Hypoallergenic |
