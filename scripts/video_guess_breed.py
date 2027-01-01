@@ -2,9 +2,13 @@
 
     python3 scripts/video_guess_breed.py cutout.png logo.png Outfit.ttf out.mp4 [--torch=x,y;x,y;...]
     ... out.png --at=5     one frame only
+    ... --line='Only its shadow. Can you name it?' --note='Picture made|with AI'
+        for an AI-made picture: the words under the title, and small print in the lower
+        left corner (a | starts a new line). Without them it is the real-dog video.
 
 cutout.png is the dog on a transparent background, cut from a free photo of a real dog
-(sources in docs/growth/facebook-puzzles.md). The torch points are fractions of the dog's
+(sources in docs/growth/facebook-puzzles.md), or one of the game's own AI-made dogs
+in public/games/dogs, which must never be called real: give --line and --note. The torch points are fractions of the dog's
 box: keep them on the body, away from the face. The answer is never shown.
 Needs Pillow, numpy and ffmpeg, which the live server does not have: run it elsewhere.
 Words stay between y 285 and 1500, so nothing is lost in a 4:5 crop or under Facebook's buttons.
@@ -22,6 +26,8 @@ CX, CY, DISC = 540, 905, 430           # the lit circle behind the dog
 CLOCK = (4.0, 9.0)                     # five seconds, counted down
 TORCH = (1.7, 9.0)
 path = [tuple(map(float, p.split(','))) for p in opt.get('torch', '0.35,0.45;0.75,0.4;0.6,0.75;0.4,0.6').split(';')]
+LINE = opt.get('line', 'Real dog. Only its shadow.')
+NOTE = [n.strip() for n in opt.get('note', '').split('|') if n.strip()]
 
 
 @lru_cache(None)
@@ -124,7 +130,9 @@ def frame(t):
 
     words(im, CX, 372, 'Guess the breed', 118)
     ask, hint = ease((t - 0.7) / 0.4) * (1 - ease((t - 9.2) / 0.3)), ease((t - 9.4) / 0.4)
-    words(im, CX, 440, 'Real dog. Only its shadow.', 40, MUTED, weight=600)
+    words(im, CX, 440, LINE, 40, MUTED, weight=600)
+    for i, part in enumerate(NOTE):     # clear of the ring, the clock and the closing words
+        words(im, 56, 1352 + i * 40, part, 32, MUTED, anchor='ls', weight=600)
     if t < CLOCK[0]:
         words(im, CX, 1462, 'Watch the torch', 60, LIME, alpha=ask)
     elif t < CLOCK[1]:
