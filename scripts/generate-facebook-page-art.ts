@@ -1,9 +1,10 @@
 /**
- * Profile picture and cover for the PawLabs Facebook page.
+ * Profile picture and cover for the PawLabs Facebook page, and the banner for YouTube.
  *
  *   npx tsx scripts/generate-facebook-page-art.ts
  *
- * Writes docs/growth/facebook/page-profile.png and page-cover.png. Committed,
+ * Writes docs/growth/facebook/page-profile.png and page-cover.png, and
+ * docs/growth/video/youtube-banner.png. Committed,
  * because they are uploaded by hand; nothing on the site uses them.
  *
  * Facebook crops the profile picture to a circle, so the dog sits well
@@ -40,4 +41,19 @@ await sharp(
   .composite([{ input: group.data, left: 755, top: H - group.info.height }])
   .png()
   .toFile(path.join(OUT, 'page-cover.png'));
-console.log('[facebook-page] profile and cover written');
+
+// YouTube's banner. Only the middle 1235 x 338 shows on a phone, a strip 423 tall on a computer, and
+// the whole picture on a television, so the dogs stand on a darker floor that runs to the bottom.
+const row = await sharp(dogs).trim().resize({ width: 590 }).toBuffer({ resolveWithObject: true });
+const FLOOR = 884;
+await sharp(
+  svg(2560, 1440, `<rect y="${FLOOR - 14}" width="2560" height="${1440 - FLOOR + 14}" fill="#0F3327"/>`
+    + '<text x="676" y="634" font-size="62" font-weight="800" fill="#FFFFFF">Every dog breed,</text>'
+    + '<text x="676" y="702" font-size="62" font-weight="800" fill="#FFFFFF">scored the same way</text>'
+    + '<text x="676" y="756" font-size="33" font-weight="600" fill="#C6F135">Breed puzzles and dog tips</text>'
+    + watermark(676, 850, 60, 'white', true)),
+)
+  .composite([{ input: row.data, left: 1890 - row.info.width, top: FLOOR - row.info.height }])
+  .png({ compressionLevel: 9 })
+  .toFile(path.join(OUT, '../video/youtube-banner.png'));
+console.log('[social] profile, cover and YouTube banner written');

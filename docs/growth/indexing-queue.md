@@ -99,6 +99,10 @@ https://pawlabs.org/breeds/swedish-vallhund
 
 ### Reading the result, 21 days after the second ten are requested
 
+**First look, 1 January** (server logs, people arriving from Google since 28 December): 8 of the 20 requested
+pages had visitors, 15 visits in all, 8 of them to the Xoloitzcuintli. Of the 20 left alone, one page had one. In the ten
+days before, it was 4 pages and 2. Googlebot has been back to all 20 requested pages and 8 of the others. Promising, but small.
+
 That is **2027-01-19**: they went in on 29 December. Some of the pages left alone may
 also have been indexed before 28 December, so leave out any that Google last
 crawled before that date and already had in its index.

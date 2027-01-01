@@ -1,11 +1,13 @@
 # The videos on TikTok, YouTube and Instagram
 
-Post only from a PawLabs account, never from a personal one. One video a day at most on each.
+Post only from a PawLabs account, never from a personal one. Since 1 January the aim is two videos a day on
+each, a tip at 5 PM and a puzzle in the evening: see [social-calendar.md](social-calendar.md).
+Ten more Pip scripts are in [video/pip-next.md](video/pip-next.md).
 
 | Channel | Account | State on 27 December 2026 |
 |---|---|---|
 | TikTok | @pawlabsorg | Signed in. 593 followers. New logo and bio since 26 December |
-| YouTube | @pawlabsorg | Made on 26 December. Links in descriptions are not clickable until the channel is verified. No banner yet |
+| YouTube | @pawlabsorg | Made on 26 December. Links in descriptions are not clickable until the channel is verified. Banner drawn on 1 January (`video/youtube-banner.png`), not up yet |
 | Instagram | @pawlabsorg | Made on 27 December and linked to the Facebook page. Logo, bio and link added on 27 December |
 
 | Video | File | Length |
