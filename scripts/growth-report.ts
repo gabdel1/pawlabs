@@ -13,6 +13,7 @@
  */
 import fs from 'node:fs';
 import os from 'node:os';
+import path from 'node:path';
 import readline from 'node:readline';
 import { spawn } from 'node:child_process';
 
@@ -31,7 +32,7 @@ const SOURCES: [RegExp, string][] = [
 ];
 
 interface Visitor { first?: string; pages: string[]; loaded: boolean; tags: Set<string>; files: Set<string>; game: string[]; photos: number; onward: boolean }
-interface Day { lines: number; visitors: number; sources: Record<string, number>; tags: Record<string, number>; downloads: Record<string, number>; googleBreed: number; googleBreedToCompare: number; game?: Record<string, number>; identifier?: Record<string, number>; muse?: Record<string, number> }
+interface Day { lines: number; visitors: number; sources: Record<string, number>; tags: Record<string, number>; downloads: Record<string, number>; googleBreed: number; googleBreedToCompare: number; googleBreedLine?: number; game?: Record<string, number>; identifier?: Record<string, number>; muse?: Record<string, number> }
 
 const own = new Set(['127.0.0.1', '::1', ...Object.values(os.networkInterfaces()).flat().map((n) => n!.address)]);
 const lines: Record<string, number> = {};
@@ -97,6 +98,10 @@ for await (const line of readline.createInterface({ input: cat.stdout })) {
   }
 }
 
+// Whether a breed page has the "Torn between two breeds?" line: a visitor who never saw it says nothing about it.
+const hasLine = (page: string) => {
+  try { return fs.readFileSync(path.join(import.meta.dirname, '..', 'dist', page, 'index.html'), 'utf8').includes('Torn between two breeds?'); } catch { return false; }
+};
 const add = (o: Record<string, number>, k: string) => { o[k] = (o[k] ?? 0) + 1; };
 const days: Record<string, Day> = {};
 for (const [day, n] of Object.entries(lines))
@@ -124,7 +129,10 @@ for (const [key, v] of seen) {
   }
   if (v.first === 'Google' && /^\/breeds\/./.test(v.pages[0])) {
     day.googleBreed++;
-    if (v.pages.some((p) => /-vs-/.test(p) && p.startsWith('/compare/'))) day.googleBreedToCompare++;
+    if (hasLine(v.pages[0])) {
+      day.googleBreedLine = (day.googleBreedLine ?? 0) + 1;
+      if (v.pages.some((p) => /-vs-/.test(p) && p.startsWith('/compare/'))) day.googleBreedToCompare++;
+    }
   }
 }
 
@@ -161,7 +169,7 @@ console.log(`Facebook links:      ${count(tags, (k) => k.startsWith('fb'))} of 3
 console.log(`Other tagged links:  ${show(tags.filter(([k]) => !k.startsWith('fb')))}`);
 console.log(`Puppy plan:          ${count(downloads, (k) => k === 'puppy-plan')} of 30 downloads (${count(downloads, (k) => k === 'puppy-plan from breeds')} straight from a breed page, ${count(downloads, (k) => k === 'puppy-plan from compare')} from a comparison)`);
 console.log(`Fireworks night:     ${count(downloads, (k) => k === 'fireworks-night')} downloads`);
-console.log(`Google to a breed:   ${plan.reduce((t, d) => t + d.googleBreed, 0)} of 40 visitors, ${plan.reduce((t, d) => t + d.googleBreedToCompare, 0)} opened a head-to-head`);
+console.log(`Google to a breed:   ${plan.reduce((t, d) => t + d.googleBreed, 0)} visitors; ${plan.reduce((t, d) => t + (d.googleBreedLine ?? 0), 0)} of 40 saw a head-to-head line, ${plan.reduce((t, d) => t + d.googleBreedToCompare, 0)} opened one`);
 const game = Object.fromEntries(sum((d) => d.game ?? {}, all));
 console.log(`Guess the breed:     ${game.rounds ?? 0} of 50 finished rounds, ${game.back ?? 0} of ${game.players ?? 0} players shared or played again (1 in 10 needed); ${game.tried ?? 0} people answered the single question on a breed or comparison page (since 30 December)`);
 const id = (from: string, to = '9') => Object.fromEntries(sum((d) => d.identifier ?? {}, Object.entries(store).filter(([d]) => d >= from && d < to).map(([, d]) => d)));
