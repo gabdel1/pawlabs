@@ -157,6 +157,10 @@ https://pawlabs.org/breeds/dogue-de-bordeaux
 
 ### Batch 2
 
+**Not finished.** Only the Icelandic Sheepdog was requested, on 2027-01-01 at 18:54; then Google's daily limit
+stopped the rest. Batch 1 was sent the evening before, about 21 hours earlier, so the limit probably counts the last
+24 hours. The other nine are still to be requested.
+
 https://pawlabs.org/breeds/icelandic-sheepdog
 https://pawlabs.org/breeds/neapolitan-mastiff
 https://pawlabs.org/breeds/norfolk-terrier
