@@ -1,10 +1,14 @@
 # Ten more Pip clips, ready to produce
 
-Written 1 January 2027. Nothing has been generated. Ranked by how likely each is to do well; the ranking is a judgement, not a measurement.
+Written 1 January 2027. Ranked by how likely each is to do well; the ranking is a judgement, not a measurement.
+
+## Made on 1 January 2027
+
+Clips 1 to 5 are made: pip-scoot.mp4, pip-hug.mp4, pip-slipper.mp4, pip-stick.mp4 and pip-fluff.mp4 in this folder. Scoot and fluff took two renders each. Proposed for 5 PM: scoot 2 January, hug 3 January, slipper 5 January, stick 7 January, fluff 8 January. **Not scheduled until approved.** The captions below are the ones to use. Clips 6 to 10 are still only scripts.
 
 ## Before making any
 
-- **Wait for the test.** Views of the first five are read on 8 January and by 18 January. The agreed rule is to stop if none passes 1,000 TikTok views within a week.
+- **The test still runs, but clips 1 to 5 did not wait for it** (decided 1 January). Views of the first five are read on 8 January and by 18 January. The agreed rule is to stop if none passes 1,000 TikTok views within a week.
 - **Timings are planned.** The model will not cut exactly where asked. After each render, move "from" and "to" to the real cuts, and "y" if the words cover Pip's face. The card starts near the top, so keep Pip in the lower two thirds.
 - **Sound** is a bonus. Every joke works without it.
 - **Each clip is shown to the user before posting**, with the AI label on where the channel offers it.
@@ -44,9 +48,9 @@ Written 1 January 2027. Nothing has been generated. Ranked by how likely each is
 
 ```json
 {"lines":[
-{"from":0,"to":3,"big":"\"Wheee!\"","size":90,"lime":-1,"y":110,"logo":1580},
-{"from":3,"to":6.3,"big":"It's not a game.","size":80,"y":110,"logo":1580},
-{"from":6.3,"to":10.2,"big":"Scooting? Ask your vet why.","small":"Something may be itchy, sore or stuck.","size":72,"y":110,"logo":1580}]}
+{"from":0,"to":1.92,"big":"\"Wheee!\"","size":90,"lime":-1,"y":110,"logo":1620},
+{"from":1.92,"to":5.5,"big":"It's not a game.","size":80,"y":150,"logo":1700},
+{"from":5.5,"to":10.2,"big":"Scooting? Ask your vet.","small":"Something may be itchy, sore or stuck.","size":76,"y":70,"logo":1700}]}
 ```
 
 **TikTok**
@@ -88,9 +92,9 @@ Written 1 January 2027. Nothing has been generated. Ranked by how likely each is
 
 ```json
 {"lines":[
-{"from":0,"to":3,"big":"\"Help.\"","size":90,"lime":-1,"y":110,"logo":1580},
-{"from":3,"to":6.2,"big":"That yawn isn't sleepy.","size":74,"y":110,"logo":1580},
-{"from":6.2,"to":10.2,"big":"Yawning in a hug? Let go.","small":"It can mean \"please stop\".","size":74,"y":110,"logo":1580}]}
+{"from":0,"to":2.1,"big":"\"Help.\"","size":90,"lime":-1,"y":70,"logo":1580},
+{"from":2.1,"to":6.7,"big":"That yawn isn't sleepy.","size":70,"y":40,"logo":1640},
+{"from":6.7,"to":10.2,"big":"Yawning in a hug? Let go.","small":"It can mean \"please stop\".","size":88,"y":110,"logo":1640}]}
 ```
 
 **TikTok**
@@ -132,9 +136,9 @@ Written 1 January 2027. Nothing has been generated. Ranked by how likely each is
 
 ```json
 {"lines":[
-{"from":0,"to":3,"big":"\"Catch me!\"","size":88,"lime":-1,"y":110,"logo":1580},
-{"from":3,"to":6.2,"big":"Chasing makes it a game.","size":74,"y":110,"logo":1580},
-{"from":6.2,"to":10.2,"big":"Don't chase. Swap.","small":"Offer a toy or a treat instead.","size":84,"y":110,"logo":1580}]}
+{"from":0,"to":2,"big":"\"Catch me!\"","size":88,"lime":-1,"y":110,"logo":1580},
+{"from":2,"to":6,"big":"Chasing makes it a game.","size":69,"y":150,"logo":1640},
+{"from":6,"to":10.2,"big":"Don't chase. Swap.","small":"Offer a toy or a treat instead.","size":84,"y":60,"logo":1700}]}
 ```
 
 **TikTok**
@@ -176,9 +180,9 @@ Written 1 January 2027. Nothing has been generated. Ranked by how likely each is
 
 ```json
 {"lines":[
-{"from":0,"to":3,"big":"\"It fits. It fits.\"","size":82,"lime":-1,"y":110,"logo":1580},
-{"from":3,"to":6,"big":"Leave the stick.","size":84,"y":110,"logo":1580},
-{"from":6,"to":10.2,"big":"Never throw sticks.","small":"Throw a dog-safe toy instead.","size":80,"y":110,"logo":1580}]}
+{"from":0,"to":2.71,"big":"\"It fits. It fits.\"","size":82,"lime":-1,"y":110,"logo":1580},
+{"from":2.71,"to":6.92,"big":"Leave the stick.","size":84,"y":110,"logo":1660},
+{"from":6.92,"to":10.2,"big":"Never throw sticks.","small":"Throw a dog-safe toy instead.","size":80,"y":110,"logo":1700}]}
 ```
 
 **TikTok**
@@ -220,9 +224,9 @@ Written 1 January 2027. Nothing has been generated. Ranked by how likely each is
 
 ```json
 {"lines":[
-{"from":0,"to":3,"big":"\"Not one word.\"","size":82,"lime":-1,"y":110,"logo":1580},
-{"from":3,"to":6,"big":"How much is fluff?","size":80,"y":110,"logo":1580},
-{"from":6,"to":10.2,"big":"Feel the ribs.","small":"A light touch should find them.","size":88,"y":110,"logo":1580}]}
+{"from":0,"to":2.3,"big":"\"Not one word.\"","size":82,"lime":-1,"y":150,"logo":1700},
+{"from":2.3,"to":6.92,"big":"How much is fluff?","size":80,"y":80,"logo":1700},
+{"from":6.92,"to":10.2,"big":"Feel the ribs.","small":"A light touch should find them.","size":88,"y":130,"logo":1700}]}
 ```
 
 **TikTok**
