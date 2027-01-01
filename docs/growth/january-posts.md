@@ -575,6 +575,83 @@ Facebook and Instagram, one a day at 12 noon from 5 January.
 
 - The joke: "The American Shih Tzu Club says the breed gets along well with children and other dogs, and jokes that a Shih Tzu is likely to give even a burglar a guided tour." https://pawlabs.org/breeds/shih-tzu
 
+## Three more picture posts, 2 to 4 January
+
+**Drafts: not approved yet.** 12 noon. On 2 and 3 January the Facebook page already has a question
+at noon, so those two are for Instagram only. The third is for both.
+
+### Sat 2 Jan. Pair: Beagle or Dachshund (Instagram only)
+
+**Picture:** `public/share/compare/beagle-vs-dachshund-comparison.jpg`
+**Size:** 1200 x 630. Fits Instagram as it is.
+
+**Instagram**
+
+> Beagle or Dachshund: which one barks more?
+>
+> The American Kennel Club gives the Beagle 4 out of 5 for barking. The Dachshund gets 5, the top score.
+>
+> Does yours agree?
+>
+> #beagle #dachshund #sausagedog #dogbreeds #dogsofinstagram
+
+**Sources**
+
+- Barking: "the AKC gives it 5 out of 5 for barking, its top score, against 4 out of 5 for the Beagle" https://pawlabs.org/compare/beagle-vs-dachshund-comparison
+
+### Sun 3 Jan. Fact: the Xoloitzcuintli (Instagram only)
+
+**Picture:** `docs/growth/facebook/instagram-xoloitzcuintli.jpg`, from `public/pins/breeds/xoloitzcuintli.jpg`
+**Size:** 1200 x 1500.
+
+**Instagram**
+
+> Can you say this dog's name?
+>
+> Xoloitzcuintli: show-low-eats-QUEENT-lee. Or just Xolo.
+>
+> The Aztecs named it after their dog-headed god, Xolotl. Xolos were often buried with their owners, to guide them to the next world.
+>
+> #xoloitzcuintli #xolo #hairlessdog #dogfacts #dogsofinstagram
+
+**Sources**
+
+- The name: "The Xoloitzcuintli (pronounced 'show-low-eats-QUEENT-lee')" https://pawlabs.org/breeds/xoloitzcuintli
+- The Aztecs: "The Aztecs named the breed after their dog-headed god Xolotl and considered it sacred; Xolos were often buried with their owners to guide them to the next world." https://pawlabs.org/breeds/xoloitzcuintli
+
+### Mon 4 Jan. List: back to work
+
+**Picture:** `public/share/compare/best-dogs-for-full-time-workers.jpg`
+**Size:** 1200 x 630. Fits Instagram as it is.
+
+**Facebook**
+
+> Back to work today? What does your dog do when you pick up your keys?
+>
+> 1. Blocks the door
+> 2. Gives you the sad eyes
+> 3. Goes back to sleep
+> 4. Brings a shoe
+>
+> If you're out all day, ask someone to call in. The RSPCA says no more than four hours alone, and much less for a puppy.
+
+**Instagram**
+
+> Back to work today? What does your dog do when you pick up your keys?
+>
+> 1. Blocks the door
+> 2. Gives you the sad eyes
+> 3. Goes back to sleep
+> 4. Brings a shoe
+>
+> Out all day? Ask someone to call in. The RSPCA says no more than four hours alone, and much less for a puppy.
+>
+> #backtowork #dogtips #greyhound #lhasaapso #dogsofinstagram
+
+**Sources**
+
+- Four hours: "The RSPCA recommends no more than four hours, and much less for puppies." https://pawlabs.org/compare/best-dogs-for-full-time-workers
+
 ## Sources for the shadow puzzles
 
 **French Bulldog**, https://pawlabs.org/breeds/french-bulldog
