@@ -182,7 +182,11 @@ As on Facebook: answer people who name a breed with `scripts/breed-reply.py`, li
 | 8 Jan, 20:00 | TikTok | Doberman puzzle | Scheduled |
 | 8 Jan, 20:00 | YouTube | Doberman puzzle | Scheduled: https://youtube.com/shorts/pmZyArm780k |
 | 9 Jan, 17:00 | TikTok | Pip 4, puppy toilet breaks | Scheduled, with the AI label |
+| 9 Jan, 17:00 | YouTube | Pip 4, puppy toilet breaks | Scheduled, with the AI label: https://youtube.com/shorts/aqWbGJU2abo |
+| 9 Jan, 17:00 | Facebook and Instagram | Pip 4, puppy toilet breaks | Scheduled on both. Add the AI label on Facebook once it is live |
 | 11 Jan, 17:00 | TikTok | Pip 5, loud bang | Scheduled, with the AI label |
+| 11 Jan, 17:00 | YouTube | Pip 5, loud bang | Scheduled, with the AI label: https://youtube.com/shorts/aatd4O57PWs |
+| 11 Jan, 17:00 | Facebook and Instagram | Pip 5, loud bang | Scheduled on both. Add the AI label on Facebook once it is live |
 | 3 Jan, 20:00 | TikTok | Name all five, 1 | Scheduled, with the AI label |
 | 3 Jan, 20:00 | YouTube | Name all five, 1 | Scheduled, with the AI label: https://youtube.com/shorts/pPSj4MImqQc |
 | 10 Jan, 20:00 | TikTok | Name all five, 2 | Scheduled, with the AI label |
