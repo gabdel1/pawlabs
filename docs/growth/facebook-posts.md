@@ -179,7 +179,7 @@ in the eastern United States.
 
 | When | Group | Picture |
 |---|---|---|
-| Sat 2 Jan, 12:40 PM (moved from 1 January) | Corgi Owners (`corgiloverscommunity`) | `night-corgi.png` |
+| Sent Sat 2 Jan, 12:52 PM, waiting for an admin | Corgi Owners (`corgiloverscommunity`) | `night-corgi.png` |
 | Not sent: our reel is still waiting there | Jack Russell (`818958473071158`) | `night-jack-russell.png` |
 | Sent Fri 1 Jan, 5:13 PM, waiting for an admin | Border Terrier Lovers Club (`2408548589333423`) | `night-border-terrier.png` |
 | Sat 2 Jan, 2:00 PM, scheduled on Facebook | Cairn Terrier Lovers Group (`318499140971504`) | `night-cairn.png` |
@@ -190,7 +190,7 @@ in the eastern United States.
 
 **Corgi**
 
-> How did your Corgi get through last night?
+> How did your Corgi get through New Year's Eve?
 >
 > In the Finnish survey we shared before New Year, 46 of 112 Pembrokes were often afraid of fireworks. So about six in ten were not.
 >

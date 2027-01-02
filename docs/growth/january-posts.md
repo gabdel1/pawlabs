@@ -654,7 +654,7 @@ at noon, so those two are for Instagram only. The third is for both.
 
 ## Eight picture posts, 19 to 26 January
 
-Drafted on 2 January for the noon slot, Facebook and Instagram. **Not approved yet.** Pictures come from
+**Approved and scheduled on 2 January** for noon, on Facebook and Instagram. Pictures come from
 `npx tsx scripts/generate-photo-cards.ts`. None of them hints at that week's shadow puzzles.
 
 ### Tue 19 Jan. Pair: Cavalier or King Charles Spaniel

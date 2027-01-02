@@ -26,9 +26,12 @@ Everything listed is scheduled; **free** means nothing is. Details and links are
 | Sat 16 | What worries your dog | free | Name all five, 4 | Name all five, 4 | |
 | Sun 17 | Puppy's adult size | free | Pomeranian shadow (YouTube to come) | Pomeranian shadow | |
 | Mon 18 | Shih Tzu | free | free | free | |
-| Tue 19 | free | free | Miniature Schnauzer shadow (YouTube to come) | Miniature Schnauzer shadow | |
-| Thu 21 | free | free | Pointer shadow (YouTube to come) | Pointer shadow | |
-| Sat 23 | free | free | Komondor shadow (YouTube to come) | Komondor shadow | |
-| Mon 25 | free | free | Pekingese shadow (YouTube to come) | Pekingese shadow | |
-| 20, 22, 24, 26 | free | free | free | free | |
+| Tue 19 | King Charles names | free | Miniature Schnauzer shadow (YouTube to come) | Miniature Schnauzer shadow | |
+| Wed 20 | Too cold? | free | free | free | |
+| Thu 21 | One year old? | free | Pointer shadow (YouTube to come) | Pointer shadow | |
+| Fri 22 | Aussie or Mini | free | free | free | |
+| Sat 23 | Six for a puppy | free | Komondor shadow (YouTube to come) | Komondor shadow | |
+| Sun 24 | 658 miles | free | free | free | |
+| Mon 25 | Boxers and thunder | free | Pekingese shadow (YouTube to come) | Pekingese shadow | |
+| Tue 26 | Beagle at Westminster | free | free | free | |
 | Wed 27 | free | free | Westminster winners | Westminster winners (8 PM) | |
