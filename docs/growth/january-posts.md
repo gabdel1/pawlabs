@@ -1013,7 +1013,8 @@ at noon, so those two are for Instagram only. The third is for both.
 
 ## Seven picture posts, 27 January to 2 February
 
-Drafted on 2 January for the noon slot, Facebook and Instagram. **Not approved yet.** Six are pairs from the
+**Approved on 2 January** for noon, Facebook and Instagram. The first five (27 to 31 January) are scheduled. Meta takes
+posts only 29 days ahead, so 1 and 2 February get scheduled on 4 January. Six are pairs from the
 [lookalike guide](https://pawlabs.org/guides/dog-breeds-that-look-alike), one is for the first day of Westminster.
 Pictures: `npx tsx scripts/generate-photo-cards.ts`. Link visits count as `fb-page`.
 

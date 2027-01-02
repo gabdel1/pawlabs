@@ -34,4 +34,10 @@ Everything listed is scheduled; **free** means nothing is. Details and links are
 | Sun 24 | 658 miles | free | free | free | |
 | Mon 25 | Boxers and thunder | free | Pekingese shadow (YouTube to come) | Pekingese shadow | |
 | Tue 26 | Beagle at Westminster | free | free | free | |
-| Wed 27 | free | free | Westminster winners | Westminster winners (8 PM) | |
+| Wed 27 | Husky or Malamute | free | Westminster winners | Westminster winners (8 PM) | |
+| Thu 28 | Norfolk or Norwich | free | free | free | |
+| Fri 29 | Komondor or Puli | free | free | free | |
+| Sat 30 | Collie or Sheltie | free | free | free | |
+| Sun 31 | Two Irish setters | free | free | free | |
+| Mon 1 Feb | Westminster starts (to schedule on 4 Jan) | free | free | free | |
+| Tue 2 Feb | Vizsla or Wirehaired (to schedule on 4 Jan) | free | free | free | |
