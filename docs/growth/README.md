@@ -15,8 +15,14 @@ December to build link cards. Meta has not documented it. One visitor at most la
 with no source in that time, so people get the answer without clicking. Since the afternoon of
 28 December the card offers what an answer cannot: the one-page plan to print. The report counts
 cards and landings.
-- **Read it on 2 January.** Ten or more landings or sheet downloads: make cards like this for the
-  other pages assistants use. Fewer: leave cards alone and count this as being read, not visited.
+- **Target:** ten or more landings or sheet downloads together from 29 December to 1 January.
+- **Read on 2 January 2027: missed.** The assistant built 1,477 cards in those four days (805, 410,
+  226, 36). One visitor landed on the guide with no source, and that one looks automated. People
+  downloaded the sheet four times, all four from Google through the guide on fireworks fear by breed,
+  none through the card. The report says six downloads because a crawler took both versions.
+- **So being used by the assistant did not bring visitors.** Leave cards alone for the other pages.
+  Few would have gained anyway: the next page it used most, the puppy plan, had 34 cards.
+- **What did work:** a printable sheet linked from a page Google sends people to.
 
 **No daily news section (decided 29 December 2026).** Rewriting other sites' stories every day is what
 Google's spam rules warn about, and AdSense has already refused us for low value content. We publish
