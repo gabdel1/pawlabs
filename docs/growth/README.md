@@ -37,6 +37,18 @@ Google has 235 pages in its index and leaves out 443.
   reapply if Google still sends ten or more people a day without the firework pages.
 - **The report** now leaves out crawlers that pretend to be browsers. Puppy plan downloads fell from 4 to 2.
 
+**Lookalike breeds, 2 January 2027.** Over 28 days, pages about two similar, less common breeds sat on Google's first
+page and got clicks: American Water Spaniel or Boykin (4 clicks from 130 views), Malinois or Tervuren (3 from 188),
+Chihuahua or Papillon (6 from 197). The broad "best dogs for" lists were shown more and clicked less: full-time workers
+1 from 587, teenagers 0 from 430. So:
+- **Built:** [Dog breeds that look alike](https://pawlabs.org/guides/dog-breeds-that-look-alike), 16 pairs with the one
+  thing to check, linked from every two-breed comparison. Goal: 20 visitors from Google by 13 February.
+- **Five new comparisons:** Norfolk or Norwich, Lakeland or Welsh, Ibizan or Pharaoh, American English or Treeing Walker
+  Coonhound, Komondor or Puli. Goal: three of the five with a Google click by 28 February. If they miss it, go back to
+  the automatic job's three a week and write no extra ones.
+- **The queue:** the next 13 pairs for the automatic job are the less common lookalikes.
+- **No more "best dogs for" lists** for growth.
+
 **No daily news section (decided 29 December 2026).** Rewriting other sites' stories every day is what
 Google's spam rules warn about, and AdSense has already refused us for low value content. We publish
 our own figures just before big dog events instead, when people are searching:

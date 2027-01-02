@@ -40,6 +40,15 @@ export const GUIDES: Guide[] = [
     accent: 'var(--color-brand-800)',
   },
   {
+    slug: 'dog-breeds-that-look-alike',
+    title: 'Dog breeds that look alike, and how to tell them apart',
+    shortName: 'Lookalike Breeds',
+    cardBlurb: 'Husky or Malamute? Sixteen pairs side by side, and the one thing to check.',
+    art: 'group-hound',
+    tint: '#f6e3b8',
+    accent: 'var(--color-brand-800)',
+  },
+  {
     slug: 'dog-breeds-a-to-z',
     title: 'Dog breeds by letter, from A to Z',
     shortName: 'Dog Breeds A to Z',

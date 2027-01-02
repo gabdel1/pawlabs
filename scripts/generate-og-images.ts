@@ -192,6 +192,14 @@ const CARDS: CardSpec[] = [
     textWidth: 560,
   },
   {
+    name: 'dog-breeds-that-look-alike',
+    title: 'Dog breeds that look alike',
+    subtitle: 'Husky or Malamute? The one thing to check for 16 pairs.',
+    art: 'group-hound',
+    ground: '#F6E3B8',
+    textWidth: 560,
+  },
+  {
     name: 'dogs-and-fireworks',
     title: 'Dogs and fireworks: what actually helps',
     subtitle: 'What worked for 1,225 owners, and what did not.',

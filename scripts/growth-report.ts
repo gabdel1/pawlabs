@@ -179,6 +179,7 @@ console.log(`Fireworks night:     ${count(downloads, (k) => k === 'fireworks-nig
 console.log(`Storm plan:          ${count(downloads, (k) => k === 'storm-day')} downloads (since 2 January)`);
 console.log(`Google lands on:     ${show(sum((d) => d.googleTo ?? {}, recent.slice(-7).map(([, d]) => d)).slice(0, 8))} (last 7 days)`);
 console.log(`Breeds A to Z:       ${count(sum((d) => d.googleTo ?? {}, all), (k) => k === '/guides/dog-breeds-a-to-z')} of 20 visitors from Google by 2 February`);
+console.log(`Lookalike breeds:    ${count(sum((d) => d.googleTo ?? {}, all), (k) => k === '/guides/dog-breeds-that-look-alike')} of 20 visitors from Google by 13 February`);
 console.log(`Google to a breed:   ${plan.reduce((t, d) => t + d.googleBreed, 0)} visitors; ${plan.reduce((t, d) => t + (d.googleBreedLine ?? 0), 0)} of 40 saw a head-to-head line, ${plan.reduce((t, d) => t + d.googleBreedToCompare, 0)} opened one`);
 const game = Object.fromEntries(sum((d) => d.game ?? {}, all));
 console.log(`Guess the breed:     ${game.rounds ?? 0} of 50 finished rounds, ${game.back ?? 0} of ${game.players ?? 0} players shared or played again (1 in 10 needed); ${game.tried ?? 0} people answered the single question on a breed or comparison page (since 30 December)`);

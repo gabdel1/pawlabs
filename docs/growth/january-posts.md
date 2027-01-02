@@ -1010,3 +1010,222 @@ at noon, so those two are for Instagram only. The third is for both.
 >
 
 > The cords are never brushed.
+
+## Seven picture posts, 27 January to 2 February
+
+Drafted on 2 January for the noon slot, Facebook and Instagram. **Not approved yet.** Six are pairs from the
+[lookalike guide](https://pawlabs.org/guides/dog-breeds-that-look-alike), one is for the first day of Westminster.
+Pictures: `npx tsx scripts/generate-photo-cards.ts`. Link visits count as `fb-page`.
+
+### Wed 27 Jan. Lookalikes: Husky or Malamute
+
+**Facebook**
+
+> Husky or Malamute? Look at the eyes.
+>
+> Blue eyes mean Husky. In a Malamute they are a fault that rules a dog out of the show ring.
+>
+> Brown eyes? Then look at the size. A male Husky weighs 45 to 60 pounds. A male Malamute should be about 85.
+>
+> Which one do people think yours is?
+>
+> Sixteen pairs like this one, side by side: https://pawlabs.org/guides/dog-breeds-that-look-alike?from=fb-page
+
+**Instagram**
+
+> Husky or Malamute? Look at the eyes.
+>
+> Blue eyes mean Husky. In a Malamute they are a fault that rules a dog out of the show ring.
+>
+> Brown eyes? Then look at the size. A male Husky weighs 45 to 60 pounds. A male Malamute should be about 85.
+>
+> Which one do people think yours is?
+>
+> #siberianhusky #alaskanmalamute #husky #malamute #dogsofinstagram
+
+**Picture:** [late-27-husky.jpg](facebook/late-27-husky.jpg)
+
+**Sources**
+
+- AKC standards, linked on the guide: "Blue eyes are a disqualifying fault" (Malamute); "Eyes may be brown or blue in color; one of each or parti-colored are acceptable" (Husky)
+- Weights: same standards, males
+
+### Thu 28 Jan. Lookalikes: Norfolk or Norwich
+
+**Facebook**
+
+> Two little terriers, one letter apart in the ears.
+>
+> Folded ears: Norfolk.
+> Standing up: Norwich.
+>
+> Almost everything else matches: under a foot tall, about 12 pounds, the same wiry coat.
+>
+> Did you know there were two?
+
+**Instagram**
+
+> Two little terriers, one letter apart in the ears.
+>
+> Folded ears: Norfolk.
+> Standing up: Norwich.
+>
+> Almost everything else matches: under a foot tall, about 12 pounds, the same wiry coat.
+>
+> Did you know there were two?
+>
+> #norfolkterrier #norwichterrier #terriersofinstagram #dogbreeds #dogsofinstagram
+
+**Picture:** [late-28-norwich.jpg](facebook/late-28-norwich.jpg)
+
+**Sources**
+
+- https://pawlabs.org/compare/norfolk-terrier-vs-norwich-terrier-comparison: "the Norfolk's are neatly folded, while the Norwich's are erect and pointed"; 9 to 10 inches and 11 to 12 pounds; not over 10 inches and about 12 pounds
+
+### Fri 29 Jan. Lookalikes: Komondor or Puli
+
+**Facebook**
+
+> Two Hungarian dogs, one hairstyle.
+>
+> Left: the Komondor. Always white, and 80 pounds or more. It guards the flock.
+> Right: the Puli. Often black, and 25 to 35 pounds. It herds the flock.
+>
+> Komondor cords are never brushed. They are split by hand, and then the whole dog has to dry.
+>
+> Would you take on that bath day?
+
+**Instagram**
+
+> Two Hungarian dogs, one hairstyle.
+>
+> Left: the Komondor. Always white, and 80 pounds or more. It guards the flock.
+> Right: the Puli. Often black, and 25 to 35 pounds. It herds the flock.
+>
+> Komondor cords are never brushed. They are split by hand, and then the whole dog has to dry.
+>
+> Would you take on that bath day?
+>
+> #komondor #puli #dogbreeds #dogfacts #dogsofinstagram
+
+**Picture:** [late-29-puli.jpg](facebook/late-29-puli.jpg)
+
+**Sources**
+
+- https://pawlabs.org/compare/komondor-vs-puli-comparison: "a flock guardian, not a herder"; "The cords are never brushed"; "must be dried thoroughly"; 80 to 135 and 25 to 35 pounds
+- Hungary: both breed profiles
+
+### Sat 30 Jan. Lookalikes: Collie or Sheltie
+
+**Facebook**
+
+> Is that a Collie or a Sheltie?
+>
+> In a photo it can be hard to say. In the park it's easy: a Collie stands 22 to 26 inches tall, a Sheltie about 14.
+>
+> If you have a Sheltie, how often do you hear "Look, a mini Lassie"?
+
+**Instagram**
+
+> Is that a Collie or a Sheltie?
+>
+> In a photo it can be hard to say. In the park it's easy: a Collie stands 22 to 26 inches tall, a Sheltie about 14.
+>
+> If you have a Sheltie, how often do you hear "Look, a mini Lassie"?
+>
+> #sheltie #shetlandsheepdog #roughcollie #collie #dogsofinstagram
+
+**Picture:** [late-30-sheltie.jpg](facebook/late-30-sheltie.jpg)
+
+**Sources**
+
+- Heights: Collie profile, 22 to 26 inches; Royal Kennel Club Sheltie standard, 14½ inches for dogs and 14 for bitches
+
+### Sun 31 Jan. Lookalikes: two Irish setters
+
+**Facebook**
+
+> Ireland has two setters.
+>
+> Left: the Irish Setter, red all over.
+> Right: the Irish Red and White Setter, a white dog with red patches.
+>
+> They are two separate breeds.
+>
+> Had you ever met the one on the right?
+
+**Instagram**
+
+> Ireland has two setters.
+>
+> Left: the Irish Setter, red all over.
+> Right: the Irish Red and White Setter, a white dog with red patches.
+>
+> They are two separate breeds.
+>
+> Had you ever met the one on the right?
+>
+> #irishsetter #irishredandwhitesetter #setter #gundog #dogsofinstagram
+
+**Picture:** [late-31-setter.jpg](facebook/late-31-setter.jpg)
+
+**Sources**
+
+- Irish Setter profile: "The only colour is mahogany or rich chestnut red"
+- Irish Red and White Setter profile: "a coat of vivid red islands on a sea of pearl white"
+
+### Mon 1 Feb. Westminster starts
+
+**Facebook**
+
+> Westminster starts today, and no breed has won Best in Show more often than this one.
+>
+> The Wire Fox Terrier has 15 wins, from 1915 to 2019. Poodles have 11 across their three sizes, and the Scottish Terrier has eight.
+>
+> Who are you cheering for?
+>
+> Has your breed won? Every winner is here: https://pawlabs.org/guides/westminster-winners-by-breed?from=fb-page
+
+**Instagram**
+
+> Westminster starts today, and no breed has won Best in Show more often than this one.
+>
+> The Wire Fox Terrier has 15 wins, from 1915 to 2019. Poodles have 11 across their three sizes, and the Scottish Terrier has eight.
+>
+> Who are you cheering for?
+>
+> #westminsterdogshow #wirefoxterrier #bestinshow #dogshow #dogsofinstagram
+
+**Picture:** [feb-01-wire-fox.jpg](facebook/feb-01-wire-fox.jpg)
+
+**Sources**
+
+- https://pawlabs.org/guides/westminster-winners-by-breed: "The Wire Fox Terrier, with 15 Best in Show wins from 1915 to 2019. Poodles have 11 across their three sizes, and the Scottish Terrier has eight."
+
+### Tue 2 Feb. Lookalikes: Vizsla or Wirehaired Vizsla
+
+**Facebook**
+
+> Same colour, same build. One of them has a beard.
+>
+> Left: the Vizsla.
+> Right: the Wirehaired Vizsla, with a dense, wiry coat and shaggy eyebrows. It is a breed of its own, a shade taller and a bit heavier.
+>
+> Beard or no beard?
+
+**Instagram**
+
+> Same colour, same build. One of them has a beard.
+>
+> Left: the Vizsla.
+> Right: the Wirehaired Vizsla, with a dense, wiry coat and shaggy eyebrows. It is a breed of its own, a shade taller and a bit heavier.
+>
+> Beard or no beard?
+>
+> #vizsla #wirehairedvizsla #vizslasofinstagram #dogbreeds #dogsofinstagram
+
+**Picture:** [feb-02-vizsla.jpg](facebook/feb-02-vizsla.jpg)
+
+**Sources**
+
+- Wirehaired Vizsla profile: "close relatives of the Vizsla but a separate breed, distinguished by a dense, wiry coat with a shaggy beard and eyebrows"; "a shade taller and a bit heavier"

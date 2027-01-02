@@ -60,6 +60,7 @@ const STATIC_ROUTES: Record<string, string> = {
   '/donate': 'src/pages/donate.astro',
   '/tools': 'src/pages/tools/index.astro',
   '/guides': 'src/pages/guides/index.astro',
+  '/guides/dog-breeds-that-look-alike': 'src/pages/guides/dog-breeds-that-look-alike.astro',
   '/guides/dog-breeds-a-to-z': 'src/pages/guides/dog-breeds-a-to-z.astro',
   '/guides/puppy-first-year-plan': 'src/pages/guides/puppy-first-year-plan.astro',
   '/guides/most-popular-dog-breeds-by-year': 'src/pages/guides/most-popular-dog-breeds-by-year.astro',

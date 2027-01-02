@@ -216,6 +216,12 @@ const breadcrumbs = [
       <!-- Daily shadow game -->
       <div class="mb-12"><ShadowQuestion source="compare" /></div>
 
+      {linkedBreeds.length === 2 && (
+        <p class="mb-12 text-ink">
+          More breeds people mix up: <a href="/guides/dog-breeds-that-look-alike" class="font-bold text-brand-700 underline underline-offset-4 hover:text-brand-900">lookalike pairs, and the one thing to check</a>.
+        </p>
+      )}
+
       <!-- Breeds in this comparison -->
       {linkedBreeds.length > 0 && (
         <section class="mb-12 reveal">

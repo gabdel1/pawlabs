@@ -1,7 +1,7 @@
 /**
  * Photo cards for noon picture posts: one or two dogs, a headline and a line below.
  *
- *   npx tsx scripts/generate-photo-cards.ts
+ *   npx tsx scripts/generate-photo-cards.ts [--only=<part of a file name>]
  *
  * Writes docs/growth/facebook/late-*.jpg (1080x1200, fits Facebook and Instagram).
  * The words and their sources are in docs/growth/january-posts.md. CMS photos carry
@@ -15,7 +15,7 @@ const W = 1080;
 const H = 1200;
 const X = 64;
 
-interface Card { file: string; photos?: string[]; art?: string; ground?: string; title: string[]; sub: string[]; ticks?: string[]; labels?: string[] }
+interface Card { file: string; photos?: string[]; art?: string; ground?: string; title: string[]; sub: string[]; ticks?: string[]; labels?: string[]; whole?: boolean }
 const CARDS: Card[] = [
   { file: 'late-19-king-charles', photos: ['cavalier-king-charles-spaniel', 'english-toy-spaniel'], labels: ['Cavalier', 'King Charles'], title: ['Two King Charles', 'names, two dogs'], sub: ['Left: the Cavalier, longer in the nose.', 'Right: the King Charles, or English Toy Spaniel.'] },
   { file: 'late-20-too-cold', photos: ['dachshund'], title: ['Is your dog too cold?'], sub: ['Look for a tucked tail, a hunched back or a lifted', 'paw. Then head home.'] },
@@ -25,22 +25,34 @@ const CARDS: Card[] = [
   { file: 'late-24-nome', photos: ['siberian-husky'], title: ['658 miles in five', 'and a half days'], sub: ['The 1925 sled relay that took medicine to Nome, Alaska.'] },
   { file: 'late-25-boxer', photos: ['boxer'], title: ['Most Boxers shrug', 'off thunder'], sub: ['Often afraid: 11 of 151, against one in six of all dogs.', 'Salonen et al. 2020, owners’ answers, Finland.'] },
   { file: 'late-26-beagle', photos: ['beagle'], title: ['Has a Beagle ever', 'won Westminster?'], sub: ['Twice: 2008 and 2015. The next show is on 1 and 2 February.'] },
+  { file: 'late-27-husky', whole: true, photos: ['siberian-husky', 'alaskan-malamute'], labels: ['Husky', 'Malamute'], title: ['Husky or', 'Malamute?'], sub: ['Look at the eyes. Blue means Husky.', 'Brown? Then check the size.'] },
+  { file: 'late-28-norwich', whole: true, photos: ['norfolk-terrier', 'norwich-terrier'], labels: ['Norfolk', 'Norwich'], title: ['Norfolk or', 'Norwich?'], sub: ['Look at the ears.', 'Folded: Norfolk. Standing up: Norwich.'] },
+  { file: 'late-29-puli', whole: true, photos: ['komondor', 'puli'], labels: ['80 lb or more', '25 to 35 lb'], title: ['Two dogs in', 'dreadlocks'], sub: ['Left: the Komondor, always white.', 'Right: the Puli, often black.'] },
+  { file: 'late-30-sheltie', whole: true, photos: ['collie', 'shetland-sheepdog'], labels: ['50 to 75 lb', '15 to 25 lb'], title: ['Collie or', 'Sheltie?'], sub: ['In a photo, it is hard to tell.', 'Side by side, one is far smaller.'] },
+  { file: 'late-31-setter', whole: true, photos: ['irish-setter', 'irish-red-and-white-setter'], labels: ['Irish Setter', 'Red and White'], title: ['Two Irish setters,', 'two breeds'], sub: ['Left: red all over.', 'Right: white, with red patches.'] },
+  { file: 'feb-01-wire-fox', photos: ['wire-fox-terrier'], title: ['Nobody has won more', 'than this one'], sub: ['Wire Fox Terriers have won Westminster 15 times.', 'This year’s show is on today and tomorrow.'] },
+  { file: 'feb-02-vizsla', whole: true, photos: ['vizsla', 'wirehaired-vizsla'], labels: ['Vizsla', 'Wirehaired'], title: ['One has', 'a beard'], sub: ['They are two separate breeds.', 'The face gives it away.'] },
 ];
 
 const line = (x: number, y: number, s: string, size: number, weight: number, fill: string) =>
   `<text x="${x}" y="${y}" font-size="${size}" font-weight="${weight}" fill="${fill}">${xml(s)}</text>`;
 
-for (const c of CARDS) {
+/** Breeds whose current photo has another file name. */
+const PHOTOS: Record<string, string> = { 'wire-fox-terrier': 'wire-fox-terrier-photo-2.jpg' };
+
+const only = process.argv.find((a) => a.startsWith('--only='))?.slice(7);
+for (const c of CARDS.filter((x) => !only || x.file.includes(only))) {
   // A pair is shown nearly whole, so that the logo in each photo's top right corner stays whole too.
   const pair = c.photos?.length === 2;
-  const PHOTO = pair ? 600 : 800;
+  // `whole` shows the full square photos, for dogs whose nose reaches the edge.
+  const PHOTO = c.whole ? 536 : pair ? 600 : 800;
   const layers: import('sharp').OverlayOptions[] = [];
   const dark = '#0F3529';
   let svg = '';
   if (c.photos) {
     const w = Math.round((W - (c.photos.length - 1) * 8) / c.photos.length);
     for (const [i, slug] of c.photos.entries()) {
-      const img = sharp(path.join(ROOT, 'public/media', `${slug}-photo.jpg`)).resize({ height: c.photos.length > 1 ? PHOTO : undefined, width: c.photos.length > 1 ? undefined : W });
+      const img = sharp(path.join(ROOT, 'public/media', PHOTOS[slug] ?? `${slug}-photo.jpg`)).resize({ height: c.photos.length > 1 ? PHOTO : undefined, width: c.photos.length > 1 ? undefined : W });
       const buf = await img.toBuffer({ resolveWithObject: true });
       const left = pair ? buf.info.width - w : 0;
       layers.push({ input: await sharp(buf.data).extract({ left, top: 0, width: w, height: PHOTO }).toBuffer(), left: i * (w + 8), top: 0 });
