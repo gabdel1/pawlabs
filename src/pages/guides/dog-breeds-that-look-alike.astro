@@ -6,7 +6,7 @@
  * page that gathers them.
  *
  * Every sign comes from our sourced breed profiles, except Husky or Malamute,
- * Collie or Sheltie and Greyhound or Whippet: breed standards in the sources
+ * Collie or Sheltie, Greyhound or Whippet and the two water dogs: breed standards in the sources
  * list, read on 2 January 2027. Sizes come from the profiles at build time.
  * A pair links to its comparison as soon as one is published.
  */
@@ -32,6 +32,8 @@ const GROUPS = [
       { label: 'Husky or Malamute', a: 'siberian-husky', b: 'alaskan-malamute', look: 'The eyes', tell: 'Blue eyes mean Husky: they are a disqualifying fault in a Malamute. Huskies can have brown eyes too, so check the size next. The Malamute is much heavier.' },
       { label: 'Cardigan or Pembroke', a: 'cardigan-welsh-corgi', b: 'pembroke-welsh-corgi', look: 'The tail', tell: 'The Cardigan has a long, brushy tail. The Pembroke’s is usually docked in America, though in Britain it may be left natural. Blue merle or brindle means Cardigan.' },
       { label: 'Vizsla or Wirehaired', a: 'vizsla', b: 'wirehaired-vizsla', look: 'The face', tell: 'A beard and shaggy eyebrows mean Wirehaired. It is a separate breed, not a rough-coated Vizsla.' },
+      { label: 'Portuguese or Spanish Water Dog', a: 'portuguese-water-dog', b: 'spanish-water-dog', look: 'The tail', tell: 'An alert Portuguese Water Dog curls its tail into a ring over its back. The Spanish carries a lower tail, often a short one, and its woolly coat turns into cords when it grows.' },
+      { label: 'Shorthaired or Wirehaired Pointer', a: 'german-shorthaired-pointer', b: 'german-wirehaired-pointer', look: 'The face', tell: 'A beard and shaggy brows mean Wirehaired. The Shorthaired has a short coat from nose to tail.' },
     ],
   },
   {
@@ -46,6 +48,10 @@ const GROUPS = [
       { label: 'English or Welsh Springer', a: 'english-springer-spaniel', b: 'welsh-springer-spaniel', look: 'The colour', tell: 'A Welsh Springer is always red and white. It is also a little smaller than the English.' },
       { label: 'Water Spaniel or Boykin', a: 'american-water-spaniel', b: 'boykin-spaniel', look: 'The coat', tell: 'Tight waves or curls point to the American Water Spaniel, a flat or slightly wavy coat to the Boykin. Some Boykins are curly, so this one fools people.' },
       { label: 'Malinois or Tervuren', a: 'belgian-malinois', b: 'belgian-tervuren', look: 'The coat', tell: 'Same height, same colours, different coat. The Malinois is short-haired and the Tervuren is long-haired.' },
+      { label: 'Tervuren or Groenendael', a: 'belgian-tervuren', b: 'belgian-sheepdog', look: 'The colour', tell: 'The Belgian Sheepdog, or Groenendael, is black. The Tervuren has the same long coat in fawn to mahogany, with black tips and a black mask.' },
+      { label: 'Airedale or Irish Terrier', a: 'airedale-terrier', b: 'irish-terrier', look: 'The colour', tell: 'The Airedale is tan with a black or dark grizzle saddle. The Irish Terrier is red or wheaten all over, and about half the weight.' },
+      { label: 'Flat-Coat or Golden', a: 'flat-coated-retriever', b: 'golden-retriever', look: 'The colour', tell: 'Seen a black Golden Retriever? It was probably a Flat-Coat, which is always solid black or solid liver. A Golden is some shade of gold or cream.' },
+      { label: 'Redbone or Ridgeback', a: 'redbone-coonhound', b: 'rhodesian-ridgeback', look: 'The back', tell: 'A strip of hair growing the wrong way along the spine means Rhodesian Ridgeback. A Redbone is red too, but has no ridge.' },
     ],
   },
   {
@@ -90,6 +96,10 @@ const faqs = [
   {
     question: 'How do you tell a Norfolk Terrier from a Norwich Terrier?',
     answer: 'By the ears. The Norfolk’s fold over, and the Norwich’s stand up. The two are close cousins of almost the same size.',
+  },
+  {
+    question: 'How do you tell a long-haired Chihuahua from a Papillon?',
+    answer: 'Start with the colour. A Papillon is white with coloured patches, so a dog of one colour points to a Chihuahua. The Papillon’s ears are also heavily fringed, like butterfly wings, and the Chihuahua has a rounder, apple-shaped head.',
   },
   {
     question: 'Which dog looks like a small Collie?',
@@ -184,7 +194,7 @@ const jsonLd = JSON.stringify({
         <h2 id="sources">Sources</h2>
         <ul>
           <li>American Kennel Club: <a href="https://www.akc.org/dog-breeds/alaskan-malamute/" rel="noopener">Alaskan Malamute</a> and <a href="https://www.akc.org/dog-breeds/siberian-husky/" rel="noopener">Siberian Husky</a>, with their breed standards</li>
-          <li>The Royal Kennel Club: breed standards for the <a href="https://www.royalkennelclub.com/breed-standards/pastoral/collie-rough/" rel="noopener">Rough Collie</a>, <a href="https://www.royalkennelclub.com/breed-standards/pastoral/shetland-sheepdog/" rel="noopener">Shetland Sheepdog</a>, <a href="https://www.royalkennelclub.com/breed-standards/hound/greyhound/" rel="noopener">Greyhound</a> and <a href="https://www.royalkennelclub.com/breed-standards/hound/whippet/" rel="noopener">Whippet</a></li>
+          <li>The Royal Kennel Club: breed standards for the <a href="https://www.royalkennelclub.com/breed-standards/pastoral/collie-rough/" rel="noopener">Rough Collie</a>, <a href="https://www.royalkennelclub.com/breed-standards/pastoral/shetland-sheepdog/" rel="noopener">Shetland Sheepdog</a>, <a href="https://www.royalkennelclub.com/breed-standards/working/portuguese-water-dog/" rel="noopener">Portuguese Water Dog</a>, <a href="https://www.royalkennelclub.com/breed-standards/gundog/spanish-water-dog/" rel="noopener">Spanish Water Dog</a>, <a href="https://www.royalkennelclub.com/breed-standards/toy/chihuahua-long-coat/" rel="noopener">long-coated Chihuahua</a>, <a href="https://www.royalkennelclub.com/breed-standards/toy/papillon/" rel="noopener">Papillon</a>, <a href="https://www.royalkennelclub.com/breed-standards/hound/greyhound/" rel="noopener">Greyhound</a> and <a href="https://www.royalkennelclub.com/breed-standards/hound/whippet/" rel="noopener">Whippet</a></li>
           <li>For the other pairs, the sources are listed on each breed’s profile.</li>
         </ul>
         <p>

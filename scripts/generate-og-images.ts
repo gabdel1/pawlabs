@@ -194,7 +194,7 @@ const CARDS: CardSpec[] = [
   {
     name: 'dog-breeds-that-look-alike',
     title: 'Dog breeds that look alike',
-    subtitle: 'Husky or Malamute? The one thing to check for 16 pairs.',
+    subtitle: 'Husky or Malamute? The one thing to check for each pair.',
     art: 'group-hound',
     ground: '#F6E3B8',
     textWidth: 560,

@@ -43,7 +43,7 @@ export const GUIDES: Guide[] = [
     slug: 'dog-breeds-that-look-alike',
     title: 'Dog breeds that look alike, and how to tell them apart',
     shortName: 'Lookalike Breeds',
-    cardBlurb: 'Husky or Malamute? Sixteen pairs side by side, and the one thing to check.',
+    cardBlurb: 'Husky or Malamute? Pairs side by side, with the one thing to check for each.',
     art: 'group-hound',
     tint: '#f6e3b8',
     accent: 'var(--color-brand-800)',
