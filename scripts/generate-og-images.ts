@@ -184,6 +184,14 @@ const CARDS: CardSpec[] = [
     textWidth: 540,
   },
   {
+    name: 'dog-breeds-a-to-z',
+    title: 'Dog breeds by letter, from A to Z',
+    subtitle: 'X is for Xoloitzcuintli. What about Q, U and Z?',
+    art: 'group-toy',
+    ground: '#CDEFE0',
+    textWidth: 560,
+  },
+  {
     name: 'dogs-and-fireworks',
     title: 'Dogs and fireworks: what actually helps',
     subtitle: 'What worked for 1,225 owners, and what did not.',

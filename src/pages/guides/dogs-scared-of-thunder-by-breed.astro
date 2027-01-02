@@ -11,6 +11,7 @@ import Layout from '../../layouts/Layout.astro';
 import Nav from '../../components/Nav.astro';
 import Footer from '../../components/Footer.astro';
 import PageStage from '../../components/PageStage.astro';
+import FireworksSheet from '../../components/FireworksSheet.astro';
 import FearTable from '../../components/FearTable.astro';
 import NoiseCardPicker from '../../components/NoiseCardPicker.astro';
 import { SITE_URL } from '../../lib/seo';
@@ -124,6 +125,13 @@ const jsonLd = JSON.stringify({
           <li><strong>If your dog panics in storms,</strong> see a vet before storm season. There are medicines with evidence behind them, and recordings of thunder are rarely enough.</li>
         </ul>
 
+        <h2 id="print">A storm plan to print</h2>
+        <p>
+          One page for the fridge: what to do before storm season, when a storm is on the way and when it
+          thunders, with a storm diary to show your vet. It is free, with no sign-up.
+        </p>
+        <FireworksSheet sheet="storm-day" />
+
         <NoiseCardPicker />
 
         <h2 id="table">All 75, ranked</h2>
@@ -188,6 +196,7 @@ const jsonLd = JSON.stringify({
           <li><strong>Cover the noise and the flashes</strong> with music or white noise and closed curtains.</li>
           <li><strong>Comfort your dog if it wants comfort.</strong> A trainer quoted by the American Kennel Club suggests a soothing voice and long, calm strokes.</li>
           <li><strong>Never punish</strong> whining, chewing or other damage done in fear.</li>
+          <li><strong>Keep your dog on a lead outside,</strong> and its tag and microchip details up to date. Frightened dogs bolt, as the <a href="/guides/dogs-and-fireworks">fireworks guide</a> explains.</li>
         </ul>
 
         <h2 id="treatment">What the studies found</h2>

@@ -1,14 +1,16 @@
 /**
- * Draws the one-page fireworks night sheet as a PDF, in A4 and US Letter.
+ * Draws the one-page fireworks night sheet, or the storm plan, as a PDF in A4 and US Letter.
  *
- *   npx tsx scripts/generate-fireworks-sheet.ts [--pin]
+ *   npx tsx scripts/generate-fireworks-sheet.ts [--storm] [--pin | --preview]
+ *
+ * --preview draws the small picture of the sheet shown beside the download (storm only).
  *
  * --pin draws only public/pins/fireworks-night.jpg (1000x1500, for Pinterest), from the
  * same page, so the two cannot differ.
  *
  * Not part of prebuild: it needs headless Chromium (CHROME_BIN, and CHROME_LIBS where
- * system libraries are missing). Every line is advice from /guides/dogs-and-fireworks,
- * so change that page first, then this, and commit the files in public/downloads.
+ * system libraries are missing). Every line is advice from /guides/dogs-and-fireworks or
+ * /guides/dogs-scared-of-thunder-by-breed, so change that page first, then this, and commit the files in public/downloads.
  */
 import fs from 'node:fs';
 import os from 'node:os';
@@ -28,7 +30,9 @@ const logo = (tone: 'colour' | 'white', h: number, id: string) =>
 const list = (kind: string, items: string[]) => `<ul class="${kind}">${items.map((i) => `<li>${i}</li>`).join('')}</ul>`;
 const line = (label: string) => `<div class="line"><span>${label}</span></div>`;
 
-const body = `<section class="page">
+const STORM = process.argv.includes('--storm');
+
+const fireworks = `<section class="page">
 <header><div><h1>Fireworks night</h1><p>A plan for my dog, to print and stick on the fridge</p></div>${logo('white', 11, 'top')}</header>
 <div class="who">${['My dog', 'Vet and phone', 'Night vet and phone', 'Medicine and time'].map(line).join('')}</div>
 <main>
@@ -69,6 +73,47 @@ const body = `<section class="page">
 <footer><p>From advice by the PDSA, Dogs Trust and the American Kennel Club, and a survey of 1,225 owners (Riemer, 2020). Sources at <b>pawlabs.org/guides/dogs-and-fireworks</b>. General guidance, not veterinary advice. Free to print and share.</p></footer>
 </section>`;
 
+const storm = `<section class="page">
+<header><div><h1>Storm plan</h1><p>For my dog, to print and stick on the fridge</p></div>${logo('white', 11, 'top')}</header>
+<div class="who">${['My dog', 'Vet and phone', 'Safe place', 'Medicine and time'].map(line).join('')}</div>
+<main>
+<div>
+  <section class="b0"><h2>Before storm season</h2>${list('ticks', [
+    'See the vet if your dog panics in storms. The medicines that help need a prescription.',
+    'Choose the safe place now: a crate, cupboard or room without windows that your dog already likes.',
+    'Check the collar tag and microchip details are up to date. Frightened dogs bolt.',
+  ])}</section>
+  <section class="b3"><h2>Please don’t</h2>${list('dots', [
+    'Punish whining, chewing or an accident.',
+    'Shut your dog in somewhere it does not like.',
+    'Count on a storm recording or a snug vest alone.',
+    'Give human medicine, or another pet’s.',
+  ])}</section>
+</div>
+<div>
+  <section class="b1"><h2>Storm on the way</h2>${list('ticks', [
+    'Give any prescribed medicine when the label says.',
+    'Go to the safe place before the thunder starts.',
+    'Close the curtains to hide the flashes.',
+    'Put music or white noise on.',
+  ])}</section>
+  <section class="b2"><h2>When it thunders</h2>${list('dots', [
+    'Let your dog go where it feels safe.',
+    '<b>If it wants comfort, give it:</b> a soothing voice and long, calm strokes.',
+    'If it wants to hide, let it.',
+    'If you must go out, keep your dog on the lead.',
+  ])}</section>
+</div>
+</main>
+<section class="log diary"><h2>Storm diary <span>Fill this in and show your vet</span></h2>
+  <table><tr><th>Date</th><th>What my dog did</th><th>What helped</th><th>Calm again by</th></tr>${'<tr><td></td><td></td><td></td><td></td></tr>'.repeat(5)}</table></section>
+<footer><p>From advice by the Merck Veterinary Manual, the American Kennel Club, the PDSA and Dogs Trust, and published storm studies. Sources at <b>pawlabs.org/guides/dogs-scared-of-thunder-by-breed</b>. General guidance, not veterinary advice. Free to print and share.</p></footer>
+</section>`;
+
+const body = STORM ? storm : fireworks;
+const NAME = STORM ? 'storm-day' : 'fireworks-night';
+const DOC_TITLE = STORM ? 'Storm plan: one page for a dog scared of thunder, from PawLabs' : 'Fireworks night: a one-page plan for your dog, from PawLabs';
+
 /** Letter is 18 mm shorter than A4, so its rows sit closer together. */
 const css = (w: number, h: number, tight = h < 290) => `
 @font-face{font-family:Outfit;src:url(${url('public/fonts/outfit-latin.woff2')});font-weight:300 900}
@@ -106,6 +151,10 @@ li:last-child{margin-bottom:0}
 .signs span{position:relative;padding-left:7mm;font-size:10pt}
 .signs span:before{content:"";position:absolute;left:0;top:.2mm;width:4.2mm;height:4.2mm;border:.4mm solid #1F7A5A;border-radius:.9mm}
 .lines{display:grid;grid-template-columns:1.6fr 1fr;gap:9mm}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+th{text-align:left;font-size:9.5pt;color:#18503E;padding-bottom:1mm}
+td{height:${tight ? 7.5 : 7.3}mm;border:.3mm solid #b9d3c8}
+th:nth-child(1){width:15%}th:nth-child(4){width:18%}
 footer{display:flex;align-items:center;gap:8mm;padding:4mm 15mm ${tight ? 7 : 9}mm;font-size:8pt;line-height:1.4;color:#46544e}
 footer b{color:#18503E}
 `;
@@ -120,7 +169,7 @@ body{width:1000px;height:1500px;overflow:hidden}
 .sheet{position:absolute;left:70px;top:340px;transform-origin:0 0;transform:scale(${860 / ((210 / 25.4) * 96)});box-shadow:0 6px 40px rgba(0,0,0,.45);background:#fff}
 .band{position:absolute;left:0;right:0;bottom:0;height:118px;background:#18503E;display:flex;align-items:center;justify-content:space-between;padding:0 64px;color:#fff;font-size:36px;font-weight:600}
 `;
-const pin = `<div class="pin"><h3>Fireworks night:<br>a plan for your dog</h3><p>Free one-page sheet to print. No sign-up.</p>
+const pin = `<div class="pin"><h3>${STORM ? 'Scared of thunder?' : 'Fireworks night:'}<br>${STORM ? 'A storm plan to print' : 'a plan for your dog'}</h3><p>Free one-page sheet to print. No sign-up.</p>
 <div class="sheet">${body}</div><div class="band">${logo('white', 15, 'band')}<span>pawlabs.org</span></div></div>`;
 
 const out = path.join(ROOT, 'public/downloads');
@@ -128,7 +177,7 @@ const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'fireworks-sheet-'));
 
 function print(name: string, style: string, content: string, flags: string[]) {
   const html = path.join(tmp, `${name}.html`);
-  fs.writeFileSync(html, `<!doctype html><html lang="en"><meta charset="utf-8"><title>Fireworks night: a one-page plan for your dog, from PawLabs</title><style>${style}</style><body>${content}</body></html>`);
+  fs.writeFileSync(html, `<!doctype html><html lang="en"><meta charset="utf-8"><title>${DOC_TITLE}</title><style>${style}</style><body>${content}</body></html>`);
   execFileSync(chrome!, ['--no-sandbox', '--disable-gpu', '--allow-file-access-from-files', '--virtual-time-budget=4000', ...flags, pathToFileURL(html).href], {
     stdio: 'pipe',
     env: { ...process.env, ...(process.env.CHROME_LIBS ? { LD_LIBRARY_PATH: process.env.CHROME_LIBS } : {}) },
@@ -139,12 +188,16 @@ try {
   if (process.argv.includes('--pin')) {
     const png = path.join(tmp, 'pin.png');
     print('pin', pinCss, pin, ['--window-size=1000,1500', '--hide-scrollbars', `--screenshot=${png}`]);
-    const file = path.join(ROOT, 'public/pins/fireworks-night.jpg');
+    const file = path.join(ROOT, `public/pins/${NAME}.jpg`);
     await sharp(png).jpeg({ quality: 86, mozjpeg: true, chromaSubsampling: '4:4:4' }).toFile(file);
     console.log(`[fireworks-sheet] ${path.basename(file)}: ${Math.round(fs.statSync(file).size / 1024)} KB`);
+  } else if (process.argv.includes('--preview')) {
+    const png = path.join(tmp, 'preview.png');
+    print('preview', css(210, 297), body, ['--window-size=794,1123', '--force-device-scale-factor=2', '--hide-scrollbars', `--screenshot=${png}`]);
+    await sharp(png).resize(480, 679, { fit: 'cover', position: 'top' }).webp({ quality: 82 }).toFile(path.join(out, `${NAME}-preview.webp`));
   } else {
     for (const [size, w, h] of [['a4', 210, 297], ['letter', 215.9, 279.4]] as const) {
-      const file = path.join(out, `pawlabs-fireworks-night-${size}.pdf`);
+      const file = path.join(out, `pawlabs-${NAME}-${size}.pdf`);
       print(size, css(w, h), body, ['--no-pdf-header-footer', `--print-to-pdf=${file}`]);
       console.log(`[fireworks-sheet] ${path.basename(file)}: ${Math.round(fs.statSync(file).size / 1024)} KB`);
     }

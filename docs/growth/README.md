@@ -24,6 +24,19 @@ cards and landings.
   Few would have gained anyway: the next page it used most, the puppy plan, had 34 cards.
 - **What did work:** a printable sheet linked from a page Google sends people to.
 
+**Search review, 2 January 2027.** Google clicks went from a handful a day to about 30 on 31 December. Most came
+from two places: firework searches, where the breed table is shown around second, and the Xoloitzcuintli profile,
+shown first for word-game searches such as "animal starting with x". Firework traffic will fall away now.
+Google has 235 pages in its index and leaves out 443.
+- **Built for it:** [Dog breeds A to Z](https://pawlabs.org/guides/dog-breeds-a-to-z). Goal: 20 visitors from
+  Google by 2 February. Fewer: make no more pages for word games.
+- **A storm plan to print** on the thunder guide, because four of the first fireworks sheets went to people
+  Google had sent to the breed table. Goal: 10 downloads by 30 April, as storms are rare in January.
+- **Winning breeds' profiles** now link to the Westminster page.
+- **AdSense: do not reapply yet.** Two good days around New Year prove nothing. Look again in mid-February, and
+  reapply if Google still sends ten or more people a day without the firework pages.
+- **The report** now leaves out crawlers that pretend to be browsers. Puppy plan downloads fell from 4 to 2.
+
 **No daily news section (decided 29 December 2026).** Rewriting other sites' stories every day is what
 Google's spam rules warn about, and AdSense has already refused us for low value content. We publish
 our own figures just before big dog events instead, when people are searching:
@@ -31,8 +44,13 @@ our own figures just before big dog events instead, when people are searching:
 | Event | Date | Our page |
 |---|---|---|
 | Westminster | 30 January to 2 February 2027 | [Which breeds win](https://pawlabs.org/guides/westminster-winners-by-breed), live 29 December |
-| Crufts | 4 to 7 March 2027 | To decide by mid-February, if winners and registrations can be matched |
+| Crufts | 4 to 7 March 2027 | No page, decided 2 January: see below |
 | American Kennel Club ranking | About mid-March 2027 | Update the most popular breeds page the same day |
+
+**Crufts.** Winners and registrations can be matched for all 46 winning breeds, but only with registrations
+from 2016 on, and the Kennel Club's [terms](https://www.royalkennelclub.com/policies/terms-and-conditions/) bar
+republishing its figures or using them commercially without permission. A list of winners alone is already on
+the Crufts site. Build it only if the Kennel Club says yes in writing.
 
 After Westminster: add the winner and its rank to `scripts/build-westminster.py`, run it, and reread
 the page's sentences. Goal: 50 visits to the page between 25 January and 5 February. Fewer means the

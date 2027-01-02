@@ -9,6 +9,7 @@ import QuizPromo from '../../components/QuizPromo.astro';
 import ShadowQuestion from '../../components/ShadowQuestion.astro';
 import BreedIdQuick from '../../components/BreedIdQuick.astro';
 import NoiseFearBox from '../../components/NoiseFearBox.astro';
+import WestminsterLine from '../../components/WestminsterLine.astro';
 import AuthorByline from '../../components/AuthorByline.astro';
 import Footer from '../../components/Footer.astro';
 import { getBreeds, getBreedBySlug, getComparisons, getMediaUrl, comparisonBreedIds, comparisonDate, BREED_GROUP_LABELS, SIZE_LABELS, PET_TYPE_LABELS, TRAIT_LABELS } from '../../lib/payload';
@@ -409,6 +410,8 @@ const ANXIETY_STUDY_BREEDS = new Set([
 
           <!-- Fear of fireworks and thunder, for breeds in the Finnish survey, with its shareable picture -->
           <NoiseFearBox slug={breed.slug} name={breed.name} />
+
+          <WestminsterLine slug={breed.slug} name={breed.name} />
 
           <!-- Puppy weights — the adult range above run through the puppy calculator's curves -->
           {growth && (

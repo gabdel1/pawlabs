@@ -652,6 +652,279 @@ at noon, so those two are for Instagram only. The third is for both.
 
 - Four hours: "The RSPCA recommends no more than four hours, and much less for puppies." https://pawlabs.org/compare/best-dogs-for-full-time-workers
 
+## Eight picture posts, 19 to 26 January
+
+Drafted on 2 January for the noon slot, Facebook and Instagram. **Not approved yet.** Pictures come from
+`npx tsx scripts/generate-photo-cards.ts`. None of them hints at that week's shadow puzzles.
+
+### Tue 19 Jan. Pair: Cavalier or King Charles Spaniel
+
+**Facebook**
+
+> One of these is a King Charles Spaniel. The other is a Cavalier King Charles Spaniel. Look at the nose.
+>
+> Left: the Cavalier, with the longer nose, at 13 to 18 pounds.
+> Right: the King Charles, with a very short, upturned one, at 8 to 14. Americans call it the English Toy Spaniel.
+>
+> Does anyone get your dog's breed right first time?
+
+**Instagram**
+
+> One of these is a King Charles Spaniel. The other is a Cavalier. Look at the nose.
+>
+> Left: the Cavalier, with the longer nose, 13 to 18 pounds.
+> Right: the King Charles, with a very short, upturned one, 8 to 14 pounds. Americans call it the English Toy Spaniel.
+>
+> Does anyone get your dog's breed right first time?
+>
+> #cavalierkingcharlesspaniel #kingcharlesspaniel #englishtoyspaniel #dogbreeds #dogsofinstagram
+
+**Picture:** [late-19-king-charles.jpg](facebook/late-19-king-charles.jpg)
+
+**Source:** https://pawlabs.org/compare/cavalier-king-charles-spaniel-vs-english-toy-spaniel-comparison
+
+- Names and noses: "the English Toy Spaniel is known in Britain as the King Charles Spaniel, and the Cavalier is a royal toy spaniel revived in the 1920s that is larger and longer-nosed"; "a very short, upturned nose"
+- Weights: "a weight of 13 to 18 pounds"; "9 to 10 inches and 8 to 14 pounds"
+
+### Wed 20 Jan. Winter care: five ways a dog says it's cold
+
+**Facebook**
+
+> How does your dog tell you it's too cold? Vets at Cornell University say to look for:
+>
+> 1. Shivering
+> 2. Whining or barking
+> 3. A tucked tail or hunched back
+> 4. Paws lifted off the ground
+> 5. Not wanting to walk, or sudden anxiety
+>
+> See any of these? Go home. Shivering can stop when a dog gets severely cold, the RSPCA warns, so bring it in and call a vet.
+>
+> Which one does yours do first?
+
+**Instagram**
+
+> How does your dog tell you it's too cold? Vets at Cornell University say to look for:
+>
+> 1. Shivering
+> 2. Whining or barking
+> 3. A tucked tail or hunched back
+> 4. Paws lifted off the ground
+> 5. Not wanting to walk, or sudden anxiety
+>
+> See any of these? Go home. Shivering can stop when a dog gets severely cold, the RSPCA warns, so bring it in and call a vet.
+>
+> Which one does yours do first?
+>
+> #dachshund #sausagedog #winterdog #dogcare #dogsofinstagram
+
+**Picture:** [late-20-too-cold.jpg](facebook/late-20-too-cold.jpg)
+
+**Sources**
+
+- The five signs and "Go home if you see any of the signs Cornell University's vets list": https://pawlabs.org/compare/best-toy-dogs-cold-climates
+- Shivering: "The RSPCA warns that it stops when a dog becomes severely cold. Bring the dog inside and call a vet." https://pawlabs.org/compare/best-dogs-for-cold-climates
+- Why a Dachshund: "Low-slung dogs such as the Dachshund and Basset Hound get wet bellies in snow." Same page.
+
+### Thu 21 Jan. Dogs' age: your one-year-old is a teenager
+
+**Facebook**
+
+> Your one-year-old dog is not seven. It is closer to 15.
+>
+> At two, it is around 24. That's a rule of thumb, and dogs vary.
+>
+> In between come the teenage months. The dog looks grown up, then forgets to come when it's called. It passes.
+>
+> What did yours suddenly "forget" at that age?
+
+**Instagram**
+
+> Your one-year-old dog is not seven. It is closer to 15.
+>
+> At two, it is around 24. That's a rule of thumb, and dogs vary.
+>
+> In between come the teenage months. The dog looks grown up, then forgets to come when it's called. It passes.
+>
+> What did yours suddenly "forget" at that age?
+>
+> #teenagedog #dogyears #dogtraining #dogfacts #dogsofinstagram
+
+**Picture:** [late-21-teenager.jpg](facebook/late-21-teenager.jpg)
+
+**Source:** https://pawlabs.org/tools/dog-age-calculator
+
+- One: "A one-year-old dog is not seven — it is closer to fifteen"
+- Two: "a two-year-old dog is around 24"
+- Teenager ("Adolescent, one to two"): "The dog looks adult and behaves like a teenager: recall regresses, training seems to evaporate, and confidence wobbles." and "It passes."
+- Rule of thumb: "A rule of thumb, rounded; individual dogs vary."
+
+### Fri 22 Jan. Pair: Aussie or Mini American Shepherd
+
+**Facebook**
+
+> Same coat, same colours, two different breeds.
+>
+> Left: the Australian Shepherd, 40 to 65 pounds.
+> Right: the Miniature American Shepherd, 20 to 40. It was bred down from the Aussie.
+>
+> The small one isn't a lazy one. The Kennel Club suggests one to two hours of exercise a day for the Mini, and more than two for the Aussie.
+>
+> If you live with either, what does yours try to herd?
+
+**Instagram**
+
+> Same coat, same colours, two different breeds.
+>
+> Left: the Australian Shepherd, 40 to 65 pounds.
+> Right: the Miniature American Shepherd, 20 to 40. It was bred down from the Aussie.
+>
+> The Kennel Club suggests one to two hours of exercise a day for the Mini, and more than two for the Aussie.
+>
+> If you live with either, what does yours try to herd?
+>
+> #australianshepherd #aussie #miniamericanshepherd #dogbreeds #dogsofinstagram
+
+**Picture:** [late-22-aussie.jpg](facebook/late-22-aussie.jpg)
+
+**Source:** https://pawlabs.org/compare/australian-shepherd-vs-miniature-american-shepherd-comparison
+
+- Bred down: "The Miniature American Shepherd (MAS) was bred down from the Australian Shepherd and looks like a smaller one, with the same merle or solid double coat."
+- Colours: "The coats are much alike: a medium-length, weather-resistant double coat in black, red or merle."
+- Weights: "50 to 65 pounds for males and 40 to 55 for females"; "the AKC breed page gives 20 to 40 pounds"
+- Exercise: "the Kennel Club recommends more than two hours of exercise a day, against one to two hours for the MAS"
+- Herding: "an irresistible impulse to herd anything, including birds, dogs and children" (Aussie); "strong herding and guardian instincts" (Mini)
+
+### Sat 23 Jan. Puppy tip: six new things to meet
+
+**Facebook**
+
+> How many of these has your puppy met?
+>
+> 1. Someone in a hat
+> 2. Someone with a beard
+> 3. The vacuum cleaner
+> 4. A doorbell
+> 5. A shiny floor
+> 6. A car ride
+>
+> Puppies adapt most easily in their first three months. Keep each meeting calm and short. If yours freezes, hides or pulls away, move further off and try another day. Until its vaccines are finished, avoid dog parks and dogs you don't know.
+>
+> What was the silliest thing yours was ever scared of?
+>
+> The full list, in our free puppy plan: https://pawlabs.org/guides/puppy-first-year-plan?from=fb-page
+
+**Instagram**
+
+> How many of these has your puppy met?
+>
+> 1. Someone in a hat
+> 2. Someone with a beard
+> 3. The vacuum cleaner
+> 4. A doorbell
+> 5. A shiny floor
+> 6. A car ride
+>
+> Puppies adapt most easily in their first three months. Keep each meeting calm and short. If yours freezes, hides or pulls away, move further off and try another day. Until its vaccines are finished, avoid dog parks and dogs you don't know.
+>
+> What was the silliest thing yours was ever scared of?
+>
+> #puppy #newpuppy #puppytips #puppytraining #dogsofinstagram
+
+**Picture:** [late-23-puppy-six.jpg](facebook/late-23-puppy-six.jpg)
+
+**Source:** https://pawlabs.org/guides/puppy-first-year-plan (the list is in `src/lib/puppy-plan.ts`)
+
+- The six are all under "New things to meet". The kinds of experience come from the American Veterinary Society of Animal Behavior; the examples are ours.
+- "The first three months are when puppies adapt most easily to new people, animals and places. Keep each meeting calm and short. If your puppy freezes, hides or pulls away, move further off and try another day. Until its vaccines are finished, avoid dog parks and dogs you do not know."
+
+### Sun 24 Jan. Surprising number: 658 miles by Husky
+
+**Facebook**
+
+> 658 miles in five and a half days, by dog sled.
+>
+> In 1925, teams of Siberian Huskies ran in a relay that carried diphtheria antitoxin to Nome, Alaska. The American Kennel Club says it made the breed popular, and that it has been ever since.
+>
+> How far has your Husky dragged you?
+
+**Instagram**
+
+> 658 miles in five and a half days, by dog sled.
+>
+> In 1925, teams of Siberian Huskies ran in a relay that carried diphtheria antitoxin to Nome, Alaska. The American Kennel Club says it made the breed popular, and that it has been ever since.
+>
+> How far has your Husky dragged you?
+>
+> #siberianhusky #husky #huskylife #doghistory #dogsofinstagram
+
+**Picture:** [late-24-nome.jpg](facebook/late-24-nome.jpg)
+
+**Source:** https://pawlabs.org/breeds/siberian-husky
+
+- "In 1925 teams of Siberians ran in the relay that carried diphtheria antitoxin 658 miles to Nome, Alaska, in five and a half days, which the AKC says won the breed a popularity that has lasted ever since."
+
+### Mon 25 Jan. Noise fear: Boxers and thunder
+
+**Facebook**
+
+> Thunder? Most Boxers can take it.
+>
+> In a Finnish survey, 11 of 151 Boxers were often afraid of it. That is about one in 14, against one in six of all 13,715 dogs.
+>
+> Being left alone was harder. 17 of the 151 were often distressed by it, about twice the usual share.
+>
+> It's a small group, and every dog is different. What bothers yours more: a storm, or you leaving the house?
+
+**Instagram**
+
+> Thunder? Most Boxers can take it.
+>
+> In a Finnish survey, 11 of 151 Boxers were often afraid of it. That is about one in 14, against one in six of all 13,715 dogs.
+>
+> Being left alone was harder. 17 of the 151 were often distressed by it, about twice the usual share.
+>
+> It's a small group, and every dog is different. What bothers yours more: a storm, or you leaving the house?
+>
+> #boxerdog #boxersofinstagram #boxerlife #dogbehaviour #dogsofinstagram
+
+**Picture:** [late-25-boxer.jpg](facebook/late-25-boxer.jpg)
+
+**Sources**
+
+- Thunder: Boxer 11 of 151 (7.3%); all dogs 2,285 of 13,715 (16.7%). https://pawlabs.org/guides/dogs-scared-of-thunder-by-breed and `src/data/thunder-fear.json`
+- Alone: "Seventeen of them (11.3%) were reported to be often distressed when left alone ... against 5.5% of all dogs. Most Boxers coped" https://pawlabs.org/breeds/boxer
+
+### Tue 26 Jan. Into Westminster: has a Beagle ever won?
+
+**Facebook**
+
+> Has a Beagle ever won Best in Show at Westminster?
+>
+> Yes, twice: in 2008 and 2015. Each time, the Beagle had been America's fifth most popular breed the year before. That is unusual. Only 28 of the last 100 winners came from a top-ten breed.
+>
+> The next show is on 1 and 2 February in New York. Would your dog behave in the ring, or follow its nose?
+>
+> Has your breed won? Every winner since 1927 is here: https://pawlabs.org/guides/westminster-winners-by-breed?from=fb-page
+
+**Instagram**
+
+> Has a Beagle ever won Best in Show at Westminster?
+>
+> Yes, twice: in 2008 and 2015. Each time, the Beagle had been America's fifth most popular breed the year before. That is unusual. Only 28 of the last 100 winners came from a top-ten breed.
+>
+> The next show is on 1 and 2 February in New York. Would your dog behave in the ring, or follow its nose?
+>
+> #beagle #beaglesofinstagram #westminsterdogshow #dogshow #dogsofinstagram
+
+**Picture:** [late-26-beagle.jpg](facebook/late-26-beagle.jpg)
+
+**Source:** https://pawlabs.org/guides/westminster-winners-by-breed
+
+- Wins and ranks: the table of winners, and `src/data/westminster.json`: 2008 Beagle, rank 5; 2015 Beagle, rank 5. Ranks are for the year before the show.
+- "Of the last 100 winners, 28 came from a top-ten breed."
+- "The next show is on 1 and 2 February 2027 in New York, with agility on 30 January."
+
 ## Sources for the shadow puzzles
 
 **French Bulldog**, https://pawlabs.org/breeds/french-bulldog

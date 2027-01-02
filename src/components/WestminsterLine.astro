@@ -1,0 +1,25 @@
+---
+/** A breed's Best in Show wins at Westminster, on its profile. Renders nothing for a breed that never won. */
+import data from '../data/westminster.json';
+
+interface Props {
+  slug: string;
+  name: string;
+}
+const { slug, name } = Astro.props;
+const row = data.breeds.find((b) => b.slug === slug);
+---
+
+{row && (
+  <section id="westminster" class="glass-card rounded-2xl p-6 sm:p-8 reveal reveal-delay-3">
+    <h2 class="font-display font-bold text-ink text-xl mb-2 flex items-center gap-2">
+      <span class="text-lg">🏆</span> {name} at Westminster
+    </h2>
+    <p class="text-ink-light leading-relaxed">
+      {row.wins === 1
+        ? `One Best in Show title, in ${row.last}, out of ${data.shows} since 1907.`
+        : `${row.wins} Best in Show titles out of ${data.shows} since 1907, the last in ${row.last}.`}{' '}
+      <a href="/guides/westminster-winners-by-breed" class="underline underline-offset-2 text-brand-700">See which breeds win, and which never have</a>
+    </p>
+  </section>
+)}

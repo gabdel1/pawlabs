@@ -1,0 +1,201 @@
+---
+/**
+ * Every profiled breed under its first letter, with the letters people get
+ * stuck on first. Built because Google already sends word-game searches
+ * ("animal starting with x", "dog breed that starts with x") to the
+ * Xoloitzcuintli profile. One page for all letters, not one page each.
+ *
+ * Q, U and Z: names checked on the FCI and AKC pages in the sources list on
+ * 2 January 2027.
+ */
+import Layout from '../../layouts/Layout.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import PageStage from '../../components/PageStage.astro';
+import GamePromo from '../../components/GamePromo.astro';
+import { getBreeds, getMediaUrl } from '../../lib/payload';
+import { responsiveImg } from '../../lib/responsive-image';
+import { formatRange } from '../../lib/range';
+import { SITE_URL } from '../../lib/seo';
+
+const PATH = '/guides/dog-breeds-a-to-z';
+const breeds = (await getBreeds()).sort((a, b) => a.name.localeCompare(b.name, 'en'));
+const firstLetter = (name: string) => name.normalize('NFD')[0].toUpperCase();
+const letters = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].map((letter) => ({
+  letter,
+  breeds: breeds.filter((b) => firstLetter(b.name) === letter),
+}));
+const empty = letters.filter((l) => !l.breeds.length).map((l) => l.letter);
+const single = letters.filter((l) => l.breeds.length === 1);
+const most = [...letters].sort((a, b) => b.breeds.length - a.breeds.length);
+if (empty.join('') !== 'QUZ') throw new Error(`The text says Q, U and Z have no breed; the data says ${empty.join(', ')}`);
+if (single.map((l) => l.letter).join('') !== 'VXY') throw new Error('The text says V, X and Y have one breed each');
+
+const title = 'Dog Breeds by Letter: Every Breed From A to Z';
+const description = `All ${breeds.length} of our dog breeds listed by first letter, including the hard ones: X is for Xoloitzcuintli, V for Vizsla, Y for Yorkshire Terrier. Plus answers for Q, U and Z.`;
+const faqs = [
+  {
+    question: 'What dog breed starts with X?',
+    answer: 'The Xoloitzcuintli, Mexico’s ancient hairless dog, or Xolo for short. It is the only breed beginning with X on the American Kennel Club’s list. The AKC says it “show-low-eats-QUEENT-lee”.',
+  },
+  {
+    question: 'What dog breed starts with Q?',
+    answer: 'No breed on the American Kennel Club’s list does. The closest is Queensland Heeler, another name for the Australian Cattle Dog.',
+  },
+  {
+    question: 'What dog breed starts with U?',
+    answer: 'None on the American Kennel Club’s list. Uruguay has its own breed, which the international federation FCI lists as the Cimarrón Uruguayo, so it only starts with U if you put the country first.',
+  },
+  {
+    question: 'What dog breed starts with Z?',
+    answer: 'None on the American Kennel Club’s list, but Zwergschnauzer is the official German name of the Miniature Schnauzer. “Zwerg” means dwarf.',
+  },
+];
+const stuck = ['xoloitzcuintli', 'vizsla', 'yorkshire-terrier'].map((slug) => breeds.find((b) => b.slug === slug)!);
+
+const jsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'CollectionPage',
+      '@id': `${SITE_URL}${PATH}#page`,
+      name: title,
+      description,
+      url: `${SITE_URL}${PATH}`,
+      publisher: { '@type': 'Organization', name: 'PawLabs', url: SITE_URL },
+      mainEntity: {
+        '@type': 'ItemList',
+        numberOfItems: breeds.length,
+        itemListElement: breeds.map((b, i) => ({ '@type': 'ListItem', position: i + 1, name: b.name, url: `${SITE_URL}/breeds/${b.slug}` })),
+      },
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${SITE_URL}${PATH}#faq`,
+      mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+    },
+  ],
+});
+---
+
+<Layout
+  title={`${title} | PawLabs`}
+  description={description}
+  ogTitle="Dog breeds by letter, from A to Z"
+  canonicalUrl={PATH}
+  ogImage="/og/dog-breeds-a-to-z.png"
+  jsonLd={[jsonLd]}
+>
+  <Nav />
+
+  <main id="content" class="min-h-screen bg-surface">
+    <PageStage flush width="60rem" art="group-toy" tint="#cdefe0" title="Dog breeds by letter, A to Z" items={[{ label: 'Home', href: '/' }, { label: 'Guides', href: '/guides' }, { label: 'Breeds A to Z' }]}>
+      <p>
+        Stuck on a word game, a quiz or a crossword? Here are {breeds.length} breeds under their first letter,
+        hardest letters first.
+      </p>
+    </PageStage>
+
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12 az">
+      <nav class="az-jump" aria-label="Jump to a letter">
+        {letters.map((l) => (
+          <a href={`#${l.breeds.length ? l.letter.toLowerCase() : 'q-u-z'}`} class:list={{ 'is-empty': !l.breeds.length }}>{l.letter}</a>
+        ))}
+      </nav>
+
+      <h2 id="hard-letters">The hard letters</h2>
+      <div class="az-hard">
+        {stuck.map((b) => {
+          const url = getMediaUrl(b.image);
+          return (
+            <a href={`/breeds/${b.slug}`} class="az-card">
+              {url && <img {...responsiveImg(url, '(min-width: 700px) 300px, 92vw')} alt={b.name} width="640" height="640" />}
+              <span class="az-name"><b>{firstLetter(b.name)}</b> {b.name}</span>
+              <span class="az-sub">{[b.origin, formatRange(b.weightMin, b.weightMax, ' lb')].filter(Boolean).join(' · ')}</span>
+            </a>
+          );
+        })}
+      </div>
+      <div class="az-none" id="q-u-z">
+        <h3>And Q, U and Z?</h3>
+        <p>
+          The American Kennel Club registers 205 breeds, and none begins with these three. If your game allows
+          other names, these are real ones:
+        </p>
+        <ul>
+          <li><b>Q</b> Queensland Heeler, another name for the <a href="/breeds/australian-cattle-dog">Australian Cattle Dog</a></li>
+          <li><b>U</b> Uruguayan Cimarron, Uruguay's own breed, listed by the FCI as Cimarrón Uruguayo</li>
+          <li><b>Z</b> Zwergschnauzer, the German name of the <a href="/breeds/miniature-schnauzer">Miniature Schnauzer</a></li>
+        </ul>
+      </div>
+
+      <h2 id="all">Every breed by letter</h2>
+      <p class="az-lead">
+        {most[0].letter} has the most, with {most[0].breeds.length} breeds, then {most[1].letter} with {most[1].breeds.length} and {most[2].letter} with {most[2].breeds.length}. Each name opens the
+        breed's profile.
+      </p>
+      <div class="az-list">
+        {letters.filter((l) => l.breeds.length).map((l) => (
+          <section id={l.letter.toLowerCase()} class="az-letter">
+            <h3>{l.letter} <small>{l.breeds.length}</small></h3>
+            <ul>{l.breeds.map((b) => <li><a href={`/breeds/${b.slug}`}>{b.name}</a></li>)}</ul>
+          </section>
+        ))}
+      </div>
+
+      <div class="my-12"><GamePromo source="a-to-z" /></div>
+
+      <section class="glass-card rounded-2xl p-6 sm:p-8 breed-prose breed-prose-top">
+        <h2 id="faq">Questions</h2>
+        {faqs.map((f) => (
+          <div class="mb-4">
+            <h3>{f.question}</h3>
+            <p>{f.answer}</p>
+          </div>
+        ))}
+        <h2 id="sources">Sources</h2>
+        <ul>
+          <li>American Kennel Club: <a href="https://www.akc.org/press-center/articles-resources/facts-and-stats/breeds-year-recognized/" rel="noopener">breeds by year recognised</a>, list dated 1 January 2026</li>
+          <li>American Kennel Club: <a href="https://www.akc.org/dog-breeds/australian-cattle-dog/" rel="noopener">Australian Cattle Dog</a></li>
+          <li>FCI: <a href="https://www.fci.be/en/nomenclature/URUGUAYAN-CIMARRON-353.html" rel="noopener">Cimarrón Uruguayo</a> and <a href="https://www.fci.be/en/nomenclature/MINIATURE-SCHNAUZER-183.html" rel="noopener">Zwergschnauzer</a></li>
+        </ul>
+        <p>The list holds the {breeds.length} breeds with a profile here, which is not every breed in the world. Names follow the American Kennel Club.</p>
+      </section>
+    </div>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  .az h2 { font-family: var(--font-display); font-weight: 800; font-size: 1.7rem; letter-spacing: -0.02em; color: var(--color-ink); margin: 2.5rem 0 1rem; }
+  .az-jump { display: grid; grid-template-columns: repeat(auto-fill, minmax(2.75rem, 1fr)); gap: 0.4rem; }
+  .az-jump a { display: grid; place-items: center; min-height: 2.75rem; border-radius: 0.8rem; background: var(--color-brand-800); color: #fff; font-family: var(--font-display); font-weight: 800; font-size: 1.1rem; text-decoration: none; }
+  .az-jump a:hover { background: var(--color-ink); }
+  .az-jump a.is-empty { background: #fff; color: var(--color-ink-muted); border: 1.5px dashed #8590a3; }
+  .az-hard { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+  .az-card { display: flex; flex-direction: column; overflow: hidden; border-radius: 1.4rem; background: #fff; text-decoration: none; color: var(--color-ink); box-shadow: 0 1px 3px rgb(10 15 26 / 0.08); }
+  .az-card img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+  .az-name { font-family: var(--font-display); font-weight: 800; font-size: 1.25rem; padding: 0.9rem 1.1rem 0; }
+  .az-name b { color: var(--color-brand-700); font-size: 1.6rem; margin-right: 0.3rem; }
+  .az-sub { padding: 0.2rem 1.1rem 1rem; color: var(--color-ink-light); font-size: 0.95rem; }
+  @media (max-width: 559px) {
+    .az-card { display: grid; grid-template-columns: 8rem 1fr; grid-template-rows: 1fr auto auto 1fr; }
+    .az-card img { grid-row: 1 / -1; aspect-ratio: 1; }
+    .az-name { grid-row: 2; padding-top: 0; }
+    .az-sub { grid-row: 3; padding-bottom: 0; }
+  }
+  .az-none { margin-top: 1rem; padding: 1.3rem 1.4rem; border-radius: 1.4rem; background: #d9f28f; color: var(--color-ink); scroll-margin-top: 7rem; }
+  .az-none h3 { font-family: var(--font-display); font-weight: 800; font-size: 1.25rem; margin-bottom: 0.4rem; }
+  .az-none ul { margin-top: 0.8rem; display: grid; gap: 0.5rem; }
+  .az-none li b { display: inline-block; min-width: 1.6rem; font-family: var(--font-display); font-weight: 800; }
+  .az-none a { text-decoration: underline; text-underline-offset: 2px; }
+  .az-lead { color: var(--color-ink-light); margin-bottom: 1.2rem; }
+  .az-list { columns: 16rem; column-gap: 1rem; }
+  .az-letter { break-inside: avoid; margin-bottom: 1rem; padding: 1.1rem 1.2rem; border-radius: 1.2rem; background: #fff; scroll-margin-top: 7rem; box-shadow: 0 1px 3px rgb(10 15 26 / 0.08); }
+  .az-letter:has(li:nth-child(20)) { break-inside: auto; }
+  .az-letter h3 { font-family: var(--font-display); font-weight: 800; font-size: 1.6rem; color: var(--color-brand-800); }
+  .az-letter small { font-size: 0.85rem; font-weight: 600; color: var(--color-ink-muted); }
+  .az-letter a { display: block; padding: 0.3rem 0; color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-brand-300); text-underline-offset: 3px; }
+  .az-letter a:hover { color: var(--color-brand-700); }
+</style>

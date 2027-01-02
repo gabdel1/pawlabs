@@ -8,8 +8,9 @@
  * Only totals are saved, never an address or a browser name.
  *
  * A visitor is one address and browser on one day that opened a page and then
- * loaded a file for it, which most robots do not. Robots that say so and this
- * server's own checks are left out. The owner's visits are not.
+ * loaded a file for it, which most robots do not. Left out: robots that say so,
+ * crawlers in disguise (the same browser and network asked for robots.txt that
+ * day) and this server's own checks. The owner's visits are not.
  */
 import fs from 'node:fs';
 import os from 'node:os';
@@ -32,7 +33,7 @@ const SOURCES: [RegExp, string][] = [
 ];
 
 interface Visitor { first?: string; pages: string[]; loaded: boolean; tags: Set<string>; files: Set<string>; game: string[]; photos: number; onward: boolean }
-interface Day { lines: number; visitors: number; sources: Record<string, number>; tags: Record<string, number>; downloads: Record<string, number>; googleBreed: number; googleBreedToCompare: number; googleBreedLine?: number; game?: Record<string, number>; identifier?: Record<string, number>; muse?: Record<string, number> }
+interface Day { lines: number; visitors: number; sources: Record<string, number>; tags: Record<string, number>; downloads: Record<string, number>; googleBreed: number; googleBreedToCompare: number; googleBreedLine?: number; game?: Record<string, number>; identifier?: Record<string, number>; muse?: Record<string, number>; googleTo?: Record<string, number> }
 
 const own = new Set(['127.0.0.1', '::1', ...Object.values(os.networkInterfaces()).flat().map((n) => n!.address)]);
 const lines: Record<string, number> = {};
@@ -40,6 +41,8 @@ const FIREWORKS = '/guides/dogs-and-fireworks';
 // Pages opened by the program that builds link cards in Meta's assistant, Muse. The name is only what it calls itself.
 const muse: Record<string, Record<string, number>> = {};
 const seen = new Map<string, Visitor>();
+const network = (day: string, ip: string, agent: string) => `${day} ${ip.split(/[.:]/).slice(0, 2).join('.')} ${agent}`;
+const crawlers = new Set<string>();
 
 function source(url: URL, referrer: string): string {
   const tag = url.searchParams.get('from');
@@ -74,6 +77,7 @@ for await (const line of readline.createInterface({ input: cat.stdout })) {
   if ((method !== 'GET' && !photo) || !/^(200|206|304)$/.test(status) || own.has(ip) || agent.length < 20 || ROBOT.test(agent)) continue;
   let url: URL;
   try { url = new URL(target, 'https://pawlabs.org'); } catch { continue; }
+  if (url.pathname === '/robots.txt') crawlers.add(network(day, ip, agent));
   const key = `${day} ${ip} ${agent}`;
   let v = seen.get(key);
   if (!v) seen.set(key, (v = { pages: [], loaded: false, tags: new Set(), files: new Set(), game: [], photos: 0, onward: false }));
@@ -108,7 +112,9 @@ for (const [day, n] of Object.entries(lines))
   days[day] = { lines: n, visitors: 0, sources: {}, tags: {}, downloads: {}, googleBreed: 0, googleBreedToCompare: 0, ...(muse[day] && { muse: { ...muse[day], landed: 0 } }) };
 for (const [key, v] of seen) {
   if (!v.loaded || !v.pages.length) continue;
-  const day = days[key.slice(0, 10)];
+  const [date, ip] = key.split(' ', 2);
+  if (crawlers.has(network(date, ip, key.slice(date.length + ip.length + 2)))) continue;
+  const day = days[date];
   day.visitors++;
   add(day.sources, v.first!);
   if (day.muse && v.pages[0] === FIREWORKS && v.first === 'Direct or unknown') day.muse.landed++;
@@ -127,6 +133,7 @@ for (const [key, v] of seen) {
     if (v.onward) add(day.identifier, 'onward');
     day.identifier.photos = (day.identifier.photos ?? 0) + v.photos;
   }
+  if (v.first === 'Google') add((day.googleTo ??= {}), v.pages[0]);
   if (v.first === 'Google' && /^\/breeds\/./.test(v.pages[0])) {
     day.googleBreed++;
     if (hasLine(v.pages[0])) {
@@ -169,6 +176,9 @@ console.log(`Facebook links:      ${count(tags, (k) => k.startsWith('fb'))} of 3
 console.log(`Other tagged links:  ${show(tags.filter(([k]) => !k.startsWith('fb')))}`);
 console.log(`Puppy plan:          ${count(downloads, (k) => k === 'puppy-plan')} of 30 downloads (${count(downloads, (k) => k === 'puppy-plan from breeds')} straight from a breed page, ${count(downloads, (k) => k === 'puppy-plan from compare')} from a comparison)`);
 console.log(`Fireworks night:     ${count(downloads, (k) => k === 'fireworks-night')} downloads`);
+console.log(`Storm plan:          ${count(downloads, (k) => k === 'storm-day')} downloads (since 2 January)`);
+console.log(`Google lands on:     ${show(sum((d) => d.googleTo ?? {}, recent.slice(-7).map(([, d]) => d)).slice(0, 8))} (last 7 days)`);
+console.log(`Breeds A to Z:       ${count(sum((d) => d.googleTo ?? {}, all), (k) => k === '/guides/dog-breeds-a-to-z')} of 20 visitors from Google by 2 February`);
 console.log(`Google to a breed:   ${plan.reduce((t, d) => t + d.googleBreed, 0)} visitors; ${plan.reduce((t, d) => t + (d.googleBreedLine ?? 0), 0)} of 40 saw a head-to-head line, ${plan.reduce((t, d) => t + d.googleBreedToCompare, 0)} opened one`);
 const game = Object.fromEntries(sum((d) => d.game ?? {}, all));
 console.log(`Guess the breed:     ${game.rounds ?? 0} of 50 finished rounds, ${game.back ?? 0} of ${game.players ?? 0} players shared or played again (1 in 10 needed); ${game.tried ?? 0} people answered the single question on a breed or comparison page (since 30 December)`);
