@@ -41,13 +41,25 @@ Google has 235 pages in its index and leaves out 443.
 page and got clicks: American Water Spaniel or Boykin (4 clicks from 130 views), Malinois or Tervuren (3 from 188),
 Chihuahua or Papillon (6 from 197). The broad "best dogs for" lists were shown more and clicked less: full-time workers
 1 from 587, teenagers 0 from 430. So:
-- **Built:** [Dog breeds that look alike](https://pawlabs.org/guides/dog-breeds-that-look-alike), 16 pairs with the one
+- **Built:** [Dog breeds that look alike](https://pawlabs.org/guides/dog-breeds-that-look-alike), 22 pairs with the one
   thing to check, linked from every two-breed comparison. Goal: 20 visitors from Google by 13 February.
 - **Five new comparisons:** Norfolk or Norwich, Lakeland or Welsh, Ibizan or Pharaoh, American English or Treeing Walker
   Coonhound, Komondor or Puli. Goal: three of the five with a Google click by 28 February. If they miss it, go back to
   the automatic job's three a week and write no extra ones.
 - **The queue:** the next 13 pairs for the automatic job are the less common lookalikes.
+- **Six more pairs, same day,** for pages close to Google's first page: the two water dogs, the two German pointers,
+  Tervuren or Groenendael, Airedale or Irish Terrier, Flat-Coat or Golden, Redbone or Ridgeback.
+- **Two sections people search for:** "Long-haired Chihuahua or Papillon?" and how to tell the two water dogs apart, from
+  the Royal Kennel Club standards. Goal: both pages on Google's first page for those searches by 28 February. On
+  2 January they stood at about 13 to 17 and 15 to 20.
+- **Cirneco dell'Etna or Pharaoh Hound** moved to the front of the writing queue, as Google already tries to show us for it.
 - **No more "best dogs for" lists** for growth.
+
+**Google's AI answers, 2 January 2027.** Search Console now counts them: 40 of our 133 clicks in 28 days and 3,530 views,
+almost all since 28 December. The fireworks table brought 17 and the Xoloitzcuintli 7, then Malinois or Tervuren and
+Chihuahua or Papillon 2 each. So tables of our own figures and clear answers on rare breeds are what gets quoted. Look
+again on 28 January, when the New Year peak is out of the 28 days. The report: Search Console, Performance,
+Generative AI.
 
 **No daily news section (decided 29 December 2026).** Rewriting other sites' stories every day is what
 Google's spam rules warn about, and AdSense has already refused us for low value content. We publish
