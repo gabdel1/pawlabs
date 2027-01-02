@@ -1030,7 +1030,7 @@ Pictures: `npx tsx scripts/generate-photo-cards.ts`. Link visits count as `fb-pa
 >
 > Which one do people think yours is?
 >
-> Sixteen pairs like this one, side by side: https://pawlabs.org/guides/dog-breeds-that-look-alike?from=fb-page
+> Twenty-two pairs like this one, side by side: https://pawlabs.org/guides/dog-breeds-that-look-alike?from=fb-page
 
 **Instagram**
 

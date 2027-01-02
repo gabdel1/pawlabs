@@ -215,6 +215,18 @@ As on Facebook: answer people who name a breed with `scripts/breed-reply.py`, li
 | 13 Jan, 20:00 | YouTube | Name all five, 3 (terriers) | Scheduled, with the AI label: https://youtube.com/shorts/D6fV0Dm3PHU |
 | 16 Jan, 20:00 | TikTok | Name all five, 4 | Scheduled, with the AI label |
 | 16 Jan, 20:00 | YouTube | Name all five, 4 | Scheduled, with the AI label: https://youtube.com/shorts/Sff8FmYNuYU |
+| 18 Jan, 20:00 | TikTok | Which one, Husky or Malamute | Scheduled, with the AI label |
+| 18 Jan, 20:00 | YouTube | Which one, Husky or Malamute | Scheduled, with the AI label: https://youtube.com/shorts/VFOG25ztaJY |
+| 18 Jan, 21:00 | Facebook and Instagram | Which one, Husky or Malamute | Scheduled on both. Facebook's AI label goes on once it is live |
+| 20 Jan, 20:00 | TikTok | Which one, Cardigan or Pembroke | Scheduled, with the AI label |
+| 20 Jan, 20:00 | YouTube | Which one, Cardigan or Pembroke | Scheduled, with the AI label: https://youtube.com/shorts/Km2PWMsREmA |
+| 20 Jan, 21:00 | Facebook and Instagram | Which one, Cardigan or Pembroke | Scheduled on both. Facebook's AI label goes on once it is live |
+| 22 Jan, 20:00 | TikTok | Which one, Norfolk or Norwich | Scheduled, with the AI label |
+| 22 Jan, 20:00 | YouTube | Which one, Norfolk or Norwich | Scheduled, with the AI label: https://youtube.com/shorts/Dnpw4toxit8 |
+| 22 Jan, 21:00 | Facebook and Instagram | Which one, Norfolk or Norwich | Scheduled on both. Facebook's AI label goes on once it is live |
+| 24 Jan, 20:00 | TikTok | Which one, English or Welsh Springer | Scheduled, with the AI label |
+| 24 Jan, 20:00 | YouTube | Which one, English or Welsh Springer | Scheduled, with the AI label: https://youtube.com/shorts/lAY5UySLmus |
+| 24 Jan, 21:00 | Facebook and Instagram | Which one, English or Welsh Springer | Scheduled on both. Facebook's AI label goes on once it is live |
 | 27 Jan, 20:00 | TikTok | Westminster winners | Scheduled |
 | 27 Jan, 20:00 | YouTube | Westminster winners | Scheduled: https://youtube.com/shorts/FRNU34wsrkc |
 | 27 Jan, 20:00 | Facebook and Instagram | Westminster winners | Scheduled on both. Reels can be set at most 29 days ahead |

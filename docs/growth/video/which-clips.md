@@ -1,6 +1,6 @@
 # Which one is it? Four lookalike quiz clips (drafted 2 January 2027)
 
-Status: **drafts, not approved yet.** Thirteen seconds each: two lookalikes, five seconds to choose, then the sign to
+Status: **approved and scheduled on all four channels on 2 January 2027.** Thirteen seconds each: two lookalikes, five seconds to choose, then the sign to
 look for. Made with [scripts/video_which_one.py](../../../scripts/video_which_one.py) from our own breed photos, so
 TikTok, YouTube, Facebook and Instagram all need the AI label. The signs are the ones in
 [the lookalike guide](https://pawlabs.org/guides/dog-breeds-that-look-alike), where the sources are. They fill four
