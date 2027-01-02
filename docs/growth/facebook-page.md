@@ -130,6 +130,9 @@ included.
 Club at 17:13 and is waiting for an admin. The Jack Russell card was not sent, because our
 reel of 27 December is still waiting there. The Corgi card goes out on 2 January instead.
 
+**Morning-after card, 2 January:** Facebook sent the Cairn card to Cairn Terrier Lovers Group
+(`318499140971504`) at 14:00 as scheduled; waiting for an admin at 14:30.
+
 **Leonberger puzzle, 1 January:** posted in Dog Lovers Association (`301989663212504`, 211,800
 members) at 21:26, waiting for an admin. The answer must not appear there before 2 January, 20:00.
 
