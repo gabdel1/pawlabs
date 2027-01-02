@@ -4,8 +4,7 @@
 AI label goes on wherever a channel has one. Meta's screen for picture posts has none, so those went in without it.
 Every fact is from our own breed pages, guides and calculators, with the sentence it rests on.
 
-Five puzzles are still missing on YouTube (17, 19, 21, 23 and 25 January): the channel reached its daily upload limit on
-1 January. They are everywhere else. The hints and answers are added by hand on the day.
+All ten puzzles are scheduled on all four channels. The hints and answers are added by hand on the day.
 
 ## Ten shadow puzzles
 
@@ -67,6 +66,8 @@ website game shows the same dog. Adding dogs to the game changes its days, so ch
 
 **Video:** [guess-pomeranian.mp4](video/guess-pomeranian.mp4)
 
+**YouTube:** https://youtube.com/shorts/DumADP7eyPo
+
 - **Caption:** A lot of fluff on four small feet. Which breed is it?
 - **First comment:** Hint: Queen Victoria fell for this breed in Florence. Her favourite was called Turi.
 - **Answer, Mon 18 Jan, evening:** It's a Pomeranian, the smallest of the spitz breeds. Its ancestors were much larger sled dogs from the Arctic. Queen Victoria is credited with bringing the breed down from about 30 pounds to its toy size.
@@ -74,6 +75,8 @@ website game shows the same dog. Adding dogs to the game changes its days, so ch
 ### Tue 19 Jan: Miniature Schnauzer
 
 **Video:** [guess-miniature-schnauzer.mp4](video/guess-miniature-schnauzer.mp4)
+
+**YouTube:** https://youtube.com/shorts/U9Unj3K2MYU
 
 - **Caption:** The beard is a clue. Which breed is it?
 - **First comment:** Hint: German farmers bred it down in size to catch rats in the barnyard. The Poodle is one of its ancestors.
@@ -83,6 +86,8 @@ website game shows the same dog. Adding dogs to the game changes its days, so ch
 
 **Video:** [guess-pointer.mp4](video/guess-pointer.mp4)
 
+**YouTube:** https://youtube.com/shorts/Od6uqr07TNE
+
 - **Caption:** One paw up, nose forward. Which breed is it?
 - **First comment:** Hint: before hunters had guns, this dog found the hare and the hounds did the chasing.
 - **Answer, Fri 22 Jan, evening:** It's a Pointer, and its job is in its name. The first ones appeared in England around 1650. When people began shooting birds in flight in the 1700s, it became the bird hunter's partner.
@@ -91,6 +96,8 @@ website game shows the same dog. Adding dogs to the game changes its days, so ch
 
 **Video:** [guess-komondor.mp4](video/guess-komondor.mp4)
 
+**YouTube:** https://youtube.com/shorts/QVxsWxfyrTc
+
 - **Caption:** This one is hard, so wait for the torch. Which breed is it?
 - **First comment:** Hint: its ancestors are said to have come to Hungary with the Magyars, about a thousand years ago.
 - **Answer, Sun 24 Jan, evening:** It's a Komondor, a dog that guards sheep in Hungary. The cords protect it from bad weather and sharp teeth, and help it to blend in with the sheep. They are never brushed.
@@ -98,6 +105,8 @@ website game shows the same dog. Adding dogs to the game changes its days, so ch
 ### Mon 25 Jan: Pekingese
 
 **Video:** [guess-pekingese.mp4](video/guess-pekingese.mp4)
+
+**YouTube:** https://youtube.com/shorts/wIh2_Mntz7M
 
 - **Caption:** Somewhere under there is a dog. Which breed is it?
 - **First comment:** Hint: only three dogs survived the sinking of the Titanic. One of them was this breed.
